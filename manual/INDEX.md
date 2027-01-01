@@ -409,7 +409,7 @@ Bare Ø34 / Ø30 socket. Remove the original male adapter. Load five M3 nuts fro
 
 6 × M3 radial · into factory taps · axis 3 mm from seat · Ø19 bore · Print joint face down.
 
-Remove the original wrist flange. The Ø32 stem sits inside the cuff and the Ø22.3 pilot enters the Ø23 bore. Gauge the six Ø2.5 radial holes for M3 threads. Distinct from H1 A2.
+Keep the three stem segments between the Ø22.3 pilot and Ø32.7 cup. Check the six radial M3 holes and terminal clearance.
 
 [STL](print/Tool_Ruiyan_RY-H1-16_bare_wrist_T22.stl) · [STEP](cad/Tool_Ruiyan_RY-H1-16_bare_wrist_T22.step) · Sources [1](https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h1-16/mechanical.zip) · [Back to models](#find-your-model)
 

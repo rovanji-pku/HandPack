@@ -72,7 +72,7 @@ Look at the hardware on the hand before choosing a plate. The selector can switc
 
 **T21.** Slide five plain M3 nuts into the open pockets at the tip of the Ø29.3 post. Keep the flats against the guide walls. Align the port with the split in the outer cuff. The 2 mm wrist wall sits between the post and the Ø34.7 seat. The wider opening clears the connector housing. Fit the radial screws through the five scallops. A tip must pass the nut and stay outside the Ø18 cable passage. Verify countersink depth and screw length on the actual wrist.
 
-**T22.** The original H1 uses the opposite arrangement. Slide its Ø32 stem into the sleeve, then insert the six radial screws from the outside. Check M3 tapping and depth in the factory part before fitting.
+**T22.** Slide the original H1(16) three-lobed stem into the annular slot. The Ø22.3 inner support now reaches 6.5 mm along the Ø23 inside wall. The Ø32.7 outer cuff reaches 6.65 mm. Nominal radial running clearance is 0.35 mm per side. Keep the Ø19 cable passage clear. Seat by hand, then start the six radial screws from the outside. Confirm the thread and depth on the original part. The shoulders limit deflection. The screws retain the wrist.
 
 **T23.** Load four M4 nuts into the D-shaped post, align the two pin pockets and insert the hand. Follow the positions of the four factory radial holes. Check screw and plug reach with the hand supported.
 

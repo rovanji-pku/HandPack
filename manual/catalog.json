@@ -1251,7 +1251,7 @@
     "register": {
       "inside": [
         23,
-        3.6
+        6.5
       ],
       "outside": [
         32,
@@ -1278,7 +1278,7 @@
     "sources": [
       "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h1-16/mechanical.zip"
     ],
-    "note": "Remove the original wrist flange. The Ø32 stem sits inside the cuff and the Ø22.3 pilot enters the Ø23 bore. Gauge the six Ø2.5 radial holes for M3 threads. Distinct from H1 A2.",
+    "note": "Keep the three stem segments between the Ø22.3 pilot and Ø32.7 cup. Check the six radial M3 holes and terminal clearance.",
     "mount": "Bare wrist"
   },
   {
