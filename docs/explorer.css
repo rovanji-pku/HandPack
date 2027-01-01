@@ -1530,3 +1530,15 @@ body.embed #mobileHelp {
     gap: 3px;
   }
 }
+.jointDemo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 620;
+  color: var(--teal);
+  margin-top: 8px;
+}
+.jointDemo:hover {
+  text-decoration: underline;
+}

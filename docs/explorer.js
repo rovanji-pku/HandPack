@@ -242,7 +242,13 @@ function dimensions() {
         "Four side screws · M3 × 8. Remove the screws before separating the halves.",
         "四颗侧向 M3 × 8 螺钉。拆开两片法兰前，先退出全部螺钉。",
       ) +
-      "</p>";
+      "</p>" +
+      '<a class="jointDemo" href="joint.html?t=36' +
+      (st.zh ? "&amp;lang=zh" : "") +
+      '" target="_blank" rel="noopener">' +
+      ico("play", 15) +
+      tr("See inside one screw", "查看侧锁装配剖面") +
+      " ↗</a>";
   }
   if (isC() && part("arm").key === "A50")
     h +=

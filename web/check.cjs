@@ -175,6 +175,32 @@ const r = HP.initial(data, "?system=r66");
 assert.equal(HP.span(r, "arm") + HP.span(r, "tool"), 21);
 assert.equal(HP.plate(r, "arm").id, "A01");
 assert.equal(HP.plate(r, "tool").id, "T02");
+const keyframes = require("./station.cjs");
+assert.equal(keyframes.length, 101);
+for (const name of ["station", "section"]) {
+  const parts = asset(r.db.assets[name]);
+  assert.deepEqual(
+    parts.map((x) => x.n),
+    ["key", "socket", "nut", "screw"],
+  );
+  for (const part of parts.slice(0, 2)) {
+    const ys = part.position.filter((x, i) => i % 3 === 1);
+    assert(Math.max(...ys) > 8);
+    if (name === "section") assert(Math.min(...ys) >= -0.001);
+    else assert(Math.min(...ys) < -8);
+  }
+}
+for (const { percent, poses } of keyframes) {
+  const { key, socket, nut, screw } = poses;
+  assert.equal(key.xyz[2] + socket.xyz[2], 0);
+  const equal = (a, b) => assert(Math.abs(a - b) < 1e-6);
+  if (percent <= 16) equal(nut.xyz[0], -r.db.station.feed * nut.axis[0]);
+  if (percent >= 32) equal(nut.xyz[2], key.xyz[2]);
+  if (percent >= 57) equal(key.xyz[2], 0);
+  if (percent <= 57) equal(screw.xyz[0], r.db.station.withdraw * screw.axis[0]);
+  if (percent >= 76) equal(screw.xyz[0] / screw.axis[0], (screw.spin * r.db.pitch) / (2 * Math.PI));
+  if (percent === 100) equal(screw.spin, 0);
+}
 const hw = asset(r.db.assets.bolts);
 assert.equal(hw.length, 8);
 for (const p of hw) {
@@ -287,7 +313,7 @@ assert(
   all.every((k) => checked.has(k)),
   "unused mesh",
 );
-for (const name of ["index.html", "film.html", "library.html", "models.html"]) {
+for (const name of ["index.html", "film.html", "library.html", "models.html", "joint.html"]) {
   for (const m of read(name).matchAll(/(?:src|href)="([^"]+)"/g)) {
     if (/^(https?:|#)/.test(m[1])) continue;
     assert(fs.existsSync(path.join(docs, m[1].split("?")[0])), name + " " + m[1]);

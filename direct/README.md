@@ -22,7 +22,7 @@ The left pair uses S68. The right pair uses R66. Both take RM75-B and Dex3-1 R. 
 
 [![The long key, receiver and assembled single-station sample](fit/stations.jpg)](fit/)
 
-[Print a single station](fit/) to check the fit before printing a full pair. The [3 kg load study](LOADS.md) explains why these are bench samples. Under lateral gravity, a 200 mm offset makes the small head and nut seats particularly important.
+[Play the cutaway assembly](https://rovanji-pku.github.io/HandPack/joint.html) or [print a single station](fit/) to check the fit before printing a full pair. The [3 kg load study](LOADS.md) explains why these are bench samples. Under lateral gravity, a 200 mm offset makes the small head and nut seats particularly important.
 
 | Shared hardware | Quantity | Nominal dimensions |
 | --- | ---: | --- |
@@ -72,9 +72,12 @@ python -m direct.verify
 python -m direct.coupon
 python -m direct.loads
 python -m direct.pack
+python -m direct.sequence_check
 python -m unittest direct.test_release
 blender -b --factory-startup -P direct/render.py
 blender -b --factory-startup -P direct/render.py -- --fit
 ```
+
+The optional motion check reads the same placement function as the website and needs Node.js 20 or newer. The [local seat analysis](LOADS.md#local-seat-deformation) is a separate calculation.
 
 Optional outside references use the same filenames and registrations as the S68 tests. Run `python -m direct.references PARTS HANDS MESHES` with the isolated accessory and arm STEP directory, the full hand STEP directory and the visual mesh directory. The three new bare cap comparisons also read the Wave wrist A, Wave wrist B and PiPER gripper meshes from the first directory using the [C05 names and digests](../adapters/catalog/mesh_registrations.json). Original equipment files stay outside the repository.

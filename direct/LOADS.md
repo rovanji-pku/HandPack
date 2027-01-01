@@ -29,6 +29,23 @@ The +Z load pushes the faces together. A zero in this row describes the addition
 
 The 1,674 rows describe only the R66 common joint. Some native interfaces are measurement gauges. Their inclusion documents the geometry of the shared face without assigning retention to the device side.
 
+## Local seat deformation
+
+[Five mesh sizes for each part](fit/local_response.csv) · [Reproduce the local model](local_response.py)
+
+This calculation isolates each small [sample](fit/). A rigid fixture restrains the flat back face. A 100 N load acts normal to the square nut seat or the round head seat. The load is distributed across the bearing patch, including triangles that intersect its perimeter. The material model uses isotropic aluminium with E = 71,700 MPa and ν = 0.33. Printed materials require different data.
+
+| Test piece | Finest linear tetrahedral mesh | Mean displacement along load | Volume-weighted 99.5th percentile von Mises stress |
+| --- | ---: | ---: | ---: |
+| Long key | 272,580 elements | 1.981 µm | 9.97 MPa |
+| Matching pocket | 183,786 elements | 0.495 µm | 4.87 MPa |
+
+The key moves roughly four times as far in this fixture. Refining the nominal mesh from 0.50 to 0.42 mm changed the mean displacement by 2.2% on the key and 2.7% on the pocket. The peak element stress remains sensitive to sharp edges and the restraint. The CSV includes that value for mesh review. Force and moment balance are checked in every run.
+
+The fixture loads one isolated component at a time. Thread contact, preload loss, key-to-socket contact, joint opening and fatigue require a coupled model or bench tests. The 100 N case is independent of the full-face equilibrium estimate above.
+
+Run `python -m direct.local_response` for this study. The solver uses the same linear tetrahedral routines as the C04 calculations. PyPardiso can accelerate the sparse solve when installed. SciPy provides the default fallback.
+
 ## Before a loaded test
 
 Measure actual screw tension and seat indentation on a restrained coupon. Check key fit and both original mounting faces independently. Use a guarded, supported fixture to measure gap and slip in both directions of each axis. Check retained force after dwell and repeated assembly. The robot wrist limit and the equipment fasteners are separate constraints.

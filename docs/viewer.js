@@ -205,7 +205,19 @@ function makeViewport(host, notify, inspect) {
         obj.matrixWorldNeedsUpdate = true;
       }
   }
+  function rigid(obj, m) {
+    obj.position.fromArray(m.xyz);
+    if (m.axis) {
+      obj.quaternion.setFromAxisAngle(new T.Vector3(...m.axis), m.spin);
+      const origin = new T.Vector3(...m.at);
+      obj.position.add(origin).sub(origin.clone().applyQuaternion(obj.quaternion));
+    }
+  }
   function placement(s) {
+    if (s.view === "station") {
+      for (const { obj, p } of items) rigid(obj, HP.stationPose(s.db, p.n, s.amount));
+      return;
+    }
     if (s.view === "device") {
       pose(s.pose / 100);
       return;
@@ -215,13 +227,7 @@ function makeViewport(host, notify, inspect) {
       let dz = 0;
       if (s.view === "pair" && !role.startsWith("mate-")) {
         if (s.system === "r66") {
-          const m = HP.roundPose(s.db, role, f);
-          obj.position.fromArray(m.xyz);
-          if (m.axis) {
-            obj.quaternion.setFromAxisAngle(new T.Vector3(...m.axis), m.spin);
-            const origin = new T.Vector3(...m.at);
-            obj.position.add(origin).sub(origin.clone().applyQuaternion(obj.quaternion));
-          }
+          rigid(obj, HP.roundPose(s.db, role, f));
           continue;
         }
         if (s.system === "s68")
@@ -247,7 +253,10 @@ function makeViewport(host, notify, inspect) {
       v = direction.clone().normalize();
     let camUp = up.clone();
     if (mode === "face") {
-      if (s.view === "device") {
+      if (s.view === "station") {
+        v.set(0, -1, 0);
+        camUp.set(0, 0, 1);
+      } else if (s.view === "device") {
         v.copy(direction).normalize();
         v.applyAxisAngle(camUp, Math.PI / 2);
       } else {
@@ -281,14 +290,14 @@ function makeViewport(host, notify, inspect) {
           bb.expandByPoint(pt.fromBufferAttribute(a, j).applyMatrix4(mt));
       }
     }
-    if (s.view === "device") pose(s.pose / 100);
+    if (s.view === "device") placement(s);
     const c = bb.getCenter(new T.Vector3()).applyMatrix4(m.transpose()),
       dim = bb.getSize(new T.Vector3());
     const w = host.clientWidth || 400,
       h = host.clientHeight || 400,
       ar = w / h;
     const mainDim = Math.max(dim.x / Math.max(1, ar), dim.y * Math.min(1, ar));
-    span = Math.max(9, 0.595 * mainDim);
+    span = Math.max(9, (s.view === "station" ? 0.645 : 0.595) * mainDim);
     if (orient) camera.zoom = 1;
     camera.up.copy(camUp);
     camera.position.copy(c).addScaledVector(v, 4400);
@@ -304,6 +313,7 @@ function makeViewport(host, notify, inspect) {
     }
   }
   function drawState(s) {
+    if (s.view === "station") return [[s.db.assets[s.open ? "section" : "station"], "sample"]];
     const stack = s.view === "pair",
       body = s.view === "device";
     if (body) {
@@ -350,6 +360,18 @@ function makeViewport(host, notify, inspect) {
         for (const p of a.meshes) {
           if (s.view === "plate" && p.g !== "master" && p.g !== "mating") continue;
           const obj = new T.Mesh(p.geometry, shade(p, s));
+          if (s.view === "station") {
+            if (!p.edge) {
+              const g = new T.EdgesGeometry(p.geometry, 32);
+              const mat = new T.LineBasicMaterial({
+                color: 0x092839,
+                opacity: 0.31,
+                transparent: true,
+              });
+              p.edge = new T.LineSegments(g, mat);
+            }
+            obj.add(p.edge);
+          }
           obj.name = p.n;
           obj.userData.role = role;
           if (p.bone >= 0) obj.matrixAutoUpdate = false;
@@ -358,7 +380,10 @@ function makeViewport(host, notify, inspect) {
           items.push({ obj, bone: p.bone, p, role: role === "hardware" ? p.n : role });
         }
       }
-      if (s.view === "device") {
+      if (s.view === "station") {
+        up.set(0, 0, 1);
+        direction.set(0.54, -1.65, 0.39);
+      } else if (s.view === "device") {
         const dev = HP.device(s);
         up.fromArray(dev.up).normalize();
         direction.fromArray(dev.view).normalize();

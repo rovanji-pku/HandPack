@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>R66 · Inside the side screw · HandPack</title>
+    <meta
+      name="description"
+      content="Move one square nut into its seat, join the two R66 samples and follow the recessed screw along its inclined axis."
+    />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="joint.css" />
+    <script defer src="vendor/three.min.js"></script>
+    <script defer src="vendor/OrbitControls.js"></script>
+    <script defer src="geometry.js"></script>
+    <script defer src="viewer.js"></script>
+    <script defer src="joint.js"></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <a class="brand" href="./"><img src="mark.svg" width="32" height="32" alt="" />HandPack</a>
+        <a id="pair" href="./?system=r66">Pair devices</a>
+        <button id="lang">中文</button>
+      </div>
+    </header>
+    <main>
+      <section>
+        <div class="frame">
+          <div class="toolbar">
+            <button type="button" id="cut" aria-pressed="true">Cutaway</button>
+            <button type="button" id="front">Front</button>
+            <button type="button" id="iso">Reset</button>
+          </div>
+          <div id="viewport"></div>
+          <p id="waiting" role="status">Loading the section…</p>
+          <div id="legend"></div>
+        </div>
+        <div class="transport">
+          <button id="play" aria-label="Play" type="button">▶</button>
+          <div class="seeker">
+            <input
+              id="time"
+              aria-label="Assembly progress"
+              type="range"
+              min="0"
+              max="1000"
+              value="300"
+            />
+            <div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <output for="time" id="readout"></output>
+        </div>
+      </section>
+      <aside>
+        <div class="tag">R66 &nbsp; / &nbsp; M3 × 8 &nbsp; / &nbsp; 10°</div>
+        <h1 id="title">Inside the side screw</h1>
+        <p id="intro"></p>
+        <div id="steps"></div>
+        <p id="note"></p>
+        <div id="files">
+          <a
+            class="primary"
+            id="sample"
+            href="https://github.com/rovanji-pku/HandPack/tree/main/direct/fit"
+            >Print the sample ↗</a
+          >
+          <a id="report" href="https://github.com/rovanji-pku/HandPack/blob/main/direct/LOADS.md"
+            >View loads ↗</a
+          >
+        </div>
+      </aside>
+    </main>
+    <footer>
+      <span id="foot"></span
+      ><a id="home" href="https://github.com/rovanji-pku/HandPack/tree/main/direct"
+        >GitHub · R66 ↗</a
+      >
+    </footer>
+  </body>
+</html>

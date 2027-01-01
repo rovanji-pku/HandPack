@@ -40,10 +40,37 @@ def encode_plates(data):
     return files
 
 
+def sample_assets(gallery):
+    # Section the solids before tessellation so both cut surfaces are closed.
+    # The real key is at 30°. The sample uses a local +X radial direction.
+    def local(part):
+        return offset(rot(part, -ANGLES[0]), x=-NUT_R)
+
+    key = local(readstep(ROOT / "fit/R66_long_key.step"))
+    receiver = local(readstep(ROOT / "fit/R66_long_pocket.step"))
+    nut1 = local(hardware()["Square_1"])
+    screw1 = local(hardware()["M3x8_1"])
+    for cutaway in [True, False]:
+        pieces = []
+        for label, part, color in [
+            ("key", key, "arm"),
+            ("socket", receiver, "ivory"),
+            ("nut", nut1, "gold"),
+            ("screw", screw1, "graph"),
+        ]:
+            if cutaway and label in ("key", "socket"):
+                part = check(clean(common(part, box(-20, 0, -15, 45, 22, 32))), label)
+            pieces.append(shape(part, label, "sample", color))
+        k = "section" if cutaway else "station"
+        gallery["assets"][k] = asset("r66-" + k, pieces, 1000)
+    gallery["station"] = dict(feed=FEED, lift=10, spread=20, withdraw=16)
+
+
 def main():
     stat = dims()
     gallery = json.loads((SITE / "s68.json").read_text(encoding="utf8"))
     gallery["assets"] = encode_plates(stat)
+    sample_assets(gallery)
     gallery.pop("ears", None)
     gallery["axes"] = list(ANGLES)
     gallery.update(

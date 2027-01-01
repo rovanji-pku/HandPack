@@ -192,6 +192,31 @@ const HP = (() => {
     const spin = (2 * Math.PI * Math.min(db.threadTravel, travel)) / db.pitch;
     return { xyz, axis, at, spin };
   }
+  function stationPose(db, role, t) {
+    const q = db.station;
+    const blend = (a, b) => {
+      const x = clamp((t - a) / (b - a), 0, 1);
+      return x * x * (3 - 2 * x);
+    };
+    const slope = (db.slope * Math.PI) / 180;
+    const axis = [Math.cos(slope), 0, -Math.sin(slope)];
+    const spread = (q.spread * (1 - blend(0.32, 0.57))) / 2;
+    const at = [0, 0, db.axisZ];
+    const move = (dist, height, spin = 0) => ({
+      xyz: [axis[0] * dist, 0, height + axis[2] * dist],
+      spin,
+      at,
+      axis,
+    });
+    if (role === "key") return move(0, spread);
+    if (role === "socket") return move(0, -spread);
+    if (role === "nut")
+      return move(-q.feed * (1 - blend(0.16, 0.32)), spread - q.lift * (1 - blend(0, 0.16)));
+    if (role !== "screw") throw Error("Unknown sample component");
+    const threaded = db.threadTravel * (1 - blend(0.76, 1));
+    const travel = threaded + (q.withdraw - db.threadTravel) * (1 - blend(0.57, 0.76));
+    return move(travel, -spread, (threaded * 2 * Math.PI) / db.pitch);
+  }
   function equivalent(s, next, k) {
     if (s.system !== "c05" && ("axes" in next || "ears" in next))
       return next.models.find((m) => m.side === k && m.slug === s[k].slug) || null;
@@ -241,6 +266,7 @@ const HP = (() => {
     roles,
     systems,
     roundPose,
+    stationPose,
     clamp,
     route,
     plate,

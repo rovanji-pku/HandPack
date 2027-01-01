@@ -114,6 +114,22 @@ class Release(unittest.TestCase):
             for suffix in [".step", ".stl"]:
                 self.assertTrue((ROOT / "fit" / (row["name"] + suffix)).is_file())
 
+    def test_local_compliance(self):
+        rows = read("fit/local_response.csv")
+        for k in ("R66_long_key", "R66_long_pocket"):
+            values = [v for v in rows if v["sample"] == k]
+            self.assertEqual(
+                [float(r["h_mm"]) for r in values], [1.25, 0.90, 0.65, 0.50, 0.42]
+            )
+            for v in values:
+                self.assertEqual(float(v["load_N"]), 100.0)
+                self.assertLess(float(v["force_error_N"]), 0.001)
+                self.assertLess(float(v["moment_error_Nmm"]), 0.005)
+                self.assertGreater(float(v["work_conjugate_travel_um"]), 0.0)
+            last = float(values[-1]["work_conjugate_travel_um"])
+            prev = float(values[-2]["work_conjugate_travel_um"])
+            self.assertLess(abs(last / prev - 1), 0.05)
+
     def test_links(self):
         for p in ROOT.rglob("*.md"):
             for url in re.findall(r"\]\(([^)\s]+)\)", p.read_text(encoding="utf8")):

@@ -22,6 +22,11 @@ def meshpart(name, h):
     )
     if not path.is_file():
         path = CAD / "adapters" / (name + ".step")
+    return meshfile(path, h)
+
+
+def meshfile(path, h):
+    """Mesh one STEP volume at the selected element size, in native units."""
     gm.initialize()
     gm.option.setNumber("General.Terminal", 0)
     gm.option.setNumber("General.NumThreads", 1)
