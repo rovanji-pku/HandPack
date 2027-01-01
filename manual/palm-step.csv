@@ -1,0 +1,10 @@
+plate,reference,positions,probe_diameter_mm,probe_depth_mm,overlap_mm3,blocked_mm3,min_hole_witness_mm3,overtravel_mm3,result
+T26,wuji_379.step,4,2.4,5,0.0,0.0,23.5619,4.5699,clear
+T26,wuji_380.step,4,2.4,5,0.0,0.0,23.5619,4.563,clear
+T26,wuji_571.step,4,2.4,5,0.0,0.0,23.5619,4.5699,clear
+T26,wuji_572.step,4,2.4,5,0.0,0.0,23.5619,4.563,clear
+T28,wuji_632.step,3,2.4,5,0.0,0.0,23.1801,7.9359,clear
+T27,wuji_636.step,3,2.4,5,0.0,0.0,23.1801,7.9359,clear
+T24,full_ry-h2-a1.step,6,1.95,3.5,0.0,0.0,14.0195,3.499,clear
+T24,full_ry-h2-w0611.step,6,1.95,3.5,0.0,0.0,14.0194,3.497,clear
+T25,full_ry-h6.step,6,1.5,2.9,0.0,0.0,9.5661,7.8039,clear

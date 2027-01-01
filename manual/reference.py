@@ -3,7 +3,17 @@
 from pathlib import Path
 import sys, csv
 from concurrent.futures import ProcessPoolExecutor
-from handpack.kernel import readstep, offset, rot, turn, cyl, compound
+from handpack.kernel import (
+    readstep,
+    offset,
+    rot,
+    turn,
+    cyl,
+    compound,
+    xcyl,
+    TopExp_Explorer,
+    TopAbs_SOLID,
+)
 from .parts import ROOT, positions, height, mirror_z
 from .build import BY_ID
 from .verify import load, overlap
@@ -11,6 +21,7 @@ from .verify import load, overlap
 # Local cache name, plate, mount origin in manufacturer coordinates, outward
 # normal, clock angle, probe diameter, probe insertion from the device datum.
 CASES = [
+    ("dex0.step", "T02", (0, 0, 0), "Y-face", 90, 2.4, 4.0),
     ("ry-h1-16_2.step", "T20", (0, 0, 0), "X", 0, 3, 3),
     ("ry-h1-16-a2_2.step", "T11", (0, 0, 0), "X", 0, 3, 3),
     ("ry-h2_2.step", "T11", (0, 0, 0), "X", 0, 3, 3),
@@ -20,6 +31,15 @@ CASES = [
     ("ry-h6_2.step", "T13", (0, 0, 0), "Z", 0, 2, 5),
     ("ry-h7_1.step", "T14", (-2, 0, 0), "X", 0, 2, 14),
     ("omni1_0.step", "T09", (2.5, 0, 0), "X", 0, 6, 10.7),
+    ("revo0_1.stp", "T05", (0, -5, 0), "Y", -90, 2.38, 2.25),
+    ("revo1_1.stp", "T06", (0.0147, -3, -0.0147), "Y", 0, 2.38, 2.25),
+    ("wuji_55.step", "T07", (0, 0, 0), "Z", 0, 6, 3.2),
+    ("wuji_254.step", "T08", (52.408, -2.1322, -54.478), "Z", 0, 6, 1.8),
+    ("wuji_437.step", "T08", (52.408, -2.1322, -54.478), "Z", 0, 6, 1.8),
+    ("wuji_630.step", "T08", (52.408, -2.1322, -54.478), "Z", 0, 6, 1.8),
+    ("ry-j1-0102-110_1.step", "T15", (0, 0, 0), "Y", 90, 2.3, 3.5),
+    ("ry-j1-0102-90_0.step", "T16", (-66.0882, 3.6786, 953.0716), "Z", 0, 0, 0),
+    ("ry-j1-0102-120_0.step", "T19", (-80.4254, -39.8387, 1000), "-Y", 0, 4, 10),
 ]
 
 
@@ -31,6 +51,8 @@ def align(s, origin, axis, clock):
         s = turn(s, (1, 0, 0), 90)
     elif axis == "-Y":
         s = turn(s, (1, 0, 0), -90)
+    elif axis == "Y-face":
+        s = mirror_z(turn(s, (1, 0, 0), -90))
     elif axis != "Z":
         raise ValueError(axis)
     return rot(s, clock)
@@ -43,13 +65,40 @@ def examine(job):
     part = mirror_z(load(k))
     seat = height(p) + p.get("spigot", [0, 0])[1] + p.get("sleeve", 0)
     src = readstep(folder / name)
+    if k == "T02":
+        from OCP.TopAbs import TopAbs_SHELL
+        from OCP.ShapeFix import ShapeFix_Solid
+        from OCP.TopoDS import TopoDS
+        from handpack.kernel import check
+
+        it = TopExp_Explorer(src, TopAbs_SHELL, TopAbs_SOLID)
+        for _ in range(11):
+            it.Next()
+        shell = TopoDS.Shell_s(it.Current())
+        assert shell.Closed()
+        src = check(ShapeFix_Solid().SolidFromShell(shell))
+    if k == "T19":
+        # Only the rear mounting plate is present at this station in the source.
+        src = TopExp_Explorer(src, TopAbs_SOLID).Current()
     body = align(src, origin, axis, clock)
     # A 5 micron offset separates coincident faces. A deliberate overtravel
     # tests that material really seats on the datum.
     v = overlap(part, offset(body, z=seat + 0.005))
     seat_test = overlap(part, offset(body, z=seat - 0.05))
-    probes = compound([cyl(d / 2, -0.1, depth, x, y) for x, y in positions(p)])
-    blocked = overlap(probes, body)
+    if p["mode"] == "radial":
+        probes = compound(
+            [
+                rot(xcyl(d / 2, 19 - depth, 19.3, 0, -4.1), a)
+                for a in [45, 135, 225, 315]
+            ]
+        )
+    else:
+        probes = compound([cyl(d / 2, -0.1, depth, x, y) for x, y in positions(p)])
+    blocked = overlap(probes, body) if d else 0
+    if k == "T02":
+        for x, y, _, _ in p["pins"]:
+            blocked += overlap(body, cyl(1.97, -0.1, 1.85, x, y))
+            assert overlap(body, cyl(2.3, -0.1, 1.85, x, y)) > 0.3
     verdict = "clear" if v < 1e-4 and seat_test > 0.02 and blocked < 1e-4 else "inspect"
     return dict(
         plate=k,

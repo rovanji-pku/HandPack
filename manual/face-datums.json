@@ -1,0 +1,170 @@
+[
+  {
+    "plate": "T26",
+    "file": "wuji_379.step",
+    "source": "https://raw.githubusercontent.com/wuji-technology/wuji-description/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand2/hand2_1/body/step/wuji-hand2-description-left_hand2_1_step.STEP",
+    "solids": [
+      0
+    ],
+    "centre": [
+      0,
+      0,
+      -5
+    ],
+    "normal": [
+      0,
+      0,
+      -1
+    ],
+    "roll": 0
+  },
+  {
+    "plate": "T26",
+    "file": "wuji_380.step",
+    "source": "https://raw.githubusercontent.com/wuji-technology/wuji-description/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand2/hand2_1/body/step/wuji-hand2-description-right_hand2_1_step.STEP",
+    "solids": [
+      0
+    ],
+    "centre": [
+      0,
+      0,
+      -5
+    ],
+    "normal": [
+      0,
+      0,
+      -1
+    ],
+    "roll": 0
+  },
+  {
+    "plate": "T26",
+    "file": "wuji_571.step",
+    "source": "https://raw.githubusercontent.com/wuji-technology/wuji-description/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand2/hand2_2/body/step/wuji-hand2-description-left_hand2_2_step.STEP",
+    "solids": [
+      0
+    ],
+    "centre": [
+      0,
+      0,
+      -5
+    ],
+    "normal": [
+      0,
+      0,
+      -1
+    ],
+    "roll": 0
+  },
+  {
+    "plate": "T26",
+    "file": "wuji_572.step",
+    "source": "https://raw.githubusercontent.com/wuji-technology/wuji-description/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand2/hand2_2/body/step/wuji-hand2-description-right_hand2_2_step.STEP",
+    "solids": [
+      0
+    ],
+    "centre": [
+      0,
+      0,
+      -5
+    ],
+    "normal": [
+      0,
+      0,
+      -1
+    ],
+    "roll": 0
+  },
+  {
+    "plate": "T28",
+    "file": "wuji_632.step",
+    "source": "https://raw.githubusercontent.com/wuji-technology/wuji-description/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand2/hand2_3/attachment/wuji-hand2-description-left-adapter_hand2_3_step.STEP",
+    "solids": null,
+    "centre": [
+      52.4077,
+      2.1322,
+      -49.4788
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "roll": 180
+  },
+  {
+    "plate": "T27",
+    "file": "wuji_636.step",
+    "source": "https://raw.githubusercontent.com/wuji-technology/wuji-description/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand2/hand2_3/attachment/wuji-hand2-description-right-adapter_hand2_3_step.STEP",
+    "solids": null,
+    "centre": [
+      52.4077,
+      -2.1322,
+      -49.4788
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "roll": 0
+  },
+  {
+    "plate": "T24",
+    "file": "full_ry-h2-a1.step",
+    "source": "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h2-a1/mechanical-cb7d24d5ef495098.zip",
+    "solids": [
+      0
+    ],
+    "centre": [
+      15.7662,
+      138.1136,
+      954.6771
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "roll": 0
+  },
+  {
+    "plate": "T24",
+    "file": "full_ry-h2-w0611.step",
+    "source": "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h2-w0611/mechanical.zip",
+    "solids": [
+      0
+    ],
+    "centre": [
+      0,
+      0,
+      5
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "roll": 0
+  },
+  {
+    "plate": "T25",
+    "file": "full_ry-h6.step",
+    "source": "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h6/mechanical.zip",
+    "solids": [
+      0,
+      4
+    ],
+    "centre": [
+      19.5051,
+      5.4455,
+      962.7886
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "roll": 0
+  }
+]

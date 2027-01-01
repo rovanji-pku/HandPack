@@ -1,0 +1,10 @@
+plate,reference,test,max_intrusion_mm3,overtravel_mm3,common_head_margin_mm,common_driver_margin_mm
+A01,link_7.STL,solid,0.0,99.39882,,
+T01,flange.stl,solid,0.0,82.36984,15.083,17.583
+T01,gripper_base.stl,solid,0.0,0.0,23.591,17.557
+T02,right_hand_palm_link.STL,surface only,,,17.377,13.427
+T03,flange_B.STL,solid,0.0,63.44957,12.116,14.616
+T03,wrist_B.STL,solid,0.0,0.0,24.383,18.395
+T10,franka_49.dae,surface only,,,1.843,4.3
+T18,brainco_1278.stl,surface only,,,2.076,4.53
+T18,brainco_1279.stl,surface only,,,2.445,4.901

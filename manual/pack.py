@@ -7,6 +7,7 @@ import json
 import numpy as np
 from handpack.kernel import mesh, readstep
 from .parts import ROOT, PROFILES, EARS, hardware, positions, height, NUT
+from .coverage import evidence, LIMITS
 
 
 def encode(s):
@@ -22,6 +23,8 @@ def encode(s):
 def describe(p):
     m = p["m"]
     n = p["pattern"][1]
+    if p["mode"] == "gauge":
+        return "Profile gauge only · no retention hardware"
     if "drive" in p:
         mnt = "metal nuts in post" if "pocket" in p["drive"] else "into factory taps"
         return f"{n} × M{m} radial · {mnt} · axis {p['drive']['z']:g} mm from seat"
@@ -48,6 +51,9 @@ def main():
                 **{k: v for k, v in info.items() if k != "id"},
                 fix=describe(p),
                 points=positions(p),
+                scope=LIMITS.get(p["id"], ""),
+                checks=[evidence(p, name)[0] for name in p["models"]],
+                layout=pattern_label(p),
             )
         )
     parts = {
@@ -98,11 +104,16 @@ def portable(bundle):
 
 def pattern_label(p):
     d, n, a = p["pattern"]
+    if p["mode"] == "gauge":
+        return "Ø49.4 housing"
     if "drive" in p:
         return f"Ø{d} · {n} radial"
     return {
         "A08": "4 on Ø50 + 2 on Ø63",
         "T02": "30 × 10 rectangle",
+        "T26": "18.032 × 18.032",
+        "T27": "Ø23.5 asymmetric",
+        "T28": "Ø23.5 asymmetric",
         "T15": "Ø41 irregular",
         "T19": "20 × 38 rectangle",
     }.get(p["id"], f"Ø{d} " + ("radial" if p["mode"] == "radial" else f"PCD · {a}°"))
@@ -123,7 +134,7 @@ def write_index(profiles):
             [
                 "## " + heading,
                 "",
-                "Manufacturer and model | Print | CAD | Plate and fit notes | Native pattern | Basis",
+                "Manufacturer and model | Print | CAD | Plate and fit notes | Native pattern | Check",
                 "---|---|---|---|---|---",
             ]
         )
@@ -135,11 +146,25 @@ def write_index(profiles):
             k = p["id"]
             stl = "print/" + p["file"] + ".stl"
             step = "cad/" + p["file"] + ".step"
-            native = ("SUBPLATE ONLY · " if p.get("hold") else "") + pattern_label(p)
+            native = ("Gauge · " if k in LIMITS else "") + pattern_label(p)
+            scope, report = evidence(p, name)
             index.append(
-                f"**{name}** | [STL]({stl}) | [STEP]({step}) | [{k}](#{k.lower()}) | {native} | {p['basis']}"
+                f"**{name}** | [STL]({stl}) | [STEP]({step}) | [{k}](#{k.lower()}) | {native} | [{scope}]({report})"
             )
-            entries.append([name, side, k, stl, step, native, p["basis"]])
+            entries.append(
+                [
+                    name,
+                    side,
+                    k,
+                    stl,
+                    step,
+                    native,
+                    p["basis"],
+                    scope,
+                    report,
+                    LIMITS.get(k, ""),
+                ]
+            )
         index.append("")
     assert len({r[0] for r in entries}) == len(entries)
     with (ROOT / "models.csv").open("w", encoding="utf-8", newline="") as f:
@@ -153,6 +178,9 @@ def write_index(profiles):
                 "cad_path",
                 "device_pattern",
                 "basis",
+                "check",
+                "report",
+                "restriction",
             ]
         )
         w.writerows(entries)

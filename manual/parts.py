@@ -32,7 +32,7 @@ PROFILES = json.loads((ROOT / "catalog.json").read_text(encoding="utf8"))
 EARS = [(-34, 34), (34, 34), (-34, -34), (34, -34)]
 # Nominal nut width across flats and thickness, mm.
 NUT = {2: (4, 1.6), 2.5: (5, 2), 3: (5.5, 2.4), 4: (7, 3.2), 6: (10, 5)}
-HEAD = {3: 6.5, 4: 8, 6: 11.4, 8: 14.8}
+HEAD = {2: 4.25, 2.5: 5.1, 3: 6.5, 4: 8, 6: 11.4, 8: 14.8}
 
 
 def height(p):
@@ -41,6 +41,8 @@ def height(p):
 
 def positions(p):
     d, n, a = p["pattern"]
+    if p["mode"] == "gauge":
+        return []
     if "drive" in p:
         return [xy(d / 2, theta) for theta in p["drive"]["angles"]]
     if "coords" in p:
@@ -196,10 +198,12 @@ def radial(s, p, t):
         [
             (19.3, t - 0.5),
             (25, t - 0.5),
-            (25, end - 0.65),
-            (24.35, end),
-            (19.7, end),
-            (19.3, end - 0.4),
+            (25, end + 0.7),
+            (24.4, end + 1.3),
+            (20.75, end + 1.3),
+            (20.35, end + 0.9),
+            (20.35, end),
+            (19.3, end),
         ]
     )
     s = fuse(s, ring)
@@ -207,7 +211,9 @@ def radial(s, p, t):
         z = end - 4.1
         s = cut(s, rot(xcyl(1.75, 17, 28, 0, z), a))
         s = cut(s, rot(xcyl(3.4, 24.6, 28, 0, z), a))
-    return cut(s, box(-6.5, 0, t - 4, 13, 60, 24))
+    # A shallow plenum under the terminal block preserves the M3 bosses.
+    s = cut(s, cyl(18.1, t - 5, t + 0.3))
+    return cut(s, box(-7.5, 0, t - 5, 15, 60, 25))
 
 
 def cross_drive(s, p, t):
@@ -244,6 +250,12 @@ def cross_drive(s, p, t):
 def native(s, p, t):
     m = p["m"]
     s, end = register(s, p, t)
+    if "nest" in p:
+        # Guide the long flats of a rectangular carrier. Leave both ends open.
+        for side in (-1, 1):
+            for x in (-21, 21):
+                rib = box(x - 5, 22.4 if side > 0 else -25.4, t - 0.2, 10, 3, 2.4)
+                s = fuse(s, rib)
     if "spigot" in p:
         d, h = p["spigot"]
         end += h
@@ -300,18 +312,24 @@ def native(s, p, t):
             af, h = NUT[m]
             s = cut(s, offset(hexagon(af + 0.4, -1, h + nut_gap(p)), x, y))
         else:
-            s = cut(s, cyl(HEAD[m] / 2, -1, m + 0.5, x, y))
+            s = cut(s, cyl(p.get("head", HEAD[m]) / 2, -1, m + 0.5, x, y))
         if "bosses" in p:
             d, h = p["bosses"]
             s = cut(s, cyl(d / 2, t - h, t + 1, x, y))
     for x, y, d, h in p.get("pins", []):
-        s = cut(s, cyl((d + 0.5) / 2, t - h, t + 1, x, y))
+        face = t + p.get("spigot", [0, 0])[1]
+        s = cut(s, cyl((d + 0.5) / 2, face - h, face + 1, x, y))
     if "boss" in p:
         d, h = p["boss"]
-        s = cut(s, cyl(d / 2, t - h, t + 1))
+        s = cut(s, cyl(d / 2, end - h, end + 1))
     if "slot" in p:
         a, w, h = p["slot"]
         s = cut(s, rot(box(0, -w / 2, t - h, 60, w, h + 1), a))
+    if "window" in p:
+        width, length, cy, depth = p["window"]
+        s = cut(
+            s, box(-width / 2, cy - length / 2, end - depth, width, length, depth + 1)
+        )
     return s
 
 

@@ -93,7 +93,7 @@ def test_part(p):
         for x, y in positions(p):
             assert overlap(s, cyl(d / 2, -1, t + 8, x, y)) < EPS, k
             if p["mode"] == "socket":
-                r = {3: 2.75, 4: 3.5, 6: 5, 8: 6.5}[d]
+                r = {2: 1.9, 2.5: 2.25, 3: 2.75, 4: 3.5, 6: 5, 8: 6.5}[d]
                 seat = d + 0.5
                 head = cyl(r, 0.5, seat, x, y)
             else:
@@ -103,7 +103,11 @@ def test_part(p):
             assert overlap(s, head) < EPS, k
             assert overlap(s, offset(head, z=0.25)) > 0.5, k
     for x, y, diam, depth in p.get("pins", []):
-        assert overlap(s, cyl(diam / 2, t - depth, t + 1, x, y)) < EPS, k
+        face = t + p.get("spigot", [0, 0])[1]
+        assert overlap(s, cyl(diam / 2, face - depth, face + 1, x, y)) < EPS, k
+        assert (
+            overlap(s, cyl(diam / 2, face - depth - 0.2, face - depth, x, y)) > 0.4
+        ), k
     assert overlap(s, cyl(p["bore"] / 2 - 0.02, -1, t + 16)) < EPS, k
     return k
 

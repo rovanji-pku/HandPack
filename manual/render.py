@@ -128,7 +128,7 @@ def stack(x, y, z, a, t, angle, gap):
 
 stack(-120, 5, 14.8, "A01", "T02", -17, 0)
 stack(0, 0, 36, "A03", "T03", 27, 41)
-part("T06", (119, 6, 0), -19, True)
+part("T21", (119, 6, 0), -19, True)
 bpy.ops.object.camera_add(location=(0, -0.55, 0.439))
 cam = bpy.context.object
 s.camera = cam

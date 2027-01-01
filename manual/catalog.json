@@ -415,19 +415,34 @@
     "mode": "nut",
     "m": 3,
     "bore": 14,
-    "waist": 29,
+    "waist": 34.6,
     "sources": [
       "https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/piper/meshes/flange.stl",
       "https://github.com/rovanji-pku/HandPack/blob/b295cfc/docs/mechanics.md"
     ],
-    "note": "Retain the factory flange. Six 3.4 mm holes on Ø27. Check the terminal stop in the original slot. A short printed nub represents the stop for fit testing.",
+    "note": "Retain the PiPER converter. Align the stop with the end of the groove. A 226° printed rib backs the thin external wall from the inside. Fasten the converter before reattaching the gripper base. Verify countersink reach.",
     "stop": [
       24.875,
       120,
       4.1,
       1.8
     ],
-    "mount": "Factory adapter"
+    "mount": "Factory adapter",
+    "register": {
+      "outside": [
+        57,
+        2.65,
+        3
+      ],
+      "track": [
+        22.45,
+        27.32,
+        2.65,
+        127,
+        226
+      ]
+    },
+    "nut_setback": 2.1
   },
   {
     "id": "T02",
@@ -448,7 +463,8 @@
     "waist": 27,
     "sources": [
       "https://support.unitree.com/home/en/dex3-1_hand/about_dex3-1",
-      "https://github.com/rovanji-pku/HandPack/blob/b295cfc/docs/mechanics.md"
+      "https://github.com/rovanji-pku/HandPack/blob/b295cfc/docs/mechanics.md",
+      "https://doc-cdn.unitree.com/static/2025/1/23/ed23aaa0354a4c7892a992a1b21d60ab_5226x1927.png"
     ],
     "note": "Right palm datum. Check inferred M3 in Ø2.50 bores and the two Ø4 locating points against the physical controller version. Use a round and relieved pin if required.",
     "coords": [
@@ -505,12 +521,12 @@
     "mode": "nut",
     "m": 6,
     "bore": 26,
-    "waist": 35,
+    "waist": 37,
     "sources": [
       "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/wave_01/right_sharpa_wave",
       "https://github.com/sharpa-robotics/sharpa-opencad-library"
     ],
-    "note": "W01 right with flange_B retained. Check pilot projection and screw head position before seating. Keep the original cable outside the joint.",
+    "note": "Use the right W01 flange B. The Ø32.2 relief clears the solid central boss. Four arcs guide the exposed ears. Bolt flange B on first, then refit the wrist. Confirm the orientation and the side exit.",
     "pins": [
       [
         0,
@@ -523,7 +539,33 @@
       32.2,
       2.7
     ],
-    "mount": "Factory adapter"
+    "mount": "Factory adapter",
+    "register": {
+      "outside": [
+        63,
+        2.45,
+        2.9
+      ],
+      "arcs": [
+        [
+          34,
+          22
+        ],
+        [
+          124,
+          22
+        ],
+        [
+          214,
+          22
+        ],
+        [
+          304,
+          22
+        ]
+      ]
+    },
+    "nut_setback": 2.5
   },
   {
     "id": "T04",
@@ -550,7 +592,8 @@
     "bosses": [
       7.7,
       2
-    ]
+    ],
+    "hold": true
   },
   {
     "id": "T05",
@@ -572,7 +615,7 @@
     "sources": [
       "https://focus-resource.oss-cn-beijing.aliyuncs.com/revo2/cad/revo2_basic_interface.zip"
     ],
-    "note": "Ø38 wrist sleeve. Shoulder to radial hole axis 4.1 mm. Bolt tips must enter the OEM metal by less than 3 mm. Install radial bolts before joining plates.",
+    "note": "Ø38 wrist sleeve. Shoulder to radial hole axis 4.1 mm. Bolt tips must enter the OEM metal by less than 3 mm. Install radial bolts before joining plates. Keep the closed electrical end free. The shoulder steps from Ø38.6 to Ø40.7 and a 15 mm side opening leads into the plug recess.",
     "sleeve": 8.9
   },
   {
@@ -596,7 +639,7 @@
     "sources": [
       "https://focus-resource.oss-cn-beijing.aliyuncs.com/revo2/cad/revo2_pro_touch_interface.zip"
     ],
-    "note": "Longer Ø38 sleeve for Pro/Touch. Check XT30 and cable exit during a dry fit. Respect the 3 mm maximum thread depth.",
+    "note": "Longer Ø38 sleeve for Pro/Touch. Check XT30 and cable exit during a dry fit. Respect the 3 mm maximum thread depth. Keep the closed electrical end free. The shoulder steps from Ø38.6 to Ø40.7 and a 15 mm side opening leads into the plug recess.",
     "sleeve": 14.05
   },
   {
@@ -615,21 +658,40 @@
     "mode": "nut",
     "m": 6,
     "bore": 24,
-    "waist": 34,
+    "waist": 36,
     "sources": [
       "https://raw.githubusercontent.com/wuji-technology/wuji-description/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand/attachment/step/Direct-Adapter-Mount.step"
     ],
-    "note": "With OEM Direct Adapter Mount retained. Use its four outer Ø6.1 holes, not the inner bolt group. Check the factory recess and clearance of the palm.",
-    "mount": "Factory adapter"
+    "note": "Retain the Direct Adapter Mount. Two partial arcs follow its Ø60 sides and leave the two flats open. Use the Ø6.1 outer through-holes. Check driver reach before attaching the hand.",
+    "mount": "Factory adapter",
+    "register": {
+      "outside": [
+        60,
+        2.2,
+        2.8
+      ],
+      "arcs": [
+        [
+          -26,
+          52
+        ],
+        [
+          154,
+          52
+        ]
+      ]
+    },
+    "nut_setback": 2.15
   },
   {
     "id": "T08",
     "side": "tool",
     "file": "Tool_Wuji_Hand_2.1_2.2_2.3_T08",
     "models": [
-      "Wuji Hand 2.1",
-      "Wuji Hand 2.2",
-      "Wuji Hand 2.3"
+      "Wuji Hand 2.1 · factory adapter",
+      "Wuji Hand 2.2 · factory adapter",
+      "Wuji Hand 2.3 L · factory adapter",
+      "Wuji Hand 2.3 R · factory adapter"
     ],
     "basis": "drawing",
     "pattern": [
@@ -646,8 +708,9 @@
       "https://raw.githubusercontent.com/wuji-technology/wuji-description/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand2/hand2_2/attachment/wuji-hand2-description-adapter-flange_hand2_2.pdf",
       "https://raw.githubusercontent.com/wuji-technology/wuji-description/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand2/hand2_3/attachment/wuji-hand2-description-adapter-flange_hand2_3.pdf"
     ],
-    "note": "Keep the manufacturer slotted flange. Use Ø50 on the 49–65 slots (2.1 / 2.2) or 50–65 slots (2.3). Check slot-end position, washer seating and palm orientation.",
-    "mount": "Factory adapter"
+    "note": "Keep the manufacturer slotted flange. Use the Ø50 pattern on the 49–65 slots (2.1 / 2.2) or 50–65 slots (2.3). Keep both ends of each slot accessible. Check head and washer seating.",
+    "mount": "Factory adapter",
+    "nut_setback": 2.35
   },
   {
     "id": "T09",
@@ -704,9 +767,10 @@
     "bore": 25,
     "waist": 35,
     "sources": [
-      "https://franka.de/hubfs/Product%20Manual%20Franka%20Hand_R50010_1.2_EN.pdf"
+      "https://franka.de/hubfs/Product%20Manual%20Franka%20Hand_R50010_1.2_EN.pdf",
+      "https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/meshes/robot_ee/franka_hand_black/visual/hand.dae"
     ],
-    "note": "Retain both OEM mounting positions and use the OEM index. Blind pilot clearance requires a depth measurement before attachment. Do not rely on two screws alone.",
+    "note": "The 9.8 mm stand-off clears the shoulders in the visual mesh. Use the two prescribed DIN 7984 M6 × 12 low-head screws only after checking grip at the factory face. Manually route the free cable clear of the wrist and verify enclosure clearance. Never transfer the metal torque specification to plastic. Keep the free lead on the low-clearance side clear of the larger A07 shoulder.",
     "pins": [
       [
         17.678,
@@ -718,6 +782,11 @@
     "boss": [
       32.2,
       3
+    ],
+    "nut_setback": 12.3,
+    "spigot": [
+      62.7,
+      9.8
     ]
   },
   {
@@ -764,8 +833,8 @@
     "side": "tool",
     "file": "Tool_Ruiyan_RY-H2-A1_H2-W0611_T12",
     "models": [
-      "Ruiyan RY-H2 A1",
-      "Ruiyan RY-H2 W0611"
+      "Ruiyan RY-H2 A1 · factory adapter",
+      "Ruiyan RY-H2 W0611 · factory adapter"
     ],
     "basis": "geometry",
     "pattern": [
@@ -796,7 +865,7 @@
     "side": "tool",
     "file": "Tool_Ruiyan_RY-H6_S611_T13",
     "models": [
-      "Ruiyan RY-H6 S611"
+      "Ruiyan RY-H6 S611 · factory adapter"
     ],
     "basis": "geometry",
     "pattern": [
@@ -872,11 +941,11 @@
     "mode": "socket",
     "m": 3,
     "bore": 18,
-    "waist": 30,
+    "waist": 31,
     "sources": [
       "https://img.ruiyanrobot.com/ProductsCenter/bundles/grippers/ry-j1-0102-110/mechanical.zip"
     ],
-    "note": "Four Ø2.5 blind features from the rear cover. Confirm tapping and whether holes are free. Datum is the Y-axis face of the OEM plate.",
+    "note": "J1-110 rear cover only. The Ø50.1 cup follows the first 1.8 mm. The Ø41 pattern is irregular. Confirm the four Ø2.5 holes are M3 taps and free of factory fasteners.",
     "coords": [
       [
         19.4967,
@@ -894,30 +963,44 @@
         -6.3348,
         -19.4967
       ]
-    ]
+    ],
+    "register": {
+      "outside": [
+        49.4,
+        1.8,
+        2.8
+      ]
+    }
   },
   {
     "id": "T16",
     "side": "tool",
-    "file": "Tool_Ruiyan_RY-J1-0102-90_T16",
+    "file": "Tool_Ruiyan_RY-J1-0102-90_housing_gauge_T16",
     "models": [
       "Ruiyan RY-J1-0102-90"
     ],
     "basis": "geometry",
     "pattern": [
-      41,
-      4,
+      49.4,
+      0,
       0
     ],
-    "mode": "nut",
-    "m": 3,
-    "bore": 23,
-    "waist": 31,
+    "mode": "gauge",
+    "m": 0,
+    "bore": 16,
+    "waist": 32,
     "sources": [
       "https://img.ruiyanrobot.com/ProductsCenter/bundles/grippers/ry-j1-0102-90/mechanical.zip"
     ],
-    "note": "Internal subplate only. The assembled RY-J1-0102-90 motor extends 42 mm behind this face. This bolt pattern cannot mount the complete gripper.",
-    "hold": true
+    "note": "Housing gauge only, no retention. The Ø41 four-hole pattern lies 42 mm inside the assembly. This Ø50.1 cup checks the Ø49.4 motor end without drilling or clamping the casing. Never suspend the gripper from this gauge.",
+    "hold": true,
+    "register": {
+      "outside": [
+        49.4,
+        9,
+        3.4
+      ]
+    }
   },
   {
     "id": "T17",
@@ -967,8 +1050,9 @@
       "https://raw.githubusercontent.com/BrainCoTech/brainco-description/17aefcdbb56efc03c78ac5a4a56f19f3ec71c466/revotron_system/meshes/connector/visual/right_connector_wrist_link.STL",
       "https://raw.githubusercontent.com/BrainCoTech/brainco-description/17aefcdbb56efc03c78ac5a4a56f19f3ec71c466/revotron_system/meshes/connector/visual/left_connector_wrist_link.STL"
     ],
-    "note": "Four Ø6.3 holes visible on the connector mesh at ±17.67. Verify which face is accessible and available shoulder clearance. Keep the OEM connector.",
-    "mount": "Factory adapter"
+    "note": "The two connector meshes show four Ø6.3 holes on Ø49.98. The plug and outer carrier extend past the nominal rim in plan view. Use as a hole-transfer gauge pending driver and cable checks.",
+    "mount": "Factory adapter",
+    "hold": true
   },
   {
     "id": "T19",
@@ -1008,8 +1092,9 @@
     "sources": [
       "https://img.ruiyanrobot.com/ProductsCenter/bundles/grippers/ry-j1-0102-120/mechanical.zip"
     ],
-    "note": "Inspect the isolated 60 × 44 base only. The published assembly includes loose fasteners beyond the base. Confirm actuator and screw access before treating this as a mounting face.",
-    "hold": true
+    "note": "Use the four short rails to gauge the 60 × 44 OEM base. Open ends preserve the linkage path. The reference contains detached fasteners and lacks a confirmed actuator interface. Base-only gauge.",
+    "hold": true,
+    "nest": true
   },
   {
     "id": "T20",
@@ -1215,5 +1300,218 @@
     ],
     "note": "Remove the rear cover, then align the two dowels with the plate. The D-cut post enters the Ø38.2 wrist. Preload four M4 nuts. Check engagement of the original screws, the plug and the flat.",
     "mount": "Bare wrist"
+  },
+  {
+    "id": "T24",
+    "file": "Tool_Ruiyan_RY-H2-A1_W0611_bare_wrist_T24",
+    "side": "tool",
+    "models": [
+      "Ruiyan RY-H2 A1 · bare wrist",
+      "Ruiyan RY-H2 W0611 · bare wrist"
+    ],
+    "basis": "geometry",
+    "pattern": [
+      24,
+      6,
+      30
+    ],
+    "mode": "socket",
+    "m": 2.5,
+    "bore": 16,
+    "waist": 27,
+    "mount": "Bare wrist",
+    "sources": [
+      "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h2-a1/mechanical-cb7d24d5ef495098.zip",
+      "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h2-w0611/mechanical.zip"
+    ],
+    "spigot": [
+      29.8,
+      1.4
+    ],
+    "note": "Remove the 0611B factory ring. Use the newly exposed 30° phase on Ø24. The Ø16 passage leaves the central connector open. Verify the Ø2.05 tap and usable depth on the revision."
+  },
+  {
+    "id": "T25",
+    "file": "Tool_Ruiyan_RY-H6_S611_bare_wrist_T25",
+    "side": "tool",
+    "models": [
+      "Ruiyan RY-H6 S611 · bare wrist"
+    ],
+    "basis": "geometry",
+    "pattern": [
+      20,
+      6,
+      0
+    ],
+    "mode": "socket",
+    "m": 2,
+    "bore": 12,
+    "waist": 26,
+    "mount": "Bare wrist",
+    "sources": [
+      "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h6/mechanical.zip"
+    ],
+    "spigot": [
+      24.6,
+      1.4
+    ],
+    "boss": [
+      16.6,
+      3.9
+    ],
+    "note": "S611 after removing the Ø25 ring. The boss relief extends 3.9 mm from the raised seat. Confirm six M2 threads, pilot and cable exit."
+  },
+  {
+    "id": "T26",
+    "file": "Tool_Wuji_Hand_2.1_2.2_bare_wrist_T26",
+    "side": "tool",
+    "models": [
+      "Wuji Hand 2.1 · bare wrist",
+      "Wuji Hand 2.2 · bare wrist"
+    ],
+    "basis": "geometry",
+    "pattern": [
+      0,
+      4,
+      0
+    ],
+    "mode": "socket",
+    "m": 3,
+    "bore": 10,
+    "waist": 29,
+    "mount": "Bare wrist",
+    "sources": [
+      "https://raw.githubusercontent.com/wuji-technology/wuji-description/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand2/hand2_1/body/step/wuji-hand2-description-left_hand2_1_step.STEP",
+      "https://raw.githubusercontent.com/wuji-technology/wuji-description/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand2/hand2_1/body/step/wuji-hand2-description-right_hand2_1_step.STEP",
+      "https://raw.githubusercontent.com/wuji-technology/wuji-description/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand2/hand2_2/body/step/wuji-hand2-description-left_hand2_2_step.STEP",
+      "https://raw.githubusercontent.com/wuji-technology/wuji-description/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand2/hand2_2/body/step/wuji-hand2-description-right_hand2_2_step.STEP"
+    ],
+    "coords": [
+      [
+        -9.016,
+        -9.016
+      ],
+      [
+        9.016,
+        9.016
+      ],
+      [
+        -9.016,
+        9.016
+      ],
+      [
+        9.016,
+        -9.016
+      ]
+    ],
+    "spigot": [
+      33,
+      1.4
+    ],
+    "window": [
+      11.5,
+      36,
+      0,
+      4.25
+    ],
+    "note": "Remove the slotted factory plate. A recessed longitudinal window crosses the wrist seat. Verify accessible M3 threads at the four corners of the 18.032 mm square."
+  },
+  {
+    "id": "T27",
+    "file": "Tool_Wuji_Hand_2.3_R_three_hole_T27",
+    "side": "tool",
+    "models": [
+      "Wuji Hand 2.3 R · bare wrist"
+    ],
+    "basis": "geometry",
+    "pattern": [
+      23.5,
+      3,
+      0
+    ],
+    "mode": "socket",
+    "m": 3,
+    "bore": 6,
+    "waist": 29,
+    "mount": "Bare wrist",
+    "sources": [
+      "https://raw.githubusercontent.com/wuji-technology/wuji-description/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand2/hand2_3/attachment/wuji-hand2-description-left-adapter_hand2_3_step.STEP",
+      "https://raw.githubusercontent.com/wuji-technology/wuji-description/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand2/hand2_3/attachment/wuji-hand2-description-right-adapter_hand2_3_step.STEP"
+    ],
+    "coords": [
+      [
+        -8.3085,
+        -8.3085
+      ],
+      [
+        8.3085,
+        -8.3085
+      ],
+      [
+        3.4005,
+        11.2472
+      ]
+    ],
+    "spigot": [
+      33,
+      1.4
+    ],
+    "head": 6.1,
+    "window": [
+      5.6,
+      18.6,
+      -1.75,
+      4.4
+    ],
+    "note": "After removing the outer flange, keep the 2.3 right inner adapter. Three M3 candidates on Ø23.5. The single upper hole is at positive X. Verify the cable and factory fasteners."
+  },
+  {
+    "id": "T28",
+    "file": "Tool_Wuji_Hand_2.3_L_three_hole_T28",
+    "side": "tool",
+    "models": [
+      "Wuji Hand 2.3 L · bare wrist"
+    ],
+    "basis": "geometry",
+    "pattern": [
+      23.5,
+      3,
+      0
+    ],
+    "mode": "socket",
+    "m": 3,
+    "bore": 6,
+    "waist": 29,
+    "mount": "Bare wrist",
+    "sources": [
+      "https://raw.githubusercontent.com/wuji-technology/wuji-description/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand2/hand2_3/attachment/wuji-hand2-description-left-adapter_hand2_3_step.STEP",
+      "https://raw.githubusercontent.com/wuji-technology/wuji-description/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand2/hand2_3/attachment/wuji-hand2-description-right-adapter_hand2_3_step.STEP"
+    ],
+    "coords": [
+      [
+        -8.3085,
+        -8.3085
+      ],
+      [
+        8.3085,
+        -8.3085
+      ],
+      [
+        -3.4005,
+        11.2472
+      ]
+    ],
+    "spigot": [
+      33,
+      1.4
+    ],
+    "head": 6.1,
+    "window": [
+      5.6,
+      18.6,
+      -1.75,
+      4.4
+    ],
+    "note": "After removing the outer flange, keep the 2.3 left inner adapter. Three M3 candidates on Ø23.5. The single upper hole is at negative X. Verify the cable and factory fasteners."
   }
 ]

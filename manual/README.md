@@ -4,7 +4,7 @@
 
 ![Teal and ivory S68 plates in three configurations](studio.jpg)
 
-*Left to right — RM75-B + Dex3-1 R, PiPER + Sharpa Wave W01 R, and the Revo2 Pro / Touch sleeve. The render shows the plates and shared hardware.*
+*Left to right — RM75-B + Dex3-1 R, PiPER + Sharpa Wave W01 R, and the direct Ruiyan T21 wrist cuff. The render shows the plates and shared hardware.*
 
 [Arms](INDEX.md#arms) · [Hands and grippers](INDEX.md#hands-and-grippers) · [Model list CSV](models.csv) · [Print files](print/) · [STEP files](cad/) · [RM75-B + Dex3-1 assembly](RealMan_RM75-B__Unitree_Dex3-1_Right__S68.step) · [Pair checks](pairs.csv) · [Automatic HandPack](../README.md)
 
@@ -25,7 +25,16 @@ S68 is a manual, mechanical interface for bench experiments. An arm plate can st
 | AgileX PiPER × Sharpa Wave W01 R | [PiPER · A03](print/Arm_AgileX_PiPER_PiPER-H_L_X_A03.stl) | [Wave W01 R · T03](print/Tool_Sharpa_Wave_W01_Right_T03.stl) | Bare joint 6 and retained Sharpa flange B |
 | UR5e × BrainCo Revo2 Pro | [UR5e · A05](print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl) | [Revo2 Pro · T06](print/Tool_BrainCo_Revo2_Pro_Touch_T06.stl) | Shoulder depth and radial driver access |
 
-The **drawing** label points to a dimensioned interface. **Geometry** indicates dimensions taken in part from CAD or meshes, where tap size and available depth can be ambiguous. **Family** gives a trial gauge for a shared pattern. Inspect the notes for the exact version. The four holes in the RY-J1-0102-90 internal plate sit 42 mm behind the motor end and cannot mount a complete gripper.
+Use the **Check** column to see what was compared for each model. STEP rows link to physical interface geometry comparisons. A mesh or drawing check can establish the positions of holes while leaving the thread type or available depth open. Rows marked **Gauge** are for measurement only.
+
+| Gauge | Reason |
+| --- | --- |
+| [Unitree Dex5-1](INDEX.md#t04) | The four Ø7 lands are dimensioned in plan. Their projection needs a depth measurement. |
+| [Ruiyan J1-110](INDEX.md#t15) | The asymmetric bores match the detached rear cover. Confirm availability in the final assembly. |
+| [Ruiyan J1-90](INDEX.md#t16) | The four-hole plate is 42 mm inside the motor assembly. A plain cup checks the Ø49.4 housing and provides no retention. |
+| [Robotiq / TESOLLO](INDEX.md#t17) | The A50 pattern requires the manufacturer's through-hole coupling. Check its exact version. |
+| [BrainCo RevoTron](INDEX.md#t18) | Hole centers and corner access were checked on the two connector meshes. Plug clearance is open. |
+| [Ruiyan J1-120](INDEX.md#t19) | Four guide ribs locate the base plate. The source leaves the actuator interface unresolved. |
 
 ## Arm seats
 
@@ -53,6 +62,10 @@ Look at the hardware on the hand before choosing a plate. The selector can switc
 | Ruiyan RY-H1 (16) | [T22](INDEX.md#t22) · Ø32 stem, six radial holes | [T20](INDEX.md#t20) · Ø36 flange |
 | Ruiyan RY-H1 (16) A2, H2, H5 | [T21](INDEX.md#t21) · Ø34 socket, five radial holes | [T11](INDEX.md#t11) · Ø34 adapter |
 | Ruiyan RY-H7 | [T21](INDEX.md#t21) · Ø34 socket, five radial holes | [T14](INDEX.md#t14) · Ø48 TT adapter |
+| Ruiyan RY-H2 A1 / W0611 | [T24](INDEX.md#t24) · 30° phase | [T12](INDEX.md#t12) · 0° phase |
+| Ruiyan RY-H6 S611 | [T25](INDEX.md#t25) · recessed connector | [T13](INDEX.md#t13) · Ø25 adapter |
+| Wuji Hand 2.1 / 2.2 | [T26](INDEX.md#t26) · square pattern | [T08](INDEX.md#t08) · slotted flange |
+| Wuji Hand 2.3 | [Right T27](INDEX.md#t27) or [left T28](INDEX.md#t28) · three holes | [T08](INDEX.md#t08) · slotted flange |
 | AGIBOT OmniHand Pro 2025 L / R | [T23](INDEX.md#t23) · Ø38.2 socket and two pins | [T09](INDEX.md#t09) only for flange 230100169901 |
 
 **T21.** Slide five plain M3 nuts into the open pockets at the tip of the Ø29.3 post. Keep the flats against the guide walls. Align the port with the split in the outer cuff. The 2 mm wrist wall sits between the post and the Ø34.7 seat. The wider opening clears the connector housing. Fit the radial screws through the five scallops. A tip must pass the nut and stay outside the Ø18 cable passage. Verify countersink depth and screw length on the actual wrist.
@@ -60,6 +73,8 @@ Look at the hardware on the hand before choosing a plate. The selector can switc
 **T22.** The original H1 uses the opposite arrangement. Slide its Ø32 stem into the sleeve, then insert the six radial screws from the outside. Check M3 tapping and depth in the factory part before fitting.
 
 **T23.** Load four M4 nuts into the D-shaped post, align the two pin pockets and insert the hand. Follow the positions of the four factory radial holes. Check screw and plug reach with the hand supported.
+
+**T24 through T28.** Remove the external flange and keep the factory inner mount where fitted. T24 clocks the six screws 30° from the retained ring. T25 clears the central projection. T26 uses four holes at the corners of an 18.032 mm square. On T27 and T28, the single upper hole changes sides. The [inner face tests](palm-step.csv) check the axial bores and the material around each bore. Reproduce with `python -m manual.palm_fit /path/to/step` and the source files in [face-datums.json](face-datums.json).
 
 The [bare wrist checks](bare-wrists.csv) use the wrist component extracted from each full hand STEP. The [registration table](wrist_fit.py) records the component index, origin and clocking. Run `python -m manual.wrist_fit /path/to/assemblies` with the STEP files named after the first CSV column plus `.step`. The test checks six axial positions, radial bore paths and a positive seating stop. Loose wiring, thread strength and the rest of the moving hand require separate checks.
 
@@ -75,6 +90,8 @@ Each ring seats axially against a flat shoulder. A pilot on the inside and a cup
 | Ruiyan RY-H6 S611 | [T13](INDEX.md#t13) | open | 25.7 | Shallow outer seat |
 | Ruiyan RY-H7 TT | [T14](INDEX.md#t14) | 17.3 | 48.7 | Eight axial paths |
 | AGIBOT 230100169901 | [T09](INDEX.md#t09) | 62.7 | 69.7 | Shoulder seats inside the recess, with 0.4 mm under the lip |
+
+PiPER uses an internal arc through 226° of its groove and a continuous outer lip. The W01 pilot is solid, so T03 clears it with a recess and guides the four mounting ears with separate arcs. Revo2 uses a two-step outer sleeve and a pocket behind the enclosed terminal face. Keep the cable plenum free for the plugs.
 
 For each [reference STEP](references.csv), the model is placed 0.005 mm off the nominal face. An axial probe checks each indicated hole. A separate 0.05 mm overtravel must intersect the seating surface. This catches a false pass from a floating model. Download the original files through the [index](INDEX.md), name them as in the reference column and run `python -m manual.reference /path/to/reference/files`. The repository distributes the measurements and our plates only.
 
@@ -130,6 +147,8 @@ python -m unittest manual.test_catalog
 ```
 
 For the optional wrist checks, use `python -m manual.arm_step /path/to/step` and `python -m manual.mesh_axes /path/to/meshes`. Use the local filenames in the CSVs. The printed pilots are on the device side. On a plate with features on both faces, support the plate body in the slicer and verify that the first layer spans a stable base.
+
+For the [surface checks](surface-checks.csv) install Shapely and manifold3d, then run `python -m manual.surface_fit /path/to/meshes`. These tests use the original [C04 models](../docs/credits.md) and the Franka and BrainCo meshes listed in the device index. A blank overlap field means the vendor mesh is open. The corner clearance test still measures projected distance to a 9 mm head and washer envelope and a 4 mm driver envelope over the first 35.2 mm beyond the head.
 
 The build writes STEP and STL for every plate and two test strips. Verification reads the files back, checks single solids and closed meshes, probes the modeled fastener seats and sweeps all pairings with Open CASCADE solid intersections. The [matrix](pairs.csv) records overlap volumes. The acceptance threshold is 0.0001 mm³. Rotating T02 against A01 by 90°, 180° and 270° produces 91.4, 182.8 and 91.4 mm³ of interference. Device bodies, cables and print distortion are outside this common-joint test.
 

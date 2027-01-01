@@ -64,8 +64,8 @@
   },
   {
     "id": "T01",
-    "cc": 46.98,
-    "triangles": 12252,
+    "cc": 58.53,
+    "triangles": 13916,
     "bed": "joint",
     "height": 10
   },
@@ -78,9 +78,9 @@
   },
   {
     "id": "T03",
-    "cc": 50.21,
-    "triangles": 10468,
-    "bed": "device",
+    "cc": 53.4,
+    "triangles": 10664,
+    "bed": "joint",
     "height": 10
   },
   {
@@ -92,28 +92,28 @@
   },
   {
     "id": "T05",
-    "cc": 51.65,
-    "triangles": 13612,
+    "cc": 49.47,
+    "triangles": 14202,
     "bed": "joint",
     "height": 10
   },
   {
     "id": "T06",
-    "cc": 58.09,
-    "triangles": 13442,
+    "cc": 55.97,
+    "triangles": 14026,
     "bed": "joint",
     "height": 10
   },
   {
     "id": "T07",
-    "cc": 50.27,
-    "triangles": 9910,
-    "bed": "device",
+    "cc": 53.5,
+    "triangles": 10126,
+    "bed": "joint",
     "height": 10
   },
   {
     "id": "T08",
-    "cc": 48.26,
+    "cc": 47.84,
     "triangles": 10032,
     "bed": "device",
     "height": 10
@@ -127,9 +127,9 @@
   },
   {
     "id": "T10",
-    "cc": 51.74,
-    "triangles": 9532,
-    "bed": "device",
+    "cc": 75.09,
+    "triangles": 10244,
+    "bed": "joint",
     "height": 10
   },
   {
@@ -162,16 +162,16 @@
   },
   {
     "id": "T15",
-    "cc": 47.78,
-    "triangles": 11988,
-    "bed": "device",
+    "cc": 50.18,
+    "triangles": 13250,
+    "bed": "joint",
     "height": 10
   },
   {
     "id": "T16",
-    "cc": 47.85,
-    "triangles": 10256,
-    "bed": "device",
+    "cc": 57.34,
+    "triangles": 9614,
+    "bed": "joint",
     "height": 10
   },
   {
@@ -190,9 +190,9 @@
   },
   {
     "id": "T19",
-    "cc": 50.59,
-    "triangles": 10150,
-    "bed": "device",
+    "cc": 50.85,
+    "triangles": 10214,
+    "bed": "joint",
     "height": 10
   },
   {
@@ -220,6 +220,41 @@
     "id": "T23",
     "cc": 58.04,
     "triangles": 13650,
+    "bed": "joint",
+    "height": 10
+  },
+  {
+    "id": "T24",
+    "cc": 44.18,
+    "triangles": 14702,
+    "bed": "joint",
+    "height": 10
+  },
+  {
+    "id": "T25",
+    "cc": 43.12,
+    "triangles": 15134,
+    "bed": "joint",
+    "height": 10
+  },
+  {
+    "id": "T26",
+    "cc": 47.61,
+    "triangles": 12558,
+    "bed": "joint",
+    "height": 10
+  },
+  {
+    "id": "T27",
+    "cc": 49.44,
+    "triangles": 11954,
+    "bed": "joint",
+    "height": 10
+  },
+  {
+    "id": "T28",
+    "cc": 49.44,
+    "triangles": 11954,
     "bed": "joint",
     "height": 10
   },

@@ -25,11 +25,13 @@ The robot returns a hand to an empty bay. The bay supports it, releases a spring
 
 ## Print a manual adapter
 
-[![An assembled S68 joint, an exploded pair and a radial wrist sleeve](manual/studio.jpg)](manual/)
+[![RM75-B and Dex3-1 joined, PiPER and Wave W01 exploded, and the nested Ruiyan wrist cuff](manual/studio.jpg)](manual/)
 
 For a fixed setup, choose one arm plate and one tool plate. Four M4 screws join them. Keep the arm plate when you change grippers. The **S68** joint works independently of the automatic rack and leaves wiring to the device.
 
-The [device index](manual/INDEX.md) lists each wrist, hand and gripper by model. Choose a [bare wrist or a retained factory adapter](manual/#bare-wrist-or-factory-adapter). An inner pilot and an outer cuff support thin wrist walls. The [pair matrix](manual/pairs.csv) checks the common joint. The [wrist](manual/bare-wrists.csv) and [adapter](manual/references.csv) checks compare device faces with manufacturer CAD. Physical fit and load capacity remain open.
+The [device index](manual/INDEX.md) lists each wrist, hand and gripper by model. Choose a [bare wrist or a retained factory adapter](manual/#bare-wrist-or-factory-adapter). An inner pilot and an outer cuff support thin wrist walls.
+
+**9 arm plates × 28 tool plates** passed the [252-pair check](manual/pairs.csv) at the shared joint. See the evidence for [arms](manual/arm-step.csv), [bare wrists](manual/bare-wrists.csv), [inner mounts](manual/palm-step.csv) and [factory interfaces](manual/references.csv). The index marks measurement-only gauges. Physical fit and load capacity remain open.
 
 [Find your arm](manual/INDEX.md#arms) · [Find your hand or gripper](manual/INDEX.md#hands-and-grippers) · [RM75-B + Dex3-1 STEP](manual/RealMan_RM75-B__Unitree_Dex3-1_Right__S68.step) · [Save the offline 3D selector](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/manual/index.html)
 

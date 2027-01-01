@@ -2,19 +2,16 @@
 const $ = id => document.getElementById(id);
 const {profiles, ears, parts} = S68;
 const sides = ["arm","tool"];
-const labels = {geometry:"Model geometry", drawing:"Drawing", family:"Family gauge"};
 let view="pair", renderPreview=()=>{}, home=()=>{};
 const selected = side => profiles.find(p=>p.models.includes($(side).value));
 const modelSlug = side => $(side).value.normalize("NFKC").replace(/Ø/g,"D").replace(/[^a-zA-Z0-9.-]+/g,"_").replace(/_$/,"");
 
 function describe(p){
-  const [diam,n,angle]=p.pattern;
-  const layout = p.id==="A08" ? "4 on Ø50 + 2 on Ø63" : p.drive ? "Ø"+diam+" radial" : p.mode==="radial" ? "Ø38 sleeve" :
-    p.coords ? p.id==="T15" ? "Ø41 irregular" : p.id==="T02" ? "30 × 10" : "20 × 38" :
-    "Ø"+diam+" PCD";
+  const layout=p.layout;
+  const check=p.checks[p.models.indexOf($(p.side).value)];
   const id=p.id;
   const reg=p.register;
-  const feature = p.hold ? "Gauge only · check the exposed mounting face" :
+  const feature = p.scope ? "Gauge · "+p.scope :
     p.drive ? (p.id==="T23"?"Bare wrist · D-shaped post":"Bare wrist · inner pilot + outer cuff") :
     reg?.outside ? ((reg.inside||p.spigot)?"Inner pilot + outer cup":"Outer support cup")+" · Ø"+reg.outside[0]+" mm rim" :
     reg?.inside ? "Pilot for Ø"+reg.inside[0]+" recess · "+reg.inside[1]+" mm reach" :
@@ -25,7 +22,7 @@ function describe(p){
     ${feature?'<strong>'+feature+'</strong>':""}
     <div>${layout} · Ø${p.bore} bore · ${p.cc} cm³</div>
     <div>${p.fix}</div>
-    <details><summary>${labels[p.basis]} · fit notes &amp; sources</summary>
+    <details><summary>${check} · fit notes &amp; sources</summary>
     <p>${p.note}</p><p>Print ${p.bed} face down. Sources ${sources}</p></details>
     <div class="links"><a href="print/${p.file}.stl" download="${modelSlug(p.side)}_${id}.stl">↓ STL</a>
     <a href="cad/${p.file}.step" download="${modelSlug(p.side)}_${id}.step">↓ STEP</a>
@@ -36,7 +33,7 @@ function describe(p){
     $("stage").scrollIntoView({block:"nearest"});
   };
   const current=$(p.side).value;
-  const alternatives=profiles.flatMap(row=>row.models).filter(name=>name!==current&&name.split(" · ")[0]===current.split(" · ")[0]);
+  const alternatives=profiles.flatMap(row=>row.models).filter(name=>name!==current&&name.includes(" · ")&&name.split(" · ")[0]===current.split(" · ")[0]);
   for(const name of alternatives){
     const link=document.createElement("button");
     link.className="switchMount";

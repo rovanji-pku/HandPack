@@ -16,7 +16,7 @@ function gaugeSVG(a,t) {
     const radial=p.mode==="radial"||p.mode==="cross";
     text(14,cy-51,p.id+"    /    "+document.getElementById(p.side).value,4.5);
     text(14,cy-27,p.side.toUpperCase()+" PLATE",3.6);
-    text(14,cy-19,n+" × M"+p.m+(radial?" radial":""));
+    text(14,cy-19,p.mode==="gauge"?"NO RETENTION":n+" × M"+p.m+(radial?" radial":""));
     text(14,cy-12,"Bore Ø"+p.bore);
     text(14,cy-5,flip===1?"View from +Z":"View from −Z");
     text(14,cy+2,flip===1?"+X right":"+X left");
@@ -30,6 +30,7 @@ function gaugeSVG(a,t) {
     circle(cx,cy,p.bore/2);
     const dash='stroke-dasharray="1.4 1"';
     if(d)circle(cx,cy,d/2,dash);
+    if(p.scope)text(14,cy+22,"GAUGE ONLY",3.3);
     if(p.id==="A08")circle(cx,cy,31.5,dash);
     for(const key of ["boss","spigot"])if(p[key])circle(cx,cy,p[key][0]/2,dash);
     if(p.register){

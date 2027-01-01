@@ -4,7 +4,9 @@
 
 ## S68 · Manual plates
 
-The [printed adapter library](../manual/) now labels every download by model. The offline selector includes full-scale hole templates. Paired pilots and outer cups locate the thin walls of the Ruiyan and AGIBOT factory adapters. See the [common joint tests](../manual/pairs.csv) and the [separate checks against manufacturer geometry](../manual/references.csv). Next, print the keyed sample strips and measure the clearances.
+The [printed adapter library](../manual/) labels downloads by model and includes full-scale hole templates. Nine arm plates and 28 tool plates share a four-screw joint. The [252-pair test](../manual/pairs.csv) checks that joint independently of the device interface.
+
+The [device index](../manual/INDEX.md) links each mounting option to its evidence. New variants include a separate Ø62 cup for GEN72-B, a direct thin-wall cuff for Ruiyan and handed three-hole mounts for Wuji Hand 2.3. A check against the complete J1-90 model exposed an internal four-hole plate behind the motor. T16 now gauges the housing only. Next, print the keyed strips and measure the clearances with actual hardware.
 
 ## C04 · Independent bays and a shorter wrist
 
