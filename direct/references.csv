@@ -1,0 +1,75 @@
+plate,source,interface,worst_approach_mm3,overtravel_mm3,driver_intrusion_mm3,result
+A02,rm_131.step,arm,0.0,73.0008,0,clear
+A09,rm_150.stp,arm,0.0,111.9913,0,clear
+A01,rm_172.step,arm,0.0,100.26415,0,clear
+A01,rm_173.step,arm,0.0,99.2904,0,clear
+A01,rm_23.step,arm,0.0,30.7716,0,clear
+A01,rm_24.step,arm,0.0,96.60303,0,clear
+A01,rm_25.step,arm,0.0,99.1969,0,clear
+A01,rm_262.step,arm,0.0,100.26415,0,clear
+A01,rm_263.step,arm,0.0,99.2904,0,clear
+A02,rm_3.step,arm,0.0,72.94456,0,clear
+A01,rm_357.step,arm,0.0,96.67598,0,clear
+A01,rm_358.step,arm,0.0,99.33226,0,clear
+A01,rm_360.step,arm,0.0,30.76636,0,clear
+A01,rm_361.step,arm,0.0,99.25197,0,clear
+A01,rm_553.step,arm,0.0,30.79389,0,clear
+A01,rm_554.step,arm,0.0,30.79389,0,clear
+A01,rm_555.step,arm,0.0,30.79389,0,clear
+A01,rm_556.step,arm,0.0,30.7939,0,clear
+A01,rm_669.step,arm,0.0,30.7484,0,clear
+A01,rm_670.step,arm,0.0,30.75425,0,clear
+A01,rm_77.step,arm,0.0,30.77107,0,clear
+A01,rm_78.step,arm,0.0,91.72471,0,clear
+A01,rm_79.step,arm,0.0,99.17249,0,clear
+A07,rok_0_0.stp,arm,0.0,232.23753,0,clear
+A07,rok_0_2.stp,arm,0.0,232.23753,0,clear
+A05,rok_0_3.stp,arm,0.0,101.55002,0,clear
+A05,rok_0_4.stp,arm,0.0,101.55002,0,clear
+A05,rok_0_5.stp,arm,0.0,101.55002,0,clear
+A05,rok_1_1.stp,arm,0.0,101.55002,0,clear
+A05,rok_2_0.stp,arm,0.0,101.55002,0,clear
+T02,dex0.step,mount,0.0,50.30462,0.0,clear
+T20,ry-h1-16_2.step,mount,0.0,31.4552,0,clear
+T11,ry-h1-16-a2_2.step,mount,0.0,27.53999,0,clear
+T11,ry-h2_2.step,mount,0.0,27.53999,0,clear
+T11,ry-h5_2.step,mount,0.0,27.53999,0,clear
+T12,ry-h2-a1_2.step,mount,0.0,16.06896,0,clear
+T12,ry-h2-w0611_2.step,mount,0.0,16.06896,0,clear
+T13,ry-h6_2.step,mount,0.0,11.71784,0,clear
+T14,ry-h7_1.step,mount,0.0,69.92773,0,clear
+T09,omni1_0.step,mount,0.0,96.72303,0.0,clear
+T05,revo0_1.stp,mount,0.0,1.85513,0,clear
+T06,revo1_1.stp,mount,0.0,1.85511,0,clear
+T07,wuji_55.step,mount,0.0,97.67486,0.0,clear
+T08,wuji_254.step,mount,0.0,59.23015,0.0,clear
+T08,wuji_437.step,mount,0.0,59.23015,0.0,clear
+T08,wuji_630.step,mount,0.0,60.71901,0.0,clear
+T15,ry-j1-0102-110_1.step,mount,0.0,64.01214,0,clear
+T16,ry-j1-0102-90_0.step,mount,0.0,84.41913,0.0,clear
+T19,ry-j1-0102-120_0.step,mount,0.0,57.41221,0.0,clear
+T22,ry-h1-16,wrist,0.0,7.75189,0,clear
+T21,ry-h1-16-a2,wrist,0.0,8.61502,0,clear
+T21,ry-h2,wrist,0.0,8.97447,0,clear
+T21,ry-h5,wrist,0.0,8.95218,0,clear
+T21,ry-h7,wrist,0.0,9.70361,0,clear
+T23,Pro_Right,wrist,0.0,64.47845,0.0,clear
+T23,Pro_Left,wrist,0.0,64.43702,0.0,clear
+T26,wuji_379.step,inner,0.0,4.56991,0.0,clear
+T26,wuji_380.step,inner,0.0,4.563,0.0,clear
+T26,wuji_571.step,inner,0.0,4.56991,0.0,clear
+T26,wuji_572.step,inner,0.0,4.563,0.0,clear
+T28,wuji_632.step,inner,0.0,7.9359,0,clear
+T27,wuji_636.step,inner,0.0,7.93591,0,clear
+T24,full_ry-h2-a1.step,inner,0.0,3.49896,0,clear
+T24,full_ry-h2-w0611.step,inner,0.0,3.49695,0,clear
+T25,full_ry-h6.step,inner,0.0,7.80391,0.0,clear
+A01,link_7.STL,mesh,0.0,99.39882,0.0,clear
+T01,flange.stl,mesh,0.0,82.36984,0.0,clear
+T01,gripper_base.stl,mesh,0.0,0.0,0.0,clearance only
+T02,right_hand_palm_link.STL,visual,,,,surface only
+T03,flange_B.STL,mesh,0.0,63.44957,0.0,clear
+T03,wrist_B.STL,mesh,0.0,0.0,0.0,clearance only
+T10,franka_49.dae,visual,,,,surface only
+T18,brainco_1278.stl,visual,,,,surface only
+T18,brainco_1279.stl,visual,,,,surface only

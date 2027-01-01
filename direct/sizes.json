@@ -1,0 +1,372 @@
+[
+  {
+    "id": "A01",
+    "file": "R66_Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01",
+    "side": "arm",
+    "outside_mm": 66.0,
+    "height_mm": 11,
+    "clock_deg": 0.0,
+    "volume_cc": 35.774,
+    "triangles": 12412
+  },
+  {
+    "id": "A02",
+    "file": "R66_Arm_RealMan_GEN62_ECO62-B_A02",
+    "side": "arm",
+    "outside_mm": 66.0,
+    "height_mm": 11,
+    "clock_deg": -30,
+    "volume_cc": 36.166,
+    "triangles": 11338
+  },
+  {
+    "id": "A03",
+    "file": "R66_Arm_AgileX_PiPER_PiPER-H_L_X_A03",
+    "side": "arm",
+    "outside_mm": 66.0,
+    "height_mm": 11,
+    "clock_deg": 0.0,
+    "volume_cc": 36.689,
+    "triangles": 10568
+  },
+  {
+    "id": "A04",
+    "file": "R66_Arm_AgileX_NERO_A04",
+    "side": "arm",
+    "outside_mm": 66.0,
+    "height_mm": 11,
+    "clock_deg": 0.0,
+    "volume_cc": 37.248,
+    "triangles": 10788
+  },
+  {
+    "id": "A05",
+    "file": "R66_Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05",
+    "side": "arm",
+    "outside_mm": 66.0,
+    "height_mm": 11,
+    "clock_deg": -45,
+    "volume_cc": 30.257,
+    "triangles": 9240
+  },
+  {
+    "id": "A06",
+    "file": "R66_Arm_AGIBOT_G2_Franka_FR3-v2_v2.1_A06",
+    "side": "arm",
+    "outside_mm": 66.0,
+    "height_mm": 11,
+    "clock_deg": -45,
+    "volume_cc": 29.977,
+    "triangles": 9240
+  },
+  {
+    "id": "A07",
+    "file": "R66_Arm_UR20_UR30_ROKAE_CR35-45_CR35-35_CR20-25_CR20-17_A07",
+    "side": "arm",
+    "outside_mm": 102,
+    "height_mm": 14,
+    "clock_deg": 0.0,
+    "volume_cc": 86.267,
+    "triangles": 11428
+  },
+  {
+    "id": "A08",
+    "file": "R66_Arm_UFACTORY_xArm5_xArm6_xArm7_six_holes_A08",
+    "side": "arm",
+    "outside_mm": 79,
+    "height_mm": 11,
+    "clock_deg": -40.5,
+    "volume_cc": 45.9,
+    "triangles": 11170
+  },
+  {
+    "id": "A09",
+    "file": "R66_Arm_RealMan_GEN72_62mm_A09",
+    "side": "arm",
+    "outside_mm": 71,
+    "height_mm": 11,
+    "clock_deg": 0.0,
+    "volume_cc": 41.869,
+    "triangles": 11850
+  },
+  {
+    "id": "T01",
+    "file": "R66_Tool_AgileX_PiPER_two-finger_gripper_T01",
+    "side": "tool",
+    "outside_mm": 66.0,
+    "height_mm": 10,
+    "clock_deg": 0.0,
+    "volume_cc": 32.053,
+    "triangles": 12236
+  },
+  {
+    "id": "T02",
+    "file": "R66_Tool_Unitree_Dex3-1_Right_T02",
+    "side": "tool",
+    "outside_mm": 66.0,
+    "height_mm": 10,
+    "clock_deg": 0.0,
+    "volume_cc": 29.059,
+    "triangles": 11134
+  },
+  {
+    "id": "T03",
+    "file": "R66_Tool_Sharpa_Wave_W01_Right_T03",
+    "side": "tool",
+    "outside_mm": 72,
+    "height_mm": 10,
+    "clock_deg": -40.4,
+    "volume_cc": 29.08,
+    "triangles": 9488
+  },
+  {
+    "id": "T04",
+    "file": "R66_Tool_Unitree_Dex5-1_37mm_T04",
+    "side": "tool",
+    "outside_mm": 66.0,
+    "height_mm": 10,
+    "clock_deg": 0.0,
+    "volume_cc": 26.669,
+    "triangles": 11836
+  },
+  {
+    "id": "T05",
+    "file": "R66_Tool_BrainCo_Revo2_Basic_T05",
+    "side": "tool",
+    "outside_mm": 66.0,
+    "height_mm": 10,
+    "clock_deg": 0.0,
+    "volume_cc": 30.205,
+    "triangles": 12238
+  },
+  {
+    "id": "T06",
+    "file": "R66_Tool_BrainCo_Revo2_Pro_Touch_T06",
+    "side": "tool",
+    "outside_mm": 66.0,
+    "height_mm": 10,
+    "clock_deg": 0.0,
+    "volume_cc": 33.648,
+    "triangles": 12238
+  },
+  {
+    "id": "T07",
+    "file": "R66_Tool_Wuji_Hand_Direct_Adapter_Mount_T07",
+    "side": "tool",
+    "outside_mm": 68,
+    "height_mm": 10,
+    "clock_deg": -45,
+    "volume_cc": 26.697,
+    "triangles": 8768
+  },
+  {
+    "id": "T08",
+    "file": "R66_Tool_Wuji_Hand_2.1_2.2_2.3_T08",
+    "side": "tool",
+    "outside_mm": 66.0,
+    "height_mm": 10,
+    "clock_deg": -45,
+    "volume_cc": 23.953,
+    "triangles": 8412
+  },
+  {
+    "id": "T09",
+    "file": "R66_Tool_AGIBOT_OmniHand_O12_adapter_230100169901_T09",
+    "side": "tool",
+    "outside_mm": 78,
+    "height_mm": 10,
+    "clock_deg": -45,
+    "volume_cc": 55.67,
+    "triangles": 10424
+  },
+  {
+    "id": "T10",
+    "file": "R66_Tool_Franka_Hand_R50010_T10",
+    "side": "tool",
+    "outside_mm": 66.0,
+    "height_mm": 10,
+    "clock_deg": 0.0,
+    "volume_cc": 47.957,
+    "triangles": 8848
+  },
+  {
+    "id": "T11",
+    "file": "R66_Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11",
+    "side": "tool",
+    "outside_mm": 66.0,
+    "height_mm": 10,
+    "clock_deg": 0.0,
+    "volume_cc": 30.332,
+    "triangles": 11328
+  },
+  {
+    "id": "T12",
+    "file": "R66_Tool_Ruiyan_RY-H2-A1_H2-W0611_T12",
+    "side": "tool",
+    "outside_mm": 66.0,
+    "height_mm": 10,
+    "clock_deg": 0.0,
+    "volume_cc": 33.822,
+    "triangles": 13298
+  },
+  {
+    "id": "T13",
+    "file": "R66_Tool_Ruiyan_RY-H6_S611_T13",
+    "side": "tool",
+    "outside_mm": 66.0,
+    "height_mm": 10,
+    "clock_deg": 0.0,
+    "volume_cc": 33.584,
+    "triangles": 13418
+  },
+  {
+    "id": "T14",
+    "file": "R66_Tool_Ruiyan_RY-H7_TT_T14",
+    "side": "tool",
+    "outside_mm": 66.0,
+    "height_mm": 10,
+    "clock_deg": 0.0,
+    "volume_cc": 31.527,
+    "triangles": 12268
+  },
+  {
+    "id": "T15",
+    "file": "R66_Tool_Ruiyan_RY-J1-0102-110_T15",
+    "side": "tool",
+    "outside_mm": 66.0,
+    "height_mm": 10,
+    "clock_deg": 45,
+    "volume_cc": 29.514,
+    "triangles": 11406
+  },
+  {
+    "id": "T16",
+    "file": "R66_Tool_Ruiyan_RY-J1-0102-90_housing_gauge_T16",
+    "side": "tool",
+    "outside_mm": 66.0,
+    "height_mm": 10,
+    "clock_deg": 0.0,
+    "volume_cc": 35.069,
+    "triangles": 7876
+  },
+  {
+    "id": "T17",
+    "file": "R66_Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17",
+    "side": "tool",
+    "outside_mm": 66.0,
+    "height_mm": 10,
+    "clock_deg": -45,
+    "volume_cc": 23.975,
+    "triangles": 8412
+  },
+  {
+    "id": "T18",
+    "file": "R66_Tool_BrainCo_RevoTron_wrist_connector_T18",
+    "side": "tool",
+    "outside_mm": 66.0,
+    "height_mm": 10,
+    "clock_deg": -45,
+    "volume_cc": 26.149,
+    "triangles": 8412
+  },
+  {
+    "id": "T19",
+    "file": "R66_Tool_Ruiyan_RY-J1-0102-120_T19",
+    "side": "tool",
+    "outside_mm": 66.0,
+    "height_mm": 10,
+    "clock_deg": 0.0,
+    "volume_cc": 28.581,
+    "triangles": 8556
+  },
+  {
+    "id": "T20",
+    "file": "R66_Tool_Ruiyan_RY-H1-16_36mm_T20",
+    "side": "tool",
+    "outside_mm": 66.0,
+    "height_mm": 10,
+    "clock_deg": 0.0,
+    "volume_cc": 30.27,
+    "triangles": 11328
+  },
+  {
+    "id": "T21",
+    "file": "R66_Tool_Ruiyan_RY-H1-16-A2_H2_H5_H7_bare_wrist_T21",
+    "side": "tool",
+    "outside_mm": 66.0,
+    "height_mm": 10,
+    "clock_deg": 0.0,
+    "volume_cc": 33.195,
+    "triangles": 14320
+  },
+  {
+    "id": "T22",
+    "file": "R66_Tool_Ruiyan_RY-H1-16_bare_wrist_T22",
+    "side": "tool",
+    "outside_mm": 66.0,
+    "height_mm": 10,
+    "clock_deg": 0.0,
+    "volume_cc": 32.789,
+    "triangles": 14722
+  },
+  {
+    "id": "T23",
+    "file": "R66_Tool_AGIBOT_OmniHand_Pro_2025_bare_wrist_T23",
+    "side": "tool",
+    "outside_mm": 66.0,
+    "height_mm": 10,
+    "clock_deg": 0.0,
+    "volume_cc": 32.541,
+    "triangles": 12092
+  },
+  {
+    "id": "T24",
+    "file": "R66_Tool_Ruiyan_RY-H2-A1_W0611_bare_wrist_T24",
+    "side": "tool",
+    "outside_mm": 66.0,
+    "height_mm": 10,
+    "clock_deg": 0.0,
+    "volume_cc": 29.92,
+    "triangles": 12504
+  },
+  {
+    "id": "T25",
+    "file": "R66_Tool_Ruiyan_RY-H6_S611_bare_wrist_T25",
+    "side": "tool",
+    "outside_mm": 66.0,
+    "height_mm": 10,
+    "clock_deg": 0.0,
+    "volume_cc": 30.47,
+    "triangles": 12834
+  },
+  {
+    "id": "T26",
+    "file": "R66_Tool_Wuji_Hand_2.1_2.2_bare_wrist_T26",
+    "side": "tool",
+    "outside_mm": 66.0,
+    "height_mm": 10,
+    "clock_deg": 0.0,
+    "volume_cc": 30.14,
+    "triangles": 10530
+  },
+  {
+    "id": "T27",
+    "file": "R66_Tool_Wuji_Hand_2.3_R_three_hole_T27",
+    "side": "tool",
+    "outside_mm": 66.0,
+    "height_mm": 10,
+    "clock_deg": 0.0,
+    "volume_cc": 31.973,
+    "triangles": 9932
+  },
+  {
+    "id": "T28",
+    "file": "R66_Tool_Wuji_Hand_2.3_L_three_hole_T28",
+    "side": "tool",
+    "outside_mm": 66.0,
+    "height_mm": 10,
+    "clock_deg": 0.0,
+    "volume_cc": 31.973,
+    "triangles": 9932
+  }
+]

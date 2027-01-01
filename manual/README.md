@@ -1,5 +1,7 @@
 # HandPack S68
 
+For a circular exterior, see the [R66 direct joint](../direct/). S68 remains available for users with existing corner plates. Use two halves of the same joint.
+
 [**Pair manual plates online ↗**](https://rovanji-pku.github.io/HandPack/?system=s68) · [Browse S68 devices](https://rovanji-pku.github.io/HandPack/library.html?system=s68) · [GitHub gallery](../GALLERY.md#manual-arms)
 
 **One plate per wrist. One plate per tool. Four screws between them.**

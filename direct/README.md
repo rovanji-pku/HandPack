@@ -1,0 +1,56 @@
+# R66 · Round direct adapters
+
+The matching arm and tool plates meet on a flat circular face. Four keyed tongues enter the tool plate. Four recessed side screws draw the plates together. Nothing turns at the wrist during installation.
+
+![Closed joint on the left, separated R66 joint in the centre, nested cuff on the right](studio.jpg)
+
+[Find a model](INDEX.md) · [STEP plates](cad/) · [Fit meshes](print/) · [Assembly](examples/R66_A01_T02.step) · [Exploded STEP](examples/R66_A01_T02_exploded.step) · [Checks](checks.json)
+
+## How much smaller?
+
+![Same-scale view of the S68 four corners and R66 circular pair on a RealMan wrist and Dex3 palm](comparison.jpg)
+
+The left pair uses S68. The right pair uses R66. Both take RM75-B and Dex3-1 R. The maximum centred envelope changes from Ø115.37 to Ø66 mm. The flat mounting planes are still 21 mm apart. The R66 screws finish inside the cylindrical skin.
+
+31 of 37 plate types fit the Ø66 envelope. Wider native features set the remaining diameters. A07 uses Ø102 for a six-hole Ø80 wrist, A08 uses Ø79 for the outer xArm holes, and A09 uses Ø71 for the Ø62 wrist cup. T03 uses Ø72 for the Wave ears, T07 uses Ø68 and T09 uses Ø78 for the retained O12 skirt. Each profile keeps a circular perimeter. An original device itself can be wider.
+
+**Choose R66 on both sides.** The A and T suffixes refer to the original device families. The connection is independent of the [S68 corner joint](../manual/) and the [C05 rack](../adapters/). Existing S68 users can still obtain their original matching halves.
+
+## Assemble a supported fit sample
+
+| Shared hardware | Quantity | Nominal dimensions |
+| --- | ---: | --- |
+| [ISO 7380-1 button-head screw](https://fullerfasteners.com/tech/iso-7380-1-specifications-hex-socket-button-head-screws/) | 4 | M3 × 8, 0.5 pitch, Ø5.7 × 1.65 head, 2 mm hex |
+| [DIN 562 thin square nut](https://aspenfasteners.com/m3-0-5-din-562-metric-thin-square-nuts-a2-stainless-steel) | 4 | M3, 5.5 across flats, 1.8 thick |
+
+1. Fit the native screws or nut inserts first. The mounting pattern on each side may be rotated about +Z to clear the side passages. The [index](INDEX.md) gives the angle relative to S68. Check the tool frame, side connector, cable and hand orientation.
+2. Feed each square nut from the central opening into its tongue. The opening faces inward. Hold the nut flat against the stop until the receiver covers the pocket. Check that the nut is present in each window before joining.
+3. Align the deeper tongue at 30° with its matching recess. Lower the tool plate along Z until both faces meet by hand. The longer tongue resists reversed assembly. Never pull a misaligned joint together with the screws.
+4. Start all four screws from the edge. The bit points inward and **10° toward the arm**. The normal component of screw tension draws the faces together. The tongue flanks provide positive rotation stops. Keep the tool supported and tighten gradually in a cross sequence.
+5. When separating the halves, remove all four screws completely, support the loose nuts and withdraw along the axis. The joint has no powered latch or electrical contacts.
+
+The side screws do not replace the original fasteners at the arm and tool. R66 changes the common joint only. Use the device-specific attachment method and observe the [mounting restrictions](../manual/INDEX.md). The gauge rows provide no retention. Check the original screws against the actual device and the seating plane.
+
+### Key geometry
+
+The mounting plane is Z = 0, with the arm on +Z. Viewed from +Z, the four sites lie at 30°, 150°, 210° and 330°. The nominal keys span R21.85–27.55, width 8.2 mm. One reaches 8.44 mm and the others 7.63 mm. The nominal side allowance is 0.20 mm per wall and the axial end gap is 0.25 mm. The head and square nut seat on planes normal to the same screw axis.
+
+Use the [STEP assembly](examples/R66_A01_T02.step) to check the stack. Threads are represented by smooth cylinders. STL files are bed-oriented in mm. Review bridges, inside roofs, raised pilots, support removal, print shrinkage and nut fit. Use these first prints for supported, unpowered fit checks. Clamp force, load rating, loosening and fatigue need physical measurements.
+
+## Verify
+
+- [37 part checks](checks.json) cover STEP and mesh geometry, nut loading, smooth shank and head paths, bearing seats, straight bit approach and the retained native features.
+- [252 assembled pairs](pairs.csv) compare all nine arm sides and 28 tool sides. The nominal intersection threshold is 0.0001 mm³.
+- [Insertion checks](paths.csv) cover all families paired with reference A01 or T02. They sample six gaps, check the seating stop and deliberately turn the opposite plate by 90°, 180° and 270°.
+- [Registered part checks](references.csv) match the accessible reference solids and the side driver clearance. A surface-only entry has no solid intersection result. A clearance-only mesh can be part of a larger assembly and may not touch the plate itself.
+
+Run from the repository root with Python 3.12 and the [CAD dependencies](../adapters/requirements.txt).
+
+```bash
+python -m direct.build
+python -m direct.verify
+python -m direct.pack
+blender -b --factory-startup -P direct/render.py
+```
+
+Optional outside references use the same filenames and registrations as the S68 tests. Run `python -m direct.references PARTS HANDS MESHES` with the isolated accessory and arm STEP directory, the full hand STEP directory and the visual mesh directory. Original equipment files stay outside the repository.

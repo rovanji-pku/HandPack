@@ -64,6 +64,14 @@ Try [RM75-B with a Revo 2 cuff](adapters/library/examples/A49-T38.step) or [PiPE
 
 [Find a device](adapters/INDEX.md) · [Browse shared plates](adapters/FAMILIES.md) · [Assembly guide](adapters/ASSEMBLY.md) · [Export a custom STEP](adapters/BUILD.md#export-a-custom-pair)
 
+## R66 · Round direct mount
+
+[![The original corner fasteners on the left and the new round interface on the right](direct/comparison.jpg)](direct/)
+
+Move the four fasteners to the edge and the RM75-B / Dex3-1 pair fits a **66 mm circle** at the same 21 mm face spacing. Four keyed tongues locate the halves. Recessed M3 button-head screws approach at 10° and seat against captive square nuts. Choose R66 on both sides. Keep existing S68 plates together as a separate system.
+
+[Round plate index](direct/INDEX.md) · [Hardware and assembly](direct/) · [Assembled STEP](direct/examples/R66_A01_T02.step) · [Exploded STEP](direct/examples/R66_A01_T02_exploded.step) · [Pair checks](direct/pairs.csv)
+
 ## Print a manual adapter
 
 [![RM75-B and Dex3-1 joined, PiPER and Wave W01 exploded, and the nested Ruiyan wrist cuff](manual/studio.jpg)](manual/)

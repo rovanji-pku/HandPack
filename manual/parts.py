@@ -310,7 +310,10 @@ def native(s, p, t):
         s = cut(s, cyl((m + 0.5) / 2, -1, end + 1, x, y))
         if p["mode"] == "nut":
             af, h = NUT[m]
-            s = cut(s, offset(hexagon(af + 0.4, -1, h + nut_gap(p)), x, y))
+            seat = hexagon(af + 0.4, -1, h + nut_gap(p))
+            if p.get("nut_clock"):
+                seat = rot(seat, p["nut_clock"])
+            s = cut(s, offset(seat, x, y))
         else:
             s = cut(s, cyl(p.get("head", HEAD[m]) / 2, -1, m + 0.5, x, y))
         if "bosses" in p:
