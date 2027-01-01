@@ -9,14 +9,16 @@ const modelSlug = side => $(side).value.normalize("NFKC").replace(/Ø/g,"D").rep
 
 function describe(p){
   const [diam,n,angle]=p.pattern;
-  const layout = p.drive ? "Ø"+diam+" radial" : p.mode==="radial" ? "Ø38 sleeve" :
+  const layout = p.id==="A08" ? "4 on Ø50 + 2 on Ø63" : p.drive ? "Ø"+diam+" radial" : p.mode==="radial" ? "Ø38 sleeve" :
     p.coords ? p.id==="T15" ? "Ø41 irregular" : p.id==="T02" ? "30 × 10" : "20 × 38" :
     "Ø"+diam+" PCD";
   const id=p.id;
   const reg=p.register;
   const feature = p.hold ? "Gauge only · check the exposed mounting face" :
     p.drive ? (p.id==="T23"?"Bare wrist · D-shaped post":"Bare wrist · inner pilot + outer cuff") :
-    reg?.outside ? ((reg.inside||p.spigot)?"Inner pilot + outer cup":"Outer support cup")+" · Ø"+reg.outside[0]+" mm rim" : "";
+    reg?.outside ? ((reg.inside||p.spigot)?"Inner pilot + outer cup":"Outer support cup")+" · Ø"+reg.outside[0]+" mm rim" :
+    reg?.inside ? "Pilot for Ø"+reg.inside[0]+" recess · "+reg.inside[1]+" mm reach" :
+    p.spigot ? "Raised seat · Ø"+p.spigot[0]+" mm" : "";
   const sources=p.sources.map((url,i)=>'<a href="'+url+'" target="_blank" rel="noopener">['+(i+1)+']</a>').join(" ");
   $(p.side+"Code").textContent=id;
   $(p.side+"Info").innerHTML=`
@@ -52,7 +54,7 @@ function refresh(){
   $("pair").textContent=$("arm").value+" + "+$("tool").value;
   document.title=$("pair").textContent+" | HandPack S68";
   const extra=t.sleeve || (t.spigot && t.spigot[1]) || 0;
-  $("status").textContent=(a.height+t.height+extra)+" mm between seats · Ø"+Math.min(a.bore,t.bore)+" mm shared bore";
+  $("status").textContent=+(a.height+(a.spigot?.[1]||0)+t.height+extra).toFixed(2)+" mm between seats · Ø"+Math.min(a.bore,t.bore)+" mm shared bore";
   renderPreview();
 }
 

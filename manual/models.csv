@@ -7,34 +7,39 @@ AgileX PiPER L (check tap),arm,A03,print/Arm_AgileX_PiPER_PiPER-H_L_X_A03.stl,ca
 AgileX PiPER X (check tap),arm,A03,print/Arm_AgileX_PiPER_PiPER-H_L_X_A03.stl,cad/Arm_AgileX_PiPER_PiPER-H_L_X_A03.step,Ø27 PCD · 0°,geometry
 Franka FR3 v2,arm,A06,print/Arm_AGIBOT_G2_Franka_FR3-v2_v2.1_A06.stl,cad/Arm_AGIBOT_G2_Franka_FR3-v2_v2.1_A06.step,Ø50 PCD · 45°,geometry
 Franka FR3 v2.1,arm,A06,print/Arm_AGIBOT_G2_Franka_FR3-v2_v2.1_A06.stl,cad/Arm_AGIBOT_G2_Franka_FR3-v2_v2.1_A06.step,Ø50 PCD · 45°,geometry
-Franka Panda (FER),arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step,Ø50 PCD · 45°,drawing
-Franka Production 3,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step,Ø50 PCD · 45°,drawing
-Franka Research 3,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step,Ø50 PCD · 45°,drawing
-RealMan ECO2,arm,A01,print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl,cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.step,Ø49 PCD · 0°,drawing
-RealMan ECO63,arm,A01,print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl,cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.step,Ø49 PCD · 0°,drawing
-RealMan ECO65,arm,A01,print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl,cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.step,Ø49 PCD · 0°,drawing
-RealMan GEN62,arm,A02,print/Arm_RealMan_GEN62_A02.stl,cad/Arm_RealMan_GEN62_A02.step,Ø41 PCD · 30°,drawing
-RealMan GEN72,arm,A01,print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl,cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.step,Ø49 PCD · 0°,drawing
-RealMan RM65,arm,A01,print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl,cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.step,Ø49 PCD · 0°,drawing
-RealMan RM75-B,arm,A01,print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl,cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.step,Ø49 PCD · 0°,drawing
-RealMan RML63,arm,A01,print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl,cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.step,Ø49 PCD · 0°,drawing
-RealMan RX75,arm,A01,print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl,cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.step,Ø49 PCD · 0°,drawing
-RealMan RX75S,arm,A01,print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl,cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.step,Ø49 PCD · 0°,drawing
-ROKAE xMate CR12,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step,Ø50 PCD · 45°,drawing
-ROKAE xMate CR18,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step,Ø50 PCD · 45°,drawing
-ROKAE xMate CR20-17 2.0C-5,arm,A07,print/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.stl,cad/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.step,Ø80 PCD · 0°,drawing
-ROKAE xMate CR20-25 1.8C-5,arm,A07,print/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.stl,cad/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.step,Ø80 PCD · 0°,drawing
-ROKAE xMate CR35-45 1.9C,arm,A07,print/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.stl,cad/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.step,Ø80 PCD · 0°,drawing
-ROKAE xMate CR7,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step,Ø50 PCD · 45°,drawing
-UFACTORY xArm 5,arm,A08,print/Arm_UFACTORY_xArm5_xArm6_xArm7_gauge_A08.stl,cad/Arm_UFACTORY_xArm5_xArm6_xArm7_gauge_A08.step,Ø50 PCD · 45°,family
-UFACTORY xArm 6,arm,A08,print/Arm_UFACTORY_xArm5_xArm6_xArm7_gauge_A08.stl,cad/Arm_UFACTORY_xArm5_xArm6_xArm7_gauge_A08.step,Ø50 PCD · 45°,family
-UFACTORY xArm 7,arm,A08,print/Arm_UFACTORY_xArm5_xArm6_xArm7_gauge_A08.stl,cad/Arm_UFACTORY_xArm5_xArm6_xArm7_gauge_A08.step,Ø50 PCD · 45°,family
-Universal Robots UR10e,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step,Ø50 PCD · 45°,drawing
-Universal Robots UR16e,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step,Ø50 PCD · 45°,drawing
-Universal Robots UR20,arm,A07,print/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.stl,cad/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.step,Ø80 PCD · 0°,drawing
-Universal Robots UR30,arm,A07,print/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.stl,cad/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.step,Ø80 PCD · 0°,drawing
-Universal Robots UR3e,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step,Ø50 PCD · 45°,drawing
-Universal Robots UR5e,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step,Ø50 PCD · 45°,drawing
+Franka Panda (FER),arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step,Ø50 PCD · 45°,drawing
+Franka Production 3,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step,Ø50 PCD · 45°,drawing
+Franka Research 3,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step,Ø50 PCD · 45°,drawing
+JAKA K1 CAN,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step,Ø50 PCD · 45°,drawing
+RealMan ECO62-B (Ø41 wrist),arm,A02,print/Arm_RealMan_GEN62_ECO62-B_A02.stl,cad/Arm_RealMan_GEN62_ECO62-B_A02.step,Ø41 PCD · 30°,drawing
+RealMan ECO63,arm,A01,print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.stl,cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.step,Ø49 PCD · 0°,drawing
+RealMan ECO65,arm,A01,print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.stl,cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.step,Ø49 PCD · 0°,drawing
+RealMan GEN62,arm,A02,print/Arm_RealMan_GEN62_ECO62-B_A02.stl,cad/Arm_RealMan_GEN62_ECO62-B_A02.step,Ø41 PCD · 30°,drawing
+RealMan GEN72 (Ø62 wrist),arm,A09,print/Arm_RealMan_GEN72_62mm_A09.stl,cad/Arm_RealMan_GEN72_62mm_A09.step,Ø49 PCD · 0°,geometry
+RealMan RM65,arm,A01,print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.stl,cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.step,Ø49 PCD · 0°,drawing
+RealMan RM75-B,arm,A01,print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.stl,cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.step,Ø49 PCD · 0°,drawing
+RealMan RML63,arm,A01,print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.stl,cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.step,Ø49 PCD · 0°,drawing
+RealMan RX75,arm,A01,print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.stl,cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.step,Ø49 PCD · 0°,drawing
+RealMan RX75S,arm,A01,print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.stl,cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.step,Ø49 PCD · 0°,drawing
+ROKAE xMate CR12,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step,Ø50 PCD · 45°,drawing
+ROKAE xMate CR18,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step,Ø50 PCD · 45°,drawing
+ROKAE xMate CR20-17 2.0C-5,arm,A07,print/Arm_UR20_UR30_ROKAE_CR35-45_CR35-35_CR20-25_CR20-17_A07.stl,cad/Arm_UR20_UR30_ROKAE_CR35-45_CR35-35_CR20-25_CR20-17_A07.step,Ø80 PCD · 0°,drawing
+ROKAE xMate CR20-25 1.8C-5,arm,A07,print/Arm_UR20_UR30_ROKAE_CR35-45_CR35-35_CR20-25_CR20-17_A07.stl,cad/Arm_UR20_UR30_ROKAE_CR35-45_CR35-35_CR20-25_CR20-17_A07.step,Ø80 PCD · 0°,drawing
+ROKAE xMate CR35-35 2.2C,arm,A07,print/Arm_UR20_UR30_ROKAE_CR35-45_CR35-35_CR20-25_CR20-17_A07.stl,cad/Arm_UR20_UR30_ROKAE_CR35-45_CR35-35_CR20-25_CR20-17_A07.step,Ø80 PCD · 0°,drawing
+ROKAE xMate CR35-45 1.9C,arm,A07,print/Arm_UR20_UR30_ROKAE_CR35-45_CR35-35_CR20-25_CR20-17_A07.stl,cad/Arm_UR20_UR30_ROKAE_CR35-45_CR35-35_CR20-25_CR20-17_A07.step,Ø80 PCD · 0°,drawing
+ROKAE xMate CR7,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step,Ø50 PCD · 45°,drawing
+ROKAE xMate SR3-3 0.7C,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step,Ø50 PCD · 45°,drawing
+ROKAE xMate SR5-5 0.9C,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step,Ø50 PCD · 45°,drawing
+ROKAE xMate ZR6-6 0.98C,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step,Ø50 PCD · 45°,drawing
+UFACTORY xArm 5,arm,A08,print/Arm_UFACTORY_xArm5_xArm6_xArm7_six_holes_A08.stl,cad/Arm_UFACTORY_xArm5_xArm6_xArm7_six_holes_A08.step,4 on Ø50 + 2 on Ø63,drawing
+UFACTORY xArm 6,arm,A08,print/Arm_UFACTORY_xArm5_xArm6_xArm7_six_holes_A08.stl,cad/Arm_UFACTORY_xArm5_xArm6_xArm7_six_holes_A08.step,4 on Ø50 + 2 on Ø63,drawing
+UFACTORY xArm 7,arm,A08,print/Arm_UFACTORY_xArm5_xArm6_xArm7_six_holes_A08.stl,cad/Arm_UFACTORY_xArm5_xArm6_xArm7_six_holes_A08.step,4 on Ø50 + 2 on Ø63,drawing
+Universal Robots UR10e,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step,Ø50 PCD · 45°,drawing
+Universal Robots UR16e,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step,Ø50 PCD · 45°,drawing
+Universal Robots UR20,arm,A07,print/Arm_UR20_UR30_ROKAE_CR35-45_CR35-35_CR20-25_CR20-17_A07.stl,cad/Arm_UR20_UR30_ROKAE_CR35-45_CR35-35_CR20-25_CR20-17_A07.step,Ø80 PCD · 0°,drawing
+Universal Robots UR30,arm,A07,print/Arm_UR20_UR30_ROKAE_CR35-45_CR35-35_CR20-25_CR20-17_A07.stl,cad/Arm_UR20_UR30_ROKAE_CR35-45_CR35-35_CR20-25_CR20-17_A07.step,Ø80 PCD · 0°,drawing
+Universal Robots UR3e,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step,Ø50 PCD · 45°,drawing
+Universal Robots UR5e,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step,Ø50 PCD · 45°,drawing
 AGIBOT OmniHand O12 (adapter 230100169901),tool,T09,print/Tool_AGIBOT_OmniHand_O12_adapter_230100169901_T09.stl,cad/Tool_AGIBOT_OmniHand_O12_adapter_230100169901_T09.step,Ø50 PCD · 45°,geometry
 AGIBOT OmniHand Pro 2025 L · bare wrist,tool,T23,print/Tool_AGIBOT_OmniHand_Pro_2025_bare_wrist_T23.stl,cad/Tool_AGIBOT_OmniHand_Pro_2025_bare_wrist_T23.step,Ø38.2 · 4 radial,geometry
 AGIBOT OmniHand Pro 2025 R · bare wrist,tool,T23,print/Tool_AGIBOT_OmniHand_Pro_2025_bare_wrist_T23.stl,cad/Tool_AGIBOT_OmniHand_Pro_2025_bare_wrist_T23.step,Ø38.2 · 4 radial,geometry

@@ -1,57 +1,64 @@
 [
   {
     "id": "A01",
-    "cc": 54.68,
-    "triangles": 13010,
+    "cc": 62.17,
+    "triangles": 14732,
     "bed": "device",
     "height": 11
   },
   {
     "id": "A02",
-    "cc": 50.95,
-    "triangles": 13516,
+    "cc": 51.94,
+    "triangles": 14286,
     "bed": "device",
     "height": 11
   },
   {
     "id": "A03",
-    "cc": 46.11,
-    "triangles": 13132,
+    "cc": 47.17,
+    "triangles": 13792,
     "bed": "device",
     "height": 11
   },
   {
     "id": "A04",
-    "cc": 45.33,
-    "triangles": 13454,
+    "cc": 45.95,
+    "triangles": 14114,
     "bed": "device",
     "height": 11
   },
   {
     "id": "A05",
-    "cc": 56.05,
-    "triangles": 10900,
+    "cc": 56.65,
+    "triangles": 11560,
     "bed": "device",
     "height": 11
   },
   {
     "id": "A06",
-    "cc": 54.26,
-    "triangles": 11002,
+    "cc": 54.59,
+    "triangles": 11662,
     "bed": "device",
     "height": 11
   },
   {
     "id": "A07",
-    "cc": 107.16,
-    "triangles": 11100,
+    "cc": 108.62,
+    "triangles": 11760,
     "bed": "device",
     "height": 14
   },
   {
     "id": "A08",
-    "cc": 53.45,
-    "triangles": 10684,
+    "cc": 64.48,
+    "triangles": 12752,
+    "bed": "device",
+    "height": 11
+  },
+  {
+    "id": "A09",
+    "cc": 65.98,
+    "triangles": 14116,
     "bed": "device",
     "height": 11
   },

@@ -30,6 +30,7 @@ function gaugeSVG(a,t) {
     circle(cx,cy,p.bore/2);
     const dash='stroke-dasharray="1.4 1"';
     if(d)circle(cx,cy,d/2,dash);
+    if(p.id==="A08")circle(cx,cy,31.5,dash);
     for(const key of ["boss","spigot"])if(p[key])circle(cx,cy,p[key][0]/2,dash);
     if(p.register){
       const reg=p.register, gap=reg.radial??.35;

@@ -1,0 +1,16 @@
+model,reference,plate,holes,nominal_pcd_mm,measured_pcd_mm,visible_boundary_diameter_mm,max_center_error_mm
+PiPER,piper_49.stl,A03,6,27,27.0,2.5,0.0
+PiPER H,piper_69.stl,A03,6,27,27.0,3.05,0.0
+PiPER L,piper_89.stl,A03,6,27,27.0,3.05,0.0
+PiPER X,piper_109.stl,A03,6,27,27.0,3.05,0.0
+NERO,piper_28.stl,A04,6,20,20.0,3.05,0.0
+Panda,franka_71.dae,A05,4,50,49.9992,6.5464,0.0017
+Production 3,franka_87.dae,A05,4,50,49.9984,10.1889,0.0018
+Research 3,franka_103.dae,A05,4,50,49.9984,10.1889,0.0018
+FR3 v2,franka_119.dae,A06,4,50,49.998,6.4936,0.0013
+FR3 v2.1,franka_135.dae,A06,4,50,49.998,6.4936,0.0013
+CR12,rokae_8.stl,A05,4,50,49.9975,5.988,0.0013
+Franka Hand,franka_49.dae,T10,2,50,49.9952,6.6115,0.0024
+RevoTron wrist 1,brainco_1278.stl,T18,4,50,49.9783,6.3,0.0108
+RevoTron wrist 2,brainco_1279.stl,T18,4,50,49.9783,6.3,0.0108
+PiPER gripper converter,piper_43.stl,T01,6,27,27.0,3.4,0.0

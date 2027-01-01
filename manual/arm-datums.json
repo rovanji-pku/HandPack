@@ -1,0 +1,528 @@
+[
+  {
+    "plate": "A02",
+    "index": 7,
+    "centre": [
+      -3.502,
+      793.5,
+      19.88633
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "source": "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/GEN62/robot_model/GEN62-B-C4.STEP",
+    "file": "rm_131.step",
+    "roll": 89.999
+  },
+  {
+    "plate": "A09",
+    "index": 0,
+    "centre": [
+      111.0016,
+      0.0,
+      817.506
+    ],
+    "normal": [
+      1.0,
+      -0.0,
+      -0.0
+    ],
+    "source": "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/GEN72/robot_model/GEN72-B_robot_model.stp",
+    "file": "rm_150.stp",
+    "roll": 0.0
+  },
+  {
+    "plate": "A01",
+    "index": 9,
+    "centre": [
+      0.0,
+      879.0,
+      0.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "source": "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RM65/robot_model/RM65-6F_robot_model.STEP",
+    "file": "rm_172.step",
+    "roll": -300.0
+  },
+  {
+    "plate": "A01",
+    "index": 7,
+    "centre": [
+      -0.0,
+      850.5,
+      0.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "source": "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RM65/robot_model/RM65-B_robot_model.STEP",
+    "file": "rm_173.step",
+    "roll": -270.116
+  },
+  {
+    "plate": "A01",
+    "index": 10,
+    "centre": [
+      -85.999,
+      37.3011,
+      1062.50033
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "source": "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/ECO63/robot_model/ECO63-6FB_robot_model.STEP",
+    "file": "rm_23.step",
+    "roll": 0.0,
+    "axial_adjust": 0.5
+  },
+  {
+    "plate": "A01",
+    "index": 10,
+    "centre": [
+      -86.00033,
+      1063.0,
+      -49.3011
+    ],
+    "normal": [
+      -0.0,
+      -0.0,
+      -1.0
+    ],
+    "source": "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/ECO63/robot_model/ECO63-6F_robot_model.STEP",
+    "file": "rm_24.step",
+    "roll": -30.0
+  },
+  {
+    "plate": "A01",
+    "index": 10,
+    "centre": [
+      -86.0,
+      20.8011,
+      1062.5005
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "source": "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/ECO63/robot_model/ECO63-B_robot_model.STEP",
+    "file": "rm_25.step",
+    "roll": -0.117
+  },
+  {
+    "plate": "A01",
+    "index": 9,
+    "centre": [
+      0.0,
+      879.0,
+      0.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "source": "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RM75/robot_model/RM75-6F_robot_model.STEP",
+    "file": "rm_262.step",
+    "roll": -300.0
+  },
+  {
+    "plate": "A01",
+    "index": 7,
+    "centre": [
+      -0.0,
+      850.5,
+      0.0
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "source": "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RM75/robot_model/RM75-B_robot_model.STEP",
+    "file": "rm_263.step",
+    "roll": -270.116
+  },
+  {
+    "plate": "A02",
+    "index": 10,
+    "centre": [
+      -91.78517,
+      531.27967,
+      76.0274
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "source": "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/ECO62/robot_model/ECO62-B_robot_model.STEP",
+    "file": "rm_3.step",
+    "roll": -2.009
+  },
+  {
+    "plate": "A01",
+    "index": 16,
+    "centre": [
+      0.0,
+      17.00067,
+      1100.4995
+    ],
+    "normal": [
+      -0.0,
+      -0.0,
+      1.0
+    ],
+    "source": "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RML63/robot_model/RML63II-6F_robot_model.step",
+    "file": "rm_357.step",
+    "roll": -300.0
+  },
+  {
+    "plate": "A01",
+    "index": 13,
+    "centre": [
+      -0.0005,
+      17.00067,
+      1071.9995
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "source": "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RML63/robot_model/RML63II-B_robot_model.step",
+    "file": "rm_358.step",
+    "roll": -270.117
+  },
+  {
+    "plate": "A01",
+    "index": 10,
+    "centre": [
+      -17.004,
+      1079.6992,
+      -0.00033
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      -0.0
+    ],
+    "source": "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RML63/robot_model/RML63III-6F_robot_model.step",
+    "file": "rm_360.step",
+    "roll": -180.0,
+    "axial_adjust": 0.5
+  },
+  {
+    "plate": "A01",
+    "index": 10,
+    "centre": [
+      -17.00417,
+      1062.9992,
+      -0.0005
+    ],
+    "normal": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "source": "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RML63/robot_model/RML63III-B_robot_model.step",
+    "file": "rm_361.step",
+    "roll": -180.116
+  },
+  {
+    "plate": "A01",
+    "index": 13,
+    "centre": [
+      -392.1861,
+      6.76167,
+      191.5
+    ],
+    "normal": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "source": "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RX75/robot_model/RX75L-6FB-V.STEP",
+    "file": "rm_553.step",
+    "roll": -270.0,
+    "axial_adjust": 0.5
+  },
+  {
+    "plate": "A01",
+    "index": 9,
+    "centre": [
+      -369.3861,
+      0.21,
+      191.5
+    ],
+    "normal": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "source": "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RX75/robot_model/RX75L-6FB.STEP",
+    "file": "rm_554.step",
+    "roll": -270.0,
+    "axial_adjust": 0.5
+  },
+  {
+    "plate": "A01",
+    "index": 14,
+    "centre": [
+      -391.8861,
+      -6.542,
+      -191.5
+    ],
+    "normal": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "source": "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RX75/robot_model/RX75R-6FB-V.STEP",
+    "file": "rm_555.step",
+    "roll": -90.0,
+    "axial_adjust": 0.5
+  },
+  {
+    "plate": "A01",
+    "index": 10,
+    "centre": [
+      -369.0861,
+      0.01,
+      -191.5
+    ],
+    "normal": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "source": "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RX75/robot_model/RX75R-6FB.STEP",
+    "file": "rm_556.step",
+    "roll": -90.0,
+    "axial_adjust": 0.5
+  },
+  {
+    "plate": "A01",
+    "index": 0,
+    "centre": [
+      275.66667,
+      -342.9204,
+      -33.753
+    ],
+    "normal": [
+      -0.0,
+      -1.0,
+      -0.0
+    ],
+    "source": "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RX75S/robot_model/RXL75S-6F_V0.0.2.STEP",
+    "file": "rm_669.step",
+    "roll": -270.0,
+    "axial_adjust": 0.5
+  },
+  {
+    "plate": "A01",
+    "index": 0,
+    "centre": [
+      -9.741,
+      -424.1161,
+      46.58567
+    ],
+    "normal": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "source": "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RX75S/robot_model/RXR75S-6F_V0.0.2.STEP",
+    "file": "rm_670.step",
+    "roll": 0.0,
+    "axial_adjust": 0.5
+  },
+  {
+    "plate": "A01",
+    "index": 7,
+    "centre": [
+      -86.0,
+      773.0,
+      -37.3
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "source": "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/ECO65/robot_model/ECO65-6FB_robot_model.STEP",
+    "file": "rm_77.step",
+    "roll": 0.0,
+    "axial_adjust": 0.5
+  },
+  {
+    "plate": "A01",
+    "index": 5,
+    "centre": [
+      -86.05633,
+      773.00367,
+      -49.0991
+    ],
+    "normal": [
+      -0.0,
+      -0.0,
+      -1.0
+    ],
+    "source": "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/ECO65/robot_model/ECO65-6F_robot_model.STEP",
+    "file": "rm_78.step",
+    "roll": -30.014
+  },
+  {
+    "plate": "A01",
+    "index": 6,
+    "centre": [
+      -86.056,
+      773.00367,
+      -20.5991
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "source": "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/ECO65/robot_model/ECO65-B_robot_model.STEP",
+    "file": "rm_79.step",
+    "roll": -0.122
+  },
+  {
+    "plate": "A07",
+    "index": 2,
+    "centre": [
+      0.0,
+      170.0,
+      2157.5
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "source": "https://static.rokae.com/Downloads/Models/CR20-25_1.8C-5%20Models.rar",
+    "file": "rok_0_0.stp",
+    "roll": 0.0,
+    "clock_adjust": 180
+  },
+  {
+    "plate": "A07",
+    "index": 15,
+    "centre": [
+      0.0,
+      170.0,
+      2407.5
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "source": "https://static.rokae.com/Downloads/Models/CR20-17_2.0C-5%20Models.rar",
+    "file": "rok_0_2.stp",
+    "roll": 0.0,
+    "clock_adjust": 180
+  },
+  {
+    "plate": "A05",
+    "index": 12,
+    "centre": [
+      0.0,
+      -150.0,
+      1338.0
+    ],
+    "normal": [
+      -0.0,
+      -0.0,
+      1.0
+    ],
+    "source": "https://static.rokae.com/Downloads/Models/CR18-18_1.0C%20Models.rar",
+    "file": "rok_0_3.stp",
+    "roll": 0.0,
+    "clock_adjust": 180
+  },
+  {
+    "plate": "A05",
+    "index": 12,
+    "centre": [
+      0.0,
+      -150.0,
+      1713.0
+    ],
+    "normal": [
+      -0.0,
+      -0.0,
+      1.0
+    ],
+    "source": "https://static.rokae.com/Downloads/Models/CR12-12_1.4C%20Models.rar",
+    "file": "rok_0_4.stp",
+    "roll": 0.0,
+    "clock_adjust": 180
+  },
+  {
+    "plate": "A05",
+    "index": 0,
+    "centre": [
+      0.0,
+      -150.0,
+      1218.5
+    ],
+    "normal": [
+      -0.0,
+      -0.0,
+      1.0
+    ],
+    "source": "https://static.rokae.com/Downloads/Models/CR7-7_0.98C%20Models.rar",
+    "file": "rok_0_5.stp",
+    "roll": 0.0,
+    "clock_adjust": 180
+  },
+  {
+    "plate": "A05",
+    "index": 3,
+    "centre": [
+      0.0,
+      136.0,
+      996.5
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "source": "https://static.rokae.com/Downloads/Models/SR3-3_0.7C%20Models.rar",
+    "file": "rok_1_1.stp",
+    "roll": -180.0,
+    "clock_adjust": 180
+  },
+  {
+    "plate": "A05",
+    "index": 5,
+    "centre": [
+      -235.0,
+      0.0,
+      1100.0
+    ],
+    "normal": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "source": "https://static.rokae.com/Downloads/Models/ZR6-6_0.98C%20Models.zip",
+    "file": "rok_2_0.stp",
+    "roll": 0.0,
+    "clock_adjust": 180
+  }
+]

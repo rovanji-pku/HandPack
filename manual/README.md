@@ -21,11 +21,28 @@ S68 is a manual, mechanical interface for bench experiments. An arm plate can st
 
 | Example | Arm plate | Tool plate | Check first |
 | --- | --- | --- | --- |
-| RealMan RM75-B × Unitree Dex3-1 R | [RM75-B · A01](print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl) | [Dex3-1 R · T02](print/Tool_Unitree_Dex3-1_Right_T02.stl) | Two palm locating holes and side cable slot |
+| RealMan RM75-B × Unitree Dex3-1 R | [RM75-B · A01](print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.stl) | [Dex3-1 R · T02](print/Tool_Unitree_Dex3-1_Right_T02.stl) | Two palm locating holes and side cable slot |
 | AgileX PiPER × Sharpa Wave W01 R | [PiPER · A03](print/Arm_AgileX_PiPER_PiPER-H_L_X_A03.stl) | [Wave W01 R · T03](print/Tool_Sharpa_Wave_W01_Right_T03.stl) | Bare joint 6 and retained Sharpa flange B |
-| UR5e × BrainCo Revo2 Pro | [UR5e · A05](print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl) | [Revo2 Pro · T06](print/Tool_BrainCo_Revo2_Pro_Touch_T06.stl) | Shoulder depth and radial driver access |
+| UR5e × BrainCo Revo2 Pro | [UR5e · A05](print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl) | [Revo2 Pro · T06](print/Tool_BrainCo_Revo2_Pro_Touch_T06.stl) | Shoulder depth and radial driver access |
 
 The **drawing** label points to a dimensioned interface. **Geometry** indicates dimensions taken in part from CAD or meshes, where tap size and available depth can be ambiguous. **Family** gives a trial gauge for a shared pattern. Inspect the notes for the exact version. The four holes in the RY-J1-0102-90 internal plate sit 42 mm behind the motor end and cannot mount a complete gripper.
+
+## Arm seats
+
+The [wrist gauges](arm-gauges.csv) cover each arm entry. Models sharing a plate also share a nominal gauge. The [mesh measurements](mesh-axes.csv) report the pitch and spacing of circular boundaries in individual source meshes. A visible circle may be a counterbore. Measure thread size and depth separately.
+
+The [STEP comparison](arm-step.csv) checks 30 manufacturer wrist solids against the published plates. The [datums](arm-datums.json) specify the source file, solid index and seating frame. Force-sensing versions that present raised pads seat on those pads, 0.50 mm above the background face. GEN72-B uses the larger cup without a dowel. ECO62-B and GEN62-B-C4 both show an Ø41 bolt circle in STEP. Check the exact hardware before relying on the ECO2 drawing in the ECO62 folder.
+
+| Wrist | Profile | Feature on the printed face |
+| --- | --- | --- |
+| RealMan Ø49 | [A01](INDEX.md#a01) | Ø17.3 pilot and a shallow cup over the Ø57 rim |
+| RealMan Ø41 | [A02](INDEX.md#a02) | Ø9.3 pilot, 1.3 mm reach. Confirm the drawing revision |
+| RealMan GEN72-B | [A09](INDEX.md#a09) | Ø62.7 cup, no pin in this revision |
+| PiPER / NERO | [A03](INDEX.md#a03) / [A04](INDEX.md#a04) | Raised pads, 1.5 mm above the plate. Verify the bare reducer and travel stop |
+| Franka, UR e-Series, ROKAE and JAKA | [A05](INDEX.md#a05) | Ø30.8 pilot, 2.4 mm reach |
+| AGIBOT G2 / FR3 v2 | [A06](INDEX.md#a06) | Shorter 1.3 mm pilot and side index |
+| UR20 / UR30 and large ROKAE wrists | [A07](INDEX.md#a07) | Ø49.3 pilot and six M8 clearance holes |
+| UFACTORY xArm | [A08](INDEX.md#a08) | Four main holes, two auxiliary holes and a Ø6 index pocket |
 
 ## Bare wrist or factory adapter
 
@@ -93,7 +110,7 @@ STEP uses the assembled coordinate system. Look from the arm toward the tool alo
 | Arm keys | Two hollow Ø10 rings at Y = +34, projecting 1.55 with a tapered lead |
 | Tool seats | Ø10.65 × 2 deep at X = −34. At X = +34 the pocket has 0.8 extra length along X |
 | Nut seats | 7.4 across flats, bottom at Z = +5. Screw ends at +9.2 with the specified washer |
-| Device faces | Arm +11, A07 +14. Tool −10 before any sleeve or raised seat |
+| Device faces | Arm +11, A03 / A04 +12.5, A07 +14. Tool −10 before any sleeve or raised seat |
 
 The relieved pocket accommodates small pitch errors. The two plain corners block a quarter or half turn. The common joint has no electrical contacts.
 
@@ -107,9 +124,12 @@ Run from the repository root with Python 3.12.
 python -m pip install -r requirements-cad.txt
 python -m manual.build
 python -m manual.verify
+python -m manual.arm_fit
 python -m manual.pack
 python -m unittest manual.test_catalog
 ```
+
+For the optional wrist checks, use `python -m manual.arm_step /path/to/step` and `python -m manual.mesh_axes /path/to/meshes`. Use the local filenames in the CSVs. The printed pilots are on the device side. On a plate with features on both faces, support the plate body in the slicer and verify that the first layer spans a stable base.
 
 The build writes STEP and STL for every plate and two test strips. Verification reads the files back, checks single solids and closed meshes, probes the modeled fastener seats and sweeps all pairings with Open CASCADE solid intersections. The [matrix](pairs.csv) records overlap volumes. The acceptance threshold is 0.0001 mm³. Rotating T02 against A01 by 90°, 180° and 270° produces 91.4, 182.8 and 91.4 mm³ of interference. Device bodies, cables and print distortion are outside this common-joint test.
 

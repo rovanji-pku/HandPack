@@ -16,34 +16,39 @@ Manufacturer and model | Print | CAD | Plate and fit notes | Native pattern | Ba
 **AgileX PiPER X (check tap)** | [STL](print/Arm_AgileX_PiPER_PiPER-H_L_X_A03.stl) | [STEP](cad/Arm_AgileX_PiPER_PiPER-H_L_X_A03.step) | [A03](#a03) | Ø27 PCD · 0° | geometry
 **Franka FR3 v2** | [STL](print/Arm_AGIBOT_G2_Franka_FR3-v2_v2.1_A06.stl) | [STEP](cad/Arm_AGIBOT_G2_Franka_FR3-v2_v2.1_A06.step) | [A06](#a06) | Ø50 PCD · 45° | geometry
 **Franka FR3 v2.1** | [STL](print/Arm_AGIBOT_G2_Franka_FR3-v2_v2.1_A06.stl) | [STEP](cad/Arm_AGIBOT_G2_Franka_FR3-v2_v2.1_A06.step) | [A06](#a06) | Ø50 PCD · 45° | geometry
-**Franka Panda (FER)** | [STL](print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl) | [STEP](cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step) | [A05](#a05) | Ø50 PCD · 45° | drawing
-**Franka Production 3** | [STL](print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl) | [STEP](cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step) | [A05](#a05) | Ø50 PCD · 45° | drawing
-**Franka Research 3** | [STL](print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl) | [STEP](cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step) | [A05](#a05) | Ø50 PCD · 45° | drawing
-**RealMan ECO2** | [STL](print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl) | [STEP](cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.step) | [A01](#a01) | Ø49 PCD · 0° | drawing
-**RealMan ECO63** | [STL](print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl) | [STEP](cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.step) | [A01](#a01) | Ø49 PCD · 0° | drawing
-**RealMan ECO65** | [STL](print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl) | [STEP](cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.step) | [A01](#a01) | Ø49 PCD · 0° | drawing
-**RealMan GEN62** | [STL](print/Arm_RealMan_GEN62_A02.stl) | [STEP](cad/Arm_RealMan_GEN62_A02.step) | [A02](#a02) | Ø41 PCD · 30° | drawing
-**RealMan GEN72** | [STL](print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl) | [STEP](cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.step) | [A01](#a01) | Ø49 PCD · 0° | drawing
-**RealMan RM65** | [STL](print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl) | [STEP](cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.step) | [A01](#a01) | Ø49 PCD · 0° | drawing
-**RealMan RM75-B** | [STL](print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl) | [STEP](cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.step) | [A01](#a01) | Ø49 PCD · 0° | drawing
-**RealMan RML63** | [STL](print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl) | [STEP](cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.step) | [A01](#a01) | Ø49 PCD · 0° | drawing
-**RealMan RX75** | [STL](print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl) | [STEP](cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.step) | [A01](#a01) | Ø49 PCD · 0° | drawing
-**RealMan RX75S** | [STL](print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl) | [STEP](cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.step) | [A01](#a01) | Ø49 PCD · 0° | drawing
-**ROKAE xMate CR12** | [STL](print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl) | [STEP](cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step) | [A05](#a05) | Ø50 PCD · 45° | drawing
-**ROKAE xMate CR18** | [STL](print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl) | [STEP](cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step) | [A05](#a05) | Ø50 PCD · 45° | drawing
-**ROKAE xMate CR20-17 2.0C-5** | [STL](print/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.stl) | [STEP](cad/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.step) | [A07](#a07) | Ø80 PCD · 0° | drawing
-**ROKAE xMate CR20-25 1.8C-5** | [STL](print/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.stl) | [STEP](cad/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.step) | [A07](#a07) | Ø80 PCD · 0° | drawing
-**ROKAE xMate CR35-45 1.9C** | [STL](print/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.stl) | [STEP](cad/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.step) | [A07](#a07) | Ø80 PCD · 0° | drawing
-**ROKAE xMate CR7** | [STL](print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl) | [STEP](cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step) | [A05](#a05) | Ø50 PCD · 45° | drawing
-**UFACTORY xArm 5** | [STL](print/Arm_UFACTORY_xArm5_xArm6_xArm7_gauge_A08.stl) | [STEP](cad/Arm_UFACTORY_xArm5_xArm6_xArm7_gauge_A08.step) | [A08](#a08) | Ø50 PCD · 45° | family
-**UFACTORY xArm 6** | [STL](print/Arm_UFACTORY_xArm5_xArm6_xArm7_gauge_A08.stl) | [STEP](cad/Arm_UFACTORY_xArm5_xArm6_xArm7_gauge_A08.step) | [A08](#a08) | Ø50 PCD · 45° | family
-**UFACTORY xArm 7** | [STL](print/Arm_UFACTORY_xArm5_xArm6_xArm7_gauge_A08.stl) | [STEP](cad/Arm_UFACTORY_xArm5_xArm6_xArm7_gauge_A08.step) | [A08](#a08) | Ø50 PCD · 45° | family
-**Universal Robots UR10e** | [STL](print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl) | [STEP](cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step) | [A05](#a05) | Ø50 PCD · 45° | drawing
-**Universal Robots UR16e** | [STL](print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl) | [STEP](cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step) | [A05](#a05) | Ø50 PCD · 45° | drawing
-**Universal Robots UR20** | [STL](print/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.stl) | [STEP](cad/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.step) | [A07](#a07) | Ø80 PCD · 0° | drawing
-**Universal Robots UR30** | [STL](print/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.stl) | [STEP](cad/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.step) | [A07](#a07) | Ø80 PCD · 0° | drawing
-**Universal Robots UR3e** | [STL](print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl) | [STEP](cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step) | [A05](#a05) | Ø50 PCD · 45° | drawing
-**Universal Robots UR5e** | [STL](print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl) | [STEP](cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step) | [A05](#a05) | Ø50 PCD · 45° | drawing
+**Franka Panda (FER)** | [STL](print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl) | [STEP](cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step) | [A05](#a05) | Ø50 PCD · 45° | drawing
+**Franka Production 3** | [STL](print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl) | [STEP](cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step) | [A05](#a05) | Ø50 PCD · 45° | drawing
+**Franka Research 3** | [STL](print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl) | [STEP](cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step) | [A05](#a05) | Ø50 PCD · 45° | drawing
+**JAKA K1 CAN** | [STL](print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl) | [STEP](cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step) | [A05](#a05) | Ø50 PCD · 45° | drawing
+**RealMan ECO62-B (Ø41 wrist)** | [STL](print/Arm_RealMan_GEN62_ECO62-B_A02.stl) | [STEP](cad/Arm_RealMan_GEN62_ECO62-B_A02.step) | [A02](#a02) | Ø41 PCD · 30° | drawing
+**RealMan ECO63** | [STL](print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.stl) | [STEP](cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.step) | [A01](#a01) | Ø49 PCD · 0° | drawing
+**RealMan ECO65** | [STL](print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.stl) | [STEP](cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.step) | [A01](#a01) | Ø49 PCD · 0° | drawing
+**RealMan GEN62** | [STL](print/Arm_RealMan_GEN62_ECO62-B_A02.stl) | [STEP](cad/Arm_RealMan_GEN62_ECO62-B_A02.step) | [A02](#a02) | Ø41 PCD · 30° | drawing
+**RealMan GEN72 (Ø62 wrist)** | [STL](print/Arm_RealMan_GEN72_62mm_A09.stl) | [STEP](cad/Arm_RealMan_GEN72_62mm_A09.step) | [A09](#a09) | Ø49 PCD · 0° | geometry
+**RealMan RM65** | [STL](print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.stl) | [STEP](cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.step) | [A01](#a01) | Ø49 PCD · 0° | drawing
+**RealMan RM75-B** | [STL](print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.stl) | [STEP](cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.step) | [A01](#a01) | Ø49 PCD · 0° | drawing
+**RealMan RML63** | [STL](print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.stl) | [STEP](cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.step) | [A01](#a01) | Ø49 PCD · 0° | drawing
+**RealMan RX75** | [STL](print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.stl) | [STEP](cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.step) | [A01](#a01) | Ø49 PCD · 0° | drawing
+**RealMan RX75S** | [STL](print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.stl) | [STEP](cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.step) | [A01](#a01) | Ø49 PCD · 0° | drawing
+**ROKAE xMate CR12** | [STL](print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl) | [STEP](cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step) | [A05](#a05) | Ø50 PCD · 45° | drawing
+**ROKAE xMate CR18** | [STL](print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl) | [STEP](cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step) | [A05](#a05) | Ø50 PCD · 45° | drawing
+**ROKAE xMate CR20-17 2.0C-5** | [STL](print/Arm_UR20_UR30_ROKAE_CR35-45_CR35-35_CR20-25_CR20-17_A07.stl) | [STEP](cad/Arm_UR20_UR30_ROKAE_CR35-45_CR35-35_CR20-25_CR20-17_A07.step) | [A07](#a07) | Ø80 PCD · 0° | drawing
+**ROKAE xMate CR20-25 1.8C-5** | [STL](print/Arm_UR20_UR30_ROKAE_CR35-45_CR35-35_CR20-25_CR20-17_A07.stl) | [STEP](cad/Arm_UR20_UR30_ROKAE_CR35-45_CR35-35_CR20-25_CR20-17_A07.step) | [A07](#a07) | Ø80 PCD · 0° | drawing
+**ROKAE xMate CR35-35 2.2C** | [STL](print/Arm_UR20_UR30_ROKAE_CR35-45_CR35-35_CR20-25_CR20-17_A07.stl) | [STEP](cad/Arm_UR20_UR30_ROKAE_CR35-45_CR35-35_CR20-25_CR20-17_A07.step) | [A07](#a07) | Ø80 PCD · 0° | drawing
+**ROKAE xMate CR35-45 1.9C** | [STL](print/Arm_UR20_UR30_ROKAE_CR35-45_CR35-35_CR20-25_CR20-17_A07.stl) | [STEP](cad/Arm_UR20_UR30_ROKAE_CR35-45_CR35-35_CR20-25_CR20-17_A07.step) | [A07](#a07) | Ø80 PCD · 0° | drawing
+**ROKAE xMate CR7** | [STL](print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl) | [STEP](cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step) | [A05](#a05) | Ø50 PCD · 45° | drawing
+**ROKAE xMate SR3-3 0.7C** | [STL](print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl) | [STEP](cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step) | [A05](#a05) | Ø50 PCD · 45° | drawing
+**ROKAE xMate SR5-5 0.9C** | [STL](print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl) | [STEP](cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step) | [A05](#a05) | Ø50 PCD · 45° | drawing
+**ROKAE xMate ZR6-6 0.98C** | [STL](print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl) | [STEP](cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step) | [A05](#a05) | Ø50 PCD · 45° | drawing
+**UFACTORY xArm 5** | [STL](print/Arm_UFACTORY_xArm5_xArm6_xArm7_six_holes_A08.stl) | [STEP](cad/Arm_UFACTORY_xArm5_xArm6_xArm7_six_holes_A08.step) | [A08](#a08) | 4 on Ø50 + 2 on Ø63 | drawing
+**UFACTORY xArm 6** | [STL](print/Arm_UFACTORY_xArm5_xArm6_xArm7_six_holes_A08.stl) | [STEP](cad/Arm_UFACTORY_xArm5_xArm6_xArm7_six_holes_A08.step) | [A08](#a08) | 4 on Ø50 + 2 on Ø63 | drawing
+**UFACTORY xArm 7** | [STL](print/Arm_UFACTORY_xArm5_xArm6_xArm7_six_holes_A08.stl) | [STEP](cad/Arm_UFACTORY_xArm5_xArm6_xArm7_six_holes_A08.step) | [A08](#a08) | 4 on Ø50 + 2 on Ø63 | drawing
+**Universal Robots UR10e** | [STL](print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl) | [STEP](cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step) | [A05](#a05) | Ø50 PCD · 45° | drawing
+**Universal Robots UR16e** | [STL](print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl) | [STEP](cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step) | [A05](#a05) | Ø50 PCD · 45° | drawing
+**Universal Robots UR20** | [STL](print/Arm_UR20_UR30_ROKAE_CR35-45_CR35-35_CR20-25_CR20-17_A07.stl) | [STEP](cad/Arm_UR20_UR30_ROKAE_CR35-45_CR35-35_CR20-25_CR20-17_A07.step) | [A07](#a07) | Ø80 PCD · 0° | drawing
+**Universal Robots UR30** | [STL](print/Arm_UR20_UR30_ROKAE_CR35-45_CR35-35_CR20-25_CR20-17_A07.stl) | [STEP](cad/Arm_UR20_UR30_ROKAE_CR35-45_CR35-35_CR20-25_CR20-17_A07.step) | [A07](#a07) | Ø80 PCD · 0° | drawing
+**Universal Robots UR3e** | [STL](print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl) | [STEP](cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step) | [A05](#a05) | Ø50 PCD · 45° | drawing
+**Universal Robots UR5e** | [STL](print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl) | [STEP](cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step) | [A05](#a05) | Ø50 PCD · 45° | drawing
 
 ## Hands and grippers
 
@@ -92,31 +97,31 @@ Manufacturer and model | Print | CAD | Plate and fit notes | Native pattern | Ba
 
 ### A01
 
-**RealMan RM75-B · RealMan RM65 · RealMan ECO63 · RealMan ECO65 · RealMan GEN72 · RealMan RML63 · RealMan RX75 · RealMan RX75S · RealMan ECO2**
+**RealMan RM75-B · RealMan RM65 · RealMan ECO63 · RealMan ECO65 · RealMan RML63 · RealMan RX75 · RealMan RX75S**
 
-6 × M4 socket head · 6.5 mm grip to device plane · Ø18 bore · Print device face down.
+6 × M4 socket head · 6.5 mm grip to device plane · Ø13.6 bore · Print device face down.
 
-RM001001 family. Gauge the recessed insert and the Ø4 index. Limit engagement to the model drawing. Check the exact wrist revision.
+Ø17.3 pilot inside a shallow Ø57.7 cup. Check Ø49 PCD and Ø4 pin. Some six-axis force wrists seat on 0.5 mm proud pads. GEN72 with a Ø62 outside diameter needs A09.
 
-[STL](print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl) · [STEP](cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.step) · Sources [1](https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RM75/dimension/RM75_End_Adapter_Hole_Position_Diagram.pdf) [2](https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RM65/dimension/RM65_End_Adapter_Hole_Position_Diagram.pdf) [3](https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/ECO63/dimension/ECO63_End_Adapter_Hole_Position_Diagram.pdf) [4](https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/ECO65/dimension/ECO65_End_Adapter_Hole_Position_Diagram.pdf) [5](https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/GEN72/dimension/GEN72_End_Adapter_Hole_Position_Diagram.pdf) [6](https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RML63/dimension/RML63_End_Adapter_Hole_Position_Diagram.pdf) [7](https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RX75/dimension/RX75_End_Adapter_Hole_Position_Diagram.pdf) [8](https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RX75S/dimension/RX75S_End_Adapter_Hole_Position_Diagram.pdf) [9](https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/ECO62/dimension/ECO2_End_Adapter_Hole_Position_Diagram.pdf) · [Back to models](#find-your-model)
+[STL](print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.stl) · [STEP](cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_RML63_RX75_RX75S_A01.step) · Sources [1](https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RM75/dimension/RM75_End_Adapter_Hole_Position_Diagram.pdf) [2](https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RM65/dimension/RM65_End_Adapter_Hole_Position_Diagram.pdf) [3](https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/ECO63/dimension/ECO63_End_Adapter_Hole_Position_Diagram.pdf) [4](https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/ECO65/dimension/ECO65_End_Adapter_Hole_Position_Diagram.pdf) [5](https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RML63/dimension/RML63_End_Adapter_Hole_Position_Diagram.pdf) [6](https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RX75/dimension/RX75_End_Adapter_Hole_Position_Diagram.pdf) [7](https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RX75S/dimension/RX75S_End_Adapter_Hole_Position_Diagram.pdf) · [Back to models](#find-your-model)
 
 ### A02
 
-**RealMan GEN62**
+**RealMan GEN62 · RealMan ECO62-B (Ø41 wrist)**
 
-6 × M4 socket head · 6.5 mm grip to device plane · Ø12 bore · Print device face down.
+6 × M4 socket head · 6.5 mm grip to device plane · Ø6 bore · Print device face down.
 
-GEN62 drawing. Ø4 index pocket is blind from the device face. Keep the index clear of the neighboring head recess.
+ECO62-B and GEN62-B-C4 STEP wrists have six holes on Ø41. The ECO62 directory also contains an ECO2 drawing on Ø49. Measure the wrist before selecting. Confirm the offset Ø4 pin and Ø10 bore.
 
-[STL](print/Arm_RealMan_GEN62_A02.stl) · [STEP](cad/Arm_RealMan_GEN62_A02.step) · Sources [1](https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/GEN62/dimension/GEN62_End_Adapter_Hole_Position_Diagram.pdf) · [Back to models](#find-your-model)
+[STL](print/Arm_RealMan_GEN62_ECO62-B_A02.stl) · [STEP](cad/Arm_RealMan_GEN62_ECO62-B_A02.step) · Sources [1](https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/GEN62/dimension/GEN62_End_Adapter_Hole_Position_Diagram.pdf) [2](https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/ECO62/dimension/ECO2_End_Adapter_Hole_Position_Diagram.pdf) [3](https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/ECO62/robot_model/ECO62-B_robot_model.STEP) [4](https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/GEN62/robot_model/GEN62-B-C4.STEP) · [Back to models](#find-your-model)
 
 ### A03
 
 **AgileX PiPER · AgileX PiPER H (check tap) · AgileX PiPER L (check tap) · AgileX PiPER X (check tap)**
 
-6 × M3 socket head · 7.5 mm grip to device plane · Ø14 bore · Print device face down.
+6 × M3 socket head · 9 mm grip to device plane · Ø14 bore · Print device face down.
 
-Bare link 6, without factory plate. Original PiPER has six Ø2.5 bores. H/L/X models show Ø3.05 envelopes. Check actual M3 threads, screw depth and clocking.
+Bare link 6, without factory plate. Original PiPER has six Ø2.5 bores. H/L/X models show Ø3.05 envelopes. Check actual M3 threads, screw depth and clocking. The raised contact pad clears the surrounding surface by 1.5 mm. Check the stationary travel stop and cable loop across the full wrist range.
 
 [STL](print/Arm_AgileX_PiPER_PiPER-H_L_X_A03.stl) · [STEP](cad/Arm_AgileX_PiPER_PiPER-H_L_X_A03.step) · Sources [1](https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/piper/meshes/link6.stl) [2](https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/piper_h/meshes/link6.stl) [3](https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/piper_l/meshes/link6.stl) [4](https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/piper_x/meshes/link6.stl) [5](https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/piper/meshes/flange.stl) · [Back to models](#find-your-model)
 
@@ -124,21 +129,21 @@ Bare link 6, without factory plate. Original PiPER has six Ø2.5 bores. H/L/X mo
 
 **AgileX NERO**
 
-6 × M3 socket head · 7.5 mm grip to device plane · Ø9 bore · Print device face down.
+6 × M3 socket head · 9 mm grip to device plane · Ø9 bore · Print device face down.
 
-Bare link 7 only. Confirm six Ø3.05 mesh features are usable M3 taps. The fitted flange is a different interface.
+Bare link 7 only. Confirm six Ø3.05 mesh features are usable M3 taps. The fitted flange is a different interface. The raised contact pad clears the surrounding surface by 1.5 mm. Check the stationary travel stop and cable loop across the full wrist range.
 
 [STL](print/Arm_AgileX_NERO_A04.stl) · [STEP](cad/Arm_AgileX_NERO_A04.step) · Sources [1](https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/nero/meshes/link7.stl) [2](https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/nero/meshes/flange.stl) · [Back to models](#find-your-model)
 
 ### A05
 
-**Franka Research 3 · Franka Production 3 · Franka Panda (FER) · Universal Robots UR3e · Universal Robots UR5e · Universal Robots UR10e · Universal Robots UR16e · ROKAE xMate CR7 · ROKAE xMate CR12 · ROKAE xMate CR18**
+**Franka Research 3 · Franka Production 3 · Franka Panda (FER) · Universal Robots UR3e · Universal Robots UR5e · Universal Robots UR10e · Universal Robots UR16e · ROKAE xMate CR7 · ROKAE xMate CR12 · ROKAE xMate CR18 · ROKAE xMate SR5-5 0.9C · ROKAE xMate SR3-3 0.7C · ROKAE xMate ZR6-6 0.98C · JAKA K1 CAN**
 
 4 × M6 socket head · 4.5 mm grip to device plane · Ø25 bore · Print device face down.
 
-Four M6 positions on Ø50. Align the optional dowel with the OEM bore by rotating the entire assembly. Verify variant and thread depth. Use only as an unloaded pattern gauge on industrial arms.
+Four M6 positions, Ø30.8 pilot and an optional Ø6 index pocket. Rotate the plate to match the OEM pin. Verify actual thread depth and connector orientation. Use a separate strength-qualified fixture on a powered arm.
 
-[STL](print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl) · [STEP](cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step) · Sources [1](https://franka.de/hubfs/Hardware%20Manual%20Franka%20Research%203_Arm%20v2.1_R02210_1.2_EN.pdf?hsLang=en) [2](https://download.franka.de/documents/110010_Product%20Manual%20Franka%20Production%203_1.6_EN.pdf) [3](https://www.universal-robots.com/media/1826690/01_2023_collective_data_sheet-1.pdf) [4](https://static.rokae.com/Downloads/Manual/CR7-7%200.98C%20Hardware%20Installation%20Manual.pdf) [5](https://static.rokae.com/Downloads/Manual/CR12-12%201.4C%20Hardware%20Installation%20Manual.pdf) [6](https://static.rokae.com/Downloads/Manual/CR18-18%201.0C%20Hardware%20Installation%20Manual.pdf) [7](https://blog.robotiq.com/knowledge/mounting-robotiq-2f-and-hand-e-grippers-on-franka-emika-robots) · [Back to models](#find-your-model)
+[STL](print/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.stl) · [STEP](cad/Arm_Franka_FR3_FP3_Panda_UR3e_5e_10e_16e_ROKAE_CR7_12_18_SR3_SR5_ZR6_JAKA_K1_A05.step) · Sources [1](https://franka.de/hubfs/Hardware%20Manual%20Franka%20Research%203_Arm%20v2.1_R02210_1.2_EN.pdf?hsLang=en) [2](https://download.franka.de/documents/110010_Product%20Manual%20Franka%20Production%203_1.6_EN.pdf) [3](https://www.universal-robots.com/media/1826690/01_2023_collective_data_sheet-1.pdf) [4](https://static.rokae.com/Downloads/Manual/CR7-7%200.98C%20Hardware%20Installation%20Manual.pdf) [5](https://static.rokae.com/Downloads/Manual/CR12-12%201.4C%20Hardware%20Installation%20Manual.pdf) [6](https://static.rokae.com/Downloads/Manual/CR18-18%201.0C%20Hardware%20Installation%20Manual.pdf) [7](https://blog.robotiq.com/knowledge/mounting-robotiq-2f-and-hand-e-grippers-on-franka-emika-robots) [8](https://a.storyblok.com/f/169662/1088x885/58bf2f73f0/e-series-tool-flange-dimensions.png) [9](https://static.rokae.com/Downloads/Manual/SR5-5%200.9C%20Hardware%20Installation%20Manual.pdf) [10](https://static.rokae.com/Downloads/Manual/SR3-3%200.7C%20Hardware%20Installation%20Manual.pdf) [11](https://static.rokae.com/Downloads/Manual/ZR6-6-0.98C%20Hardware%20Installation%20Manual.pdf) [12](https://jaka.com/profile/upload/2025/10/14/20251014133406A001.pdf) · [Back to models](#find-your-model)
 
 ### A06
 
@@ -146,29 +151,39 @@ Four M6 positions on Ø50. Align the optional dowel with the OEM bore by rotatin
 
 4 × M6 socket head · 4.5 mm grip to device plane · Ø25 bore · Print device face down.
 
-G2 manual p.13. Side index at X=+25 in the mesh convention. Check the index direction and USB lead clearance. FR3 revisions from visual mesh.
+G2 manual p.13. Side index at X=+25 in the mesh convention. Check the index direction and USB lead clearance. FR3 revisions from visual mesh. The 1.3 mm pilot leaves 0.7 mm bottom clearance in the G2 drawing.
 
 [STL](print/Arm_AGIBOT_G2_Franka_FR3-v2_v2.1_A06.stl) · [STEP](cad/Arm_AGIBOT_G2_Franka_FR3-v2_v2.1_A06.step) · Sources [1](https://cdn.robotshop.com/media/A/Agb/RB-Agb-09/pdf/AgiBot-G2-User-Manual.pdf) [2](https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/meshes/robots/fr3v2/visual/link7.dae) [3](https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/meshes/robots/fr3v2_1/visual/link7.dae) · [Back to models](#find-your-model)
 
 ### A07
 
-**Universal Robots UR20 · Universal Robots UR30 · ROKAE xMate CR35-45 1.9C · ROKAE xMate CR20-25 1.8C-5 · ROKAE xMate CR20-17 2.0C-5**
+**Universal Robots UR20 · Universal Robots UR30 · ROKAE xMate CR35-45 1.9C · ROKAE xMate CR20-25 1.8C-5 · ROKAE xMate CR20-17 2.0C-5 · ROKAE xMate CR35-35 2.2C**
 
 6 × M8 socket head · 5.5 mm grip to device plane · Ø42 bore · Print device face down.
 
-Large wrist gauge. Use the exact flange drawing to set the 8 mm index and depth. The arm-side nut wells must be loaded before the device covers them. No industrial tightening torque on polymer.
+Ø49.3 pilot on the native Ø80 wrist. Load the four captive nuts first. Rotate the index pocket to suit the device. The UR factory Ø50 bolt-circle converter takes a different plate.
 
-[STL](print/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.stl) · [STEP](cad/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.step) · Sources [1](https://www.universal-robots.com/developer/hardware-and-motion/mounting-installation-robot-arm/) [2](https://static.rokae.com/Downloads/Manual/CR35-45_1.9C%20Hardware%20Installation%20Manual.pdf) [3](https://static.rokae.com/Downloads/Manual/CR20-25%201.8C-5%20Hardware%20Installation%20Manual.pdf) [4](https://static.rokae.com/Downloads/Manual/CR20-17%202.0C-5%20Hardware%20Installation%20Manual.pdf) · [Back to models](#find-your-model)
+[STL](print/Arm_UR20_UR30_ROKAE_CR35-45_CR35-35_CR20-25_CR20-17_A07.stl) · [STEP](cad/Arm_UR20_UR30_ROKAE_CR35-45_CR35-35_CR20-25_CR20-17_A07.step) · Sources [1](https://www.universal-robots.com/developer/hardware-and-motion/mounting-installation-robot-arm/) [2](https://static.rokae.com/Downloads/Manual/CR35-45_1.9C%20Hardware%20Installation%20Manual.pdf) [3](https://static.rokae.com/Downloads/Manual/CR20-25%201.8C-5%20Hardware%20Installation%20Manual.pdf) [4](https://static.rokae.com/Downloads/Manual/CR20-17%202.0C-5%20Hardware%20Installation%20Manual.pdf) [5](https://a.storyblok.com/f/169662/903x903/a0d6cdbc8e/ur20-tool-flange.png) [6](https://a.storyblok.com/f/169662/922x922/65b6792277/ur30-tool-flange.png) [7](https://static.rokae.com/Downloads/Manual/CR35-35_2.2C%20Hardware%20Installation%20Manual.pdf) · [Back to models](#find-your-model)
 
 ### A08
 
 **UFACTORY xArm 5 · UFACTORY xArm 6 · UFACTORY xArm 7**
 
-4 × M6 socket head · 4.5 mm grip to device plane · Ø23 bore · Print device face down.
+6 × M6 socket head · 4.5 mm grip to device plane · Ø23 bore · Print device face down.
 
-Four-hole ISO subset only. The OEM documents six tapped positions. Verify which four form the square, index location and firmware/hardware revision. No index pin in this gauge.
+xArm manual p. 27. Four diagonal M6 on Ø50 plus two M6 on Ø63. Use the Ø6 pocket for clocking and confirm that the revision has both auxiliary taps.
 
-[STL](print/Arm_UFACTORY_xArm5_xArm6_xArm7_gauge_A08.stl) · [STEP](cad/Arm_UFACTORY_xArm5_xArm6_xArm7_gauge_A08.step) · Sources [1](https://docs.xarm.ufactory.cc/4.robotic_electrical_interface.html) · [Back to models](#find-your-model)
+[STL](print/Arm_UFACTORY_xArm5_xArm6_xArm7_six_holes_A08.stl) · [STEP](cad/Arm_UFACTORY_xArm5_xArm6_xArm7_six_holes_A08.step) · Sources [1](https://docs.xarm.ufactory.cc/4.robotic_electrical_interface.html) [2](https://static.generation-robots.com/media/ufactory-xarm-user-manual.pdf) · [Back to models](#find-your-model)
+
+### A09
+
+**RealMan GEN72 (Ø62 wrist)**
+
+6 × M4 socket head · 6.5 mm grip to device plane · Ø13.6 bore · Print device face down.
+
+The GEN72-B STEP has a Ø62 rim, unlike the shared Ø57 drawing. Six M4 positions and the Ø18 bore are used. The model lacks the expected pin socket. Keep the optional dowel out.
+
+[STL](print/Arm_RealMan_GEN72_62mm_A09.stl) · [STEP](cad/Arm_RealMan_GEN72_62mm_A09.step) · Sources [1](https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/GEN72/robot_model/GEN72-B_robot_model.stp) [2](https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/GEN72/dimension/GEN72_End_Adapter_Hole_Position_Diagram.pdf) · [Back to models](#find-your-model)
 
 ### T01
 

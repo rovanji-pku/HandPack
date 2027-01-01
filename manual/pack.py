@@ -33,7 +33,7 @@ def describe(p):
         return (
             f"{n} × M{m} through OEM + nuts · {af} AF × {h:g} mm · {gap:g} mm setback"
         )
-    grip = height(p) - m - 0.5
+    grip = height(p) + p.get("spigot", [0, 0])[1] - m - 0.5
     return f"{n} × M{m} socket head · {grip:g} mm grip to device plane"
 
 
@@ -101,6 +101,7 @@ def pattern_label(p):
     if "drive" in p:
         return f"Ø{d} · {n} radial"
     return {
+        "A08": "4 on Ø50 + 2 on Ø63",
         "T02": "30 × 10 rectangle",
         "T15": "Ø41 irregular",
         "T19": "20 × 38 rectangle",
