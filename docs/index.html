@@ -1,89 +1,121 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A contact-driven tool changer for three robot hands, with independently sprung bays and a common wrist.">
-<title>HandPack C04 · Automatic hand exchange</title>
-<style>
-:root{color-scheme:dark;--paper:#0c151f;--type:#f4f6f5;--sub:#b0c0cb;--mint:#87dfce;--amber:#f6af5b;--rule:#263847}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--type);font:17px/1.62 system-ui,-apple-system,sans-serif}
-main{max-width:1230px;margin:auto;padding:0 clamp(18px,5vw,68px)}
-a{color:var(--mint);text-underline-offset:.25em;text-decoration:none}
-a:hover{text-decoration:underline}
-a:focus-visible,button:focus-visible{outline:3px solid var(--amber)}
-nav,footer,.row,.links{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-nav,footer{padding:24px 0;font-size:14px}
-nav{border-bottom:1px solid var(--rule)}
-nav strong{font-size:21px;letter-spacing:-.6px}
-small,.eyebrow{color:var(--mint);font:600 12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.09em}
-.big{max-width:780px}
-header{padding:54px 0 24px}
-h1,h2,h3,p{margin:0}
-h1{font-size:clamp(38px,6.4vw,78px);line-height:1.04;letter-spacing:-.058em;font-weight:610;margin:12px 0 22px}
-h2{font-size:clamp(28px,3.1vw,44px);letter-spacing:-.037em;line-height:1.12;font-weight:580}
-h3{font-size:20px;font-weight:600;letter-spacing:-.02em}
-p{color:var(--sub);margin:12px 0 16px}
-.links{justify-content:flex-start;gap:18px;font-size:14px}
-.links a:first-child{padding:9px 14px;border-radius:8px;background:var(--mint);color:#112934;font-weight:650}
-video,img{width:100%;display:block;border-radius:12px;background:#050a10}
-video{height:auto;aspect-ratio:1920/816;object-fit:contain}
-.subtitle{font-size:13px;margin-top:12px;color:var(--sub)}
-section{margin-top:36px;border-top:1px solid var(--rule);padding-top:38px}
-.hands{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:20px}
-button{font:inherit;line-height:1.4;text-align:left;color:var(--type);background:transparent;cursor:pointer;border:1px solid var(--rule);border-radius:10px;padding:16px}
-button small{display:block;margin-bottom:8px}
-button:hover,button.sel{background:#152936;border-color:#5aa89e}
-button span{font-size:13px;color:var(--sub);display:block;margin-top:5px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:28px 0 36px}
-.split img{aspect-ratio:18/11;object-fit:cover;margin-bottom:16px}
-.split p,section a{font-size:15px}
-.metrics{padding:20px 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-.metrics span{color:var(--amber);font-size:clamp(23px,3.6vw,43px);font-weight:560;letter-spacing:-.04em;display:block}
-.metrics div{font-size:14px;color:var(--sub)}
-footer{border-top:1px solid var(--rule);margin-top:44px;color:var(--sub)}
-@media(max-width:690px){body{font-size:16px}.hands,.split{grid-template-columns:1fr}h1{font-size:45px}.links{gap:12px}button{display:grid;grid-template-columns:46px 1fr;padding:13px}button small{margin:3px 5px 0 0}button span{grid-column:2}.metrics div{font-size:12px}.metrics span{font-size:24px}header{padding-top:36px}nav{font-size:13px}}
-</style>
-</head>
-<body>
-<main>
-<nav><strong>HandPack&nbsp; <small>C04</small></strong><a href="https://github.com/rovanji-pku/HandPack">View code on GitHub ↗</a></nav>
-<header>
-<div class="eyebrow">DESIGN PREVIEW &nbsp; / &nbsp; REALMAN RM75-B</div>
-<h1>One wrist.<br>Three ways to grasp.</h1>
-<p class="big">The robot parks a hand, moves to the next bay and picks up another tool. A fork in the rack turns the lock. The contacts stay aligned and both cables stay on the arm.</p>
-<div class="links"><a href="https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/hardware/HandPack-C04.step">Download STEP ↓</a><a href="https://github.com/rovanji-pku/HandPack#run-a-swap">Run a swap ↗</a><a href="media/handpack.mp4">Open the film</a></div>
-</header>
-<video id="movie" controls muted playsinline loop preload="metadata" poster="media/station.jpg" width="1920" height="816" aria-label="Rendered exchange and finger motion for three end effectors">
-<source src="media/handpack.mp4" type="video/mp4">
-</video>
-<div class="row subtitle"><span>13 seconds &nbsp; / &nbsp; Time-compressed simulation and illustrative finger motion</span><span>24 fps &nbsp; · &nbsp; 312 frames</span></div>
-<div class="hands" aria-label="Jump to a pickup">
-<button data-time="1.875"><small>01</small>PiPER 2F<span>48 mm stack · Classic CAN</span></button>
-<button data-time="6.125"><small>02</small>Dex3-1 right<span>48 mm stack · USB 2.0</span></button>
-<button data-time="10.375"><small>03</small>Wave W01 right<span>50 mm stack · Gigabit Ethernet</span></button>
-</div>
-<section>
-<h2>What travels with the hand?</h2>
-<p class="big">A tool plate, a short local harness and a tool-specific interface. The same 18 mm coupling serves all three. Four face keys transmit torque, and a spring pin prevents the collar from turning back.</p>
-<div class="split">
-<div><img loading="lazy" src="media/cables.jpg" alt="Separate leads pass through three padded guides on the arm"><h3>Two fixed leads</h3><p>The guide straps hold the saddles in place. Each lead can slide through its channel as the joints turn. The lower bow takes up the slack.</p><a href="https://github.com/rovanji-pku/HandPack/blob/main/docs/electrical.md">See the interface →</a></div>
-<div><img loading="lazy" src="media/isolator.jpg" alt="Rear cover removed from the Dex3 cartridge"><h3>A smaller Dex3 adapter</h3><p>A short USB lead replaces the storage coil. The removable rim cover reserves space for the factory isolation module and its terminations.</p><a href="https://github.com/rovanji-pku/HandPack/blob/main/docs/mechanics.md">Explore the plates →</a></div>
-</div>
-</section>
-<section>
-<h2>Each bay moves on its own.</h2>
-<p class="big">The rails, fork and gates stay together as a spring stage yields during contact. The design allows 2.2 mm to either side, 3 mm down and 0.75 mm up.</p>
-<div class="metrics"><div><span>9 / 9</span>Tool and bay pairings</div><div><span>27.3 → 21.1 N</span>Median peak axial force</div><div><span>1,307</span>Arm poses checked</div></div>
-<p class="subtitle">A matched simulation compared 15 small-offset approaches per fixture. Median peak lateral force rose slightly. Electronics, cable wear and load capacity still need bench testing.</p>
-<a href="https://github.com/rovanji-pku/HandPack/blob/main/docs/validation.md">Read the test conditions →</a>
-</section>
-<footer><span>HandPack &nbsp; / &nbsp; C04</span><a href="https://github.com/rovanji-pku/HandPack/blob/main/docs/credits.md">Models and references</a><a href="https://github.com/rovanji-pku/HandPack/blob/main/docs/progress.md">Build log ↗</a></footer>
-</main>
-<script>
-const film=document.querySelector('#movie'),buttons=[...document.querySelectorAll('button[data-time]')];
-for(const button of buttons)button.addEventListener('click',()=>{film.currentTime=Number(button.dataset.time);film.play().catch(()=>{});if(film.getBoundingClientRect().top<0)film.scrollIntoView({block:'center'})});
-film.addEventListener('timeupdate',()=>{const k=film.currentTime<6.125?0:film.currentTime<10.375?1:2;buttons.forEach((b,j)=>{b.classList.toggle('sel',k===j);b.setAttribute('aria-pressed',String(k===j))})});
-</script>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>HandPack · 3D adapter explorer</title>
+    <meta
+      name="description"
+      content="Choose a robot arm and a hand. Rotate the matching wrist adapters, compare direct and factory mounts, and download CAD for the automatic C05 or printable S68 interface."
+    />
+    <meta name="theme-color" content="#f7f9f9" />
+    <meta property="og:title" content="HandPack · Interactive robot wrist selector" />
+    <meta
+      property="og:description"
+      content="Explore automatic and manual tool changers in 3D, down to the individual arm and hand plates."
+    />
+    <meta property="og:image" content="https://rovanji-pku.github.io/HandPack/media/wrist.jpg" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="explorer.css" />
+    <script defer src="vendor/three.min.js"></script>
+    <script defer src="vendor/OrbitControls.js"></script>
+    <script defer src="manual-face.js"></script>
+    <script defer src="geometry.js"></script>
+    <script defer src="viewer.js"></script>
+    <script defer src="explorer.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"><img src="mark.svg" width="32" height="32" alt="" />HandPack</a>
+      <div class="switch" id="switch" aria-label="Interface family"></div>
+      <nav>
+        <a href="library.html" id="gallery">Library</a>
+        <a href="film.html" id="movie"></a>
+        <a
+          class="git"
+          href="https://github.com/rovanji-pku/HandPack"
+          title="GitHub"
+          aria-label="GitHub"
+          >GitHub ↗</a
+        >
+        <button id="lang"></button><button class="primary" id="share">Share</button>
+      </nav>
+      <div id="embedSelect"></div>
+      <a id="open" target="_blank" rel="noopener">Open ↗</a>
+    </header>
+    <main>
+      <section id="selector">
+        <div class="between" id="heading">
+          <h1 id="title">Select a pair</h1>
+          <button id="help" class="circle" aria-label="Help">?</button>
+        </div>
+        <div id="choices"></div>
+        <div id="dimensions"></div>
+      </section>
+      <section id="stage" aria-label="3D workspace">
+        <div id="pattern"></div>
+        <div id="viewerTop">
+          <div id="topTitle"></div>
+          <button class="square" id="mobileHelp" data-do="help">?</button
+          ><button id="home" class="square" title="Reset view"></button
+          ><button id="expand" class="square" title="Expand view"></button>
+        </div>
+        <div id="viewport"><div id="waiting">Loading HandPack…</div></div>
+        <div id="status" role="status" hidden></div>
+        <div id="presets"></div>
+        <div id="viewBar"></div>
+        <div id="actions"></div>
+        <div id="stageBottom"><span id="legend"></span><span id="tips"></span></div>
+      </section>
+      <section id="details" aria-label="Part information"></section>
+    </main>
+    <footer>
+      <span id="limit"></span>
+      <div>
+        <a href="https://github.com/rovanji-pku/HandPack/tree/main/adapters" id="guide"></a
+        ><a href="models.html" id="credits"></a>
+      </div>
+    </footer>
+    <dialog id="chooser" aria-labelledby="chooseTitle">
+      <div class="dialogHead">
+        <div>
+          <span id="chooseMeta" class="kicker"></span>
+          <h2 id="chooseTitle"></h2>
+        </div>
+        <button class="close circle" aria-label="Close">×</button>
+      </div>
+      <label id="searchLabel"
+        ><span></span
+        ><input
+          type="search"
+          id="search"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Find by manufacturer, device or plate"
+      /></label>
+      <div id="filters"></div>
+      <div id="hits"></div>
+    </dialog>
+    <dialog id="info" aria-labelledby="modalTitle">
+      <div class="dialogHead">
+        <h2 id="modalTitle"></h2>
+        <button class="close circle" aria-label="Close">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </dialog>
+    <dialog id="drawing" aria-labelledby="drawTitle">
+      <div class="dialogHead">
+        <h2 id="drawTitle"></h2>
+        <button class="close circle" aria-label="Close">×</button>
+      </div>
+      <div id="sheet"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <noscript
+      >Enable JavaScript to use the viewer.
+      <a href="https://github.com/rovanji-pku/HandPack/blob/main/adapters/INDEX.md"
+        >Browse the device index on GitHub.</a
+      ></noscript
+    >
+  </body>
+</html>

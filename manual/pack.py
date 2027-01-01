@@ -1,5 +1,6 @@
 """Prepare local browser data from the released STEP files."""
 
+import re
 import base64
 import csv
 import gzip
@@ -120,13 +121,22 @@ def pattern_label(p):
     }.get(p["id"], f"Ø{d} " + ("radial" if p["mode"] == "radial" else f"PCD · {a}°"))
 
 
+def model_link(name, side, p):
+    param = "arm" if side == "arm" else "hand"
+    slug = re.sub("[^a-z0-9]+", "-", name.split(" · ")[0].lower()).strip("-")
+    route = {"Factory adapter": "keep", "Bare wrist": "direct"}.get(
+        p.get("mount"), "native"
+    )
+    return f"https://rovanji-pku.github.io/HandPack/?system=s68&{param}={slug}&{param}Mount={route}"
+
+
 def write_index(profiles):
     index = [
         "# Find your model",
         "",
         "[Arms](#arms) · [Hands and grippers](#hands-and-grippers) · [Fit notes](#fit-notes) · [Model list CSV](models.csv) · [Assembly guide](README.md)",
         "",
-        "Pick one arm and one tool. Rows that share a plate number link to the same files. Check the exact device revision and any retained factory adapter in the fit notes before printing. Dimensions are in mm.",
+        "Select a name to open the viewer or choose **3D** to inspect the plate. Pick one arm and one tool. Rows that share a plate number link to the same files. Check the exact device revision and any retained factory adapter in the fit notes before printing. Dimensions are in mm.",
         "",
     ]
     entries = []
@@ -149,8 +159,9 @@ def write_index(profiles):
             step = "cad/" + p["file"] + ".step"
             native = ("Gauge · " if k in LIMITS else "") + pattern_label(p)
             scope, report = evidence(p, name)
+            url = model_link(name, side, p)
             index.append(
-                f"**{name}** | [STL]({stl}) | [STEP]({step}) | [{k}](#{k.lower()}) | {native} | [{scope}]({report})"
+                f"**[{name}]({url}&view=device)** · [3D]({url}&view=plate) | [STL]({stl}) | [STEP]({step}) | [{k}](#{k.lower()}) | {native} | [{scope}]({report})"
             )
             entries.append(
                 [

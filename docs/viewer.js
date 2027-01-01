@@ -1,0 +1,441 @@
+/* One renderer for the full explorer and its embedded card. Axis units are mm. */
+"use strict";
+function makeViewport(host, notify, inspect) {
+  const T = THREE;
+  const renderer = new T.WebGLRenderer({
+    antialias: true,
+    alpha: true,
+    powerPreference: "low-power",
+  });
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  renderer.outputEncoding = T.sRGBEncoding;
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.02;
+  renderer.localClippingEnabled = true;
+  const canvas = renderer.domElement;
+  canvas.tabIndex = 0;
+  canvas.setAttribute(
+    "aria-label",
+    "3D model. Drag to rotate or use arrow keys. Use plus or minus to zoom.",
+  );
+  host.append(canvas);
+  const scene = new T.Scene(),
+    root = new T.Group();
+  scene.add(root);
+  const camera = new T.OrthographicCamera(-80, 80, 80, -80, 0.1, 12000);
+  camera.up.set(0, 0, 1);
+  camera.position.set(400, -650, -320);
+  const orbit = new T.OrbitControls(camera, canvas);
+  orbit.enablePan = false;
+  orbit.minZoom = 0.48;
+  orbit.maxZoom = 7;
+  orbit.rotateSpeed = 0.75;
+  orbit.zoomSpeed = 0.76;
+  const plane = new T.Plane(new T.Vector3(1, 0, 0), 0);
+  const lights = new T.Group();
+  scene.add(lights);
+  lights.add(new T.HemisphereLight(0xffffff, 0xb7c7d1, 0.58));
+  for (const [x, y, z, c, p] of [
+    [-0.55, 0.93, 0.92, 0xfff7e7, 0.99],
+    [0.9, 0.36, -0.68, 0xbbe9ff, 0.91],
+    [0.7, -0.24, 0.61, 0xffffff, 0.47],
+    [-0.9, -0.7, -0.12, 0x88bacc, 0.37],
+  ]) {
+    const lamp = new T.DirectionalLight(c, p);
+    lamp.position.set(x, y, z);
+    lights.add(lamp);
+  }
+  const cn = document.createElement("canvas");
+  cn.width = 512;
+  cn.height = 256;
+  const ctx = cn.getContext("2d");
+  ctx.fillStyle = "#2b3843";
+  ctx.fillRect(0, 0, 512, 256);
+  for (const [x, y, w, h, c] of [
+    [0, 0, 512, 40, "#bfced9"],
+    [165, 18, 120, 99, "#fff"],
+    [340, 32, 30, 204, "#eaf9ff"],
+    [5, 88, 80, 92, "#fae6c7"],
+    [100, 200, 265, 45, "#cedce7"],
+  ]) {
+    ctx.fillStyle = c;
+    ctx.fillRect(x, y, w, h);
+  }
+  const tx = new T.CanvasTexture(cn);
+  tx.encoding = T.sRGBEncoding;
+  tx.mapping = T.EquirectangularReflectionMapping;
+  const pmrem = new T.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromEquirectangular(tx).texture;
+  pmrem.dispose();
+  tx.dispose();
+  const cache = new Map();
+  const matCache = new Map();
+  const palette = {
+    arm: "386585",
+    tool: "16877e",
+    sea: "087c77",
+    dark: "213749",
+    ivory: "e9dbc2",
+    deep: "2b4959",
+    ceramic: "c4d0d7",
+    graph: "2b4051",
+    gold: "e8aa4e",
+    amber: "e88c31",
+    mating: "ba8859",
+  };
+  let version = 0,
+    current = null,
+    live = [],
+    joints = [],
+    items = [],
+    sensorKeys = [],
+    up = new T.Vector3(0, 0, 1),
+    direction = new T.Vector3(1, -1.68, -1.13);
+  let span = 80,
+    mode = "iso",
+    ready = false;
+  const render = () => {
+    lights.quaternion.copy(camera.quaternion);
+    renderer.render(scene, camera);
+  };
+  orbit.addEventListener("change", render);
+  function resize() {
+    const w = Math.max(1, host.clientWidth),
+      h = Math.max(1, host.clientHeight),
+      ar = w / h;
+    renderer.setSize(w, h, false);
+    camera.left = -span * Math.max(1, ar);
+    camera.right = -camera.left;
+    camera.top = span / Math.min(1, ar);
+    camera.bottom = -camera.top;
+    camera.updateProjectionMatrix();
+    render();
+  }
+  new ResizeObserver(resize).observe(host);
+  function shade(p, s) {
+    const sig = p.g === "signal";
+    const hex = sig
+      ? p.c === "feed" || p.c === "power"
+        ? "ee783a"
+        : "04acba"
+      : p.g === "collar"
+        ? "cf8029"
+        : palette[p.c] || s.db.colors?.[p.c] || "74838b";
+    const id = hex + (p.g === "body" ? "-body" : "") + (sig ? "-sig" : "");
+    if (!matCache.has(id)) {
+      const isDevice = p.g === "body";
+      matCache.set(
+        id,
+        new T.MeshStandardMaterial({
+          color: new T.Color("#" + hex).convertSRGBToLinear(),
+          metalness: isDevice ? 0.29 : sig ? 0.12 : 0.52,
+          roughness: isDevice ? 0.4 : 0.325,
+          envMapIntensity: 0.69,
+          side: T.DoubleSide,
+        }),
+      );
+    }
+    return matCache.get(id);
+  }
+  function fetchAsset(entry) {
+    const url = "meshes/" + entry[0] + "?v=" + entry[1];
+    if (cache.has(url)) {
+      const q = cache.get(url);
+      cache.delete(url);
+      cache.set(url, q);
+      return q;
+    }
+    const q = (async () => {
+      const r = await fetch(url);
+      if (!r.ok) throw Error("Mesh request " + r.status + " " + url);
+      let data = await r.arrayBuffer();
+      if (new Uint8Array(data)[0] === 31) {
+        data = await new Response(
+          new Blob([data]).stream().pipeThrough(new DecompressionStream("gzip")),
+        ).arrayBuffer();
+      }
+      const parts = HP.decode(data);
+      const meshes = parts.map((p) => {
+        const g = new T.BufferGeometry();
+        g.setAttribute("position", new T.BufferAttribute(p.position, 3));
+        g.setIndex(new T.BufferAttribute(p.indices, 1));
+        g.computeVertexNormals();
+        g.computeBoundingBox();
+        return { n: p.n, g: p.g, c: p.c, bone: p.bone ?? -1, geometry: g };
+      });
+      return { meshes, rig: parts[0].rig || [] };
+    })();
+    cache.set(url, q);
+    q.catch(() => cache.delete(url));
+    return q;
+  }
+  function cleanCache() {
+    while (cache.size > 17) {
+      const oldest = cache.keys().next().value,
+        p = cache.get(oldest);
+      cache.delete(oldest);
+      p.then((a) => a.meshes.forEach((m) => m.geometry.dispose())).catch(() => {});
+    }
+  }
+  function configureRig(nodes) {
+    return nodes.map((j) => ({
+      ...j,
+      position: new T.Vector3().fromArray(j.at),
+      orientation: new T.Quaternion().fromArray(j.q),
+      unit: new T.Vector3().fromArray(j.axis).normalize(),
+      matrix: new T.Matrix4(),
+    }));
+  }
+  const unit = new T.Vector3(1, 1, 1),
+    rot = new T.Quaternion(),
+    shift = new T.Vector3();
+  function pose(amount) {
+    for (const j of joints) {
+      const a = j.moves[0] + amount * (j.moves[1] - j.moves[0]);
+      rot.copy(j.orientation);
+      shift.copy(j.position);
+      if (j.kind === "prismatic") shift.add(j.unit.clone().multiplyScalar(a).applyQuaternion(rot));
+      else rot.multiply(new T.Quaternion().setFromAxisAngle(j.unit, a));
+      j.matrix.compose(shift, rot, unit);
+      if (j.p >= 0) j.matrix.premultiply(joints[j.p].matrix);
+    }
+    for (const { obj, bone } of items)
+      if (bone >= 0) {
+        obj.matrix.copy(joints[bone].matrix);
+        obj.matrixWorldNeedsUpdate = true;
+      }
+  }
+  function placement(s) {
+    if (s.view === "device") {
+      pose(s.pose / 100);
+      return;
+    }
+    const f = s.gap / 100;
+    for (const { obj, role, p } of items) {
+      let dz = 0;
+      if (s.view === "pair") {
+        if (s.system === "s68")
+          dz = 43 * f * ({ arm: 0.5, tool: -0.5, nut: 0.84, washer: -0.66, bolt: -0.96 }[role] || 0);
+        else if (role === "arm") dz = 24 * f;
+        else if (role === "tool")
+          dz = (p.g === "master" || /^(M3_rear|dex_|agx_|H03_|hood_screw)/.test(p.n) ? -53 : -20) * f;
+        else if (role === "R50") dz = 41 * f;
+        else if (role === "S63") dz = -69 * f;
+      }
+      if (role.startsWith("mate-")) {
+        const isArm = role === "mate-arm",
+          k = isArm ? "arm" : "tool";
+        const delta = HP.option(s, k) === "R50" ? 52 : HP.option(s, k) === "S63" ? -7 : 0;
+        const raise = s.view === "pair" ? delta : 0;
+        dz =
+          HP.plate(s, k).check.assembly_face_z_mm +
+          raise +
+          (isArm ? 1 : -1) *
+            (0.005 + f * (s.view === "plate" ? 25 : isArm ? (raise ? 62 : 46) : raise ? 94 : 74));
+        obj.rotation.z = isArm && raise ? Math.PI / 8 : 0;
+      }
+      obj.position.z = dz;
+    }
+    for (const o of sensorKeys) o.visible = s.signal;
+  }
+  function fit(orient = true) {
+    if (!items.length) return;
+    const s = current,
+      v = direction.clone().normalize();
+    let camUp = up.clone();
+    if (mode === "face") {
+      if (s.view === "device") {
+        v.copy(direction).normalize();
+        v.applyAxisAngle(camUp, Math.PI / 2);
+      } else {
+        v.set(0, 0, s.side === "arm" ? 1 : -1);
+        camUp.set(0, 1, 0);
+      }
+    }
+    if (mode === "side") {
+      v.set(1, 0, 0);
+      camUp.set(0, 0, 1);
+    }
+    if (!orient) {
+      v.copy(camera.position).sub(orbit.target).normalize();
+      camUp = camera.up.clone();
+    }
+    const x = new T.Vector3().crossVectors(camUp, v).normalize(),
+      y = new T.Vector3().crossVectors(v, x).normalize();
+    const m = new T.Matrix4().makeBasis(x, y, v).transpose(),
+      mt = new T.Matrix4(),
+      bb = new T.Box3(),
+      pt = new T.Vector3();
+    const steps = s.view === "device" ? [0, 0.5, 1] : [null];
+    for (const t of steps) {
+      if (t != null) pose(t);
+      root.updateMatrixWorld(true);
+      for (const { obj } of items) {
+        mt.multiplyMatrices(m, obj.matrixWorld);
+        const a = obj.geometry.attributes.position;
+        const stride = Math.max(1, Math.floor(a.count / 5500));
+        for (let j = 0; j < a.count; j += stride)
+          bb.expandByPoint(pt.fromBufferAttribute(a, j).applyMatrix4(mt));
+      }
+    }
+    if (s.view === "device") pose(s.pose / 100);
+    const c = bb.getCenter(new T.Vector3()).applyMatrix4(m.transpose()),
+      dim = bb.getSize(new T.Vector3());
+    const w = host.clientWidth || 400,
+      h = host.clientHeight || 400,
+      ar = w / h;
+    const mainDim = Math.max(dim.x / Math.max(1, ar), dim.y * Math.min(1, ar));
+    span = Math.max(9, 0.595 * mainDim);
+    if (orient) camera.zoom = 1;
+    camera.up.copy(camUp);
+    camera.position.copy(c).addScaledVector(v, 4400);
+    orbit.target.copy(c);
+    camera.lookAt(c);
+    orbit.update();
+    resize();
+  }
+  function section(on) {
+    for (const mat of matCache.values()) {
+      mat.clippingPlanes = on ? [plane] : null;
+      mat.needsUpdate = true;
+    }
+  }
+  function drawState(s) {
+    const stack = s.view === "pair",
+      body = s.view === "device";
+    if (body) {
+      const ref = HP.device(s);
+      return ref ? [[ref.asset, "device"]] : [];
+    }
+    const roles = stack ? HP.roles : [s.side];
+    if (!roles.every((k) => HP.plate(s, k))) return [];
+    const out = roles.map((k) => [s.db.assets[HP.plate(s, k).key], k]);
+    if (stack) {
+      out.push(s.system === "s68" ? [s.db.assets.bolts, "hardware"] : [s.db.assets.core, "core"]);
+      for (const k of roles)
+        if (HP.option(s, k)) out.push([s.db.assets[HP.option(s, k)], HP.option(s, k)]);
+    }
+    if (s.overlays)
+      for (const k of roles) {
+        const m = HP.contact(s, k);
+        if (m && !(s.view === "plate" && HP.option(s, k) === "S63")) out.push([m.asset, "mate-" + k]);
+      }
+    return out;
+  }
+  async function load(s, reset = true) {
+    const ticket = ++version;
+    current = s;
+    ready = false;
+    const layers = drawState(s);
+    host.removeAttribute("data-ready");
+    if (root.children.length) root.remove(...root.children);
+    items = [];
+    joints = [];
+    sensorKeys = [];
+    render();
+    if (!layers.length) {
+      notify("unresolved");
+      return;
+    }
+    notify("loading");
+    try {
+      const assets = await Promise.all(layers.map(([asset]) => fetchAsset(asset)));
+      if (ticket !== version) return;
+      for (const [i, a] of assets.entries()) {
+        const role = layers[i][1];
+        if (a.rig.length) joints = configureRig(a.rig);
+        for (const p of a.meshes) {
+          if (s.view === "plate" && p.g !== "master" && p.g !== "mating") continue;
+          const obj = new T.Mesh(p.geometry, shade(p, s));
+          obj.name = p.n;
+          obj.userData.role = role;
+          if (p.bone >= 0) obj.matrixAutoUpdate = false;
+          if (p.g === "signal") sensorKeys.push(obj);
+          root.add(obj);
+          items.push({ obj, bone: p.bone, p, role: role === "hardware" ? p.n : role });
+        }
+      }
+      if (s.view === "device") {
+        const dev = HP.device(s);
+        up.fromArray(dev.up).normalize();
+        direction.fromArray(dev.view).normalize();
+      } else {
+        up.set(0, 0, 1);
+        direction.set(0.95, -1.54, s.view === "plate" ? (s.side === "tool" ? -2.04 : 2.04) : -1.17);
+      }
+      if (reset) mode = "iso";
+      placement(s);
+      section(s.cut && s.view !== "device");
+      fit(reset);
+      render();
+      cleanCache();
+      ready = true;
+      notify("ok");
+      host.dataset.ready = layers.map((v) => v[0][0]).join(",");
+    } catch (err) {
+      if (ticket === version) {
+        notify("error");
+        console.warn("Could not display this mesh", err.message);
+      }
+    }
+  }
+  function adjust(s, refit = false) {
+    if (!ready) return;
+    placement(s);
+    if (refit) fit(false);
+    render();
+  }
+  function preset(v = "iso") {
+    mode = v;
+    fit(true);
+    render();
+  }
+  canvas.addEventListener("keydown", (e) => {
+    if (e.key === "+" || e.key === "-" || e.key === "=") {
+      camera.zoom = HP.clamp(camera.zoom * (e.key === "-" ? 0.89 : 1.12), 0.48, 7);
+      camera.updateProjectionMatrix();
+      render();
+    } else if (e.key.startsWith("Arrow")) {
+      e.preventDefault();
+      const a =
+        e.key === "ArrowUp" || e.key === "ArrowDown"
+          ? new T.Vector3(1, 0, 0).applyQuaternion(camera.quaternion)
+          : camera.up;
+      const d = camera.position
+        .sub(orbit.target)
+        .applyAxisAngle(a, ["ArrowLeft", "ArrowDown"].includes(e.key) ? 0.15 : -0.15);
+      camera.position.copy(d).add(orbit.target);
+      orbit.update();
+      render();
+    } else if (e.key === "Home") preset();
+  });
+  canvas.addEventListener("dblclick", (e) => {
+    if (!ready || current.view !== "pair") return;
+    const b = canvas.getBoundingClientRect(),
+      x = (2 * (e.clientX - b.left)) / b.width - 1,
+      y = 1 - (2 * (e.clientY - b.top)) / b.height;
+    const ray = new T.Raycaster();
+    ray.setFromCamera({ x, y }, camera);
+    const match = ray
+      .intersectObjects(root.children)
+      .find((h) => h.object.visible && HP.roles.includes(h.object.userData.role));
+    if (match) inspect(match.object.userData.role);
+  });
+  canvas.addEventListener("webglcontextlost", (e) => {
+    e.preventDefault();
+    notify("error");
+  });
+  canvas.addEventListener("webglcontextrestored", () => {
+    if (current) load(current);
+  });
+  return {
+    load,
+    adjust,
+    preset,
+    resize,
+    section: (on) => {
+      section(on);
+      render();
+    },
+  };
+}

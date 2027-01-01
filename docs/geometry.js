@@ -1,0 +1,208 @@
+/* HandPack · Shared URL, projection and catalogue rules. */
+"use strict";
+const HP = (() => {
+  const roles = ["arm", "tool"];
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const percent = (s, missing = 0) =>
+    s == null || s === "" || !Number.isFinite(+s) ? missing : clamp(Math.round(+s), 0, 100);
+  const route = (s, k = s.side) => s[k]?.routes[s.pick[k]];
+  const plate = (s, k = s.side) => s.db.families[route(s, k)?.family];
+  const option = (s, k) =>
+    s.system === "c05"
+      ? k === "arm" && s.riser && plate(s, k)?.key === "A50"
+        ? "R50"
+        : route(s, k)?.option || ""
+      : "";
+  function deviceList(s, k = s.side) {
+    const m = s[k],
+      slug = s.system === "s68" ? m.equivalent : m.slug;
+    const source = s.devices.filter((d) => d.ids.includes(k + "-" + slug));
+    if (s.system === "s68" && m.slug.startsWith("wuji-hand-2-3-"))
+      return source.filter((d) => m.slug.endsWith("-" + d.hand?.toLowerCase()));
+    return source;
+  }
+  const device = (s, k = s.side) =>
+    deviceList(s, k).find((d) => d.hand === s.hand) || deviceList(s, k)[0];
+  function contact(s, k) {
+    if (s.system !== "c05") return null;
+    const refs = route(s, k)?.refs?.filter((key) => s.fit[key]) || [];
+    if (!refs.length) return null;
+    const l = ["wuji_235", "wuji_379", "wuji_571", "wuji_632"];
+    const ref = refs.find((key) => (s.hand === "L" ? l.includes(key) : !l.includes(key))) || refs[0];
+    return { ...s.fit[ref], key: ref };
+  }
+  function span(s, k) {
+    const f = plate(s, k);
+    if (!f) return null;
+    if (s.system === "s68") {
+      if (f.drive?.z != null && f.mount === "Factory adapter") return f.height + (f.spigot?.[1] || 0);
+      return f.height + (f.spigot?.[1] || 0) + (f.sleeve || 0);
+    }
+    return (
+      Math.abs(f.check.assembly_face_z_mm) +
+      (option(s, k) === "S63" ? 7 : option(s, k) === "R50" ? 52 : 0)
+    );
+  }
+  function delta(s, k) {
+    if (s.system !== "c05") return null;
+    const list = s[k].routes,
+      d = list.find((v) => v.mode === "direct"),
+      o = list.find((v) => v.mode === "keep" && v.oem_mm != null);
+    if (!d || !o || route(s, k).slug === "breakaway" || o.level === "GAUGE") return null;
+    const z = (v) =>
+      Math.abs(s.db.families[v.family].check.assembly_face_z_mm) +
+      (v.oem_mm || 0) +
+      (v.option === "S63" ? 7 : 0);
+    return Math.round(1000 * (z(o) - z(d))) / 1000;
+  }
+  function normalize(s) {
+    if (plate(s, "arm")?.key !== "A50") s.riser = false;
+    if (!plate(s, s.side)) {
+      s.view = device(s) ? "device" : "plate";
+    } else if (s.view === "device" && !device(s)) s.view = "plate";
+    else if (s.view === "pair" && roles.some((k) => !plate(s, k))) s.view = "plate";
+    if (!deviceList(s, "tool").some((d) => d.hand === s.hand))
+      s.hand = deviceList(s, "tool")[0]?.hand || "R";
+    return s;
+  }
+  function initial(data, query) {
+    const u = new URLSearchParams(query);
+    const system = u.get("system") === "s68" ? "s68" : "c05",
+      db = data[system];
+    const side = roles.includes(u.get("side"))
+      ? u.get("side")
+      : u.has("arm") && !u.has("hand")
+        ? "arm"
+        : "tool";
+    const s = {
+      system,
+      side,
+      db,
+      devices: data.devices,
+      fit: data.fit,
+      pick: {},
+      unknown: [],
+      zh: u.get("lang") === "zh",
+      embed: u.get("embed") === "1",
+      hand: u.get("lr") === "l" ? "L" : "R",
+      view: ["pair", "plate", "device"].includes(u.get("view")) ? u.get("view") : "pair",
+      gap: percent(u.get("gap")),
+      pose: percent(u.get("pose"), 16),
+      riser: u.get("riser") === "1",
+      overlays: u.get("mate") === "1",
+      signal: u.get("signal") !== "0",
+      cut: u.get("cut") === "1",
+    };
+    for (const k of roles) {
+      const key = k === "arm" ? "arm" : "hand";
+      const wanted = u.get(key);
+      const list = db.models.filter((m) => m.side === k);
+      let m = list.find((m) => m.slug === wanted || m.id === wanted);
+      if (!m && wanted) s.unknown.push(wanted);
+      m =
+        m ||
+        list.find(
+          (m) =>
+            m.slug ===
+            (k === "arm"
+              ? "realman-rm75-b"
+              : system === "s68"
+                ? "unitree-dex3-1-r"
+                : "unitree-dex3-1-standalone-right"),
+        ) ||
+        list[0];
+      const mode = u.get(key + "Mount");
+      const idx = m.routes.findIndex((r) => r.slug === mode);
+      if (mode && idx < 0) s.unknown.push(mode);
+      s[k] = m;
+      s.pick[k] = Math.max(idx, 0);
+    }
+    return normalize(s);
+  }
+  function url(s, base, embed = s.embed) {
+    const u = new URL(base);
+    u.search = "";
+    u.hash = "";
+    const p = u.searchParams;
+    if (s.system !== "c05") p.set("system", s.system);
+    for (const k of roles) {
+      const name = k === "arm" ? "arm" : "hand";
+      p.set(name, s[k].slug);
+      if (s[k].routes.length > 1) p.set(name + "Mount", route(s, k).slug);
+    }
+    p.set("side", s.side);
+    p.set("view", s.view);
+    if (s.zh) p.set("lang", "zh");
+    if (s.gap) p.set("gap", s.gap);
+    if (s.pose !== 16) p.set("pose", s.pose);
+    if (s.riser) p.set("riser", "1");
+    if (s.overlays) p.set("mate", "1");
+    if (!s.signal) p.set("signal", "0");
+    if (s.hand === "L") p.set("lr", "l");
+    if (s.cut) p.set("cut", "1");
+    if (embed) p.set("embed", "1");
+    return u.href;
+  }
+  function equivalent(s, next, k) {
+    const v = s[k],
+      id = s.system === "c05" ? v.slug : v.equivalent;
+    const matches = next.models.filter(
+      (m) => m.side === k && (s.system === "c05" ? m.equivalent : m.slug) === id && !!id,
+    );
+    if (matches.length === 1) return matches[0];
+    if (matches.length === 2 && v.brand === "WUJI")
+      return matches.find((m) => m.slug.endsWith("-" + s.hand.toLowerCase()));
+    return null;
+  }
+  function search(m, q) {
+    const key = (t) =>
+      String(t || "")
+        .normalize("NFKC")
+        .toLowerCase()
+        .replace(/[^a-z0-9\u3400-\u9fff]/g, "");
+    const haystack = key(
+      [
+        m.brand + m.model,
+        m.zh + m.model,
+        m.slug,
+        ...m.routes.flatMap((x) => [x.family, x.ring, x.label]),
+      ].join(" "),
+    );
+    return q
+      .trim()
+      .split(/\s+/)
+      .every((v) => haystack.includes(key(v)));
+  }
+  function decode(raw) {
+    const bl = new DataView(raw);
+    if (bl.getUint32(0, false) !== 0x48503031) throw Error("Unexpected mesh format");
+    const n = bl.getUint32(4, true),
+      start = n + 8;
+    const h = JSON.parse(new TextDecoder().decode(new Uint8Array(raw, 8, n)));
+    for (const p of h.parts) {
+      const v = new Int16Array(raw, start + p.offset, 3 * p.v);
+      p.position = Float32Array.from(v, (a) => a / h.scale);
+      p.indices = new (p.width === 4 ? Uint32Array : Uint16Array)(raw, start + p.faces, 3 * p.t);
+    }
+    return h.parts;
+  }
+  return {
+    roles,
+    clamp,
+    route,
+    plate,
+    option,
+    deviceList,
+    device,
+    contact,
+    span,
+    delta,
+    normalize,
+    initial,
+    url,
+    equivalent,
+    search,
+    decode,
+  };
+})();
+if (typeof module !== "undefined") module.exports = HP;

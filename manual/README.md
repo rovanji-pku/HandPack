@@ -1,5 +1,7 @@
 # HandPack S68
 
+[**Pair manual plates online ↗**](https://rovanji-pku.github.io/HandPack/?system=s68) · [Browse S68 devices](https://rovanji-pku.github.io/HandPack/library.html?system=s68) · [GitHub gallery](../GALLERY.md#manual-arms)
+
 **One plate per wrist. One plate per tool. Four screws between them.**
 
 ![Teal and ivory S68 plates in three configurations](studio.jpg)

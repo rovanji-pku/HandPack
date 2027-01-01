@@ -1,0 +1,229 @@
+.gallery {
+  background: #f5f8f8;
+}
+.libraryBody {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: 35px 38px 48px;
+  flex: 1;
+}
+.libTop {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.libTop h1 {
+  font-size: 36px;
+  letter-spacing: -1.2px;
+  margin: 6px 0;
+}
+#counter {
+  color: #007167;
+}
+#sideBar button {
+  padding: 8px 18px;
+}
+#filterRow {
+  margin: 20px 0 9px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+#filterRow input[type="search"],
+#filterRow select {
+  padding: 11px 15px;
+  border-radius: 9px;
+  border: 1px solid #c8d7dd;
+  background: white;
+  color: var(--ink);
+  min-width: 0;
+}
+#find {
+  max-width: 450px;
+  flex: 1;
+}
+#filterRow label {
+  margin-left: auto;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+}
+#cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(218px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+.tile {
+  min-width: 0;
+  background: white;
+  border-radius: 15px;
+  padding: 10px;
+  border: 1px solid #d8e1e3;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  align-items: stretch;
+  text-align: left;
+  justify-content: space-between;
+}
+.tile:hover {
+  border-color: #679e96;
+  box-shadow: 0 6px 20px #243a450d;
+}
+.tileImage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 166px;
+  background: radial-gradient(ellipse at center, #fff, #e9f0f2);
+  border-radius: 9px;
+  position: relative;
+}
+.tileImage img {
+  height: 91%;
+  max-width: 96%;
+  object-fit: contain;
+  transition: transform 0.22s;
+}
+.tile:hover img {
+  transform: scale(1.04);
+}
+.tileImage small {
+  font: 650 10.5px var(--mono);
+  position: absolute;
+  letter-spacing: 0.35px;
+  top: 8px;
+  left: 7px;
+  color: #25465b;
+  background: #fffe;
+  padding: 4px 6px;
+  border-radius: 5px;
+}
+.tileBody {
+  padding: 0 5px;
+}
+.tileBrand {
+  font-size: 12px;
+  color: var(--muted);
+}
+.tileBody b {
+  font-size: 15.5px;
+  display: block;
+  margin: 2px 0 3px;
+  overflow-wrap: anywhere;
+}
+.tileEnd {
+  padding: 0 5px 5px;
+  font-size: 11.5px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.tileEnd .arrow {
+  border: 1px solid #cae0de;
+  color: var(--teal);
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 16px;
+}
+#popup {
+  width: min(870px, 96vw);
+  padding: 16px;
+}
+#slot iframe {
+  height: min(63dvh, 630px);
+  min-height: 396px;
+  border: 1px solid var(--line);
+  width: 100%;
+  border-radius: 11px;
+  display: block;
+}
+.movement {
+  margin-top: 13px;
+  font-size: 13px;
+  color: var(--teal);
+}
+.movement span {
+  color: var(--muted);
+  font-size: 12px;
+}
+@media (max-width: 720px) {
+  .libraryBody {
+    padding: 18px 13px 30px;
+  }
+  #sideBar {
+    width: 100%;
+  }
+  #sideBar button {
+    padding: 7px 5px;
+  }
+  .libTop h1 {
+    font-size: 27px;
+  }
+  #filterRow {
+    flex-wrap: wrap;
+    margin-top: 12px;
+    gap: 9px;
+  }
+  #filterRow label {
+    margin: 0;
+    font-size: 12px;
+  }
+  #filterRow input[type="search"] {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+  #filterRow select {
+    max-width: 53%;
+    padding: 7px;
+  }
+  #cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .tile {
+    padding: 6px;
+    border-radius: 11px;
+    gap: 8px;
+  }
+  .tileImage {
+    height: 134px;
+  }
+  .tileImage img {
+    height: 79%;
+    margin-top: 15px;
+  }
+  .tileImage small {
+    font-size: 9px;
+    top: 4px;
+    left: 4px;
+  }
+  .tileBody b {
+    font-size: 13px;
+  }
+  .tileBrand {
+    font-size: 11px;
+  }
+  .tileEnd {
+    font-size: 10px;
+  }
+  .tileEnd .arrow {
+    font-size: 14px;
+    width: 20px;
+    height: 20px;
+  }
+  #popup {
+    padding: 11px;
+  }
+  .movement {
+    margin: 10px 0 3px;
+  }
+}

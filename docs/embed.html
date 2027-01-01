@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embed an interactive model · HandPack</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="explorer.css">
+<style>
+article{margin:0 auto;width:min(898px,100%);padding:32px 18px 45px}
+header{display:flex}
+h1{font-size:30px;margin:7px 0 12px}
+article p{line-height:1.65;color:#526b76;max-width:70ch}
+article a{color:var(--teal);font-weight:600}
+.examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+iframe{display:block;width:100%;height:520px;border:1px solid var(--line);border-radius:14px}
+pre{padding:16px;border-radius:11px;background:#132e38;color:#d5f8f1;font:13px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:750px){.examples{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="./"><img src="mark.svg" width="32" height="32" alt="">HandPack</a><a href="library.html">Browse devices ↗</a></header>
+<article>
+<div class="kicker">HandPack / interactive cards</div>
+<h1>Put a model on your page</h1>
+<p>Try rotating either example. Choose a different arm or hand inside the card. To embed your own selection, <a href="./">open the selector</a>, choose the mount and view, then select <b>Share → Copy embed code</b>.</p>
+<div class="examples">
+<iframe title="RealMan RM75-B" src="./?arm=realman-rm75-b&amp;view=device&amp;embed=1"></iframe>
+<iframe title="WUJI Hand 2.3" src="./?hand=wuji-wuji-hand-2-3&amp;handMount=direct&amp;view=device&amp;embed=1"></iframe>
+</div>
+<p>Use an iframe on websites that allow it. In a GitHub README, paste the direct link or link a thumbnail.</p>
+<pre>&lt;iframe title="HandPack · WUJI 2.3"
+  src="https://rovanji-pku.github.io/HandPack/?hand=wuji-wuji-hand-2-3&amp;amp;handMount=direct&amp;amp;view=device&amp;amp;embed=1"
+  width="100%" height="520" loading="lazy" style="border:0"&gt;
+&lt;/iframe&gt;</pre>
+<a href="models.html">Model sources and terms ↗</a>
+</article></body></html>

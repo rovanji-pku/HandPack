@@ -1,0 +1,3 @@
+-r ../adapters/requirements.txt
+fast-simplification==0.1.12
+PyYAML>=6,<7

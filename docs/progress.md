@@ -2,6 +2,12 @@
 
 [Home](../README.md) · [Mechanical design](mechanics.md) · [Validation](validation.md)
 
+## Online 3D library
+
+The [selector](https://rovanji-pku.github.io/HandPack/) reads the automatic and manual catalogues separately. Each device and mount now has a direct link. The page loads its display meshes on demand. The [gallery](../GALLERY.md) shows the available body, series and plate previews.
+
+The device view uses independent visual references. Assembly and plate views retain the CAD coordinates. A bronze reference surface can be shown where a distributable registered part is available. [Display credits](https://rovanji-pku.github.io/HandPack/models.html)
+
 ## C05 · Direct and retained wrist adapters
 
 The [automatic plate library](../adapters/) keeps the C04 coupling and parking geometry. Its [device index](../adapters/INDEX.md) records the face, mounting route and evidence per revision. The selector can compare the original ring with a direct route for 28 entries. Use the [full-scale sheets](../adapters/faces.pdf) for a first dimensional check.

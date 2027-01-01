@@ -1,5 +1,7 @@
 # HandPack C05 · Automatic wrist adapters
 
+[**Pair devices in 3D ↗**](https://rovanji-pku.github.io/HandPack/) · [Browse all C05 devices](https://rovanji-pku.github.io/HandPack/library.html) · [GitHub gallery](../GALLERY.md#automatic-arms)
+
 One arm plate, one tool plate and the same [C04 coupling](../hardware/HandPack-C04.step) in between. Choose the mounting face you can actually see on your device.
 
 [![A coupled OmniHand Pro wrist beside the Wuji 2.3 plate, W01 B receiver, RealMan adapter seat and Revo 2 cuff](studio.jpg)](FAMILIES.md)
@@ -26,7 +28,7 @@ Each comparison ends at the same device datum and uses nominal geometry. [Full t
 
 ## Find your parts
 
-1. Save [index.html](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/adapters/index.html) and open it locally in a current browser. The English and Chinese interface, 3D meshes and file downloads work offline. Manufacturer links need a connection.
+1. [Open the online selector](https://rovanji-pku.github.io/HandPack/) or save [index.html](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/adapters/index.html) and open it locally in a current browser. The English and Chinese interface, 3D meshes and file downloads work offline. Manufacturer links need a connection.
 2. Search for your exact arm and hand. Choose a route for each and inspect the **plate** and **exploded** views. Check the contact shoulder, pin direction, screw access and cable exit. On some ROKAE wrists, the selector adds a [52 mm riser](library/options/R50_shoulder.step) for bay clearance.
 3. Download both plate STEP files and any listed option. A module STEP shows one side of the assembly. Use the [plate index](FAMILIES.md) to browse the same files on GitHub.
 4. Print the [interface sheets](faces.pdf) at actual size and measure the 100 mm bar. Check the hardware with the tool supported and power disconnected. The STL files show nominal shapes in millimetres. The [printable manual system](../manual/) is the place to start for a hand-fastened joint.

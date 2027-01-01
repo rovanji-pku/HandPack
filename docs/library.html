@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Device library · HandPack</title>
+    <meta
+      name="description"
+      content="Browse the robot arms, grippers and hands in the HandPack automatic and manual interface libraries. Select a card to rotate the model."
+    />
+    <link rel="stylesheet" href="explorer.css" />
+    <link rel="stylesheet" href="library.css" />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <script defer src="geometry.js"></script>
+    <script defer src="library.js"></script>
+  </head>
+  <body class="gallery">
+    <header>
+      <a class="brand" href="./"><img src="mark.svg" width="32" height="32" alt="" />HandPack</a>
+      <div class="switch" id="switch"></div>
+      <nav><a id="explore" href="./">Pair devices ↗</a><button id="lang">中文</button></nav>
+    </header>
+    <div class="libraryBody">
+      <div class="between libTop">
+        <div>
+          <div class="kicker" id="counter"></div>
+          <h1 id="libTitle">Device library</h1>
+        </div>
+        <div id="sideBar" class="seg"></div>
+      </div>
+      <div id="filterRow">
+        <input
+          id="find"
+          type="search"
+          aria-label="Search device library"
+          autocomplete="off"
+          placeholder="Search by brand, model or plate"
+        /><select id="filter" aria-label="Manufacturer"></select>
+        <label><input type="checkbox" id="bodies" /><span id="bodyLabel"></span></label>
+      </div>
+      <p class="dim" id="hint"></p>
+      <div id="cards" aria-live="polite"></div>
+    </div>
+    <footer>
+      <a href="models.html" id="references">Sources and licenses</a
+      ><a href="https://github.com/rovanji-pku/HandPack">GitHub ↗</a>
+    </footer>
+    <dialog id="popup" aria-labelledby="name">
+      <div class="dialogHead">
+        <div>
+          <span id="idText" class="kicker"></span>
+          <h2 id="name"></h2>
+        </div>
+        <button class="circle close" aria-label="Close" id="dismiss">×</button>
+      </div>
+      <div id="slot"></div>
+      <div class="between movement">
+        <button id="prev"></button><span class="mono" id="position"></span><button id="next"></button>
+      </div>
+    </dialog>
+  </body>
+</html>

@@ -8,7 +8,9 @@
   <br><br>
   <a href="https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/docs/media/handpack.mp4"><b>Watch the 13-second film ↗</b></a>
   &nbsp; · &nbsp;
-  <a href="adapters/"><b>Automatic wrist adapters</b></a>
+  <a href="https://rovanji-pku.github.io/HandPack/"><b>Open the 3D selector ↗</b></a>
+  &nbsp; · &nbsp;
+  <a href="GALLERY.md"><b>All arms &amp; hands</b></a>
   &nbsp; · &nbsp;
   <a href="hardware/HandPack-C04.step"><b>C04 assembly STEP</b></a>
   &nbsp; · &nbsp;
@@ -18,6 +20,23 @@
   &nbsp; · &nbsp;
   <a href="manual/"><b>Printable adapters</b></a>
 </div>
+
+## Explore a device
+
+[**Browse the 3D library ↗**](https://rovanji-pku.github.io/HandPack/library.html) · [Automatic pairs](https://rovanji-pku.github.io/HandPack/) · [Manual pairs](https://rovanji-pku.github.io/HandPack/?system=s68) · [中文选型](https://rovanji-pku.github.io/HandPack/?lang=zh)
+
+Pick an arm and a hand. Rotate a reference model, open the wrist, or compare a direct mount with the original adapter. **Share** gives you a link to that combination and an [embed code for your own site](https://rovanji-pku.github.io/HandPack/embed.html).
+
+<table>
+<tr>
+<td width="25%" align="center"><a href="https://rovanji-pku.github.io/HandPack/?arm=realman-rm75-b&amp;view=device"><img src="docs/thumbs/device-rm-352.webp" alt="RealMan seven-axis robot" width="154"><br><b>RM75-B</b></a><br><sub>Move the arm</sub></td>
+<td width="25%" align="center"><a href="https://rovanji-pku.github.io/HandPack/?hand=unitree-dex3-1-standalone-right&amp;view=device"><img src="docs/thumbs/device-unitree-277.webp" alt="Unitree three-finger hand" width="154"><br><b>Dex3-1</b></a><br><sub>Move three fingers</sub></td>
+<td width="25%" align="center"><a href="https://rovanji-pku.github.io/HandPack/?hand=wuji-wuji-hand-2-3&amp;handMount=direct&amp;view=device"><img src="docs/thumbs/device-wuji-777.webp" alt="WUJI Hand 2.3" width="154"><br><b>WUJI Hand 2.3</b></a><br><sub>Compare left and right</sub></td>
+<td width="25%" align="center"><a href="https://rovanji-pku.github.io/HandPack/?arm=agilex-piper&amp;hand=agilex-piper-stock-two-finger&amp;handMount=direct&amp;view=pair&amp;gap=65&amp;mate=1"><img src="docs/thumbs/device-piper-10.webp" alt="AgileX parallel gripper" width="154"><br><b>PiPER</b></a><br><sub>Inspect the wrist</sub></td>
+</tr>
+</table>
+
+Every [C05](adapters/INDEX.md) and [S68](manual/INDEX.md) index entry has its own online view. **Device** shows an independent visual reference where available. **Plate** and **Assembly** use the HandPack geometry. The fit label identifies what was checked. [Model sources and licences](https://rovanji-pku.github.io/HandPack/models.html)
 
 ## Choose a starting point
 

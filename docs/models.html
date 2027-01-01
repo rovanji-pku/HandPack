@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Geometry and credits · HandPack</title>
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="explorer.css" />
+    <style>
+      article {
+        margin: 0 auto;
+        padding: 46px 20px 70px;
+        width: min(100%, 850px);
+        font-size: 15px;
+        line-height: 1.6;
+      }
+      article a {
+        color: #006c62;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      article h1 {
+        font-size: 36px;
+        margin: 13px 0 20px;
+      }
+      article h2 {
+        margin: 30px 0 12px;
+      }
+      article p {
+        margin: 12px 0;
+      }
+      li {
+        margin: 11px 0;
+      }
+      ul {
+        padding-left: 20px;
+      }
+      article img {
+        width: 100%;
+        border-radius: 13px;
+      }
+      header {
+        display: flex;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"><img src="mark.svg" width="32" height="32" alt="" />HandPack</a
+      ><a href="library.html">Device library ↗</a>
+    </header>
+    <article>
+      <div class="kicker">HandPack &nbsp; / &nbsp; Geometry notes</div>
+      <h1>What you see in 3D</h1>
+      <p>
+        <b>Assembly</b> uses the coordinates of the HandPack STEP parts. The optional bronze layer
+        shows a selected original mating part registered to a C05 seat. <b>Plate</b> isolates a device
+        adapter. The exploded view separates layers for inspection. Section clips the view at a fixed
+        plane.
+      </p>
+      <p>
+        <b>Device</b> shows an independent robot or end effector. It uses the manufacturer's kinematic
+        description or a labelled series reference. A series body may differ from your hardware
+        revision. The pose slider demonstrates motion and has no robot connection. It does not verify
+        self-collisions or tool reach. When a suitable body is unavailable, the selector opens the
+        interface or reference note instead.
+      </p>
+      <p>
+        The fit labels refer to the recorded interface
+        <a href="https://github.com/rovanji-pku/HandPack/blob/main/adapters/CHECKS.md">checks</a>. The
+        selector keeps C05 automatic adapters separate from the bolted S68 manual system. Inspect the
+        device, cable and housing before assembly.
+      </p>
+      <img
+        src="media/wrist.jpg"
+        loading="lazy"
+        alt="HandPack automatic wrist and four example device plates"
+      />
+      <h2>Display assets</h2>
+      <p>
+        The viewer uses simplified, triangulated and recoloured display meshes. We converted the units
+        to millimetres, grouped links, selected illustrative joint poses and generated stills with
+        Blender. Some assemblies are cropped to one arm or to the mounting part. CAD downloads contain
+        HandPack parts. Source files and notices for the display assets follow.
+      </p>
+      <ul>
+        <li>
+          <a href="https://github.com/RealManRobot/rm_models">RealMan Robot</a> · RealMan arm
+          revisions and hand or accessory models from the integration library.
+          <a href="third-party/realman.txt">Copyright and notice</a> ·
+          <a href="third-party/apache-2.0.txt">Apache 2.0</a>.
+        </li>
+        <li>
+          <a href="https://github.com/agilexrobotics/agx_arm_urdf">AgileX Robotics</a> · PiPER, NERO
+          and the parallel gripper. <a href="third-party/agilex.txt">MIT</a>.
+        </li>
+        <li>
+          <a href="https://github.com/unitreerobotics/unitree_ros">Unitree Robotics</a> · Dex3, Dex5,
+          Z1, G1 right-arm subassembly and an Inspire FTP hand from the G1 description. The G1 view
+          does not establish a hoop or fastener pattern.
+          <a href="third-party/unitree.txt">BSD 3-Clause</a>.
+        </li>
+        <li>
+          <a href="https://github.com/sharpa-robotics/sharpa-urdf-usd-xml">Sharpa Group</a> · Wave W01
+          right. The A route displays the hand without a flange.
+          <a href="third-party/sharpa.txt">Copyright</a> ·
+          <a href="third-party/sharpa-notice.txt">NOTICE</a> ·
+          <a href="third-party/apache-2.0.txt">Apache 2.0</a>.
+        </li>
+        <li>
+          <a href="https://github.com/wuji-technology/wuji-description">Wuji Technology</a> · right
+          and left hands and mounting parts. <a href="third-party/wuji.txt">MIT</a>.
+        </li>
+        <li>
+          <a href="https://github.com/frankarobotics/franka_description">Franka Robotics</a> · FER,
+          FP3, FR3 revisions and a hand reference.
+          <a href="third-party/franka-notice.txt">NOTICE</a> ·
+          <a href="third-party/apache-2.0.txt">Apache 2.0</a>.
+        </li>
+        <li>
+          <a href="https://github.com/UniversalRobots/Universal_Robots_ROS2_Description"
+            >Universal Robots ROS 2 description</a
+          >
+          · UR3e, UR5e, UR10e and UR16e only. <a href="third-party/ur.txt">BSD 3-Clause</a>.
+        </li>
+        <li>
+          <a href="https://github.com/BrainCoTech/brainco-description">BrainCo</a> · Revo 2 and Revo 3
+          right-hand family visuals. <a href="third-party/brainco.txt">Apache 2.0</a>.
+        </li>
+        <li>
+          <a href="https://github.com/RokaeRobot/rokae_ros2">ROKAE ROS 2</a> · xMate CR and SR family
+          references. Copyright © 2026 ROKAE (Beijing) Technology Co., LTD.
+          <a href="third-party/rokae.txt">Apache 2.0</a>.
+        </li>
+        <li>
+          <a href="https://github.com/xArm-Developer/xarm_ros">UFACTORY</a> · xArm 5, 6 and 7.
+          <a href="third-party/ufactory.txt">BSD 3-Clause</a>.
+        </li>
+        <li>
+          <a href="https://github.com/linker-bot/linker-sim-assets">LinkerBot</a> · L20 Lite and O6
+          right hands. <a href="third-party/linkerbot-notice.txt">NOTICE</a> ·
+          <a href="third-party/linkerbot.txt">Apache 2.0</a>.
+        </li>
+        <li>
+          <a href="https://github.com/PickNikRobotics/ros2_robotiq_gripper">PickNik Robotics</a> ·
+          Robotiq 2F-85 and 2F-140. <a href="third-party/robotiq.txt">BSD 3-Clause</a>.
+        </li>
+        <li>
+          <a href="https://github.com/shenyan0712/agibot_g1_description"
+            >Community G1 description by shenyan0712</a
+          >
+          · right arm only, with the end-link file matched by component name.
+          <a href="third-party/agig1.txt">Apache 2.0</a>.
+        </li>
+        <li>
+          <a href="https://www.ruirobot.cn/products/docs/hands/ry-h9/specifications/">Ruiyan RY-H9</a>
+          · HandPack's simplified clearance sketch uses the published 118 × 83 × 162.5 mm overall
+          dimensions. The joint and jaw profiles illustrate motion. No mounting holes are inferred.
+        </li>
+        <li>
+          <a href="https://github.com/mrdoob/three.js/tree/r128">Three.js and OrbitControls r128</a> ·
+          <a href="vendor/three-license.txt">MIT</a>.
+        </li>
+      </ul>
+      <p>
+        <a href="https://github.com/rovanji-pku/HandPack/blob/main/web/assets.json"
+          >Source manifest</a
+        >
+        ·
+        <a
+          href="https://github.com/rovanji-pku/HandPack/blob/main/adapters/catalog/registrations.json"
+          >Placement data</a
+        >
+        · <a href="./">Back to the selector</a>
+      </p>
+    </article>
+  </body>
+</html>

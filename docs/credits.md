@@ -1,6 +1,6 @@
 # Model sources
 
-The rendered film uses manufacturer geometry with custom materials, mounting transforms and illustrative finger motion. The STEP mechanism is HandPack's own geometry. The source meshes remain in their upstream repositories.
+The rendered film uses manufacturer geometry with custom materials, mounting transforms and illustrative finger motion. The STEP mechanism is HandPack's own geometry. The original files remain in their upstream repositories. The [online selector](https://rovanji-pku.github.io/HandPack/) uses separately packaged, simplified display meshes. See the [additional sources and notices](https://rovanji-pku.github.io/HandPack/models.html) and [asset manifest](../web/assets.json).
 
 - [RealMan RM75-B](https://github.com/RealManRobot/rm_models/tree/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RM75) · [Wrist drawing](https://github.com/RealManRobot/rm_models/blob/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RM75/dimension/RM75_End_Adapter_Hole_Position_Diagram.pdf) · Apache 2.0
 - [AgileX PiPER and gripper](https://github.com/agilexrobotics/agx_arm_urdf/tree/680fa925cd00db7e2628563d2edc5540963045de) · MIT

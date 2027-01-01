@@ -45,7 +45,7 @@ def make():
         "",
         "[Adapter guide](README.md) · [Arms](#arms) · [Hands and grippers](#hands-and-grippers) · [Both configurations](ROUTES.md) · [Plate index](FAMILIES.md) · [CSV](models.csv)",
         "",
-        "Match the exact wrist, retained part and revision. A link in the plate column opens the component and its files. A model can have several options. The letters in a plate ID belong to C05. The S68 plate numbers refer to a different joint.",
+        "Select a device name for the online viewer or choose **3D** for its plate. Match the exact wrist, retained part and revision. A link in the plate column opens the component and its files. A model can have several options. The letters in a plate ID belong to C05. The S68 plate numbers refer to a different joint.",
         "",
         "**STEP** and **MESH** indicate local model checks. **SURFACE**, **DRAWING**, **PROFILE** and **PATTERN** describe the available evidence. **GAUGE** means measurement only. **HOLD** has no released part. See the [check definitions](CHECKS.md).",
         "",
@@ -90,6 +90,15 @@ def make():
                         )
                     )
                 name = MODE[v["mode"]]
+                param = "arm" if side == "arm" else "hand"
+                tag = m["id"].split("-", 1)[1]
+                mount = "breakaway" if v.get("ring") == "OEM breakaway" else v["mode"]
+                online = f"https://rovanji-pku.github.io/HandPack/?{param}={tag}&{param}Mount={mount}&view=device"
+                entry = link(title, online)
+                if k:
+                    links.insert(
+                        0, link("3D", online.replace("view=device", "view=plate"))
+                    )
                 route = (link(k, "FAMILIES.md#" + k.lower()) if k else "—") + (
                     " + " + op if op else ""
                 )
@@ -97,7 +106,7 @@ def make():
                     name += " · " + v["ring"]
                 note = v["note"].replace("|", "/")
                 doc.append(
-                    f"| **{title}** | {name} | {route} | {v['level']} · {' '.join(links)} | {note} |"
+                    f"| **{entry}** | {name} | {route} | {v['level']} · {' '.join(links)} | {note} |"
                 )
                 delta = {"R50": 52, "S63": 7}.get(op, 0)
                 reach = (
