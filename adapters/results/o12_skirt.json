@@ -1,0 +1,55 @@
+{
+  "gaps_mm": [
+    12,
+    8,
+    6.6,
+    6,
+    4,
+    2,
+    1,
+    0.2,
+    0.05,
+    0.005
+  ],
+  "results": [
+    {
+      "plate": "T50O",
+      "system": "C05",
+      "overtravel_mm3": 101.10549,
+      "insertion_max_mm3": 0.0,
+      "material_fraction_min": 1.0,
+      "axial_paths": 4,
+      "screw_length_mm": 20,
+      "max_blocked_mm3": 0.0,
+      "positive_seat_mm3": 2.2164,
+      "rear_access": 8,
+      "screw_end_to_joint_mm": 3.1
+    },
+    {
+      "plate": "T09",
+      "system": "R66",
+      "overtravel_mm3": 96.72303,
+      "insertion_max_mm3": 0.0,
+      "material_fraction_min": 1.0,
+      "axial_paths": 4,
+      "screw_length_mm": 25,
+      "max_blocked_mm3": 0.0,
+      "positive_seat_mm3": 2.2164,
+      "rear_access": 0,
+      "screw_end_to_joint_mm": 2.6
+    },
+    {
+      "plate": "T09",
+      "system": "S68",
+      "overtravel_mm3": 96.72303,
+      "insertion_max_mm3": 0.0,
+      "material_fraction_min": 1.0,
+      "axial_paths": 4,
+      "screw_length_mm": 25,
+      "max_blocked_mm3": 0.0,
+      "positive_seat_mm3": 2.2164,
+      "rear_access": 0,
+      "screw_end_to_joint_mm": 2.6
+    }
+  ]
+}

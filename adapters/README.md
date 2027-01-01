@@ -8,7 +8,7 @@ One arm plate, one tool plate and the same [C04 coupling](../hardware/HandPack-C
 
 [**Save the offline 3D selector**](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/adapters/index.html) · [Arms](INDEX.md#arms) · [Hands and grippers](INDEX.md#hands-and-grippers) · [Direct vs. retained](ROUTES.md) · [A4 gauge book](faces.pdf) · [CSV](models.csv)
 
-The catalogue has **128 model and revision entries across 22 brands**. Eight arm designs and 28 tool designs, including gauges, share the automatic interface. Twenty-eight entries offer both mounting routes. Six entries identify interfaces that still need a drawing. Four routes provide measurement gauges only. The [S68 manual joint](../manual/) has its own parts and fastening method.
+The catalogue has **128 model and revision entries across 22 brands**. Eight arm designs and 29 tool designs, including gauges, share the automatic interface. Twenty-eight entries offer both mounting routes. Six entries identify interfaces that still need a drawing. Four routes provide measurement gauges only. The [R66 round](../direct/) and [S68 classic](../manual/) plates each use a separate direct joint.
 
 ## Support both sides of the wrist
 
@@ -44,6 +44,7 @@ Each comparison ends at the same device datum and uses nominal geometry. [Full t
 | RealMan RM75-B + BrainCo Revo 2 | [A49 · T38](library/examples/A49-T38.step) | Stem enters the cuff and the plate thickness |
 | PiPER + PiPER two-finger | [A27 · T40G](library/examples/A27-T40G.step) | Direct mount on both sides |
 | ROKAE CR12 + WUJI 2.1 or 2.2 | [A50 · R50 · T18W](library/examples/A50-R50-T18W.step) | Raised wrist and the square inner pattern |
+| RealMan RM75-B + OmniHand O12 | [A49 · T50O](library/examples/A49-T50O.step) | One-piece [skirt support](RINGS.md#agibot-omnihand-o12) |
 | RealMan RM75-B + OmniHand O12 | [A49 · T50 · S63](library/examples/A49-S63-T50.step) | Spacer under the retained flange |
 | RealMan RM75-B + OmniHand Pro 2025 | [A49 · T38P](library/examples/A49-T38P.step) | D-flat, side threads and paired locators |
 
@@ -51,7 +52,7 @@ These STEP assemblies contain HandPack parts in the locked position. Original wr
 
 ## What has been checked
 
-The [reference checks](CHECKS.md) cover 95 STEP registrations and 12 mesh registrations. The [224-row matrix](results/pairings.csv) describes the common side and separation of the arm and tool modules. The [C04 film and simulation](../README.md#run-a-swap) cover the original three-tool rack. Physical fit, screw retention, loaded cycling and device-level electrical operation remain open.
+The [reference checks](CHECKS.md) cover 96 STEP registrations and 12 mesh registrations. The [232-row matrix](results/pairings.csv) describes the common side and separation of the arm and tool modules. The [C04 film and simulation](../README.md#run-a-swap) cover the original three-tool rack. Physical fit, screw retention, loaded cycling and device-level electrical operation remain open.
 
 Teal and orange signal parts reserve packaging space. Each tool keeps its own connector and short harness. The two leads stay on the arm. Power conversion, transceivers and pin assignments need a separate design for each device.
 

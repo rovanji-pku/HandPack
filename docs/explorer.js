@@ -72,16 +72,20 @@ const evidence = (r) =>
   })[r?.level];
 const typeName = (k) => (k === "arm" ? tr("Arm plate", "臂端板") : tr("Tool plate", "手端板"));
 const routeLabel = (r) =>
-  r.slug === "breakaway"
-    ? tr("Breakaway", "防撞座")
-    : r.ring === "OEM rigid"
-      ? tr("Rigid", "刚性座")
-      : {
-          keep: tr("Keep adapter", "保留原配"),
-          direct: tr("Direct", "拆环直装"),
-          native: tr("Native interface", "原生接口"),
-          hold: tr("Awaiting data", "待补资料"),
-        }[r.mode];
+  r.slug === "nested"
+    ? tr("One piece", "一体座")
+    : r.option === "S63"
+      ? tr("S63 shim", "S63 垫片")
+      : r.slug === "breakaway"
+        ? tr("Breakaway", "防撞座")
+        : r.ring === "OEM rigid"
+          ? tr("Rigid", "刚性座")
+          : {
+              keep: tr("Keep adapter", "保留原配"),
+              direct: tr("Direct", "拆环直装"),
+              native: tr("Native interface", "原生接口"),
+              hold: tr("Awaiting data", "待补资料"),
+            }[r.mode];
 const external = (href, text, cl = "") =>
   '<a href="' +
   esc(href) +
@@ -813,7 +817,13 @@ function changeSystem(system) {
     }
     next[k] = eq;
     const old = HP.route(prev, k),
-      match = eq.routes.findIndex((r) => r.slug === old.slug);
+      match = eq.routes.findIndex(
+        (r) =>
+          r.slug ===
+          (old.mode === "keep" && prev.system !== "c05" && eq.routes.some((v) => v.slug === "nested")
+            ? "nested"
+            : old.slug),
+      );
     next.pick[k] = Math.max(0, match);
     if (
       (match < 0 && eq.routes.length > 1) ||

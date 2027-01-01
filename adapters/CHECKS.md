@@ -19,7 +19,7 @@ The [model table](models.csv) links each choice to its sources. Counts refer to 
 
 ## 1. Device contact
 
-[95 STEP cases](results/native_geometry.csv) · [STEP placements and sources](catalog/registrations.json) · [12 mesh cases](results/mesh_geometry.csv) · [Mesh placements and sources](catalog/mesh_registrations.json)
+[96 STEP cases](results/native_geometry.csv) · [STEP placements and sources](catalog/registrations.json) · [12 mesh cases](results/mesh_geometry.csv) · [Mesh placements and sources](catalog/mesh_registrations.json)
 
 A registration records the source, file digest, local origin, orientation and the solids used. The comparison preserves handedness. It translates a reference 0.005 mm away from the seat to avoid coincident Boolean faces. A second position moves it 0.050 mm past the seat. Each case must have less than 0.0001 mm³ of intended-pose overlap and more than 0.020 mm³ of material at overtravel. That second test detects an unloaded gap.
 
@@ -35,12 +35,13 @@ The [profile checks](results/profile_checks.json) compare T38O and T38I against 
 | [Retained H2 and H6](results/retained_rings.json) | Three original wrist assemblies across C05, R66 and S68. Nine insertion steps each, a positive stop, five wrong rotations, side screw access and a cable window. |
 | [PiPER groove](results/piper_support.json) | Converted and bare gripper faces, rib and cup material probes, the stop and six mounting screws. |
 | [Wave and PiPER sockets](results/socket_checks.csv) | Ten mounting paths, 120 insertion positions and material tests on both sides of the original wall. Includes the arm-side [A40G countersink gauges](library/access/A40G.step). |
+| [O12 skirt](results/o12_skirt.json) | The same retained 230100169901 reference fits C05 T50O and both T09 plates at ten insertion positions. Hardware gauges verify the four axial head paths and the rear access windows. The T50 with S63 and the T50O entries count as two registration cases for one file. |
 | [Module geometry](results/library.json) | Single-solid plates, STEP round trip and within-module material intersections. |
 | [Driver access](results/access.csv) | Thirteen plates with separate [inspection solids](library/access/). Smooth shanks and straight drivers check seats and approach within the plate. T23W shows the right-hand subset. |
 | [Station](results/station_checks.json) | Each complete side module against the locked C04 coupling and receiver. Threshold 0.00005 mm³. |
-| [Exchange path](results/exchange_path.csv) | 870 module poses against the C04 receiver. Sixteen samples cover sliding out to −125 mm with the gates open and five more cover the lift. The arm-side modules and R50 also use eight closed-gate axial samples. The test checks the added parts at discrete positions. |
-| [Module matrix](results/pairings.csv) | Eight arm modules × 28 tool modules. Reports face span and a separating distance along Z. Includes gauges. These 224 rows reuse the common-side checks. |
-| [Locked examples](results/examples.json) | Five complete CAD stacks, with all cross-part intersections checked and the exported STEP assemblies imported again. |
+| [Exchange path](results/exchange_path.csv) | 891 module poses against the C04 receiver. Sixteen samples cover sliding out to −125 mm with the gates open and five more cover the lift. The arm-side modules and R50 also use eight closed-gate axial samples. The test checks the added parts at discrete positions. |
+| [Module matrix](results/pairings.csv) | Eight arm modules × 29 tool modules. Reports face span and a separating distance along Z. Includes gauges. These 232 rows reuse the common-side checks. |
+| [Locked examples](results/examples.json) | Six complete CAD stacks, with all cross-part intersections checked and the exported STEP assemblies imported again. |
 | [Wrist housings](results/wrist_clearance.json) | Thirty-one registered terminal solids tested against the C04 receiver at axial offsets 0, 6, 16, 32 and 48 mm. The extra 0.005 mm registration gap applies. |
 | [Riser](results/riser.json) | The Ø88 shoulder cylinder intersects both stock cheeks. R50 adds 52 mm and clocks the wrist 22.5°. The raised case clears the cylinder test. |
 
@@ -59,7 +60,7 @@ CR7, CR12 and CR18 touch the rail in the short installation. SR3 and ZR6 touch t
 
 [Signed gravity cases](results/static_demand.csv) · [Calculation](source/load_cases.py)
 
-The screening case puts **3 kg of tool and workpiece** at (0, 0, −200 mm) relative to the common coupling. For each of the six signed axis directions, the script adds the masses and first moments of modelled HandPack solids, then evaluates the wrench about the arm-side attachment plane. Gravity is 9.80665 m/s². The 1,350 rows include R50 and S63 options where applicable and exclude measurement gauges. A retained factory part belongs in the 3 kg allowance. Use a fresh load case if the measured centre of mass, base plane or mass differs.
+The screening case puts **3 kg of tool and workpiece** at (0, 0, −200 mm) relative to the common coupling. For each of the six signed axis directions, the script adds the masses and first moments of modelled HandPack solids, then evaluates the wrench about the arm-side attachment plane. Gravity is 9.80665 m/s². The 1,404 rows include R50 and S63 options where applicable and exclude measurement gauges. A retained factory part belongs in the 3 kg allowance. Use a fresh load case if the measured centre of mass, base plane or mass differs.
 
 | Case | Modelled hardware | Total force | Bending about Y under +X gravity |
 | --- | ---: | ---: | ---: |

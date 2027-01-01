@@ -64,6 +64,8 @@ def load_c05():
             )
         for v in m["routes"]:
             v["slug"] = v["mode"]
+            if v.get("ring") == "Integral":
+                v["slug"] = "nested"
             if v.get("ring") == "OEM breakaway":
                 v["slug"] = "breakaway"
             v["evidence"] = [note["refs"][r]["source"] for r in v["refs"]]

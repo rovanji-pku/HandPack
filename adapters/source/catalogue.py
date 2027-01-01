@@ -45,7 +45,7 @@ def make():
         "",
         "[Adapter guide](README.md) · [Arms](#arms) · [Hands and grippers](#hands-and-grippers) · [Both configurations](ROUTES.md) · [Plate index](FAMILIES.md) · [CSV](models.csv)",
         "",
-        "Select a device name for the online viewer or choose **3D** for its plate. Match the exact wrist, retained part and revision. A link in the plate column opens the component and its files. A model can have several options. The letters in a plate ID belong to C05. The S68 plate numbers refer to a different joint.",
+        "Select a device name for the online viewer or choose **3D** for its plate. Match the exact wrist, retained part and revision. A link in the plate column opens the component and its files. A model can have several options. The letters in a plate ID belong to C05. R66 and S68 use their own plate numbers.",
         "",
         "**STEP** and **MESH** indicate local model checks. **SURFACE**, **DRAWING**, **PROFILE** and **PATTERN** describe the available evidence. **GAUGE** means measurement only. **HOLD** has no released part. See the [check definitions](CHECKS.md).",
         "",
@@ -93,6 +93,11 @@ def make():
                 param = "arm" if side == "arm" else "hand"
                 tag = m["id"].split("-", 1)[1]
                 mount = "breakaway" if v.get("ring") == "OEM breakaway" else v["mode"]
+                if v.get("ring") == "Integral":
+                    mount = "nested"
+                    name = "Retain · integral"
+                if v.get("ring") == "S63":
+                    name = "Retain · S63"
                 online = f"https://rovanji-pku.github.io/HandPack/?{param}={tag}&{param}Mount={mount}&view=device"
                 entry = link(title, online)
                 if k:

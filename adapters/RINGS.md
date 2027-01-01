@@ -68,6 +68,25 @@ The radial axes sit 3.50 mm below the seating face. The nominal M4 × 12 envelop
 
 The [socket report](results/socket_checks.csv) covers ten C05, R66 and S68 configurations at 12 insertion positions each. Nominal mesh checks use a 0.0001 mm³ interference threshold. Separate probes sample the material on both sides of each wall, the original bores, screw-head seats and straight driver paths. This test uses the registered end parts. The loaded hand, connector and wire bend need bench measurements.
 
+## AGIBOT OmniHand O12
+
+[Inspect the one-piece seat](https://rovanji-pku.github.io/HandPack/?hand=agibot-omnihand-o12&handMount=nested&view=plate) · [RM75-B assembly](library/examples/A49-T50O.step) · [Rim and screw gauges](library/access/T50O.step) · [Checks](results/o12_skirt.json)
+
+The 6.50 mm skirt on factory flange 230100169901 measures Ø63.4 inside and Ø69 outside. The Ø62.96 pilot on T50O seats against the floor of the recess. Eight 30° outer arcs have a common inside diameter of 69.40 and project 5.80 mm. Together they leave 0.22 mm inside, 0.20 mm outside and 0.40 mm under the rim.
+
+1. Fasten T50O to the automatic carrier first. The eight openings between arcs clear the rear screw heads and a straight Ø6.5 access gauge.
+2. Place the original flange over the pilot. Seat by hand. Omit the S63 spacer.
+3. Inspect the four original counterbores and verify M6 engagement. The 20 mm trial screw starts at the measured shoulder 10.70 mm down, giving 9.30 mm of nominal entry into the 12.40 mm stack. Confirm thread runout and the actual head profile before tightening.
+
+| RM75-B with retained O12 | Adapter stack beyond the carrier | Arm face to flange seat |
+| --- | ---: | ---: |
+| [T50O with integral pilot](library/tools/T50O/plate.step) | 12.40 | 54.90 |
+| [T50 with S63 spacer](library/examples/A49-S63-T50.step) | 14.50 | 57.00 |
+
+For [R66 or S68 T09](../manual/INDEX.md#t09), keep the Ø62.70 pilot and Ø69.70 outer cup together. The original flange accepts the same four axes. The 25 mm screw gauge runs through a 5 mm nut and finishes 2.60 mm short of the shared joint. R66 rotates the device features by −45° from S68. The [three insertions](results/o12_skirt.json) use ten axial samples each, plus a deliberate 0.05 mm overtravel.
+
+The [T38O](library/tools/T38O/plate.step) option replaces the original adapter. Its evidence comes from the removed male part. A matching female wrist model is still needed to confirm the fit.
+
 ## Fit evidence
 
 The [seven-position sweep](results/ring_checks.json) uses 12, 8, 5, 3, 1, 0.25 and 0.005 mm of extra axial separation. The stop check advances the original part 0.05 mm past its datum. The comparison uses the mounted solids listed in [the source registrations](catalog/registrations.json). Probe tests check the pilot and the screw access geometry. The cable gauge is a reserved path. Real connector shells, deformation, tolerance extremes and tightening loads still require an actual supported fit trial.

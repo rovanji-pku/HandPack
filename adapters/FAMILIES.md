@@ -6,7 +6,7 @@ Each folder contains the device plate, one side module, an interface sheet, a DX
 
 Arm plates  ·  [A49](#a49) · [A49P](#a49p) · [A50](#a50) · [A27](#a27) · [A20](#a20) · [A41](#a41) · [A80](#a80) · [A40G](#a40g)
 
-Tool plates and gauges  ·  [T27](#t27) · [T30x10](#t30x10) · [T37](#t37) · [T50](#t50) · [T38](#t38) · [T38P](#t38p) · [T26](#t26) · [T24](#t24) · [T20](#t20) · [T34](#t34) · [T41R](#t41r) · [T20x38](#t20x38) · [T49](#t49) · [T30R](#t30r) · [T32R](#t32r) · [T24D](#t24d) · [T20D](#t20d) · [T18W](#t18w) · [T23W](#t23w) · [T22W](#t22w) · [T38O](#t38o) · [T40A](#t40a) · [T40B](#t40b) · [T40G](#t40g) · [T38I](#t38i) · [T48B](#t48b) · [T49G](#t49g) · [T26L](#t26l)
+Tool plates and gauges  ·  [T27](#t27) · [T30x10](#t30x10) · [T37](#t37) · [T50](#t50) · [T38](#t38) · [T38P](#t38p) · [T26](#t26) · [T24](#t24) · [T20](#t20) · [T34](#t34) · [T41R](#t41r) · [T20x38](#t20x38) · [T49](#t49) · [T30R](#t30r) · [T32R](#t32r) · [T24D](#t24d) · [T20D](#t20d) · [T18W](#t18w) · [T23W](#t23w) · [T22W](#t22w) · [T38O](#t38o) · [T40A](#t40a) · [T40B](#t40b) · [T40G](#t40g) · [T38I](#t38i) · [T48B](#t48b) · [T49G](#t49g) · [T26L](#t26l) · [T50O](#t50o)
 
 ## A49
 
@@ -367,3 +367,13 @@ No retention. Clear the Ø49.4 housing. The Ø41 holes lie inside the assembly. 
 Ruiyan RY-H1(16)
 
 Tap core Ø2.5 for intended M3. Start 0° from +X, pitch 60°. Centring land Ø18.72 × 2.2. Guide ID Ø36.36, height 2.3. Central opening Ø14.8.
+
+## T50O
+
+**O12 integral skirt seat** · 4 positions / Ø50 circle · sheet 37
+
+[Plate STEP](library/tools/T50O/plate.step) · [STL](library/tools/T50O/plate.stl) · [Module STEP](library/tools/T50O/module.step) · [1:1 SVG](library/tools/T50O/face.svg) · [DXF](library/tools/T50O/face.dxf) · [Parts](library/tools/T50O/parts.csv) · [Driver gauges](library/access/T50O.step)
+
+AGIBOT OmniHand O12
+
+Tap core Ø5 for intended M6. Start 45° from +X, pitch 90°. Only for flange 230100169901. No S63. Pilot Ø62.96, projects 6.9. Eight 30° rim guards at Ø69.4 ID, 5.8 high. Seat the eight rear screws before the flange. Central opening Ø26.2.

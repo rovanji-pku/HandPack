@@ -148,6 +148,11 @@ def spec(s):
                 "Use 1 + 2 with 3 for right or 4 for left.",
                 "Do not fill the spare position or the small auxiliary holes.",
             ]
+        if k == "T50O":
+            a.append("Only for flange 230100169901. No S63.")
+            a.append(f"Pilot Ø{s['land_diameter']}, projects {s['skirt']}.")
+            a.append("Eight 30° rim guards at Ø69.4 ID, 5.8 high.")
+            a.append("Seat the eight rear screws before the flange.")
         if k == "T27":
             a.append(
                 "M3 limit feature at R24.875 / 120°. Inspect the orientation slot."
@@ -243,6 +248,16 @@ def entities(s):
         for pad in tabs["pads"]:
             poly("GUIDE", pad)
         poly("OPENING", tabs["window"])
+    if "flanks" in s:
+        C("GUIDE", 0, 0, s["land_diameter"])
+        ri, ro, h, span = s["flanks"]
+        for a in range(0, 360, 45):
+            ticks = [a + span * (i / 20 - 0.5) for i in range(21)]
+            poly(
+                "GUIDE",
+                [xy(ri / 2, t) for t in ticks]
+                + [xy(ro / 2, t) for t in reversed(ticks)],
+            )
     if "wrap" in s:
         ri, ro, h, span = s["wrap"]
         for a in range(0, 360, 90):

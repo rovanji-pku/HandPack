@@ -164,6 +164,19 @@ def records():
     for t in rows(res / "access.csv"):
         assert float(t["entry_mm"]) > 0 and float(t["interference_mm3"]) < 1e-4
         assert (ROOT / "library/access" / (t["plate"] + ".step")).exists()
+    skirt = data(res / "o12_skirt.json")
+    assert len(skirt["gaps_mm"]) == 10
+    assert {(r["system"], r["plate"]) for r in skirt["results"]} == {
+        ("C05", "T50O"),
+        ("R66", "T09"),
+        ("S68", "T09"),
+    }
+    for r in skirt["results"]:
+        assert max(r["insertion_max_mm3"], r["max_blocked_mm3"]) < 1e-4
+        assert min(r["overtravel_mm3"], r["positive_seat_mm3"]) > 0.05
+        assert r["material_fraction_min"] > 0.98 and r["axial_paths"] == 4
+        assert r["rear_access"] == (8 if r["system"] == "C05" else 0)
+        assert r["screw_end_to_joint_mm"] >= 2.5
     sockets = rows(res / "socket_checks.csv")
     expected = {("C05", k) for k in ["T40A", "T40B", "T40G", "A40G"]}
     expected.update(itertools.product(("R66", "S68"), ("T29", "T30", "T31")))

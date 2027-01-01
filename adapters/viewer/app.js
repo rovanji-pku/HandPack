@@ -9,7 +9,7 @@ const state={...initial,picks:{arm:0,tool:0},side:'tool',view:'pair',signal:true
 const tr=(en,zh)=>state.zh?zh:en;
 const cap=side=>side==='arm'?tr('Robot arm','机械臂'):tr('Hand or gripper','手或夹爪');
 const level=l=>({STEP:tr('STEP contact checked','STEP 已对位'),MESH:tr('Mesh contact checked','网格已对位'),SURFACE:tr('Surface dimensions','曲面测量'),PROFILE:tr('Profile comparison','轮廓比对'),PATTERN:tr('Pattern candidate','候选孔型'),DRAWING:tr('Drawing only','仅据图纸'),GAUGE:tr('Gauge only','仅作量规'),HOLD:tr('Open question','待补资料')})[l];
-const mode=r=>({keep:tr('Keep ring','保留原配'),direct:tr('Direct','拆环直装'),native:tr('Native mount','原生安装面'),hold:tr('Unresolved','资料不足')})[r.mode];
+const mode=r=>r.ring==='Integral'?tr('One piece','一体座'):r.ring==='S63'?tr('S63 shim','S63 垫圈'):({keep:tr('Keep ring','保留原配'),direct:tr('Direct','拆环直装'),native:tr('Native mount','原生安装面'),hold:tr('Unresolved','资料不足')})[r.mode];
 const route=(side=state.side)=>state[side].routes[state.picks[side]];
 const fam=(side=state.side)=>families[route(side).family];
 const color={arm:'#41688b',core:'#d0832a',tool:'#147e76',option:'#9c8165',signal:'#1796b0'};
@@ -22,7 +22,7 @@ function segments(list,on,key){
 }
 function routeDelta(side){
  const picks=state[side].routes;
- const direct=picks.find(r=>r.mode==='direct'),keep=picks.find(r=>r.mode==='keep'&&r.oem_mm!=null);
+ const direct=picks.find(r=>r.mode==='direct'),keep=route(side).mode==='keep'&&route(side).oem_mm!=null?route(side):picks.find(r=>r.mode==='keep'&&r.oem_mm!=null);
  if(!direct||!keep||route(side).ring==='OEM breakaway')return '';
  const reach=v=>Math.abs(families[v.family].check.assembly_face_z_mm)+(v.oem_mm||0)+(v.option==='S63'?7:0);
  const delta=reach(keep)-reach(direct);
@@ -32,7 +32,7 @@ function routeDelta(side){
 function drawPicker(){
  $('choices').innerHTML=groups.map((side,i)=>{
   const m=state[side],f=fam(side),rs=m.routes;
-  const choices=rs.length<2?'<div class="route">'+mode(rs[0])+'</div>':segments(rs.map(v=>rs.length>2?(v.ring==='OEM rigid'?tr('Rigid','刚性座'):v.ring?tr('Breakaway','防撞座'):mode(v)):mode(v)),state.picks[side],side+'route');
+  const choices=rs.length<2?'<div class="route">'+mode(rs[0])+'</div>':segments(rs.map(v=>rs.length>2?(v.ring==='OEM rigid'?tr('Rigid','刚性座'):v.ring==='OEM breakaway'?tr('Breakaway','防撞座'):mode(v)):mode(v)),state.picks[side],side+'route');
   return '<section class="deviceBlock"><div class="row"><b>'+cap(side)+'</b><span class="code '+side+'">'+esc(f?.key||'—')+'</span></div>'+
    '<button id="choose-'+side+'" class="device '+(state.side===side?'active':'')+'" data-select="'+side+'"><span><small>'+esc(m.brand)+'</small><strong>'+esc(m.model)+'</strong></span><i>⌄</i></button>'+choices+routeDelta(side)+'</section>';
  }).join('');

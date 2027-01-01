@@ -74,7 +74,10 @@ const HP = (() => {
     if (s.system !== "c05") return null;
     const list = s[k].routes,
       d = list.find((v) => v.mode === "direct"),
-      o = list.find((v) => v.mode === "keep" && v.oem_mm != null);
+      o =
+        route(s, k).mode === "keep" && route(s, k).oem_mm != null
+          ? route(s, k)
+          : list.find((v) => v.mode === "keep" && v.oem_mm != null);
     if (!d || !o || route(s, k).slug === "breakaway" || o.level === "GAUGE") return null;
     const z = (v) =>
       Math.abs(s.db.families[v.family].check.assembly_face_z_mm) +

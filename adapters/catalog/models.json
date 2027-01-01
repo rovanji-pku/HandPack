@@ -1332,6 +1332,18 @@
     "routes": [
       {
         "mode": "keep",
+        "family": "T50O",
+        "level": "STEP",
+        "ring": "Integral",
+        "refs": [
+          "omni1_0_nested"
+        ],
+        "note": "Keep flange 230100169901. The integral pilot and eight guard arcs receive its 6.5 mm skirt. Fit the eight rear screws first. Use no spacer on T50O.",
+        "note_zh": "保留 230100169901 原厂法兰，先装八个背面螺钉，再让 6.5 mm 裙边落在一体内台与八片外弧之间。T50O 不加垫片。",
+        "oem_mm": 18.5
+      },
+      {
+        "mode": "keep",
         "family": "T50",
         "level": "STEP",
         "refs": [
@@ -1340,7 +1352,8 @@
         "note": "Keep flange 230100169901. Its skirt projects 6.5 mm, so include the 7 mm S63 shim. Size the four screws with the shim fitted.",
         "note_zh": "保留 230100169901 法兰。裙边突出 6.5 mm，装 7 mm S63 垫圈后重新选螺钉长度。",
         "oem_mm": 18.5,
-        "option": "S63"
+        "option": "S63",
+        "ring": "S63"
       },
       {
         "mode": "direct",

@@ -205,7 +205,19 @@ def tool_plate(s):
     a = drill(a, P_RING, POD_ANGLES, cyl(1.508, CH - 3.40, CH + 0.2))
     a = drill(a, P_RING, PR, cyl(1.70, z - 0.1, CH + 0.1))
     a = drill(a, P_RING, PR, cyl(2.73, z - 0.15, z + 2.30))
-    if s["style"] == "socket":
+    if s["style"] == "nested":
+        # Integrate the original S63 function into a short base. The inner
+        # face takes axial bearing. External arcs leave the rear screws free.
+        lip_i, lip_o, reach, span = s["flanks"]
+        bottom = z - s["skirt"]
+        a = fuse(a, keyedring(s["land_diameter"] / 2, bottom, z + 0.30, 0.28))
+        for i in range(8):
+            rim = lip_sector(lip_i / 2, lip_o / 2, z, reach, span)
+            a = fuse(a, rot(rim, 45 * i - span / 2))
+        a = cut(a, cyl(s["port"] / 2, bottom - 0.2, CH + 0.2))
+        for x, y in positions(s):
+            a = cut(a, cyl(s["bore"] * 0.5, bottom - 0.2, CH + 0.2, x, y))
+    elif s["style"] == "socket":
         # The stem can use the plate thickness. Flat spot faces support radial screw heads.
         seat = z - s["skirt"]
         a = fuse(a, keyedring(s["outer"] / 2, seat, z + 0.5, 0.22))

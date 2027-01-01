@@ -12,7 +12,8 @@ The two columns end at the same device datum where a reference offset is known. 
 | AgileX PiPER-X  | [A27](FAMILIES.md#a27) · MESH | [A40G](FAMILIES.md#a40g) · MESH | 16.5 / 27 mm | 10.5 mm |
 | Universal Robots UR20  | [A80](FAMILIES.md#a80) · PATTERN | [A50](FAMILIES.md#a50) · PATTERN | 78.5 / — mm | — |
 | Universal Robots UR30  | [A80](FAMILIES.md#a80) · PATTERN | [A50](FAMILIES.md#a50) · PATTERN | 78.5 / — mm | — |
-| AGIBOT OmniHand O12  | [T38O](FAMILIES.md#t38o) · PROFILE | [T50](FAMILIES.md#t50) + S63 · STEP | 6.5 / 33 mm | 26.5 mm |
+| AGIBOT OmniHand O12 Integral | [T38O](FAMILIES.md#t38o) · PROFILE | [T50O](FAMILIES.md#t50o) · STEP | 6.5 / 30.9 mm | 24.4 mm |
+| AGIBOT OmniHand O12 S63 | [T38O](FAMILIES.md#t38o) · PROFILE | [T50](FAMILIES.md#t50) + S63 · STEP | 6.5 / 33 mm | 26.5 mm |
 | AgileX PiPER stock two-finger  | [T40G](FAMILIES.md#t40g) · MESH | [T27](FAMILIES.md#t27) · MESH | 12 / 16 mm | 4 mm |
 | BrainCo Revo 1 RMU01028 | [T48B](FAMILIES.md#t48b) · PROFILE | [T49](FAMILIES.md#t49) · STEP | 25 / 32.5 mm | 7.5 mm |
 | BrainCo Revo 2 Advanced RMQN01002 | [T38](FAMILIES.md#t38) · STEP | [T49](FAMILIES.md#t49) · STEP | 15.25 / 32.1 mm | 16.85 mm |

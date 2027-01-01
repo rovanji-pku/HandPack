@@ -27,6 +27,7 @@ A49,T38I,48.0,7.0,common-side geometry only
 A49,T48B,67.5,7.0,common-side geometry only
 A49,T49G,48.0,7.0,common-side geometry only
 A49,T26L,49.0,7.0,common-side geometry only
+A49,T50O,54.9,7.0,common-side geometry only
 A49P,T27,48.0,7.0,common-side geometry only
 A49P,T30x10,48.0,7.0,common-side geometry only
 A49P,T37,51.0,7.0,common-side geometry only
@@ -55,6 +56,7 @@ A49P,T38I,48.0,7.0,common-side geometry only
 A49P,T48B,67.5,7.0,common-side geometry only
 A49P,T49G,48.0,7.0,common-side geometry only
 A49P,T26L,49.0,7.0,common-side geometry only
+A49P,T50O,54.9,7.0,common-side geometry only
 A50,T27,48.0,7.0,common-side geometry only
 A50,T30x10,48.0,7.0,common-side geometry only
 A50,T37,51.0,7.0,common-side geometry only
@@ -83,6 +85,7 @@ A50,T38I,48.0,7.0,common-side geometry only
 A50,T48B,67.5,7.0,common-side geometry only
 A50,T49G,48.0,7.0,common-side geometry only
 A50,T26L,49.0,7.0,common-side geometry only
+A50,T50O,54.9,7.0,common-side geometry only
 A27,T27,54.5,7.0,common-side geometry only
 A27,T30x10,54.5,7.0,common-side geometry only
 A27,T37,57.5,7.0,common-side geometry only
@@ -111,6 +114,7 @@ A27,T38I,54.5,7.0,common-side geometry only
 A27,T48B,74.0,7.0,common-side geometry only
 A27,T49G,54.5,7.0,common-side geometry only
 A27,T26L,55.5,7.0,common-side geometry only
+A27,T50O,61.4,7.0,common-side geometry only
 A20,T27,54.5,7.0,common-side geometry only
 A20,T30x10,54.5,7.0,common-side geometry only
 A20,T37,57.5,7.0,common-side geometry only
@@ -139,6 +143,7 @@ A20,T38I,54.5,7.0,common-side geometry only
 A20,T48B,74.0,7.0,common-side geometry only
 A20,T49G,54.5,7.0,common-side geometry only
 A20,T26L,55.5,7.0,common-side geometry only
+A20,T50O,61.4,7.0,common-side geometry only
 A41,T27,56.0,7.0,common-side geometry only
 A41,T30x10,56.0,7.0,common-side geometry only
 A41,T37,59.0,7.0,common-side geometry only
@@ -167,6 +172,7 @@ A41,T38I,56.0,7.0,common-side geometry only
 A41,T48B,75.5,7.0,common-side geometry only
 A41,T49G,56.0,7.0,common-side geometry only
 A41,T26L,57.0,7.0,common-side geometry only
+A41,T50O,62.9,7.0,common-side geometry only
 A80,T27,116.5,7.0,common-side geometry only
 A80,T30x10,116.5,7.0,common-side geometry only
 A80,T37,119.5,7.0,common-side geometry only
@@ -195,6 +201,7 @@ A80,T38I,116.5,7.0,common-side geometry only
 A80,T48B,136.0,7.0,common-side geometry only
 A80,T49G,116.5,7.0,common-side geometry only
 A80,T26L,117.5,7.0,common-side geometry only
+A80,T50O,123.4,7.0,common-side geometry only
 A40G,T27,54.5,7.0,common-side geometry only
 A40G,T30x10,54.5,7.0,common-side geometry only
 A40G,T37,57.5,7.0,common-side geometry only
@@ -223,3 +230,4 @@ A40G,T38I,54.5,7.0,common-side geometry only
 A40G,T48B,74.0,7.0,common-side geometry only
 A40G,T49G,54.5,7.0,common-side geometry only
 A40G,T26L,55.5,7.0,common-side geometry only
+A40G,T50O,61.4,7.0,common-side geometry only

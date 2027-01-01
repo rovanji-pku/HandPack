@@ -20,8 +20,9 @@ The [automatic plate library](../adapters/) keeps the C04 coupling and parking g
 
 - Re-registered ECO62-B and GEN62-B-C4 on the smaller bolt circle. Gave GEN72-B a centre pilot.
 - Checked the 5 mm Ruiyan rings both on the hand and separately. Side screws keep the original axial fasteners in place.
+- Integrated the O12 pilot and eight external support arcs into [T50O](../adapters/RINGS.md#agibot-omnihand-o12). This shortens the automatic assembly by 2.1 mm with flange 230100169901. T50 and S63 remain available for existing builds.
 - Matched the handed WUJI 2.3 screw positions and split the two Sharpa wrist patterns. The O12 and OmniHand Pro use different inserts.
-- Checked 95 STEP registrations, 12 mesh registrations and 31 terminal solids at sampled rack heights. Five ROKAE wrists need the R50 option with the current bay. [Review evidence](../adapters/CHECKS.md)
+- Checked 96 STEP registrations, 12 mesh registrations and 31 terminal solids at sampled rack heights. Five ROKAE wrists need the R50 option with the current bay. [Review evidence](../adapters/CHECKS.md)
 
 The next bench work is to measure the available thread depth, seat the first metal pair under support, check the cable exit and verify retention through loaded cycles. Signal parts remain volume reservations.
 

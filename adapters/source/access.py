@@ -114,6 +114,42 @@ def audit_paths(export=True):
     return rows
 
 
+def o12_gauges(printed=False):
+    """Smooth M6 x 20 (tap) or M6 x 25 (nut) gauges from the stock shoulder."""
+    z = -10.7
+    tip = z + (25 if printed else 20)
+    profile = [(0, z - 6), (4.95, z - 6), (5, z - 5.9), (5, z), (2.99, z)]
+    if not printed:
+        profile.extend([(2.99, -0.045), (2.45, -0.02)])
+    profile.extend([(2.99 if printed else 2.45, tip), (0, tip)])
+    fast = rev(profile)
+    for x, y in positions(family("T50O")):
+        yield offset(fast, x, y), cyl(2.95, -45, z - 6, x, y), cyl(5, -40, z, x, y)
+
+
+def skirt_gauge():
+    k = "T50O"
+    s = family(k)
+    z = plane_z(s)
+    # A simple annular gauge shows the clearance around the retained rim.
+    rim = rev([(31.7, z), (34.5, z), (34.5, z + 6.5), (31.7, z + 6.5)])
+    tab = {
+        k: [item(k, plate_for(k), "master", "arm")],
+        "Basic ring gauge": [item("69_63.4_by_6.5", rim, "gauge", "pilot", "envelope")],
+        "Trial fasteners": [],
+    }
+    for i, (screw, bit, _) in enumerate(o12_gauges()):
+        tab["Trial fasteners"] += [
+            item(f"M6_{i+1}", offset(screw, z=z), "gauge", "amber", "envelope"),
+            item(
+                f"Driver_{i+1}", offset(bit, z=z), "driver", "placeholder", "envelope"
+            ),
+        ]
+    res = pair_check({v["name"]: v["shape"] for items in tab.values() for v in items})
+    assert not res["overlap"], res
+    write_groups(tab, LIB / "access" / (k + ".step"))
+
+
 def converter_trial(angle, backoff=0.0):
     """14 mm trial envelope. Stock radial seats have a 90° countersink."""
     # Coordinates along the radial axis. The thread representation steps
@@ -202,6 +238,7 @@ def run():
         w.writerows(cases)
     audit_paths()
     converter_gauge()
+    skirt_gauge()
 
 
 if __name__ == "__main__":

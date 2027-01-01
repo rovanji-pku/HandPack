@@ -263,6 +263,16 @@ for (const mode of ["r66", "s68"]) {
     }
   }
 }
+for (const [mount, code, height, gain] of [
+  ["nested", "T50O", 35.9, 24.4],
+  ["keep", "T50", 38, 26.5],
+  ["direct", "T38O", 30, 24.4],
+]) {
+  const v = HP.initial(data, "?hand=agibot-omnihand-o12&handMount=" + mount);
+  assert.equal(HP.plate(v).key, code);
+  assert.equal(HP.span(v, "tool"), height);
+  assert.equal(HP.delta(v, "tool"), gain);
+}
 assert(HP.initial(data, "?system=unknown").unknown.length);
 assert(HP.initial(data, "?arm=not-a-model").unknown.length);
 assert(HP.initial(data, "?hand=unitree-dex3-1-standalone-right&view=device&pose=500").pose === 100);

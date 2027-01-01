@@ -1,0 +1,13 @@
+{
+ "solids": 23,
+ "candidate_pairs": 33,
+ "overlap": [],
+ "key": "T50O",
+ "side": "tool",
+ "step_ok": true,
+ "plate_g_7075": 117.878,
+ "assembly_face_z_mm": -35.9,
+ "z_min": -35.9115,
+ "z_max": -23.4877,
+ "signal_only": true
+}
