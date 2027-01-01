@@ -119,6 +119,7 @@ def main():
         dict(BY_ID["T01"], id="fit-tool"),
     ]
     # The coupon is the full-width keyed edge, trimmed clear of all native features.
+    jobs[-2].pop("spigot", None)
     for key in ("stop", "register"):
         jobs[-1].pop(key, None)
     jobs[-1]["waist"] = 29

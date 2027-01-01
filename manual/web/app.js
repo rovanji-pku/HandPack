@@ -12,6 +12,7 @@ function describe(p){
   const id=p.id;
   const reg=p.register;
   const feature = p.scope ? "Gauge · "+p.scope :
+    p.drive && p.mount==="Factory adapter" ? "Factory ring · 6 radial screws" :
     p.drive ? (p.id==="T23"?"Bare wrist · D-shaped post":"Bare wrist · inner pilot + outer cuff") :
     reg?.outside ? ((reg.inside||p.spigot)?"Inner pilot + outer cup":"Outer support cup")+" · Ø"+reg.outside[0]+" mm rim" :
     reg?.inside ? "Pilot for Ø"+reg.inside[0]+" recess · "+reg.inside[1]+" mm reach" :

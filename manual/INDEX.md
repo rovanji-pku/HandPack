@@ -71,15 +71,15 @@ Manufacturer and model | Print | CAD | Plate and fit notes | Native pattern | Ch
 **Ruiyan RY-H1 (16) · bare wrist** | [STL](print/Tool_Ruiyan_RY-H1-16_bare_wrist_T22.stl) | [STEP](cad/Tool_Ruiyan_RY-H1-16_bare_wrist_T22.step) | [T22](#t22) | Ø32 · 6 radial | [Bare wrist STEP](bare-wrists.csv)
 **Ruiyan RY-H1 (16) · factory adapter** | [STL](print/Tool_Ruiyan_RY-H1-16_36mm_T20.stl) | [STEP](cad/Tool_Ruiyan_RY-H1-16_36mm_T20.step) | [T20](#t20) | Ø26 PCD · 0° | [Device STEP](references.csv)
 **Ruiyan RY-H2 A1 · bare wrist** | [STL](print/Tool_Ruiyan_RY-H2-A1_W0611_bare_wrist_T24.stl) | [STEP](cad/Tool_Ruiyan_RY-H2-A1_W0611_bare_wrist_T24.step) | [T24](#t24) | Ø24 PCD · 30° | [Inner face STEP](palm-step.csv)
-**Ruiyan RY-H2 A1 · factory adapter** | [STL](print/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.stl) | [STEP](cad/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.step) | [T12](#t12) | Ø24 PCD · 0° | [Device STEP](references.csv)
+**Ruiyan RY-H2 A1 · factory adapter** | [STL](print/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.stl) | [STEP](cad/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.step) | [T12](#t12) | Ø30 · 6 radial | [Device STEP](references.csv)
 **Ruiyan RY-H2 W0611 · bare wrist** | [STL](print/Tool_Ruiyan_RY-H2-A1_W0611_bare_wrist_T24.stl) | [STEP](cad/Tool_Ruiyan_RY-H2-A1_W0611_bare_wrist_T24.step) | [T24](#t24) | Ø24 PCD · 30° | [Inner face STEP](palm-step.csv)
-**Ruiyan RY-H2 W0611 · factory adapter** | [STL](print/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.stl) | [STEP](cad/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.step) | [T12](#t12) | Ø24 PCD · 0° | [Device STEP](references.csv)
+**Ruiyan RY-H2 W0611 · factory adapter** | [STL](print/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.stl) | [STEP](cad/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.step) | [T12](#t12) | Ø30 · 6 radial | [Device STEP](references.csv)
 **Ruiyan RY-H2 · bare wrist** | [STL](print/Tool_Ruiyan_RY-H1-16-A2_H2_H5_H7_bare_wrist_T21.stl) | [STEP](cad/Tool_Ruiyan_RY-H1-16-A2_H2_H5_H7_bare_wrist_T21.step) | [T21](#t21) | Ø34 · 5 radial | [Bare wrist STEP](bare-wrists.csv)
 **Ruiyan RY-H2 · factory adapter** | [STL](print/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.stl) | [STEP](cad/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.step) | [T11](#t11) | Ø26 PCD · 0° | [Device STEP](references.csv)
 **Ruiyan RY-H5 · bare wrist** | [STL](print/Tool_Ruiyan_RY-H1-16-A2_H2_H5_H7_bare_wrist_T21.stl) | [STEP](cad/Tool_Ruiyan_RY-H1-16-A2_H2_H5_H7_bare_wrist_T21.step) | [T21](#t21) | Ø34 · 5 radial | [Bare wrist STEP](bare-wrists.csv)
 **Ruiyan RY-H5 · factory adapter** | [STL](print/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.stl) | [STEP](cad/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.step) | [T11](#t11) | Ø26 PCD · 0° | [Device STEP](references.csv)
 **Ruiyan RY-H6 S611 · bare wrist** | [STL](print/Tool_Ruiyan_RY-H6_S611_bare_wrist_T25.stl) | [STEP](cad/Tool_Ruiyan_RY-H6_S611_bare_wrist_T25.step) | [T25](#t25) | Ø20 PCD · 0° | [Inner face STEP](palm-step.csv)
-**Ruiyan RY-H6 S611 · factory adapter** | [STL](print/Tool_Ruiyan_RY-H6_S611_T13.stl) | [STEP](cad/Tool_Ruiyan_RY-H6_S611_T13.step) | [T13](#t13) | Ø20 PCD · 0° | [Device STEP](references.csv)
+**Ruiyan RY-H6 S611 · factory adapter** | [STL](print/Tool_Ruiyan_RY-H6_S611_T13.stl) | [STEP](cad/Tool_Ruiyan_RY-H6_S611_T13.step) | [T13](#t13) | Ø25 · 6 radial | [Device STEP](references.csv)
 **Ruiyan RY-H7 · bare wrist** | [STL](print/Tool_Ruiyan_RY-H1-16-A2_H2_H5_H7_bare_wrist_T21.stl) | [STEP](cad/Tool_Ruiyan_RY-H1-16-A2_H2_H5_H7_bare_wrist_T21.step) | [T21](#t21) | Ø34 · 5 radial | [Bare wrist STEP](bare-wrists.csv)
 **Ruiyan RY-H7 · factory adapter** | [STL](print/Tool_Ruiyan_RY-H7_TT_T14.stl) | [STEP](cad/Tool_Ruiyan_RY-H7_TT_T14.step) | [T14](#t14) | Ø34 PCD · 14.834° | [Device STEP](references.csv)
 **Ruiyan RY-J1-0102-110** | [STL](print/Tool_Ruiyan_RY-J1-0102-110_T15.stl) | [STEP](cad/Tool_Ruiyan_RY-J1-0102-110_T15.step) | [T15](#t15) | Gauge · Ø41 irregular | [Base only](references.csv)
@@ -307,9 +307,9 @@ Retain the Ø34 × Ø18 male adapter. The Ø17.3 pilot and Ø34.7 cup clear the 
 
 **Ruiyan RY-H2 A1 · factory adapter · Ruiyan RY-H2 W0611 · factory adapter**
 
-6 × M2.5 through OEM + nuts · 5 AF × 2 mm · 0.6 mm setback · Ø14 bore · Print joint face down.
+6 × M2.5 radial · into factory taps · axis 2.2 mm from seat · Ø14 bore · Print joint face down.
 
-Fit the Ø30 0611B interface. A shallow outer cup leaves the noncircular connector area open. Six Ø2.7 bores suggest M2.5. Confirm countersink and cable access.
+Retain the Ø30 factory ring and leave its axial screws installed. Use the six Ø2.05 radial features 2.2 mm from the exposed face. Verify M2.5 threads and effective depth before using a 6 mm trial screw. Keep leads clear of the centre.
 
 [STL](print/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.stl) · [STEP](cad/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.step) · Sources [1](https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h2-a1/mechanical-cb7d24d5ef495098.zip) [2](https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h2-w0611/mechanical.zip) · [Back to models](#find-your-model)
 
@@ -317,9 +317,9 @@ Fit the Ø30 0611B interface. A shallow outer cup leaves the noncircular connect
 
 **Ruiyan RY-H6 S611 · factory adapter**
 
-6 × M2 through OEM + nuts · 4 AF × 1.6 mm · 0.6 mm setback · Ø12 bore · Print joint face down.
+6 × M2.5 radial · into factory taps · axis 2.2 mm from seat · Ø12 bore · Print joint face down.
 
-Fit the Ø25 S611 interface. A shallow rim locates the outer wall without entering the keyed centre. Check the six Ø2.2 holes and head seat.
+Retain the Ø25 factory ring and leave its axial screws installed. Use the six Ø2.05 radial features 2.2 mm from the exposed face. Verify M2.5 threads and effective depth before using a 6 mm trial screw. Keep leads clear of the centre.
 
 [STL](print/Tool_Ruiyan_RY-H6_S611_T13.stl) · [STEP](cad/Tool_Ruiyan_RY-H6_S611_T13.step) · Sources [1](https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h6/mechanical.zip) · [Back to models](#find-your-model)
 

@@ -141,15 +141,15 @@
   },
   {
     "id": "T12",
-    "cc": 44.43,
-    "triangles": 12866,
+    "cc": 48.09,
+    "triangles": 15626,
     "bed": "joint",
     "height": 10
   },
   {
     "id": "T13",
-    "cc": 41.8,
-    "triangles": 13290,
+    "cc": 44.62,
+    "triangles": 16000,
     "bed": "joint",
     "height": 10
   },

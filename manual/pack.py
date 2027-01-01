@@ -27,7 +27,8 @@ def describe(p):
         return "Profile gauge only · no retention hardware"
     if "drive" in p:
         mnt = "metal nuts in post" if "pocket" in p["drive"] else "into factory taps"
-        return f"{n} × M{m} radial · {mnt} · axis {p['drive']['z']:g} mm from seat"
+        axis = p["drive"]["z"] - p.get("spigot", [0, 0])[1]
+        return f"{n} × M{m} radial · {mnt} · axis {axis:g} mm from seat"
     if p["mode"] == "radial":
         return "4 × M3 × 8 radial · 2.4 mm nominal entry"
     if p["mode"] == "nut":

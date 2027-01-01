@@ -82,7 +82,11 @@ def test_part(p):
                 assert overlap(s, rot(offset(nut, x=0.2, z=z), a)) > 0.5, k
             if "seat" in spec:
                 seat = spec["seat"][0]
-                assert overlap(s, rot(xcyl(2.75, seat, 35, 0, z), a)) < EPS, k
+                head_radius = {2.5: 2.25, 3: 2.75}[d]
+                assert overlap(s, rot(xcyl(head_radius, seat, 35, 0, z), a)) < EPS, k
+                assert (
+                    overlap(s, rot(xcyl(head_radius, seat - 0.2, seat, 0, z), a)) > 1
+                ), k
     elif p["mode"] == "radial":
         z = t + p["sleeve"] - 4.1
         for angle in [45, 135, 225, 315]:

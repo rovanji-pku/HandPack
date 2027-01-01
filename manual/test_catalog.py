@@ -32,6 +32,28 @@ class CatalogTests(TestCase):
             self.assertEqual(row["cad_path"], "cad/" + p["file"] + ".step")
             self.assertEqual(row["print_path"], "print/" + p["file"] + ".stl")
 
+    def test_evidence_covers_all_routes(self):
+        with (ROOT / "models.csv").open(encoding="utf8") as f:
+            for row in csv.DictReader(f):
+                if row["report"].startswith("https://"):
+                    self.assertTrue(row["restriction"])
+                    continue
+                with (ROOT / row["report"]).open(encoding="utf8") as report:
+                    self.assertIn(
+                        row["plate"], {case["plate"] for case in csv.DictReader(report)}
+                    )
+
+    def test_every_plate_pair_in_report(self):
+        arms = [p["id"] for p in self.catalog if p["side"] == "arm"]
+        tools = [p["id"] for p in self.catalog if p["side"] == "tool"]
+        with (ROOT / "pairs.csv").open(encoding="utf8") as f:
+            rows = list(csv.DictReader(f))
+        self.assertCountEqual(
+            [(a, t) for a in arms for t in tools], [(r["arm"], r["tool"]) for r in rows]
+        )
+        for row in rows:
+            self.assertLess(float(row["nominal_plate_overlap_mm3"]), 1e-4)
+
     def test_viewer_matches_catalog(self):
         self.assertEqual(len(self.preview["profiles"]), len(self.catalog))
         for p, ui in zip(self.catalog, self.preview["profiles"], strict=True):

@@ -26,9 +26,9 @@ CASES = [
     ("ry-h1-16-a2_2.step", "T11", (0, 0, 0), "X", 0, 3, 3),
     ("ry-h2_2.step", "T11", (0, 0, 0), "X", 0, 3, 3),
     ("ry-h5_2.step", "T11", (0, 0, 0), "X", 0, 3, 3),
-    ("ry-h2-a1_2.step", "T12", (0, 0, 0), "Z", 0, 2.5, 5),
-    ("ry-h2-w0611_2.step", "T12", (0, 0, 0), "Z", 0, 2.5, 5),
-    ("ry-h6_2.step", "T13", (0, 0, 0), "Z", 0, 2, 5),
+    ("ry-h2-a1_2.step", "T12", (0, 0, 5), "-Z", 30, 1.95, 2),
+    ("ry-h2-w0611_2.step", "T12", (0, 0, 5), "-Z", 30, 1.95, 2),
+    ("ry-h6_2.step", "T13", (0, 0, 5), "-Z", 0, 1.95, 2),
     ("ry-h7_1.step", "T14", (-2, 0, 0), "X", 0, 2, 14),
     ("omni1_0.step", "T09", (2.5, 0, 0), "X", 0, 6, 10.7),
     ("revo0_1.stp", "T05", (0, -5, 0), "Y", -90, 2.38, 2.25),
@@ -47,6 +47,8 @@ def align(s, origin, axis, clock):
     s = offset(s, *[-v for v in origin])
     if axis == "X":
         s = turn(s, (1, 1, 1), -120)
+    elif axis == "-Z":
+        s = turn(s, (1, 0, 0), 180)
     elif axis == "Y":
         s = turn(s, (1, 0, 0), 90)
     elif axis == "-Y":
@@ -85,7 +87,23 @@ def examine(job):
     # tests that material really seats on the datum.
     v = overlap(part, offset(body, z=seat + 0.005))
     seat_test = overlap(part, offset(body, z=seat - 0.05))
-    if p["mode"] == "radial":
+    if k in ("T12", "T13"):
+        radius = p["pattern"][0] / 2
+        probes = compound(
+            [
+                rot(xcyl(d / 2, radius - depth, radius + 0.25, 0, 2.2), a)
+                for a in p["drive"]["angles"]
+            ]
+        )
+        for a in p["drive"]["angles"]:
+            assert (
+                overlap(
+                    body,
+                    rot(xcyl(d / 2 + 0.3, radius - depth, radius + 0.25, 0, 2.2), a),
+                )
+                > 1
+            )
+    elif p["mode"] == "radial":
         probes = compound(
             [
                 rot(xcyl(d / 2, 19 - depth, 19.3, 0, -4.1), a)

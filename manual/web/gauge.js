@@ -25,7 +25,7 @@ function gaugeSVG(a,t) {
     text(158,cy-11,"68 × 68");
     text(158,cy+1,radial?"Spokes show":"Dashed rings");
     text(158,cy+8,radial?"radial axes":"PCD / pilot");
-    if(radial)text(158,cy+15,p.drive?p.drive.z+" from seat":"4.1 below lip");
+    if(radial)text(158,cy+15,p.drive?+(p.drive.z-(p.spigot?.[1]||0)).toFixed(2)+" from seat":"4.1 below lip");
     line(cx-46,cy,cx+46,cy,.1);line(cx,cy-46,cx,cy+46,.1);
     circle(cx,cy,p.bore/2);
     const dash='stroke-dasharray="1.4 1"';

@@ -62,8 +62,8 @@ Look at the hardware on the hand before choosing a plate. The selector can switc
 | Ruiyan RY-H1 (16) | [T22](INDEX.md#t22) · Ø32 stem, six radial holes | [T20](INDEX.md#t20) · Ø36 flange |
 | Ruiyan RY-H1 (16) A2, H2, H5 | [T21](INDEX.md#t21) · Ø34 socket, five radial holes | [T11](INDEX.md#t11) · Ø34 adapter |
 | Ruiyan RY-H7 | [T21](INDEX.md#t21) · Ø34 socket, five radial holes | [T14](INDEX.md#t14) · Ø48 TT adapter |
-| Ruiyan RY-H2 A1 / W0611 | [T24](INDEX.md#t24) · 30° phase | [T12](INDEX.md#t12) · 0° phase |
-| Ruiyan RY-H6 S611 | [T25](INDEX.md#t25) · recessed connector | [T13](INDEX.md#t13) · Ø25 adapter |
+| Ruiyan RY-H2 A1 / W0611 | [T24](INDEX.md#t24) · six axial screws | [T12](INDEX.md#t12) · six radial screws |
+| Ruiyan RY-H6 S611 | [T25](INDEX.md#t25) · six axial screws | [T13](INDEX.md#t13) · six radial screws |
 | Wuji Hand 2.1 / 2.2 | [T26](INDEX.md#t26) · square pattern | [T08](INDEX.md#t08) · slotted flange |
 | Wuji Hand 2.3 | [Right T27](INDEX.md#t27) or [left T28](INDEX.md#t28) · three holes | [T08](INDEX.md#t08) · slotted flange |
 | AGIBOT OmniHand Pro 2025 L / R | [T23](INDEX.md#t23) · Ø38.2 socket and two pins | [T09](INDEX.md#t09) only for flange 230100169901 |
@@ -74,7 +74,9 @@ Look at the hardware on the hand before choosing a plate. The selector can switc
 
 **T23.** Load four M4 nuts into the D-shaped post, align the two pin pockets and insert the hand. Follow the positions of the four factory radial holes. Check screw and plug reach with the hand supported.
 
-**T24 through T28.** Remove the external flange and keep the factory inner mount where fitted. T24 clocks the six screws 30° from the retained ring. T25 clears the central projection. T26 uses four holes at the corners of an 18.032 mm square. On T27 and T28, the single upper hole changes sides. The [inner face tests](palm-step.csv) check the axial bores and the material around each bore. Reproduce with `python -m manual.palm_fit /path/to/step` and the source files in [face-datums.json](face-datums.json).
+**T12 and T13.** Leave the axial screws that retain the original 5 mm ring in place. The printed cuff uses a second set of six radial holes. Their axes sit 2.2 mm from the exposed face. Confirm M2.5 threads in the Ø2.05 features and check actual depth before inserting a screw. The 4.15 mm radial grip gives 1.85 mm nominal entry with a 6 mm screw.
+
+**T24 through T28.** Remove the external flange and keep the factory inner mount where fitted. T24 uses six M2.5 positions on Ø24. T25 clears the central projection. T26 uses four holes at the corners of an 18.032 mm square. On T27 and T28, the single upper hole changes sides. The [inner face tests](palm-step.csv) check the axial bores and the material around each bore. Reproduce with `python -m manual.palm_fit /path/to/step` and the source files in [face-datums.json](face-datums.json).
 
 The [bare wrist checks](bare-wrists.csv) use the wrist component extracted from each full hand STEP. The [registration table](wrist_fit.py) records the component index, origin and clocking. Run `python -m manual.wrist_fit /path/to/assemblies` with the STEP files named after the first CSV column plus `.step`. The test checks six axial positions, radial bore paths and a positive seating stop. Loose wiring, thread strength and the rest of the moving hand require separate checks.
 
@@ -87,7 +89,7 @@ Each ring seats axially against a flat shoulder. A pilot on the inside and a cup
 | Ruiyan RY-H1 (16) | [T20](INDEX.md#t20) | 18.3 | 36.7 | Original Ø36 ring |
 | Ruiyan RY-H1 (16) A2, H2, H5 | [T11](INDEX.md#t11) | 17.3 | 34.7 | Smaller shoulder, same six screws |
 | Ruiyan RY-H2 A1 / W0611 | [T12](INDEX.md#t12) | open | 30.7 | Clear the keyed connector |
-| Ruiyan RY-H6 S611 | [T13](INDEX.md#t13) | open | 25.7 | Shallow outer seat |
+| Ruiyan RY-H6 S611 | [T13](INDEX.md#t13) | open | 25.7 | Cuff with radial screw seats |
 | Ruiyan RY-H7 TT | [T14](INDEX.md#t14) | 17.3 | 48.7 | Eight axial paths |
 | AGIBOT 230100169901 | [T09](INDEX.md#t09) | 62.7 | 69.7 | Shoulder seats inside the recess, with 0.4 mm under the lip |
 
