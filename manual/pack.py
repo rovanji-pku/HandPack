@@ -1,6 +1,8 @@
 """Prepare local browser data from the released STEP files."""
 
 import base64
+import csv
+import gzip
 import json
 import numpy as np
 from handpack.kernel import mesh, readstep
@@ -43,55 +45,133 @@ def main():
             )
         )
     parts = {
-        p["id"]: encode(readstep(ROOT / "cad" / (p["id"] + ".step"))) for p in PROFILES
+        p["id"]: encode(readstep(ROOT / "cad" / (p["file"] + ".step")))
+        for p in PROFILES
     }
     parts.update({k: encode(v) for k, v in hardware().items()})
     bundle = dict(profiles=profiles, ears=EARS, parts=parts)
-    (ROOT / "web" / "models.js").write_text(
-        "const S68=" + json.dumps(bundle, separators=(",", ":")) + ";\n",
-        encoding="utf8",
+    portable(bundle)
+    write_index(profiles)
+
+
+def portable(bundle):
+    """Pack the exact distributable files so local browsers can name downloads by model."""
+    web = ROOT / "web"
+
+    def read(name):
+        return (web / name).read_text(encoding="utf8")
+
+    def pack(path):
+        return base64.b64encode(
+            gzip.compress(path.read_bytes(), compresslevel=6, mtime=0)
+        ).decode("ascii")
+
+    files = {
+        str(path.relative_to(ROOT).as_posix()): pack(path)
+        for directory, pattern in [("cad", "*.step"), ("print", "*.stl")]
+        for path in sorted((ROOT / directory).glob(pattern))
+    }
+    template = read("template.html").replace(
+        'href="README.md"',
+        'href="https://github.com/rovanji-pku/HandPack/tree/main/manual#assemble-the-joint" target="_blank" rel="noopener"',
     )
+    template = template.replace("/* S68_STYLE */", read("style.css"))
+    scripts = "<!--\n" + read("THREE-LICENSE.txt") + "\n-->\n"
+    for name in ["three.min.js", "OrbitControls.js", "models.js", "gauge.js", "app.js"]:
+        scripts += "\n<script>\n" + read(name) + "\n</script>\n"
+    template = template.replace("<!-- S68_JS -->", scripts)
+
+    def as_json(data):
+        return json.dumps(data, separators=(",", ":")).replace("<", r"\u003c")
+
+    template = template.replace("S68_GEOMETRY", as_json(bundle)).replace(
+        "S68_FILES", as_json(files)
+    )
+    (ROOT / "index.html").write_text(template, encoding="utf8", newline="\n")
+
+
+def pattern_label(p):
+    d, n, a = p["pattern"]
+    return {
+        "T02": "30 × 10 rectangle",
+        "T15": "Ø41 irregular",
+        "T19": "20 × 38 rectangle",
+    }.get(p["id"], f"Ø{d} " + ("radial" if p["mode"] == "radial" else f"PCD · {a}°"))
+
+
+def write_index(profiles):
     index = [
-        "# Device index",
+        "# Find your model",
         "",
-        "Select one arm and one tool. Each file contains one part. All dimensions are in mm. [Assembly guide](README.md) · [Source data](catalog.json)",
+        "[Arms](#arms) · [Hands and grippers](#hands-and-grippers) · [Fit notes](#fit-notes) · [Model list CSV](models.csv) · [Assembly guide](README.md)",
+        "",
+        "Pick one arm and one tool. Rows that share a plate number link to the same files. Check the exact device revision and any retained factory adapter in the fit notes before printing. Dimensions are in mm.",
         "",
     ]
-    for side in ("arm", "tool"):
+    entries = []
+    for side, heading in [("arm", "Arms"), ("tool", "Hands and grippers")]:
         index.extend(
             [
-                "## " + side.capitalize() + " plates",
+                "## " + heading,
                 "",
-                "Plate | Device or retained coupler | Native pattern | Hardware at device | Basis & sources",
-                "---|---|---|---|---",
+                "Manufacturer and model | Print | CAD | Plate and fit notes | Native pattern | Basis",
+                "---|---|---|---|---|---",
             ]
         )
-        for p in profiles:
-            if p["side"] != side:
-                continue
+        models = sorted(
+            ((name, p) for p in profiles if p["side"] == side for name in p["models"]),
+            key=lambda pair: pair[0].casefold(),
+        )
+        for name, p in models:
             k = p["id"]
-            links = " ".join(f"[{i+1}]({url})" for i, url in enumerate(p["sources"]))
-            d, n, a = p["pattern"]
-            label = {
-                "T02": "30 × 10 rectangle",
-                "T15": "Ø41 irregular",
-                "T19": "20 × 38 rectangle",
-            }.get(k, f"Ø{d} " + ("radial" if p["mode"] == "radial" else f"PCD · {a}°"))
+            stl = "print/" + p["file"] + ".stl"
+            step = "cad/" + p["file"] + ".step"
+            native = pattern_label(p)
             index.append(
-                f"**{k}** [STL](print/{k}.stl) [STEP](cad/{k}.step) | {', '.join(p['models'])} | {label} | {p['fix']} | {p['basis']} {links}"
+                f"**{name}** | [STL]({stl}) | [STEP]({step}) | [{k}](#{k.lower()}) | {native} | {p['basis']}"
             )
+            entries.append([name, side, k, stl, step, native, p["basis"]])
         index.append("")
+    assert len({r[0] for r in entries}) == len(entries)
+    with (ROOT / "models.csv").open("w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(
+            [
+                "model",
+                "side",
+                "plate",
+                "print_path",
+                "cad_path",
+                "device_pattern",
+                "basis",
+            ]
+        )
+        w.writerows(entries)
     index.extend(
         [
-            "## Before fitting",
+            "## Fit notes",
             "",
-            "Plate | Print bed face | Through bore | Checks",
-            "---|---|---|---",
+            "[Arms](#arms) · [Hands and grippers](#hands-and-grippers) · [Source data](catalog.json)",
+            "",
         ]
     )
     for p in profiles:
-        index.append(f"{p['id']} | {p['bed']} | Ø{p['bore']} | {p['note']}")
-    (ROOT / "INDEX.md").write_text("\n".join(index) + "\n", encoding="utf8")
+        links = " ".join(f"[{i+1}]({url})" for i, url in enumerate(p["sources"]))
+        index.extend(
+            [
+                f"### {p['id']}",
+                "",
+                f"**{' · '.join(p['models'])}**",
+                "",
+                f"{p['fix']} · Ø{p['bore']} bore · Print {p['bed']} face down.",
+                "",
+                p["note"],
+                "",
+                f"[STL](print/{p['file']}.stl) · [STEP](cad/{p['file']}.step) · Sources {links} · [Back to models](#find-your-model)",
+                "",
+            ]
+        )
+    (ROOT / "INDEX.md").write_text("\n".join(index), encoding="utf8")
 
 
 if __name__ == "__main__":

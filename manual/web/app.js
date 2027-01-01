@@ -5,6 +5,7 @@ const sides = ["arm","tool"];
 const labels = {geometry:"Model geometry", drawing:"Drawing", family:"Family gauge"};
 let view="pair", renderPreview=()=>{}, home=()=>{};
 const selected = side => profiles.find(p=>p.models.includes($(side).value));
+const modelSlug = side => $(side).value.normalize("NFKC").replace(/Ø/g,"D").replace(/[^a-zA-Z0-9.-]+/g,"_").replace(/_$/,"");
 
 function describe(p){
   const [diam,n,angle]=p.pattern;
@@ -19,16 +20,17 @@ function describe(p){
     <div>${p.fix}</div>
     <details><summary>${labels[p.basis]} · fit notes &amp; sources</summary>
     <p>${p.note}</p><p>Print ${p.bed} face down. Sources ${sources}</p></details>
-    <div class="links"><a href="print/${id}.stl" download>↓ STL</a>
-    <a href="cad/${id}.step" download>↓ STEP</a></div>`;
+    <div class="links"><a href="print/${p.file}.stl" download="${modelSlug(p.side)}_${id}.stl">↓ STL</a>
+    <a href="cad/${p.file}.step" download="${modelSlug(p.side)}_${id}.step">↓ STEP</a></div>`;
 }
 
 function refresh(){
   const a=selected("arm"),t=selected("tool");
   describe(a);describe(t);
   $("sheet").href="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(gaugeSVG(a,t));
-  $("sheet").download="S68-"+a.id+"-"+t.id+".svg";
-  $("pair").textContent=a.id+" + "+t.id;
+  $("sheet").download=modelSlug("arm")+"__"+modelSlug("tool")+"__S68.svg";
+  $("pair").textContent=$("arm").value+" + "+$("tool").value;
+  document.title=$("pair").textContent+" | HandPack S68";
   const extra=t.sleeve || (t.spigot && t.spigot[1]) || 0;
   $("status").textContent=(a.height+t.height+extra)+" mm between seats · Ø"+Math.min(a.bore,t.bore)+" mm shared bore";
   renderPreview();
@@ -36,9 +38,8 @@ function refresh(){
 
 for(const side of sides){
   const menu=$(side);
-  for(const p of profiles.filter(p=>p.side===side)){
-    for(const name of p.models) menu.add(new Option(name,name));
-  }
+  const names=profiles.filter(p=>p.side===side).flatMap(p=>p.models);
+  for(const name of names.sort((a,b)=>a.localeCompare(b,"en",{numeric:true}))) menu.add(new Option(name,name));
   menu.value=profiles.find(p=>p.id===(side==="arm"?"A01":"T02")).models[0];
   menu.onchange=refresh;
 }

@@ -6,7 +6,7 @@
 
 *Left to right — RM75-B + Dex3-1 R, PiPER + Sharpa Wave W01 R, and the Revo2 Pro / Touch sleeve. The render shows the plates and shared hardware.*
 
-[Device index](INDEX.md) · [Print files](print/) · [STEP files](cad/) · [Example assembly](example.step) · [Pair checks](pairs.csv) · [Automatic HandPack](../README.md)
+[Arms](INDEX.md#arms) · [Hands and grippers](INDEX.md#hands-and-grippers) · [Model list CSV](models.csv) · [Print files](print/) · [STEP files](cad/) · [RM75-B + Dex3-1 assembly](RealMan_RM75-B__Unitree_Dex3-1_Right__S68.step) · [Pair checks](pairs.csv) · [Automatic HandPack](../README.md)
 
 S68 is a manual, mechanical interface for bench experiments. An arm plate can stay on the wrist while you swap tool plates with a hex key. Each device keeps its own cable and electronics. The automatic rack uses a separate coupling.
 
@@ -15,15 +15,15 @@ S68 is a manual, mechanical interface for bench experiments. An arm plate can st
 ## Choose a pair
 
 1. Find the wrist and tool in the [index](INDEX.md). Check whether the factory flange stays on. Several revisions share one part.
-2. For the interactive selector, download the [repository ZIP](https://github.com/rovanji-pku/HandPack/archive/refs/heads/main.zip), extract it and open `manual/index.html` locally. Keep `web/` beside it. The viewer works offline. Orbit the assembly, separate the halves or inspect either device face.
+2. For the interactive selector, [save the standalone HTML](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/manual/index.html) and open it locally in a current browser. It includes the 3D preview, printable files and STEP models. Select your exact revision to save a file named for it. The repository keeps one file per shared plate.
 3. Download the **1:1 hole templates** from the selector. Print the SVG on A4 at actual size. Measure the 100 mm bar, then place each printed face against its device. Check the pilot, pin, bolt circle and cable exit separately. The Revo2 spokes indicate radial axes.
 4. Print the [arm strip](print/fit-arm.stl) and [tool strip](print/fit-tool.stl) first. These preserve the full 68 mm locator spacing and use two sets of the common hardware. Both faces should touch by hand before any screws are tightened.
 
 | Example | Arm plate | Tool plate | Check first |
 | --- | --- | --- | --- |
-| RealMan RM75-B × Unitree Dex3-1 R | [A01](print/A01.stl) | [T02](print/T02.stl) | Two palm locating holes and side cable slot |
-| AgileX PiPER × Sharpa Wave W01 R | [A03](print/A03.stl) | [T03](print/T03.stl) | Bare joint 6 and retained Sharpa flange B |
-| UR5e × BrainCo Revo2 Pro | [A05](print/A05.stl) | [T06](print/T06.stl) | Shoulder depth and radial driver access |
+| RealMan RM75-B × Unitree Dex3-1 R | [RM75-B · A01](print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl) | [Dex3-1 R · T02](print/Tool_Unitree_Dex3-1_Right_T02.stl) | Two palm locating holes and side cable slot |
+| AgileX PiPER × Sharpa Wave W01 R | [PiPER · A03](print/Arm_AgileX_PiPER_PiPER-H_L_X_A03.stl) | [Wave W01 R · T03](print/Tool_Sharpa_Wave_W01_Right_T03.stl) | Bare joint 6 and retained Sharpa flange B |
+| UR5e × BrainCo Revo2 Pro | [UR5e · A05](print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl) | [Revo2 Pro · T06](print/Tool_BrainCo_Revo2_Pro_Touch_T06.stl) | Shoulder depth and radial driver access |
 
 The **drawing** label points to a dimensioned interface. **Geometry** indicates dimensions taken in part from CAD or meshes, where tap size and available depth can be ambiguous. **Family** gives a trial gauge for a shared pattern. A08 and T17 require the exact wrist or coupler drawing. T14 assumes clearance for M2 at eight Ø2.4 features. Confirm whether they are tapped before choosing hardware. T09 retains the original OmniHand Pro adapter.
 
@@ -78,4 +78,4 @@ python -m manual.pack
 
 The build writes STEP and STL for 27 plates and two test strips. Verification reads the files back, checks single solids and closed meshes, probes the modeled fastener seats and sweeps all pairings with Open CASCADE solid intersections. The [matrix](pairs.csv) records overlap volumes. The acceptance threshold is 0.0001 mm³. Rotating T02 against A01 by 90°, 180° and 270° produces 91.4, 182.8 and 91.4 mm³ of interference. Device bodies, cables and print distortion are outside this test.
 
-The browser uses [Three.js and OrbitControls](web/THREE-LICENSE.txt) with local mesh buffers. To recreate the studio image, run `blender -b --factory-startup -P manual/render.py` with Blender 4.5 after packing the viewer.
+The browser uses [Three.js and OrbitControls](web/THREE-LICENSE.txt) with local mesh buffers. Edit [the template and scripts](web/) and run `python -m manual.pack` to regenerate the standalone HTML. To recreate the studio image, run `blender -b --factory-startup -P manual/render.py` with Blender 4.5 after packing the viewer.

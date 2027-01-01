@@ -1,0 +1,66 @@
+model,side,plate,print_path,cad_path,device_pattern,basis
+AGIBOT G2,arm,A06,print/Arm_AGIBOT_G2_Franka_FR3-v2_v2.1_A06.stl,cad/Arm_AGIBOT_G2_Franka_FR3-v2_v2.1_A06.step,Ø50 PCD · 45°,geometry
+AgileX NERO,arm,A04,print/Arm_AgileX_NERO_A04.stl,cad/Arm_AgileX_NERO_A04.step,Ø20 PCD · 0°,geometry
+AgileX PiPER,arm,A03,print/Arm_AgileX_PiPER_PiPER-H_L_X_A03.stl,cad/Arm_AgileX_PiPER_PiPER-H_L_X_A03.step,Ø27 PCD · 0°,geometry
+AgileX PiPER H (check tap),arm,A03,print/Arm_AgileX_PiPER_PiPER-H_L_X_A03.stl,cad/Arm_AgileX_PiPER_PiPER-H_L_X_A03.step,Ø27 PCD · 0°,geometry
+AgileX PiPER L (check tap),arm,A03,print/Arm_AgileX_PiPER_PiPER-H_L_X_A03.stl,cad/Arm_AgileX_PiPER_PiPER-H_L_X_A03.step,Ø27 PCD · 0°,geometry
+AgileX PiPER X (check tap),arm,A03,print/Arm_AgileX_PiPER_PiPER-H_L_X_A03.stl,cad/Arm_AgileX_PiPER_PiPER-H_L_X_A03.step,Ø27 PCD · 0°,geometry
+Franka FR3 v2,arm,A06,print/Arm_AGIBOT_G2_Franka_FR3-v2_v2.1_A06.stl,cad/Arm_AGIBOT_G2_Franka_FR3-v2_v2.1_A06.step,Ø50 PCD · 45°,geometry
+Franka FR3 v2.1,arm,A06,print/Arm_AGIBOT_G2_Franka_FR3-v2_v2.1_A06.stl,cad/Arm_AGIBOT_G2_Franka_FR3-v2_v2.1_A06.step,Ø50 PCD · 45°,geometry
+Franka Panda (FER),arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step,Ø50 PCD · 45°,drawing
+Franka Production 3,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step,Ø50 PCD · 45°,drawing
+Franka Research 3,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step,Ø50 PCD · 45°,drawing
+RealMan ECO2,arm,A01,print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl,cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.step,Ø49 PCD · 0°,drawing
+RealMan ECO63,arm,A01,print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl,cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.step,Ø49 PCD · 0°,drawing
+RealMan ECO65,arm,A01,print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl,cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.step,Ø49 PCD · 0°,drawing
+RealMan GEN62,arm,A02,print/Arm_RealMan_GEN62_A02.stl,cad/Arm_RealMan_GEN62_A02.step,Ø41 PCD · 30°,drawing
+RealMan GEN72,arm,A01,print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl,cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.step,Ø49 PCD · 0°,drawing
+RealMan RM65,arm,A01,print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl,cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.step,Ø49 PCD · 0°,drawing
+RealMan RM75-B,arm,A01,print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl,cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.step,Ø49 PCD · 0°,drawing
+RealMan RML63,arm,A01,print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl,cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.step,Ø49 PCD · 0°,drawing
+RealMan RX75,arm,A01,print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl,cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.step,Ø49 PCD · 0°,drawing
+RealMan RX75S,arm,A01,print/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.stl,cad/Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01.step,Ø49 PCD · 0°,drawing
+ROKAE xMate CR12,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step,Ø50 PCD · 45°,drawing
+ROKAE xMate CR18,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step,Ø50 PCD · 45°,drawing
+ROKAE xMate CR20-17 2.0C-5,arm,A07,print/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.stl,cad/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.step,Ø80 PCD · 0°,drawing
+ROKAE xMate CR20-25 1.8C-5,arm,A07,print/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.stl,cad/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.step,Ø80 PCD · 0°,drawing
+ROKAE xMate CR35-45 1.9C,arm,A07,print/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.stl,cad/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.step,Ø80 PCD · 0°,drawing
+ROKAE xMate CR7,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step,Ø50 PCD · 45°,drawing
+UFACTORY xArm 5,arm,A08,print/Arm_UFACTORY_xArm5_xArm6_xArm7_gauge_A08.stl,cad/Arm_UFACTORY_xArm5_xArm6_xArm7_gauge_A08.step,Ø50 PCD · 45°,family
+UFACTORY xArm 6,arm,A08,print/Arm_UFACTORY_xArm5_xArm6_xArm7_gauge_A08.stl,cad/Arm_UFACTORY_xArm5_xArm6_xArm7_gauge_A08.step,Ø50 PCD · 45°,family
+UFACTORY xArm 7,arm,A08,print/Arm_UFACTORY_xArm5_xArm6_xArm7_gauge_A08.stl,cad/Arm_UFACTORY_xArm5_xArm6_xArm7_gauge_A08.step,Ø50 PCD · 45°,family
+Universal Robots UR10e,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step,Ø50 PCD · 45°,drawing
+Universal Robots UR16e,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step,Ø50 PCD · 45°,drawing
+Universal Robots UR20,arm,A07,print/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.stl,cad/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.step,Ø80 PCD · 0°,drawing
+Universal Robots UR30,arm,A07,print/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.stl,cad/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.step,Ø80 PCD · 0°,drawing
+Universal Robots UR3e,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step,Ø50 PCD · 45°,drawing
+Universal Robots UR5e,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step,Ø50 PCD · 45°,drawing
+AGIBOT OmniHand Pro (factory adapter),tool,T09,print/Tool_AGIBOT_OmniHand_Pro_factory_adapter_T09.stl,cad/Tool_AGIBOT_OmniHand_Pro_factory_adapter_T09.step,Ø50 PCD · 45°,geometry
+AgileX PiPER two-finger gripper,tool,T01,print/Tool_AgileX_PiPER_two-finger_gripper_T01.stl,cad/Tool_AgileX_PiPER_two-finger_gripper_T01.step,Ø27 PCD · 105°,geometry
+BrainCo Revo2 Basic,tool,T05,print/Tool_BrainCo_Revo2_Basic_T05.stl,cad/Tool_BrainCo_Revo2_Basic_T05.step,Ø38 radial,drawing
+BrainCo Revo2 Pro,tool,T06,print/Tool_BrainCo_Revo2_Pro_Touch_T06.stl,cad/Tool_BrainCo_Revo2_Pro_Touch_T06.step,Ø38 radial,drawing
+BrainCo Revo2 Touch,tool,T06,print/Tool_BrainCo_Revo2_Pro_Touch_T06.stl,cad/Tool_BrainCo_Revo2_Pro_Touch_T06.step,Ø38 radial,drawing
+BrainCo RevoTron (wrist connector),tool,T18,print/Tool_BrainCo_RevoTron_wrist_connector_T18.stl,cad/Tool_BrainCo_RevoTron_wrist_connector_T18.step,Ø50 PCD · 45°,geometry
+Franka Hand R50010,tool,T10,print/Tool_Franka_Hand_R50010_T10.stl,cad/Tool_Franka_Hand_R50010_T10.step,Ø50 PCD · 90°,drawing
+Robotiq 2F-140 (A50 coupling),tool,T17,print/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.stl,cad/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.step,Ø50 PCD · 45°,family
+Robotiq 2F-85 (A50 coupling),tool,T17,print/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.stl,cad/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.step,Ø50 PCD · 45°,family
+Robotiq Hand-E (A50 coupling),tool,T17,print/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.stl,cad/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.step,Ø50 PCD · 45°,family
+Ruiyan RY-H1 (16),tool,T11,print/Tool_Ruiyan_RY-H1-16_H1-16-A2_H2_H5_T11.stl,cad/Tool_Ruiyan_RY-H1-16_H1-16-A2_H2_H5_T11.step,Ø26 PCD · 0°,geometry
+Ruiyan RY-H1 (16) A2,tool,T11,print/Tool_Ruiyan_RY-H1-16_H1-16-A2_H2_H5_T11.stl,cad/Tool_Ruiyan_RY-H1-16_H1-16-A2_H2_H5_T11.step,Ø26 PCD · 0°,geometry
+Ruiyan RY-H2,tool,T11,print/Tool_Ruiyan_RY-H1-16_H1-16-A2_H2_H5_T11.stl,cad/Tool_Ruiyan_RY-H1-16_H1-16-A2_H2_H5_T11.step,Ø26 PCD · 0°,geometry
+Ruiyan RY-H2 A1,tool,T12,print/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.stl,cad/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.step,Ø24 PCD · 0°,geometry
+Ruiyan RY-H2 W0611,tool,T12,print/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.stl,cad/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.step,Ø24 PCD · 0°,geometry
+Ruiyan RY-H5,tool,T11,print/Tool_Ruiyan_RY-H1-16_H1-16-A2_H2_H5_T11.stl,cad/Tool_Ruiyan_RY-H1-16_H1-16-A2_H2_H5_T11.step,Ø26 PCD · 0°,geometry
+Ruiyan RY-H6 S611,tool,T13,print/Tool_Ruiyan_RY-H6_S611_T13.stl,cad/Tool_Ruiyan_RY-H6_S611_T13.step,Ø20 PCD · 0°,geometry
+Ruiyan RY-H7 / TT,tool,T14,print/Tool_Ruiyan_RY-H7_TT_T14.stl,cad/Tool_Ruiyan_RY-H7_TT_T14.step,Ø34 PCD · 14.834°,geometry
+Ruiyan RY-J1-0102-110,tool,T15,print/Tool_Ruiyan_RY-J1-0102-110_T15.stl,cad/Tool_Ruiyan_RY-J1-0102-110_T15.step,Ø41 irregular,geometry
+Ruiyan RY-J1-0102-120,tool,T19,print/Tool_Ruiyan_RY-J1-0102-120_T19.stl,cad/Tool_Ruiyan_RY-J1-0102-120_T19.step,20 × 38 rectangle,geometry
+Ruiyan RY-J1-0102-90,tool,T16,print/Tool_Ruiyan_RY-J1-0102-90_T16.stl,cad/Tool_Ruiyan_RY-J1-0102-90_T16.step,Ø41 PCD · 0°,geometry
+Sharpa Wave W01 R,tool,T03,print/Tool_Sharpa_Wave_W01_Right_T03.stl,cad/Tool_Sharpa_Wave_W01_Right_T03.step,Ø50 PCD · 45°,geometry
+TESOLLO Delto (A50 frame),tool,T17,print/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.stl,cad/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.step,Ø50 PCD · 45°,family
+Unitree Dex3-1 R,tool,T02,print/Tool_Unitree_Dex3-1_Right_T02.stl,cad/Tool_Unitree_Dex3-1_Right_T02.step,30 × 10 rectangle,geometry
+Unitree Dex5-1 (Ø37 drawing),tool,T04,print/Tool_Unitree_Dex5-1_37mm_T04.stl,cad/Tool_Unitree_Dex5-1_37mm_T04.step,Ø37 PCD · 0°,drawing
+Wuji Hand (Direct Adapter Mount),tool,T07,print/Tool_Wuji_Hand_Direct_Adapter_Mount_T07.stl,cad/Tool_Wuji_Hand_Direct_Adapter_Mount_T07.step,Ø50 PCD · 45°,geometry
+Wuji Hand 2.1,tool,T08,print/Tool_Wuji_Hand_2.1_2.2_2.3_T08.stl,cad/Tool_Wuji_Hand_2.1_2.2_2.3_T08.step,Ø50 PCD · 45°,drawing
+Wuji Hand 2.2,tool,T08,print/Tool_Wuji_Hand_2.1_2.2_2.3_T08.stl,cad/Tool_Wuji_Hand_2.1_2.2_2.3_T08.step,Ø50 PCD · 45°,drawing
+Wuji Hand 2.3,tool,T08,print/Tool_Wuji_Hand_2.1_2.2_2.3_T08.stl,cad/Tool_Wuji_Hand_2.1_2.2_2.3_T08.step,Ø50 PCD · 45°,drawing

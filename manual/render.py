@@ -7,11 +7,10 @@ from mathutils import Vector, Matrix
 
 ROOT = Path(__file__).parent
 data = json.loads(
-    (ROOT / "web/models.js")
+    (ROOT / "index.html")
     .read_text(encoding="utf8")
-    .split("=", 1)[1]
-    .strip()
-    .rstrip(";")
+    .split('id="geometry">', 1)[1]
+    .split("</script>", 1)[0]
 )
 bpy.ops.wm.read_factory_settings(use_empty=True)
 s = bpy.context.scene

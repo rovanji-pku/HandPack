@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HandPack / S68 plate selector</title>
+<style>/* S68_STYLE */</style>
+</head>
+<body>
+<header><strong><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 11Q-2 0 11 3Q18 7 25 3Q38 0 33 11Q29 18 33 25Q38 38 25 33Q18 29 11 33Q-2 38 3 25Q7 18 3 11Z" fill="#146671"/><circle cx="18" cy="18" r="6.5" fill="#fafaf6"/></svg>HandPack</strong><span class="sep"></span>Manual plates <b>S68</b><a href="README.md">Assembly guide ↗</a></header>
+<main>
+<section id="stage" aria-label="Three-dimensional preview">
+<div id="canvas"></div>
+<div class="bar"><div id="mode"><button class="active" data-mode="pair">Pair</button><button data-mode="arm">Arm</button><button data-mode="tool">Tool</button></div>
+<button id="reset" title="Reset camera">↺ &nbsp;Reset</button></div>
+<div class="foot"><label for="gap">Explode</label><input type="range" min="0" max="64" value="36" id="gap"><output id="gapValue" for="gap">36 mm</output></div>
+<span class="hint">Drag to orbit &nbsp; · &nbsp; Scroll to zoom</span>
+</section>
+<aside>
+<div class="title"><small>S68 &nbsp;/&nbsp; SELECTED PAIR</small><h1 id="pair" aria-live="polite"></h1><div id="status"></div><a id="sheet" download>↓ 1:1 hole templates &nbsp;·&nbsp; A4 SVG</a></div>
+<section class="control">
+<label for="arm"><i></i> Arm <b id="armCode"></b></label>
+<select id="arm"></select>
+<div id="armInfo"></div></section>
+<section class="control">
+<label for="tool"><i></i> Tool <b id="toolCode"></b></label>
+<select id="tool"></select>
+<div id="toolInfo"></div></section>
+<footer><strong>Common hardware</strong><br>4 × M4 × 20 socket head · 4 × 9 mm OD washers · 4 × M4 nuts<p>Unloaded fit checks only. Verify device depth, cable exit and driver access on your hardware.</p></footer>
+</aside>
+</main>
+<script type="application/json" id="geometry">S68_GEOMETRY</script>
+<script type="application/json" id="files">S68_FILES</script>
+<!-- S68_JS -->
+</body></html>

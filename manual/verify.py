@@ -17,14 +17,14 @@ from .parts import (
     NUT,
     hexagon,
 )
-from .build import CAD, PRINT, volume
+from .build import CAD, PRINT, volume, file_stem, EXAMPLE, BY_ID
 
 EPS = 1e-4
 
 
 @lru_cache(None)
 def load(k):
-    return check(readstep(CAD / (k + ".step")), k)
+    return check(readstep(CAD / (file_stem(k) + ".step")), k)
 
 
 def overlap(a, b):
@@ -36,7 +36,7 @@ def overlap(a, b):
 def test_part(p):
     k = p["id"]
     s = load(k)
-    m = trimesh.load(PRINT / (k + ".stl"), force="mesh")
+    m = trimesh.load(PRINT / (file_stem(k) + ".stl"), force="mesh")
     assert (
         m.is_volume and m.body_count == 1 and abs(m.volume / volume(s) - 1) < 0.002
     ), k
@@ -105,7 +105,7 @@ def main():
     )
     pairs = [(a, t) for a in arms for t in tools]
     assert len(set(arms + tools)) == len(PROFILES)
-    assert solids(readstep(ROOT / "example.step")) == 14
+    assert solids(readstep(EXAMPLE)) == 14
     with ProcessPoolExecutor(5) as pool:
         checked = list(
             pool.map(test_part, PROFILES + [{"id": "fit-arm"}, {"id": "fit-tool"}])
@@ -121,8 +121,19 @@ def main():
     print("A01/T02 wrong rotations, overlap in mm^3", wrong)
     with (ROOT / "pairs.csv").open("w", newline="", encoding="utf8") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["arm", "tool", "nominal_plate_overlap_mm3"])
-        w.writerows(rows)
+        w.writerow(
+            ["arm", "tool", "nominal_plate_overlap_mm3", "arm_models", "tool_models"]
+        )
+        for a, t, v in rows:
+            w.writerow(
+                [
+                    a,
+                    t,
+                    v,
+                    " / ".join(BY_ID[a]["models"]),
+                    " / ".join(BY_ID[t]["models"]),
+                ]
+            )
     print(len(rows), "plate pairs passed")
 
 

@@ -31,7 +31,7 @@ For a fixed setup, choose one arm plate and one tool plate. Four M4 screws join 
 
 The [device index](manual/INDEX.md) covers 65 model and revision entries across **8 arm plates and 19 tool plates**. All 152 plate combinations passed nominal CAD interference checks. Physical fit and load capacity remain open.
 
-[Assembly guide](manual/) · [STL files](manual/print/) · [STEP example](manual/example.step) · [Offline 3D selector](manual/#choose-a-pair)
+[Find your arm](manual/INDEX.md#arms) · [Find your hand or gripper](manual/INDEX.md#hands-and-grippers) · [RM75-B + Dex3-1 STEP](manual/RealMan_RM75-B__Unitree_Dex3-1_Right__S68.step) · [Save the offline 3D selector](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/manual/index.html)
 
 ## What changed in C04
 

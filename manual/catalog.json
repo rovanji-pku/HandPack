@@ -2,6 +2,7 @@
   {
     "id": "A01",
     "side": "arm",
+    "file": "Arm_RealMan_RM75-B_RM65_ECO63_ECO65_GEN72_RML63_RX75_RX75S_ECO2_A01",
     "models": [
       "RealMan RM75-B",
       "RealMan RM65",
@@ -47,6 +48,7 @@
   {
     "id": "A02",
     "side": "arm",
+    "file": "Arm_RealMan_GEN62_A02",
     "models": [
       "RealMan GEN62"
     ],
@@ -76,6 +78,7 @@
   {
     "id": "A03",
     "side": "arm",
+    "file": "Arm_AgileX_PiPER_PiPER-H_L_X_A03",
     "models": [
       "AgileX PiPER",
       "AgileX PiPER H (check tap)",
@@ -104,6 +107,7 @@
   {
     "id": "A04",
     "side": "arm",
+    "file": "Arm_AgileX_NERO_A04",
     "models": [
       "AgileX NERO"
     ],
@@ -126,6 +130,7 @@
   {
     "id": "A05",
     "side": "arm",
+    "file": "Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05",
     "models": [
       "Franka Research 3",
       "Franka Production 3",
@@ -170,6 +175,7 @@
   {
     "id": "A06",
     "side": "arm",
+    "file": "Arm_AGIBOT_G2_Franka_FR3-v2_v2.1_A06",
     "models": [
       "AGIBOT G2",
       "Franka FR3 v2",
@@ -203,6 +209,7 @@
   {
     "id": "A07",
     "side": "arm",
+    "file": "Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07",
     "models": [
       "Universal Robots UR20",
       "Universal Robots UR30",
@@ -240,6 +247,7 @@
   {
     "id": "A08",
     "side": "arm",
+    "file": "Arm_UFACTORY_xArm5_xArm6_xArm7_gauge_A08",
     "models": [
       "UFACTORY xArm 5",
       "UFACTORY xArm 6",
@@ -263,6 +271,7 @@
   {
     "id": "T01",
     "side": "tool",
+    "file": "Tool_AgileX_PiPER_two-finger_gripper_T01",
     "models": [
       "AgileX PiPER two-finger gripper"
     ],
@@ -291,6 +300,7 @@
   {
     "id": "T02",
     "side": "tool",
+    "file": "Tool_Unitree_Dex3-1_Right_T02",
     "models": [
       "Unitree Dex3-1 R"
     ],
@@ -350,6 +360,7 @@
   {
     "id": "T03",
     "side": "tool",
+    "file": "Tool_Sharpa_Wave_W01_Right_T03",
     "models": [
       "Sharpa Wave W01 R"
     ],
@@ -384,6 +395,7 @@
   {
     "id": "T04",
     "side": "tool",
+    "file": "Tool_Unitree_Dex5-1_37mm_T04",
     "models": [
       "Unitree Dex5-1 (Ø37 drawing)"
     ],
@@ -410,6 +422,7 @@
   {
     "id": "T05",
     "side": "tool",
+    "file": "Tool_BrainCo_Revo2_Basic_T05",
     "models": [
       "BrainCo Revo2 Basic"
     ],
@@ -432,6 +445,7 @@
   {
     "id": "T06",
     "side": "tool",
+    "file": "Tool_BrainCo_Revo2_Pro_Touch_T06",
     "models": [
       "BrainCo Revo2 Pro",
       "BrainCo Revo2 Touch"
@@ -455,6 +469,7 @@
   {
     "id": "T07",
     "side": "tool",
+    "file": "Tool_Wuji_Hand_Direct_Adapter_Mount_T07",
     "models": [
       "Wuji Hand (Direct Adapter Mount)"
     ],
@@ -476,6 +491,7 @@
   {
     "id": "T08",
     "side": "tool",
+    "file": "Tool_Wuji_Hand_2.1_2.2_2.3_T08",
     "models": [
       "Wuji Hand 2.1",
       "Wuji Hand 2.2",
@@ -501,6 +517,7 @@
   {
     "id": "T09",
     "side": "tool",
+    "file": "Tool_AGIBOT_OmniHand_Pro_factory_adapter_T09",
     "models": [
       "AGIBOT OmniHand Pro (factory adapter)"
     ],
@@ -527,6 +544,7 @@
   {
     "id": "T10",
     "side": "tool",
+    "file": "Tool_Franka_Hand_R50010_T10",
     "models": [
       "Franka Hand R50010"
     ],
@@ -560,6 +578,7 @@
   {
     "id": "T11",
     "side": "tool",
+    "file": "Tool_Ruiyan_RY-H1-16_H1-16-A2_H2_H5_T11",
     "models": [
       "Ruiyan RY-H1 (16)",
       "Ruiyan RY-H1 (16) A2",
@@ -587,6 +606,7 @@
   {
     "id": "T12",
     "side": "tool",
+    "file": "Tool_Ruiyan_RY-H2-A1_H2-W0611_T12",
     "models": [
       "Ruiyan RY-H2 A1",
       "Ruiyan RY-H2 W0611"
@@ -610,6 +630,7 @@
   {
     "id": "T13",
     "side": "tool",
+    "file": "Tool_Ruiyan_RY-H6_S611_T13",
     "models": [
       "Ruiyan RY-H6 S611"
     ],
@@ -631,6 +652,7 @@
   {
     "id": "T14",
     "side": "tool",
+    "file": "Tool_Ruiyan_RY-H7_TT_T14",
     "models": [
       "Ruiyan RY-H7 / TT"
     ],
@@ -652,6 +674,7 @@
   {
     "id": "T15",
     "side": "tool",
+    "file": "Tool_Ruiyan_RY-J1-0102-110_T15",
     "models": [
       "Ruiyan RY-J1-0102-110"
     ],
@@ -691,6 +714,7 @@
   {
     "id": "T16",
     "side": "tool",
+    "file": "Tool_Ruiyan_RY-J1-0102-90_T16",
     "models": [
       "Ruiyan RY-J1-0102-90"
     ],
@@ -712,6 +736,7 @@
   {
     "id": "T17",
     "side": "tool",
+    "file": "Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17",
     "models": [
       "Robotiq 2F-85 (A50 coupling)",
       "Robotiq 2F-140 (A50 coupling)",
@@ -737,6 +762,7 @@
   {
     "id": "T18",
     "side": "tool",
+    "file": "Tool_BrainCo_RevoTron_wrist_connector_T18",
     "models": [
       "BrainCo RevoTron (wrist connector)"
     ],
@@ -759,6 +785,7 @@
   {
     "id": "T19",
     "side": "tool",
+    "file": "Tool_Ruiyan_RY-J1-0102-120_T19",
     "models": [
       "Ruiyan RY-J1-0102-120"
     ],
