@@ -1,0 +1,24 @@
+﻿id,group,material,qty,cm3,g,note
+T34,master,7075,1,24.054,67.59,
+H04_key_0,case,17-4,1,0.077,0.6,3 x 11 dowel spans T01 T02 H01
+H05_key_0,plate,17-4,1,0.042,0.33,3 x 6 dowel for distal plate
+H04_key_1,case,17-4,1,0.071,0.55,3 x 11 dowel spans T01 T02 H01
+H05_key_1,plate,17-4,1,0.039,0.3,3 x 6 dowel for distal plate
+tm_thread_0,case,steel,1,0.042,0.33,continuation of tm M4 x 14
+tm_thread_1,case,steel,1,0.042,0.33,continuation of tm M4 x 14
+tm_thread_2,case,steel,1,0.042,0.33,continuation of tm M4 x 14
+tm_thread_3,case,steel,1,0.042,0.33,continuation of tm M4 x 14
+H01_axial,case,7075,1,40.037,112.5,
+M3_rear_0,hardware,steel,1,0.083,0.65,M3 x 8 low head
+M3_rear_1,hardware,steel,1,0.083,0.65,M3 x 8 low head
+M3_rear_2,hardware,steel,1,0.083,0.65,M3 x 8 low head
+M3_rear_3,hardware,steel,1,0.083,0.65,M3 x 8 low head
+M3_rear_4,hardware,steel,1,0.083,0.65,M3 x 8 low head
+M3_rear_5,hardware,steel,1,0.083,0.65,M3 x 8 low head
+M3_rear_6,hardware,steel,1,0.083,0.65,M3 x 8 low head
+M3_rear_7,hardware,steel,1,0.083,0.65,M3 x 8 low head
+ENV_Feedthrough,signal,envelope,1,1.41,0.0,Mechanical keep-out only
+ENV_CarrierBlank,signal,envelope,1,2.127,0.0,50 x 36 x 1.2 envelope only
+ENV_Signal,signal,envelope,1,1.955,0.0,Function reserved. No electrical specification.
+ENV_Power,signal,envelope,1,1.955,0.0,Function reserved. No electrical specification.
+ENV_Native,signal,envelope,1,0.506,0.0,"Native lead transition, no pin map"

@@ -1,0 +1,115 @@
+"""Check the tool-side installation order with smooth screw and driver gauges."""
+
+from library import *
+from assembly import write_groups
+from oem_check import intersect, plate_for
+
+# Trial under-head length, nominal head diameter and height, clearance for a straight bit.
+RADIAL = {
+    "T20": (6, 4.5, 2.5, 3.1),
+    "T24": (6, 4.5, 2.5, 3.1),
+    "T32R": (6, 5.5, 3.0, 3.4),
+    "T38": (6, 5.5, 3.0, 3.4),
+    "T48B": (6, 5.5, 3.0, 3.4),
+    "T40G": (14, 5.5, 3.0, 3.4),
+    "T40A": (12, 7.0, 4.0, 4.0),
+    "T40B": (12, 7.0, 4.0, 4.0),
+}
+AXIAL = {
+    "T18W": (8, 5.5, 2.2, 3.0),
+    "T23W": (8, 5.5, 2.2, 3.0),
+    "T24D": (6, 4.5, 2.0, 2.95),
+    "T20D": (6, 3.8, 1.6, 2.65),
+    "T30x10": (6, 5.5, 2.0, 3.05),
+}
+
+
+def gauge(s, dims):
+    length, d, h, b = dims
+    z = plane_z(s)
+    k = s["key"]
+    if k in RADIAL:
+        x = s["spot"][1]
+        if s["style"] == "socket":
+            h0 = z + s["station"]
+            r = {"T32R": 16.0, "T38": 19.0, "T48B": 24.0}[k]
+        elif k == "T40G":
+            h0 = z + s["station"]
+            r = 20.0
+        else:
+            h0 = z - s["station"]
+            r = {"T20": 12.5, "T24": 15.0, "T40A": 20.0, "T40B": 20.0}[k]
+        for t in s["angles"]:
+
+            def aimed(rad, l, u):
+                return rot(xcyl(rad, l, u, 0, h0), t)
+
+            q = fuse(aimed(s["m"] / 2, x - length, x + 0.03), aimed(d / 2, x, x + h))
+            yield q, aimed(b / 2, x + h, 55), aimed(
+                d / 2, x - 0.05, x - 0.002
+            ), length - x + r
+    else:
+        for i, (x, y) in enumerate(positions(s)):
+            if k == "T23W" and i == 3:
+                continue
+            f = CH - s["sink"]
+            q = fuse(
+                cyl(s["m"] / 2, f - length, f + 0.02, x, y), cyl(d / 2, f, f + h, x, y)
+            )
+            yield q, cyl(b / 2, f + h, CH + 38, x, y), cyl(
+                d / 2, f - 0.05, f - 0.002, x, y
+            ), length - (f - z)
+
+
+def run():
+    cases = []
+    d = LIB / "access"
+    d.mkdir(exist_ok=True, parents=True)
+    for k, dims in (RADIAL | AXIAL).items():
+        s = family(k)
+        p = plate_for(k)
+        g = list(gauge(s, dims))
+        tab = {k: [item(k, p, "master", "tool")], "Screw gauge": [], "Driver axis": []}
+        blocked = 0.0
+        bearing = []
+        for i, (screw0, bit, tip, entry) in enumerate(g):
+            tab["Screw gauge"].append(
+                item("screw_" + str(i), screw0, "gauge", "amber", "envelope")
+            )
+            tab["Driver axis"].append(
+                item("bit_" + str(i), bit, "gauge", "placeholder", "envelope")
+            )
+            bearing.append(intersect(tip, p) / 0.048)
+            blocked += intersect(bit, p) + intersect(screw0, p)
+        # Include adjacent gauge heads, including radial neighbours.
+        clash = pair_check({a["name"]: a["shape"] for v in tab.values() for a in v})
+        assert (
+            not clash["overlap"]
+            and blocked < 0.0001
+            and min(bearing) > 0.5
+            and entry > 0
+        ), (k, clash, blocked, bearing)
+        row = dict(
+            plate=k,
+            mode="radial" if k in RADIAL else "before carrier",
+            axes=len(g),
+            nominal_M=s["m"],
+            length=dims[0],
+            head_OD=dims[1],
+            head_height=dims[2],
+            driver_OD=dims[3],
+            entry_mm=round(entry, 3),
+            seat_area_min_mm2=round(min(bearing), 3),
+            interference_mm3=round(blocked, 6),
+        )
+        cases.append(row)
+        write_groups(tab, d / (k + ".step"))
+        print("Checked access", k, flush=True)
+    with (RES / "access.csv").open("w", newline="", encoding="utf8") as f:
+        w = csv.DictWriter(f, fieldnames=list(cases[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(cases)
+
+
+if __name__ == "__main__":
+    run()

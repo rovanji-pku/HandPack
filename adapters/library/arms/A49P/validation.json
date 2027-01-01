@@ -1,0 +1,13 @@
+{
+ "solids": 21,
+ "candidate_pairs": 30,
+ "overlap": [],
+ "key": "A49P",
+ "side": "arm",
+ "step_ok": true,
+ "plate_g_7075": 73.461,
+ "assembly_face_z_mm": 19,
+ "z_min": 8.9898,
+ "z_max": 20.8043,
+ "signal_only": true
+}

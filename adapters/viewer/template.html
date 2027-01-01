@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>HandPack · C05</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 2 29 9.5 16 17 3 9.5Z" fill="#137a74"/><path d="m3 15.5 13 7.6 13-7.6M3 22l13 7.5L29 22" stroke="#163844" stroke-width="3"/></svg>HandPack <small>C05</small></div>
+ <div id="headline"></div><nav><button id="guide"></button><button id="language"></button><a href="https://github.com/rovanji-pku/HandPack/tree/main/adapters" target="_blank" rel="noopener">GitHub ↗</a></nav>
+</header>
+<main>
+ <aside id="picker">
+  <div class="over" id="buildTitle"></div>
+  <div id="choices"></div>
+  <div class="split"></div>
+  <section id="length"></section>
+  <div id="extra"></div>
+ </aside>
+ <section id="stage">
+  <div class="grid"></div>
+  <div id="viewport"></div>
+  <div id="sceneHead"><span id="caption"></span><button id="reset"></button></div>
+  <div id="sceneTools"></div>
+  <div id="sceneFoot"><div id="legend"></div><div id="instructions"></div></div>
+  <div id="status" role="status">Loading 3D…</div>
+ </section>
+ <aside id="inspector"></aside>
+</main>
+<footer><span id="footerText"></span><span id="footerNote"></span></footer>
+<dialog id="chooser"><div class="dialogHead"><strong id="searchTitle"></strong><button class="dismiss" aria-label="Close">×</button></div>
+<input id="query" type="search" autocomplete="off" spellcheck="false" aria-label="Filter devices"><div id="results"></div></dialog>
+<dialog id="help"><div class="dialogHead"><strong>HandPack C05</strong><button class="dismiss" aria-label="Close">×</button></div><div id="helpBody"></div></dialog>
+<script>@@THREE@@</script>
+<script>@@CONTROLS@@</script>
+<script id="data" type="application/json">@@DATA@@</script>
+@@ASSETS@@
+<script>@@APP@@</script>
+<!-- Third-party library notice
+@@LICENSE@@ -->
+</body></html>

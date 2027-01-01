@@ -1,0 +1,457 @@
+[
+ {
+  "part": "A49",
+  "candidate_pairs": 29,
+  "overlap": [],
+  "bounds": [
+   -32.0,
+   -43.5,
+   4.5,
+   32.0,
+   32.0,
+   22.2
+  ]
+ },
+ {
+  "part": "A49P",
+  "candidate_pairs": 29,
+  "overlap": [],
+  "bounds": [
+   -32.0,
+   -43.5,
+   4.5,
+   32.0,
+   32.0,
+   22.2
+  ]
+ },
+ {
+  "part": "A50",
+  "candidate_pairs": 29,
+  "overlap": [],
+  "bounds": [
+   -33.0,
+   -43.5,
+   4.5,
+   33.0,
+   33.0,
+   25.25
+  ]
+ },
+ {
+  "part": "A27",
+  "candidate_pairs": 29,
+  "overlap": [],
+  "bounds": [
+   -32.0,
+   -43.5,
+   4.5,
+   32.0,
+   32.0,
+   27.9
+  ]
+ },
+ {
+  "part": "A20",
+  "candidate_pairs": 29,
+  "overlap": [],
+  "bounds": [
+   -32.0,
+   -43.5,
+   4.5,
+   32.0,
+   32.0,
+   27.9
+  ]
+ },
+ {
+  "part": "A41",
+  "candidate_pairs": 29,
+  "overlap": [],
+  "bounds": [
+   -32.0,
+   -43.5,
+   4.5,
+   32.0,
+   32.0,
+   30.1
+  ]
+ },
+ {
+  "part": "A80",
+  "candidate_pairs": 45,
+  "overlap": [],
+  "bounds": [
+   -50.0,
+   -50.0,
+   4.5,
+   50.0,
+   50.0,
+   95.0
+  ]
+ },
+ {
+  "part": "T27",
+  "candidate_pairs": 40,
+  "overlap": [],
+  "bounds": [
+   -52.0,
+   -39.0,
+   -48.25,
+   39.0,
+   39.0,
+   -2.5
+  ]
+ },
+ {
+  "part": "T30x10",
+  "candidate_pairs": 35,
+  "overlap": [],
+  "bounds": [
+   -39.0,
+   -39.0,
+   -31.9,
+   39.0,
+   49.65,
+   -2.5
+  ]
+ },
+ {
+  "part": "T37",
+  "candidate_pairs": 35,
+  "overlap": [],
+  "bounds": [
+   -39.0,
+   -39.0,
+   -32.0,
+   39.0,
+   39.0,
+   -2.5
+  ]
+ },
+ {
+  "part": "T50",
+  "candidate_pairs": 35,
+  "overlap": [],
+  "bounds": [
+   -39.0,
+   -39.0,
+   -31.0,
+   39.0,
+   39.0,
+   -2.5
+  ]
+ },
+ {
+  "part": "T38",
+  "candidate_pairs": 35,
+  "overlap": [],
+  "bounds": [
+   -39.0,
+   -39.0,
+   -38.75,
+   39.0,
+   39.0,
+   -2.5
+  ]
+ },
+ {
+  "part": "T38P",
+  "candidate_pairs": 35,
+  "overlap": [],
+  "bounds": [
+   -39.0,
+   -39.0,
+   -39.4,
+   39.0,
+   39.0,
+   -2.5
+  ]
+ },
+ {
+  "part": "T26",
+  "candidate_pairs": 35,
+  "overlap": [],
+  "bounds": [
+   -39.0,
+   -39.0,
+   -31.25,
+   39.0,
+   39.0,
+   -2.5
+  ]
+ },
+ {
+  "part": "T24",
+  "candidate_pairs": 35,
+  "overlap": [],
+  "bounds": [
+   -39.0,
+   -39.0,
+   -34.5,
+   39.0,
+   39.0,
+   -2.5
+  ]
+ },
+ {
+  "part": "T20",
+  "candidate_pairs": 35,
+  "overlap": [],
+  "bounds": [
+   -39.0,
+   -39.0,
+   -34.5,
+   39.0,
+   39.0,
+   -2.5
+  ]
+ },
+ {
+  "part": "T34",
+  "candidate_pairs": 35,
+  "overlap": [],
+  "bounds": [
+   -39.0,
+   -39.0,
+   -30.15,
+   39.0,
+   39.0,
+   -2.5
+  ]
+ },
+ {
+  "part": "T41R",
+  "candidate_pairs": 35,
+  "overlap": [],
+  "bounds": [
+   -39.0,
+   -39.0,
+   -31.0,
+   39.0,
+   39.0,
+   -2.5
+  ]
+ },
+ {
+  "part": "T20x38",
+  "candidate_pairs": 35,
+  "overlap": [],
+  "bounds": [
+   -39.0,
+   -39.0,
+   -31.0,
+   39.0,
+   39.0,
+   -2.5
+  ]
+ },
+ {
+  "part": "T49",
+  "candidate_pairs": 35,
+  "overlap": [],
+  "bounds": [
+   -39.0,
+   -39.0,
+   -30.0,
+   39.0,
+   39.0,
+   -2.5
+  ]
+ },
+ {
+  "part": "T30R",
+  "candidate_pairs": 35,
+  "overlap": [],
+  "bounds": [
+   -39.0,
+   -39.0,
+   -37.55,
+   39.0,
+   39.0,
+   -2.5
+  ]
+ },
+ {
+  "part": "T32R",
+  "candidate_pairs": 35,
+  "overlap": [],
+  "bounds": [
+   -39.0,
+   -39.0,
+   -37.15,
+   39.0,
+   39.0,
+   -2.5
+  ]
+ },
+ {
+  "part": "T24D",
+  "candidate_pairs": 35,
+  "overlap": [],
+  "bounds": [
+   -39.0,
+   -39.0,
+   -29.0,
+   39.0,
+   39.0,
+   -2.5
+  ]
+ },
+ {
+  "part": "T20D",
+  "candidate_pairs": 35,
+  "overlap": [],
+  "bounds": [
+   -39.0,
+   -39.0,
+   -29.0,
+   39.0,
+   39.0,
+   -2.5
+  ]
+ },
+ {
+  "part": "T18W",
+  "candidate_pairs": 35,
+  "overlap": [],
+  "bounds": [
+   -39.0,
+   -39.0,
+   -29.0,
+   39.0,
+   39.0,
+   -2.5
+  ]
+ },
+ {
+  "part": "T23W",
+  "candidate_pairs": 35,
+  "overlap": [],
+  "bounds": [
+   -39.0,
+   -39.0,
+   -29.0,
+   39.0,
+   39.0,
+   -2.5
+  ]
+ },
+ {
+  "part": "T22W",
+  "candidate_pairs": 35,
+  "overlap": [],
+  "bounds": [
+   -39.0,
+   -39.0,
+   -43.5,
+   39.0,
+   39.0,
+   -2.5
+  ]
+ },
+ {
+  "part": "T38O",
+  "candidate_pairs": 35,
+  "overlap": [],
+  "bounds": [
+   -39.0,
+   -39.0,
+   -39.45,
+   39.0,
+   39.0,
+   -2.5
+  ]
+ },
+ {
+  "part": "T40A",
+  "candidate_pairs": 35,
+  "overlap": [],
+  "bounds": [
+   -39.0,
+   -39.0,
+   -36.7,
+   39.0,
+   39.0,
+   -2.5
+  ]
+ },
+ {
+  "part": "T40B",
+  "candidate_pairs": 35,
+  "overlap": [],
+  "bounds": [
+   -39.0,
+   -39.0,
+   -36.7,
+   39.0,
+   39.0,
+   -2.5
+  ]
+ },
+ {
+  "part": "T40G",
+  "candidate_pairs": 35,
+  "overlap": [],
+  "bounds": [
+   -39.0,
+   -39.0,
+   -35.5,
+   39.0,
+   39.0,
+   -2.5
+  ]
+ },
+ {
+  "part": "A40G",
+  "candidate_pairs": 29,
+  "overlap": [],
+  "bounds": [
+   -32.0,
+   -43.5,
+   4.5,
+   32.0,
+   32.0,
+   31.5
+  ]
+ },
+ {
+  "part": "T38I",
+  "candidate_pairs": 35,
+  "overlap": [],
+  "bounds": [
+   -39.0,
+   -39.0,
+   -36.85,
+   39.0,
+   39.0,
+   -2.5
+  ]
+ },
+ {
+  "part": "T48B",
+  "candidate_pairs": 35,
+  "overlap": [],
+  "bounds": [
+   -39.0,
+   -39.0,
+   -48.5,
+   39.0,
+   39.0,
+   -2.5
+  ]
+ },
+ {
+  "part": "T49G",
+  "candidate_pairs": 35,
+  "overlap": [],
+  "bounds": [
+   -39.0,
+   -39.0,
+   -33.0,
+   39.0,
+   39.0,
+   -2.5
+  ]
+ }
+]

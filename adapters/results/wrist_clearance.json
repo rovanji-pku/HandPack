@@ -1,0 +1,709 @@
+[
+ {
+  "id": "rm_131",
+  "plate": "A41",
+  "nominal": [],
+  "raised": null,
+  "route": "base"
+ },
+ {
+  "id": "rm_150",
+  "plate": "A49P",
+  "nominal": [],
+  "raised": null,
+  "route": "base"
+ },
+ {
+  "id": "rm_172",
+  "plate": "A49",
+  "nominal": [],
+  "raised": null,
+  "route": "base"
+ },
+ {
+  "id": "rm_173",
+  "plate": "A49",
+  "nominal": [],
+  "raised": null,
+  "route": "base"
+ },
+ {
+  "id": "rm_23",
+  "plate": "A49",
+  "nominal": [],
+  "raised": null,
+  "route": "base"
+ },
+ {
+  "id": "rm_24",
+  "plate": "A49",
+  "nominal": [],
+  "raised": null,
+  "route": "base"
+ },
+ {
+  "id": "rm_25",
+  "plate": "A49",
+  "nominal": [],
+  "raised": null,
+  "route": "base"
+ },
+ {
+  "id": "rm_262",
+  "plate": "A49",
+  "nominal": [],
+  "raised": null,
+  "route": "base"
+ },
+ {
+  "id": "rm_263",
+  "plate": "A49",
+  "nominal": [],
+  "raised": null,
+  "route": "base"
+ },
+ {
+  "id": "rm_3",
+  "plate": "A41",
+  "nominal": [],
+  "raised": null,
+  "route": "base"
+ },
+ {
+  "id": "rm_357",
+  "plate": "A49",
+  "nominal": [],
+  "raised": null,
+  "route": "base"
+ },
+ {
+  "id": "rm_358",
+  "plate": "A49",
+  "nominal": [],
+  "raised": null,
+  "route": "base"
+ },
+ {
+  "id": "rm_360",
+  "plate": "A49",
+  "nominal": [],
+  "raised": null,
+  "route": "base"
+ },
+ {
+  "id": "rm_361",
+  "plate": "A49",
+  "nominal": [],
+  "raised": null,
+  "route": "base"
+ },
+ {
+  "id": "rm_553",
+  "plate": "A49",
+  "nominal": [],
+  "raised": null,
+  "route": "base"
+ },
+ {
+  "id": "rm_554",
+  "plate": "A49",
+  "nominal": [],
+  "raised": null,
+  "route": "base"
+ },
+ {
+  "id": "rm_555",
+  "plate": "A49",
+  "nominal": [],
+  "raised": null,
+  "route": "base"
+ },
+ {
+  "id": "rm_556",
+  "plate": "A49",
+  "nominal": [],
+  "raised": null,
+  "route": "base"
+ },
+ {
+  "id": "rm_669",
+  "plate": "A49",
+  "nominal": [],
+  "raised": null,
+  "route": "base"
+ },
+ {
+  "id": "rm_670",
+  "plate": "A49",
+  "nominal": [],
+  "raised": null,
+  "route": "base"
+ },
+ {
+  "id": "rm_77",
+  "plate": "A49",
+  "nominal": [],
+  "raised": null,
+  "route": "base"
+ },
+ {
+  "id": "rm_78",
+  "plate": "A49",
+  "nominal": [],
+  "raised": null,
+  "route": "base"
+ },
+ {
+  "id": "rm_79",
+  "plate": "A49",
+  "nominal": [],
+  "raised": null,
+  "route": "base"
+ },
+ {
+  "id": "rok_0_0",
+  "plate": "A80",
+  "nominal": [],
+  "raised": null,
+  "route": "base"
+ },
+ {
+  "id": "rok_0_1",
+  "plate": "A80",
+  "nominal": [],
+  "raised": null,
+  "route": "base"
+ },
+ {
+  "id": "rok_0_2",
+  "plate": "A80",
+  "nominal": [],
+  "raised": null,
+  "route": "base"
+ },
+ {
+  "id": "rok_0_3",
+  "plate": "A50",
+  "nominal": [
+   [
+    0.0,
+    "D01_Rail",
+    279.15834
+   ],
+   [
+    0.0,
+    "D04_GateDriveR",
+    470.01941
+   ],
+   [
+    0.0,
+    "D02_Rail",
+    272.48782
+   ],
+   [
+    0.0,
+    "D04_GateDriveL",
+    426.53019
+   ],
+   [
+    0.0,
+    "D15_DrivenR",
+    13.56091
+   ],
+   [
+    0.0,
+    "D15_DrivenL",
+    13.5241
+   ],
+   [
+    0.0,
+    "S01_CheekR",
+    1758.17648
+   ],
+   [
+    0.0,
+    "S03_Bridge",
+    678.42808
+   ],
+   [
+    0.0,
+    "S04_BridgeLens",
+    84.57958
+   ],
+   [
+    6.0,
+    "D01_Rail",
+    19.71402
+   ],
+   [
+    6.0,
+    "D04_GateDriveR",
+    471.24057
+   ],
+   [
+    6.0,
+    "D02_Rail",
+    18.39823
+   ],
+   [
+    6.0,
+    "D04_GateDriveL",
+    435.73101
+   ],
+   [
+    6.0,
+    "D15_DrivenR",
+    13.56091
+   ],
+   [
+    6.0,
+    "D15_DrivenL",
+    13.3677
+   ],
+   [
+    6.0,
+    "S01_CheekR",
+    1237.76523
+   ],
+   [
+    6.0,
+    "S01_CheekL",
+    1178.5763
+   ],
+   [
+    16.0,
+    "D04_GateDriveR",
+    237.06377
+   ],
+   [
+    16.0,
+    "D04_GateDriveL",
+    222.54312
+   ],
+   [
+    16.0,
+    "D15_DrivenR",
+    13.56091
+   ],
+   [
+    16.0,
+    "D15_DrivenL",
+    13.3677
+   ],
+   [
+    16.0,
+    "S01_CheekR",
+    811.75789
+   ],
+   [
+    16.0,
+    "S01_CheekL",
+    821.11035
+   ],
+   [
+    32.0,
+    "D15_DrivenR",
+    7.16802
+   ],
+   [
+    32.0,
+    "D15_DrivenL",
+    7.16802
+   ],
+   [
+    32.0,
+    "S01_CheekR",
+    324.6838
+   ],
+   [
+    32.0,
+    "S01_CheekL",
+    329.09123
+   ]
+  ],
+  "raised": [],
+  "route": "R50"
+ },
+ {
+  "id": "rok_0_4",
+  "plate": "A50",
+  "nominal": [
+   [
+    0.0,
+    "D01_Rail",
+    279.15834
+   ],
+   [
+    0.0,
+    "D04_GateDriveR",
+    470.01941
+   ],
+   [
+    0.0,
+    "D02_Rail",
+    272.48782
+   ],
+   [
+    0.0,
+    "D04_GateDriveL",
+    426.53019
+   ],
+   [
+    0.0,
+    "D15_DrivenR",
+    13.56091
+   ],
+   [
+    0.0,
+    "D15_DrivenL",
+    13.5241
+   ],
+   [
+    0.0,
+    "S01_CheekR",
+    1758.17648
+   ],
+   [
+    0.0,
+    "S03_Bridge",
+    678.42808
+   ],
+   [
+    0.0,
+    "S04_BridgeLens",
+    84.57958
+   ],
+   [
+    6.0,
+    "D01_Rail",
+    19.71402
+   ],
+   [
+    6.0,
+    "D04_GateDriveR",
+    471.24057
+   ],
+   [
+    6.0,
+    "D02_Rail",
+    18.39823
+   ],
+   [
+    6.0,
+    "D04_GateDriveL",
+    435.73101
+   ],
+   [
+    6.0,
+    "D15_DrivenR",
+    13.56091
+   ],
+   [
+    6.0,
+    "D15_DrivenL",
+    13.3677
+   ],
+   [
+    6.0,
+    "S01_CheekR",
+    1237.76523
+   ],
+   [
+    6.0,
+    "S01_CheekL",
+    1178.5763
+   ],
+   [
+    16.0,
+    "D04_GateDriveR",
+    237.06377
+   ],
+   [
+    16.0,
+    "D04_GateDriveL",
+    222.54312
+   ],
+   [
+    16.0,
+    "D15_DrivenR",
+    13.56091
+   ],
+   [
+    16.0,
+    "D15_DrivenL",
+    13.3677
+   ],
+   [
+    16.0,
+    "S01_CheekR",
+    811.75789
+   ],
+   [
+    16.0,
+    "S01_CheekL",
+    821.11035
+   ],
+   [
+    32.0,
+    "D15_DrivenR",
+    7.16802
+   ],
+   [
+    32.0,
+    "D15_DrivenL",
+    7.16802
+   ],
+   [
+    32.0,
+    "S01_CheekR",
+    324.6838
+   ],
+   [
+    32.0,
+    "S01_CheekL",
+    329.09123
+   ]
+  ],
+  "raised": [],
+  "route": "R50"
+ },
+ {
+  "id": "rok_0_5",
+  "plate": "A50",
+  "nominal": [
+   [
+    0.0,
+    "D01_Rail",
+    279.15834
+   ],
+   [
+    0.0,
+    "D04_GateDriveR",
+    470.01941
+   ],
+   [
+    0.0,
+    "D02_Rail",
+    272.48782
+   ],
+   [
+    0.0,
+    "D04_GateDriveL",
+    426.53019
+   ],
+   [
+    0.0,
+    "D15_DrivenR",
+    13.56091
+   ],
+   [
+    0.0,
+    "D15_DrivenL",
+    13.5241
+   ],
+   [
+    0.0,
+    "S01_CheekR",
+    1758.17648
+   ],
+   [
+    0.0,
+    "S03_Bridge",
+    678.42808
+   ],
+   [
+    0.0,
+    "S04_BridgeLens",
+    84.57958
+   ],
+   [
+    6.0,
+    "D01_Rail",
+    19.71402
+   ],
+   [
+    6.0,
+    "D04_GateDriveR",
+    471.24057
+   ],
+   [
+    6.0,
+    "D02_Rail",
+    18.39823
+   ],
+   [
+    6.0,
+    "D04_GateDriveL",
+    435.73101
+   ],
+   [
+    6.0,
+    "D15_DrivenR",
+    13.56091
+   ],
+   [
+    6.0,
+    "D15_DrivenL",
+    13.3677
+   ],
+   [
+    6.0,
+    "S01_CheekR",
+    1237.76523
+   ],
+   [
+    6.0,
+    "S01_CheekL",
+    1178.5763
+   ],
+   [
+    16.0,
+    "D04_GateDriveR",
+    237.06377
+   ],
+   [
+    16.0,
+    "D04_GateDriveL",
+    222.54312
+   ],
+   [
+    16.0,
+    "D15_DrivenR",
+    13.56091
+   ],
+   [
+    16.0,
+    "D15_DrivenL",
+    13.3677
+   ],
+   [
+    16.0,
+    "S01_CheekR",
+    811.75789
+   ],
+   [
+    16.0,
+    "S01_CheekL",
+    821.11035
+   ],
+   [
+    32.0,
+    "D15_DrivenR",
+    7.16802
+   ],
+   [
+    32.0,
+    "D15_DrivenL",
+    7.16802
+   ],
+   [
+    32.0,
+    "S01_CheekR",
+    324.6838
+   ],
+   [
+    32.0,
+    "S01_CheekL",
+    329.09123
+   ]
+  ],
+  "raised": [],
+  "route": "R50"
+ },
+ {
+  "id": "rok_1_1",
+  "plate": "A50",
+  "nominal": [
+   [
+    0.0,
+    "S01_CheekR",
+    183.45138
+   ],
+   [
+    0.0,
+    "S01_CheekL",
+    190.27516
+   ],
+   [
+    6.0,
+    "S01_CheekR",
+    121.25152
+   ],
+   [
+    6.0,
+    "S01_CheekL",
+    151.53793
+   ],
+   [
+    16.0,
+    "S01_CheekR",
+    146.94206
+   ],
+   [
+    16.0,
+    "S01_CheekL",
+    72.00176
+   ],
+   [
+    32.0,
+    "S01_CheekR",
+    1.0982
+   ],
+   [
+    32.0,
+    "S01_CheekL",
+    1.0982
+   ]
+  ],
+  "raised": [],
+  "route": "R50"
+ },
+ {
+  "id": "rok_2_0",
+  "plate": "A50",
+  "nominal": [
+   [
+    0.0,
+    "S01_CheekR",
+    135.58271
+   ],
+   [
+    0.0,
+    "S01_CheekL",
+    135.58263
+   ],
+   [
+    6.0,
+    "S01_CheekR",
+    105.27479
+   ],
+   [
+    6.0,
+    "S01_CheekL",
+    105.26199
+   ],
+   [
+    16.0,
+    "S01_CheekR",
+    45.56482
+   ],
+   [
+    16.0,
+    "S01_CheekL",
+    46.17101
+   ],
+   [
+    32.0,
+    "S01_CheekR",
+    0.01275
+   ],
+   [
+    32.0,
+    "S01_CheekL",
+    0.01275
+   ]
+  ],
+  "raised": [],
+  "route": "R50"
+ }
+]

@@ -1,0 +1,13 @@
+id,plate,reference,overlap_mm3,overtravel_mm3,probes,blocked_mm3,minimum_witness_mm3,result
+wrist_A,T40A,wrist_A.STL,0.0,28.1534,5,0.0,61.28566,clear
+flange_A,T49,flange_A.STL,0.0,38.5988,6,0.0,31.74958,clear
+wrist_B,T40B,wrist_B.STL,0.0,24.852,6,0.0,61.26067,clear
+flange_B,T50,flange_B.STL,0.0,63.7259,4,0.0,47.10049,clear
+gripper_base,T40G,gripper_base.stl,0.0,55.7833,4,0.0,57.34693,clear
+piper-retain,A40G,piper_43.stl,0.0,62.765,4,0.0,62.29945,clear
+piper-converter,T27,piper_43.stl,0.0,91.4269,6,0.0,14.88017,clear
+piper_28,A20,piper_28.stl,0.0,21.3242,6,0.0,18.57134,clear
+piper_49,A27,piper_49.stl,0.0,26.3099,6,0.0,19.10206,clear
+piper_69,A27,piper_69.stl,0.0,45.7943,6,0.0,18.82031,clear
+piper_89,A27,piper_89.stl,0.0,45.7948,6,0.0,18.78784,clear
+piper_109,A27,piper_109.stl,0.0,45.8426,6,0.0,18.82032,clear

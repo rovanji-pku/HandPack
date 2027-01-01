@@ -1,6 +1,6 @@
 # C04 validation
 
-[Home](../README.md) · [Mechanical design](mechanics.md) · [Electrical design](electrical.md)
+[Home](../README.md) · [Mechanical design](mechanics.md) · [Electrical design](electrical.md) · [C05 interface checks](../adapters/CHECKS.md) · [S68 manual checks](../manual/)
 
 The figures below come from geometry checks, contact simulation and software tests. No prototype was energized or load-tested. All quantities in the motion logs are model outputs.
 

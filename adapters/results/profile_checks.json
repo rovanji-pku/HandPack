@@ -1,0 +1,44 @@
+[
+ {
+  "plate": "T48B",
+  "scope": "drawing gauge",
+  "overlap_mm3": 0.0,
+  "overtravel_mm3": 6.941349,
+  "blocked_mm3": 0.0
+ },
+ {
+  "plate": "T38I",
+  "scope": "drawing gauge",
+  "overlap_mm3": 0.0,
+  "overtravel_mm3": 49.480084,
+  "blocked_mm3": 0.0
+ },
+ {
+  "plate": "T38I",
+  "scope": "male adapter overlay",
+  "reference": "rm_787.step",
+  "sha256": "23eb0943e8df064685c28e7f7f8b0db20f860c52bd4c39d5d7673bd421ee0ecc",
+  "section_mm": [
+   -6.9,
+   -0.15
+  ],
+  "outside_reference_mm3": 0.0,
+  "shared_mm3": 3353.597099,
+  "blocked_reference_mm3": 0.0,
+  "blocked_plate_mm3": 0.0
+ },
+ {
+  "plate": "T38O",
+  "scope": "male adapter overlay",
+  "reference": "omni1_0.step",
+  "sha256": "521513175fa4bdc016d16d97f9574a1ade219748c09388c5a6c4a36c70245119",
+  "section_mm": [
+   -8.7,
+   -0.15
+  ],
+  "outside_reference_mm3": 0.0,
+  "shared_mm3": 3395.16114,
+  "blocked_reference_mm3": 0.0,
+  "blocked_plate_mm3": 0.0
+ }
+]

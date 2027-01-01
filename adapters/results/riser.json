@@ -1,0 +1,31 @@
+{
+ "riser": {
+  "solids": 141,
+  "candidate_pairs": 11,
+  "overlap": []
+ },
+ "direct": {
+  "solids": 136,
+  "candidate_pairs": 16,
+  "overlap": [
+   [
+    "S01_CheekR",
+    "proxy",
+    253.3984319
+   ],
+   [
+    "S01_CheekL",
+    "proxy",
+    253.3983712
+   ]
+  ]
+ },
+ "raised": {
+  "solids": 142,
+  "candidate_pairs": 6,
+  "overlap": []
+ },
+ "net_rise_mm": 52,
+ "upper_rotation_deg": 22.5,
+ "R50_mass_g_7075": 196.59
+}

@@ -1,0 +1,13 @@
+{
+ "solids": 34,
+ "candidate_pairs": 51,
+ "overlap": [],
+ "key": "T27",
+ "side": "tool",
+ "step_ok": true,
+ "plate_g_7075": 68.659,
+ "assembly_face_z_mm": -29.0,
+ "z_min": -29.0123,
+ "z_max": -23.4889,
+ "signal_only": true
+}

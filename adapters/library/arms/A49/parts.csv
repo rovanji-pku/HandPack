@@ -1,0 +1,23 @@
+﻿id,group,material,qty,cm3,g,note
+A49,master,7075,1,25.69,72.19,
+M02_SplitCover,arm,7075,1,0.731,2.05,
+m0,arm,steel,1,0.042,0.33,M2.5 x 7 low profile
+m1,arm,steel,1,0.042,0.33,M2.5 x 7 low profile
+ENV_M03_PWR_ID,signal,envelope,1,0.838,0.0,Fixed jacket. Strain relief ends at y=-43.5.
+M04_PWR_ID,arm,rubber,1,0.042,0.05,
+ENV_M03_GbE,signal,envelope,1,0.603,0.0,Fixed jacket. Strain relief ends at y=-43.5.
+M04_GbE,arm,rubber,1,0.036,0.04,
+ENV_M05_Fanout,signal,envelope,1,3.69,0.0,Potted termination and split to two jackets
+M07_key_0,arm,17-4,1,0.063,0.49,3 x 9. Round and relieved pair
+M07_key_1,arm,17-4,1,0.058,0.45,3 x 9. Round and relieved pair
+M06_RMindex,arm,17-4,1,0.092,0.71,
+rm_m4_0,arm,steel,1,0.203,1.59,"Low head M4x10, 3.2 nominal in robot"
+rm_m4_1,arm,steel,1,0.203,1.59,"Low head M4x10, 3.2 nominal in robot"
+rm_m4_2,arm,steel,1,0.203,1.59,"Low head M4x10, 3.2 nominal in robot"
+rm_m4_3,arm,steel,1,0.203,1.59,"Low head M4x10, 3.2 nominal in robot"
+rm_m4_4,arm,steel,1,0.203,1.59,"Low head M4x10, 3.2 nominal in robot"
+rm_m4_5,arm,steel,1,0.203,1.59,"Low head M4x10, 3.2 nominal in robot"
+wm_thread_0,arm,steel,1,0.058,0.46,continuation of wm M4 x 16
+wm_thread_1,arm,steel,1,0.058,0.46,continuation of wm M4 x 16
+wm_thread_2,arm,steel,1,0.058,0.46,continuation of wm M4 x 16
+wm_thread_3,arm,steel,1,0.058,0.46,continuation of wm M4 x 16

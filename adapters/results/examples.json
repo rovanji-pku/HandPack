@@ -1,0 +1,51 @@
+[
+ {
+  "solids": 114,
+  "candidate_pairs": 465,
+  "overlap": [],
+  "arm": "A49",
+  "tool": "T38",
+  "options": [],
+  "solid_count": 114
+ },
+ {
+  "solids": 121,
+  "candidate_pairs": 479,
+  "overlap": [],
+  "arm": "A27",
+  "tool": "T40G",
+  "options": [],
+  "solid_count": 121
+ },
+ {
+  "solids": 113,
+  "candidate_pairs": 468,
+  "overlap": [],
+  "arm": "A50",
+  "tool": "T18W",
+  "options": [
+   "R50"
+  ],
+  "solid_count": 113
+ },
+ {
+  "solids": 115,
+  "candidate_pairs": 466,
+  "overlap": [],
+  "arm": "A49",
+  "tool": "T50",
+  "options": [
+   "S63"
+  ],
+  "solid_count": 115
+ },
+ {
+  "solids": 114,
+  "candidate_pairs": 465,
+  "overlap": [],
+  "arm": "A49",
+  "tool": "T38P",
+  "options": [],
+  "solid_count": 114
+ }
+]

@@ -1,0 +1,13 @@
+{
+ "solids": 23,
+ "candidate_pairs": 33,
+ "overlap": [],
+ "key": "T48B",
+ "side": "tool",
+ "step_ok": true,
+ "plate_g_7075": 88.688,
+ "assembly_face_z_mm": -48.5,
+ "z_min": -48.5157,
+ "z_max": -23.4843,
+ "signal_only": true
+}

@@ -2,6 +2,17 @@
 
 [Home](../README.md) · [Mechanical design](mechanics.md) · [Validation](validation.md)
 
+## C05 · Direct and retained wrist adapters
+
+The [automatic plate library](../adapters/) keeps the C04 coupling and parking geometry. Its [device index](../adapters/INDEX.md) records the face, mounting route and evidence per revision. The selector can compare the original ring with a direct route for 28 entries. Use the [full-scale sheets](../adapters/faces.pdf) for a first dimensional check.
+
+- Re-registered ECO62-B and GEN62-B-C4 on the smaller bolt circle. Gave GEN72-B a centre pilot.
+- Checked the 5 mm Ruiyan rings both on the hand and separately. Side screws keep the original axial fasteners in place.
+- Matched the handed WUJI 2.3 screw positions and split the two Sharpa wrist patterns. The O12 and OmniHand Pro use different inserts.
+- Checked 95 STEP registrations, 12 mesh registrations and 31 terminal solids at sampled rack heights. Five ROKAE wrists need the R50 option with the current bay. [Review evidence](../adapters/CHECKS.md)
+
+The next bench work is to measure the available thread depth, seat the first metal pair under support, check the cable exit and verify retention through loaded cycles. Signal parts remain volume reservations.
+
 ## S68 · Manual plates
 
 The [printed adapter library](../manual/) labels downloads by model and includes full-scale hole templates. Nine arm plates and 28 tool plates share a four-screw joint. The [252-pair test](../manual/pairs.csv) checks that joint independently of the device interface.

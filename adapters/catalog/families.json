@@ -1,0 +1,1135 @@
+[
+  {
+    "key": "A49",
+    "side": "arm",
+    "style": "native",
+    "name": "RealMan six-hole wrist",
+    "zh": "睿尔曼 49 六孔",
+    "plate": 10,
+    "od": 64,
+    "n": 6,
+    "pcd": 49,
+    "m": 4,
+    "phase": 0,
+    "bore": 4.44,
+    "layout": "circle",
+    "port": 0,
+    "pins": [
+      [
+        24.5,
+        45,
+        4,
+        4.7
+      ]
+    ],
+    "head": 7.48,
+    "sink": 3.2,
+    "penetration": 3,
+    "bolt": 10
+  },
+  {
+    "key": "A49P",
+    "side": "arm",
+    "style": "native",
+    "name": "GEN72 centre register",
+    "zh": "GEN72 中心定位腕座",
+    "plate": 10,
+    "od": 64,
+    "n": 6,
+    "pcd": 49,
+    "m": 4,
+    "phase": 0,
+    "bore": 4.44,
+    "layout": "circle",
+    "port": 0,
+    "pins": [],
+    "head": 7.48,
+    "sink": 3.2,
+    "penetration": 3,
+    "bolt": 10,
+    "male": [
+      17.88,
+      1.8
+    ]
+  },
+  {
+    "key": "A50",
+    "side": "arm",
+    "style": "native",
+    "name": "Four-hole A50 wrist",
+    "zh": "50 四孔协作臂",
+    "plate": 10,
+    "od": 66,
+    "n": 4,
+    "pcd": 50,
+    "m": 6,
+    "phase": 57,
+    "bore": 6.6,
+    "layout": "circle",
+    "port": 0,
+    "pins": [
+      [
+        25,
+        102,
+        6,
+        4.4
+      ]
+    ],
+    "head": 10.7,
+    "sink": 4.25,
+    "male": [
+      31.45,
+      1.5
+    ],
+    "penetration": 3,
+    "bolt": 12
+  },
+  {
+    "key": "A27",
+    "side": "arm",
+    "style": "bridge",
+    "name": "PiPER J6 reducer",
+    "zh": "PiPER J6 转接盘",
+    "plate": 6.5,
+    "od": 61,
+    "n": 6,
+    "pcd": 27,
+    "m": 3,
+    "phase": 0,
+    "bore": 3.4,
+    "layout": "circle",
+    "port": 11,
+    "pins": [],
+    "head": 5.9,
+    "sink": 2.9,
+    "bolt": 6
+  },
+  {
+    "key": "A20",
+    "side": "arm",
+    "style": "bridge",
+    "name": "NERO J7 reducer",
+    "zh": "NERO J7 转接盘",
+    "plate": 6.5,
+    "od": 61,
+    "n": 6,
+    "pcd": 20,
+    "m": 3,
+    "phase": 0,
+    "bore": 3.4,
+    "layout": "circle",
+    "port": 9,
+    "pins": [],
+    "head": 5.8,
+    "sink": 2.9,
+    "bolt": 6
+  },
+  {
+    "key": "A41",
+    "side": "arm",
+    "style": "bridge",
+    "name": "RealMan compact wrist",
+    "zh": "41 六孔异版转接盘",
+    "plate": 8,
+    "od": 61,
+    "n": 6,
+    "pcd": 41,
+    "m": 4,
+    "phase": 30,
+    "bore": 4.45,
+    "layout": "circle",
+    "port": 7,
+    "pins": [
+      [
+        20.5,
+        285,
+        4,
+        3.8
+      ]
+    ],
+    "head": 7.45,
+    "sink": 3.1,
+    "bolt": 8,
+    "penetration": 3,
+    "male": [
+      9.94,
+      1.3
+    ]
+  },
+  {
+    "key": "A80",
+    "side": "arm",
+    "style": "bridge",
+    "name": "Raised 80 mm crown",
+    "zh": "80 六孔抬高盘",
+    "plate": 68.5,
+    "od": 100,
+    "n": 6,
+    "pcd": 80,
+    "m": 8,
+    "phase": 0,
+    "bore": 9,
+    "layout": "circle",
+    "port": 0,
+    "pins": [
+      [
+        40,
+        90,
+        8,
+        6
+      ]
+    ],
+    "head": 14.2,
+    "sink": 6.5,
+    "bolt": 16,
+    "male": [
+      49.9,
+      3
+    ],
+    "penetration": 4.5
+  },
+  {
+    "key": "T27",
+    "side": "tool",
+    "style": "original",
+    "name": "PiPER stock converter",
+    "zh": "PiPER 原配二指",
+    "plate": 5.5,
+    "od": 78,
+    "n": 6,
+    "pcd": 27,
+    "m": 3,
+    "phase": 105,
+    "bore": 2.5,
+    "layout": "tap",
+    "port": 0,
+    "pins": [],
+    "aux": [
+      [
+        24.875,
+        120,
+        2.5,
+        5.5
+      ]
+    ]
+  },
+  {
+    "key": "T30x10",
+    "side": "tool",
+    "style": "original",
+    "name": "Dex3 palm",
+    "zh": "宇树 Dex3 独立手掌底板",
+    "plate": 5.5,
+    "od": 78,
+    "n": 4,
+    "pcd": 0,
+    "m": 3,
+    "phase": 0,
+    "bore": 3.4,
+    "layout": "rectangle",
+    "port": 0,
+    "pins": [
+      [
+        12.5,
+        53.13010235,
+        4,
+        4.45
+      ],
+      [
+        12.5,
+        233.13010235,
+        4,
+        4.45
+      ]
+    ],
+    "head": 5.68,
+    "sink": 2.4,
+    "points": [
+      [
+        -15,
+        -5
+      ],
+      [
+        15,
+        -5
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        -15,
+        5
+      ]
+    ],
+    "slot": [
+      14,
+      8,
+      0,
+      0
+    ]
+  },
+  {
+    "key": "T37",
+    "side": "tool",
+    "style": "clear",
+    "name": "Dex5-1 stepped seat",
+    "zh": "宇树 Dex5-1 凸台让位",
+    "plate": 8.5,
+    "od": 78,
+    "n": 4,
+    "pcd": 37,
+    "m": 4,
+    "phase": 0,
+    "bore": 4.5,
+    "layout": "clearance",
+    "port": 21,
+    "pins": [],
+    "head": 7.6,
+    "sink": 3.4,
+    "relief": [
+      7.25,
+      2.1
+    ]
+  },
+  {
+    "key": "T50",
+    "side": "tool",
+    "style": "threaded",
+    "name": "A50 tool mount",
+    "zh": "50 四孔末端通用座",
+    "plate": 7.5,
+    "od": 78,
+    "n": 4,
+    "pcd": 50,
+    "m": 6,
+    "phase": 45,
+    "bore": 5,
+    "layout": "tap",
+    "port": 24,
+    "pins": [
+      [
+        25,
+        270,
+        6,
+        7.5
+      ]
+    ],
+    "relief_center": [
+      31.7,
+      2.35
+    ]
+  },
+  {
+    "key": "T38",
+    "side": "tool",
+    "style": "socket",
+    "name": "Revo 2 female cuff",
+    "zh": "强脑 Revo 2 外套筒",
+    "plate": 6.5,
+    "od": 78,
+    "n": 4,
+    "pcd": 0,
+    "m": 3,
+    "phase": 45,
+    "bore": 3.4,
+    "layout": "radial",
+    "port": 38.3,
+    "pins": [],
+    "skirt": 8.75,
+    "outer": 46,
+    "station": 4.1,
+    "angles": [
+      45,
+      135,
+      225,
+      315
+    ],
+    "spot": [
+      6.4,
+      22.6
+    ]
+  },
+  {
+    "key": "T38P",
+    "side": "tool",
+    "style": "spigot",
+    "name": "OmniHand Pro male spigot",
+    "zh": "智元 OmniHand Pro 内接头",
+    "plate": 7.5,
+    "od": 78,
+    "n": 4,
+    "pcd": 0,
+    "m": 4,
+    "phase": 30,
+    "bore": 3.3,
+    "layout": "radial",
+    "port": 24,
+    "pins": [
+      [
+        22.5,
+        0,
+        4.4,
+        3.6
+      ],
+      [
+        22.5,
+        180,
+        4.4,
+        3.6
+      ]
+    ],
+    "skirt": 8.4,
+    "outer": 38.1,
+    "station": 5,
+    "angles": [
+      30,
+      150,
+      210,
+      330
+    ],
+    "flat": 16.05
+  },
+  {
+    "key": "T26",
+    "side": "tool",
+    "style": "threaded",
+    "name": "RY stock 26 mm circle",
+    "zh": "睿研 26 原配法兰",
+    "plate": 6.5,
+    "od": 78,
+    "n": 6,
+    "pcd": 26,
+    "m": 3,
+    "phase": 0,
+    "bore": 2.5,
+    "layout": "tap",
+    "port": 16,
+    "pins": [],
+    "lip": [
+      36.4,
+      39.5,
+      1.2
+    ],
+    "pilot": [
+      17.82,
+      1.25
+    ]
+  },
+  {
+    "key": "T24",
+    "side": "tool",
+    "style": "ring",
+    "name": "RY Ø30 retained cuff",
+    "zh": "睿研 Ø30 保留圈侧锁",
+    "plate": 5.5,
+    "od": 78,
+    "n": 6,
+    "pcd": 0,
+    "m": 2.5,
+    "phase": 0,
+    "bore": 2.8,
+    "layout": "radial",
+    "port": 17.5,
+    "pins": [],
+    "outer": 39.5,
+    "throat": 30.35,
+    "skirt": 5.5,
+    "land": 0.8,
+    "station": 2.2,
+    "angles": [
+      0,
+      60,
+      120,
+      180,
+      240,
+      300
+    ],
+    "spot": [
+      5.28,
+      19.15
+    ]
+  },
+  {
+    "key": "T20",
+    "side": "tool",
+    "style": "ring",
+    "name": "RY Ø25 retained cuff",
+    "zh": "睿研 Ø25 保留圈侧锁",
+    "plate": 5.5,
+    "od": 78,
+    "n": 6,
+    "pcd": 0,
+    "m": 2.5,
+    "phase": 30,
+    "bore": 2.8,
+    "layout": "radial",
+    "port": 13.6,
+    "pins": [],
+    "outer": 34.5,
+    "throat": 25.35,
+    "skirt": 5.5,
+    "land": 0.8,
+    "station": 2.2,
+    "angles": [
+      30,
+      90,
+      150,
+      210,
+      270,
+      330
+    ],
+    "spot": [
+      5.28,
+      16.65
+    ]
+  },
+  {
+    "key": "T34",
+    "side": "tool",
+    "style": "gauge",
+    "name": "RY TT eight-hole gauge",
+    "zh": "睿研 TT 八孔试配板",
+    "plate": 5.5,
+    "od": 78,
+    "n": 8,
+    "pcd": 34,
+    "m": 2.5,
+    "phase": 14.833,
+    "bore": 2.75,
+    "layout": "clearance",
+    "port": 17,
+    "pins": [],
+    "head": 4.85,
+    "sink": 2.15,
+    "lip": [
+      48.4,
+      51.5,
+      1.15
+    ]
+  },
+  {
+    "key": "T41R",
+    "side": "tool",
+    "style": "gauge",
+    "name": "RY J1 four-hole gauge",
+    "zh": "睿研 J1-110 非等分试配板",
+    "plate": 7.5,
+    "od": 78,
+    "n": 4,
+    "pcd": 41,
+    "m": 3,
+    "phase": 0,
+    "bore": 3.4,
+    "layout": "rectangle",
+    "port": 21,
+    "pins": [],
+    "head": 5.7,
+    "sink": 2.6,
+    "points": [
+      [
+        6.3348,
+        19.4967
+      ],
+      [
+        19.4967,
+        6.3348
+      ],
+      [
+        -6.3348,
+        -19.4967
+      ],
+      [
+        -19.4967,
+        -6.3348
+      ]
+    ]
+  },
+  {
+    "key": "T20x38",
+    "side": "tool",
+    "style": "gauge",
+    "name": "RY J1 rectangular base",
+    "zh": "睿研 J1-120 矩形底座",
+    "plate": 7.5,
+    "od": 78,
+    "n": 4,
+    "pcd": 0,
+    "m": 4,
+    "phase": 0,
+    "bore": 3.3,
+    "layout": "tap",
+    "port": 17,
+    "pins": [],
+    "points": [
+      [
+        -10,
+        -19
+      ],
+      [
+        -10,
+        19
+      ],
+      [
+        10,
+        19
+      ],
+      [
+        10,
+        -19
+      ]
+    ]
+  },
+  {
+    "key": "T49",
+    "side": "tool",
+    "style": "threaded",
+    "name": "RealMan accessory mount",
+    "zh": "睿尔曼 49 原厂附件座",
+    "plate": 6.5,
+    "od": 78,
+    "n": 6,
+    "pcd": 49,
+    "m": 4,
+    "phase": 0,
+    "bore": 3.3,
+    "layout": "tap",
+    "port": 15,
+    "pins": [
+      [
+        24.5,
+        45,
+        4.06,
+        4.0
+      ]
+    ],
+    "relief_center": [
+      18.16,
+      2.4
+    ]
+  },
+  {
+    "key": "T30R",
+    "side": "tool",
+    "style": "spigot",
+    "name": "RY five-hole insert",
+    "zh": "睿研 30 五孔内插头",
+    "plate": 5.5,
+    "od": 78,
+    "n": 5,
+    "pcd": 0,
+    "m": 3,
+    "phase": 30,
+    "bore": 2.5,
+    "layout": "radial",
+    "port": 18.6,
+    "pins": [],
+    "outer": 29.8,
+    "skirt": 8.55,
+    "station": 4.5,
+    "angles": [
+      30,
+      90,
+      150,
+      210,
+      330
+    ],
+    "notch": [
+      12.8,
+      10
+    ]
+  },
+  {
+    "key": "T32R",
+    "side": "tool",
+    "style": "socket",
+    "name": "RY three-lug cuff",
+    "zh": "睿研 32 三瓣套筒",
+    "plate": 5.5,
+    "od": 78,
+    "n": 6,
+    "pcd": 0,
+    "m": 3,
+    "phase": 15,
+    "bore": 3.4,
+    "layout": "radial",
+    "port": 32.24,
+    "pins": [],
+    "outer": 40.0,
+    "skirt": 8.15,
+    "station": 4.5,
+    "angles": [
+      15,
+      105,
+      135,
+      225,
+      255,
+      345
+    ],
+    "spot": [
+      6.3,
+      19.55
+    ]
+  },
+  {
+    "key": "T24D",
+    "side": "tool",
+    "style": "clear",
+    "name": "RY 0611B direct",
+    "zh": "睿研 0611B 拆圈直装",
+    "plate": 5.5,
+    "od": 78,
+    "n": 6,
+    "pcd": 24,
+    "m": 2.5,
+    "phase": 30,
+    "bore": 2.8,
+    "layout": "clearance",
+    "port": 17.5,
+    "pins": [],
+    "head": 5.1,
+    "sink": 2.5
+  },
+  {
+    "key": "T20D",
+    "side": "tool",
+    "style": "clear",
+    "name": "RY S611 direct",
+    "zh": "睿研 S611 拆圈直装",
+    "plate": 5.5,
+    "od": 78,
+    "n": 6,
+    "pcd": 20,
+    "m": 2,
+    "phase": 0,
+    "bore": 2.25,
+    "layout": "clearance",
+    "port": 14,
+    "pins": [],
+    "head": 4.0,
+    "sink": 2.0,
+    "window": [
+      16.4,
+      3.65
+    ]
+  },
+  {
+    "key": "T18W",
+    "side": "tool",
+    "style": "clear",
+    "name": "Wuji Hand 2.1 and 2.2 wrist",
+    "zh": "舞肌 2.1 和 2.2 薄板直装",
+    "plate": 5.5,
+    "od": 78,
+    "n": 4,
+    "pcd": 0,
+    "m": 3,
+    "phase": 0,
+    "bore": 3.4,
+    "layout": "rectangle",
+    "port": 0,
+    "pins": [],
+    "points": [
+      [
+        -9.016,
+        -9.016
+      ],
+      [
+        -9.016,
+        9.016
+      ],
+      [
+        9.016,
+        -9.016
+      ],
+      [
+        9.016,
+        9.016
+      ]
+    ],
+    "slot": [
+      11.3,
+      35.6,
+      0,
+      0
+    ],
+    "head": 5.8,
+    "sink": 2.8
+  },
+  {
+    "key": "T23W",
+    "side": "tool",
+    "style": "clear",
+    "name": "Wuji Hand 2.3 wrist",
+    "zh": "舞肌 2.3 非对称直装",
+    "plate": 5.5,
+    "od": 78,
+    "n": 4,
+    "pcd": 23.5,
+    "m": 3,
+    "phase": 0,
+    "bore": 3.4,
+    "layout": "custom",
+    "port": 0,
+    "pins": [],
+    "points": [
+      [
+        -8.3085,
+        -8.3085
+      ],
+      [
+        8.3085,
+        -8.3085
+      ],
+      [
+        3.4005,
+        11.2472
+      ],
+      [
+        -3.4005,
+        11.2472
+      ]
+    ],
+    "slot": [
+      5.2,
+      18.4,
+      0,
+      -1.7528
+    ],
+    "head": 5.8,
+    "sink": 2.8,
+    "aux_xy": [
+      [
+        -5.5499,
+        5.6454,
+        3.15
+      ],
+      [
+        5.5499,
+        5.6454,
+        3.15
+      ],
+      [
+        -6.4077,
+        -13.9995,
+        3.15
+      ],
+      [
+        6.4077,
+        -13.9995,
+        3.15
+      ]
+    ]
+  },
+  {
+    "key": "T22W",
+    "side": "tool",
+    "style": "tongue",
+    "name": "Wuji Hand side-bolt bridge",
+    "zh": "舞肌一代侧向螺钉桥",
+    "plate": 5.5,
+    "od": 78,
+    "n": 4,
+    "pcd": 0,
+    "m": 4,
+    "phase": 0,
+    "bore": 3.3,
+    "layout": "lateral",
+    "port": 0,
+    "pins": [],
+    "skirt": 14.5,
+    "station": 4.0,
+    "slot": [
+      12.4,
+      11.0,
+      0,
+      0
+    ],
+    "halfspacing": 11.0,
+    "span": 18.92
+  },
+  {
+    "key": "T38O",
+    "side": "tool",
+    "style": "spigot",
+    "name": "O12 five-hole insert",
+    "zh": "智元 O12 五孔插头",
+    "plate": 6.5,
+    "od": 78,
+    "n": 5,
+    "pcd": 0,
+    "m": 4,
+    "phase": 0,
+    "bore": 3.3,
+    "layout": "radial",
+    "port": 26.36,
+    "pins": [
+      [
+        22.5,
+        90,
+        4.45,
+        4.9
+      ],
+      [
+        22.5,
+        270,
+        4.45,
+        4.9
+      ]
+    ],
+    "outer": 37.86,
+    "skirt": 9.45,
+    "station": 6.0,
+    "angles": [
+      60,
+      120,
+      180,
+      240,
+      300
+    ],
+    "throat_cut": [
+      [
+        3,
+        -10.16
+      ],
+      [
+        8.95,
+        -10.16
+      ],
+      [
+        12.45,
+        -13.0
+      ],
+      [
+        12.45,
+        -22
+      ],
+      [
+        24,
+        -22
+      ],
+      [
+        24,
+        22
+      ],
+      [
+        12.45,
+        22
+      ],
+      [
+        12.45,
+        13.0
+      ],
+      [
+        8.95,
+        10.16
+      ],
+      [
+        3,
+        10.16
+      ]
+    ]
+  },
+  {
+    "key": "T40A",
+    "side": "tool",
+    "style": "wrist",
+    "name": "Wave W01 wrist A",
+    "zh": "Sharpa W01 A 型腕座直装",
+    "plate": 6.0,
+    "od": 78,
+    "n": 5,
+    "pcd": 0,
+    "m": 4,
+    "phase": 0,
+    "bore": 4.5,
+    "layout": "radial",
+    "port": 24,
+    "pins": [],
+    "outer": 56,
+    "skirt": 7.2,
+    "station": 3.5,
+    "angles": [
+      0,
+      60,
+      120,
+      240,
+      300
+    ],
+    "spot": [
+      7.9,
+      26.7
+    ],
+    "throat": 40.36
+  },
+  {
+    "key": "T40B",
+    "side": "tool",
+    "style": "wrist",
+    "name": "Wave W01 wrist B",
+    "zh": "Sharpa W01 B 型腕座直装",
+    "plate": 6.0,
+    "od": 78,
+    "n": 6,
+    "pcd": 0,
+    "m": 4,
+    "phase": 0,
+    "bore": 4.5,
+    "layout": "radial",
+    "port": 24,
+    "pins": [],
+    "outer": 56,
+    "skirt": 7.2,
+    "station": 3.5,
+    "angles": [
+      18,
+      72,
+      108,
+      252,
+      288,
+      342
+    ],
+    "spot": [
+      7.9,
+      26.7
+    ],
+    "throat": 40.36
+  },
+  {
+    "key": "T40G",
+    "side": "tool",
+    "style": "wrist",
+    "name": "PiPER gripper nose",
+    "zh": "PiPER 夹爪 D 形腕座",
+    "plate": 5.5,
+    "od": 78,
+    "n": 4,
+    "pcd": 0,
+    "m": 3,
+    "phase": 0,
+    "bore": 3.4,
+    "layout": "radial",
+    "port": 19,
+    "pins": [],
+    "outer": 57,
+    "skirt": 6.5,
+    "station": 3.5,
+    "angles": [
+      45,
+      135,
+      225,
+      315
+    ],
+    "throat": 40.38,
+    "flat": 18.18,
+    "spot": [
+      6.25,
+      27.0
+    ]
+  },
+  {
+    "key": "A40G",
+    "side": "arm",
+    "style": "bridge",
+    "name": "PiPER retained converter",
+    "zh": "PiPER 保留转换法兰",
+    "plate": 6.5,
+    "od": 61,
+    "n": 4,
+    "pcd": 0,
+    "m": 3,
+    "phase": 45,
+    "bore": 2.5,
+    "layout": "radial",
+    "port": 13,
+    "pins": [],
+    "skirt": 6.0,
+    "outer": 39.68,
+    "station": 3.5,
+    "angles": [
+      45,
+      135,
+      225,
+      315
+    ],
+    "flat": 17.82
+  },
+  {
+    "key": "T38I",
+    "side": "tool",
+    "style": "spigot",
+    "name": "RH56 four-hole insert",
+    "zh": "因时 RH56 侧锁插头",
+    "plate": 5.5,
+    "od": 78,
+    "n": 4,
+    "pcd": 0,
+    "m": 3,
+    "phase": 0,
+    "bore": 2.5,
+    "layout": "radial",
+    "port": 28,
+    "pins": [],
+    "outer": 37.88,
+    "skirt": 7.85,
+    "station": 5,
+    "angles": [
+      0,
+      90,
+      180,
+      270
+    ]
+  },
+  {
+    "key": "T48B",
+    "side": "tool",
+    "style": "socket",
+    "name": "Revo 1 four-hole cuff",
+    "zh": "强脑 Revo 1 套筒",
+    "plate": 6.5,
+    "od": 78,
+    "n": 4,
+    "pcd": 0,
+    "m": 3,
+    "phase": 0,
+    "bore": 3.4,
+    "layout": "radial",
+    "port": 48.2,
+    "pins": [],
+    "outer": 57,
+    "skirt": 18.5,
+    "station": 8.5,
+    "angles": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "spot": [
+      6.4,
+      27.55
+    ]
+  },
+  {
+    "key": "T49G",
+    "side": "tool",
+    "style": "housing",
+    "name": "J1-90 housing gauge only",
+    "zh": "J1-90 外壳量规，无固定功能",
+    "plate": 5.5,
+    "od": 78,
+    "n": 0,
+    "pcd": 0,
+    "m": 0,
+    "phase": 0,
+    "bore": 0,
+    "layout": "housing",
+    "port": 19,
+    "pins": [],
+    "lip": [
+      49.98,
+      54,
+      4.0
+    ]
+  }
+]

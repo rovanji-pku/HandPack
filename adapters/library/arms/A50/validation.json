@@ -1,0 +1,13 @@
+{
+ "solids": 20,
+ "candidate_pairs": 29,
+ "overlap": [],
+ "key": "A50",
+ "side": "arm",
+ "step_ok": true,
+ "plate_g_7075": 77.833,
+ "assembly_face_z_mm": 19,
+ "z_min": 8.9897,
+ "z_max": 20.5068,
+ "signal_only": true
+}

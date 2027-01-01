@@ -1,0 +1,13 @@
+{
+ "solids": 23,
+ "candidate_pairs": 33,
+ "overlap": [],
+ "key": "T32R",
+ "side": "tool",
+ "step_ok": true,
+ "plate_g_7075": 68.402,
+ "assembly_face_z_mm": -37.15,
+ "z_min": -37.163,
+ "z_max": -23.487,
+ "signal_only": true
+}

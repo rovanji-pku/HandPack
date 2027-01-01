@@ -1,6 +1,6 @@
 <div align="center">
   <h1>HandPack</h1>
-  <strong>Three hands share one wrist. The rack turns the lock.</strong>
+  <strong>One wrist for different hands. The rack turns the lock.</strong>
   <br><br>
   <a href="https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/docs/media/handpack.mp4"><img width="100%" src="docs/media/exchange.gif" alt="A RealMan arm picks up a parallel gripper, a three-finger hand and a five-finger hand. Each tool moves after leaving its bay."></a>
   <br>
@@ -8,7 +8,9 @@
   <br><br>
   <a href="https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/docs/media/handpack.mp4"><b>Watch the 13-second film ↗</b></a>
   &nbsp; · &nbsp;
-  <a href="hardware/HandPack-C04.step"><b>Assembly STEP</b></a>
+  <a href="adapters/"><b>Automatic wrist adapters</b></a>
+  &nbsp; · &nbsp;
+  <a href="hardware/HandPack-C04.step"><b>C04 assembly STEP</b></a>
   &nbsp; · &nbsp;
   <a href="#run-a-swap"><b>Run a swap</b></a>
   &nbsp; · &nbsp;
@@ -17,11 +19,31 @@
   <a href="manual/"><b>Printable adapters</b></a>
 </div>
 
+## Choose a starting point
+
+| I want to… | Start here | Download |
+| --- | --- | --- |
+| Fit a hand to the automatic changer | [C05 adapter library](adapters/) · [Model index](adapters/INDEX.md) | [Offline selector](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/adapters/index.html) · [A4 fit sheets](adapters/faces.pdf) |
+| See a robot pick up and return a hand | [C04 rack and coupling](#how-the-lock-works) · [Simulation](#run-a-swap) | [Rack STEP](hardware/HandPack-C04.step) · [Film](docs/media/handpack.mp4) |
+| Assemble a fixed pair with a hex key | [S68 manual plates](manual/) · [Model index](manual/INDEX.md) | [Manual selector](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/manual/index.html) · [Print files](manual/print/) |
+
 ## Why change hands?
 
 A parallel gripper can lift a box. Three fingers can wrap around a bottle. A five-finger hand can shift an object within its grasp. HandPack explores how a single arm could pick the appropriate hand for each part of a task.
 
 The robot returns a hand to an empty bay. The bay supports it, releases a spring pin and turns the collar. The wrist withdraws and moves to the next hand. Every tool uses the same mating face and parking rails. Only the device plate, short harness and local electronics change.
+
+## C05 · Fit the automatic wrist
+
+[![A complete automatic wrist on the left and four removable device plates on the right](adapters/studio.jpg)](adapters/)
+
+Two hands with the same bolt circle can need different plates. A factory ring can hide another pattern, reverse the screw direction or carry a breakaway mechanism. [C05](adapters/) lets you choose the face that stays on your hardware.
+
+The catalogue lists **128 model and revision entries from 22 brands**. For 28 entries you can [compare direct mounting with a retained adapter](adapters/ROUTES.md). Eight arm designs and 27 tool designs, including fit gauges, share the C04 automatic interface. The [reference checks](adapters/CHECKS.md) cover selected wrist parts, adapter rings and housings. The film above shows the original C04 rack.
+
+Try [RM75-B with a Revo 2 cuff](adapters/library/examples/A49-T38.step) or [PiPER with a direct gripper mount](adapters/library/examples/A27-T40G.step). Signal and power components in C05 reserve space for future electronics.
+
+[Find a device](adapters/INDEX.md) · [Browse shared plates](adapters/FAMILIES.md) · [Assembly guide](adapters/ASSEMBLY.md) · [Export a custom STEP](adapters/BUILD.md#export-a-custom-pair)
 
 ## Print a manual adapter
 
@@ -81,7 +103,7 @@ python -m handpack.simulate --offset 0.6 -0.25 0.32 -0.12 0.6
 
 The last phase is `axial_exit`. Inspect `build/results/physics/bench_force.csv` for the fork force and collar torque. To compare rigid and compliant bays, run `python -m handpack.everyday`.
 
-## What the tests show
+## What the C04 tests show
 
 | Question | Result |
 | --- | --- |
@@ -100,7 +122,7 @@ The exchange uses MuJoCo contact dynamics and offline RM75-B inverse kinematics.
 
 For a manual adapter, [add the device pattern](manual/#add-a-device) and keep the S68 corner holes fixed.
 
-For an automatic tool, use the C04 interface below.
+For an automatic tool, [add a C05 plate or reuse a family](adapters/BUILD.md#add-a-device).
 
 Keep the common keys, contact insert and parking ears. Start with a dimensioned mounting face and a photo of the cable exit. Include the hand revision, side, voltage range and protocol in an [adapter proposal](https://github.com/rovanji-pku/HandPack/issues/new).
 
