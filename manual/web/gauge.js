@@ -31,6 +31,11 @@ function gaugeSVG(a,t) {
     const dash='stroke-dasharray="1.4 1"';
     if(d)circle(cx,cy,d/2,dash);
     for(const key of ["boss","spigot"])if(p[key])circle(cx,cy,p[key][0]/2,dash);
+    if(p.register){
+      const reg=p.register, gap=reg.radial??.35;
+      if(reg.inside)circle(cx,cy,reg.inside[0]/2-gap,dash);
+      if(reg.outside)circle(cx,cy,reg.outside[0]/2+gap,dash);
+    }
     for(const [x,y] of S68.ears)mark(cx+flip*x,cy-y,2.3);
     for(const [x,y] of p.points){
       if(radial)line(cx+flip*x,cy-y,cx+flip*x*1.5,cy-y*1.5,.6);

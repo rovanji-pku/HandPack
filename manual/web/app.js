@@ -13,9 +13,13 @@ function describe(p){
     p.coords ? p.id==="T15" ? "Ø41 irregular" : p.id==="T02" ? "30 × 10" : "20 × 38" :
     "Ø"+diam+" PCD";
   const id=p.id;
+  const reg=p.register;
+  const feature = p.hold ? "Subplate gauge only · blocked on the complete device" :
+    reg?.outside ? ((reg.inside||p.spigot)?"Inner pilot + outer cup":"Outer support cup")+" · Ø"+reg.outside[0]+" mm rim" : "";
   const sources=p.sources.map((url,i)=>'<a href="'+url+'" target="_blank" rel="noopener">['+(i+1)+']</a>').join(" ");
   $(p.side+"Code").textContent=id;
   $(p.side+"Info").innerHTML=`
+    ${feature?'<strong>'+feature+'</strong>':""}
     <div>${layout} · Ø${p.bore} bore · ${p.cc} cm³</div>
     <div>${p.fix}</div>
     <details><summary>${labels[p.basis]} · fit notes &amp; sources</summary>

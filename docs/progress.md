@@ -4,7 +4,7 @@
 
 ## S68 · Manual plates
 
-The [printed adapter library](../manual/) now includes eight arm plates and nineteen tool plates. The selector pairs them offline and exports full-scale hole templates. A [152-pair CAD check](../manual/pairs.csv) covers the common joint. Next, print the keyed sample strips, measure the clearances and try the RM75-B and Dex3-1 right plates on a supported bench.
+The [printed adapter library](../manual/) now labels every download by model. The offline selector includes full-scale hole templates. Paired pilots and outer cups locate the thin walls of the Ruiyan and AGIBOT factory adapters. See the [common joint tests](../manual/pairs.csv) and the [separate checks against manufacturer geometry](../manual/references.csv). Next, print the keyed sample strips and measure the clearances.
 
 ## C04 · Independent bays and a shorter wrist
 

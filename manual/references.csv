@@ -1,0 +1,10 @@
+plate,reference,device_intersection_mm3,probe_diameter_mm,probe_depth_mm,probe_intersection_mm3,overtravel_intersection_mm3,result
+T20,ry-h1-16_2.step,0.0,3,3,0.0,31.4552,clear
+T11,ry-h1-16-a2_2.step,0.0,3,3,0.0,27.54,clear
+T11,ry-h2_2.step,0.0,3,3,0.0,27.54,clear
+T11,ry-h5_2.step,0.0,3,3,0.0,27.54,clear
+T12,ry-h2-a1_2.step,0.0,2.5,5,0.0,12.3682,clear
+T12,ry-h2-w0611_2.step,0.0,2.5,5,0.0,12.3682,clear
+T13,ry-h6_2.step,0.0,2,5,0.0,14.5582,clear
+T14,ry-h7_1.step,0.0,2,14,0.0,69.9277,clear
+T09,omni1_0.step,0.0,6,10.7,0.0,96.723,clear

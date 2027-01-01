@@ -113,8 +113,8 @@
   },
   {
     "id": "T09",
-    "cc": 67.93,
-    "triangles": 10394,
+    "cc": 78.19,
+    "triangles": 11424,
     "bed": "joint",
     "height": 10
   },
@@ -127,30 +127,30 @@
   },
   {
     "id": "T11",
-    "cc": 41.67,
-    "triangles": 11648,
-    "bed": "device",
+    "cc": 42.99,
+    "triangles": 13628,
+    "bed": "joint",
     "height": 10
   },
   {
     "id": "T12",
-    "cc": 43.99,
-    "triangles": 11546,
-    "bed": "device",
+    "cc": 44.43,
+    "triangles": 12866,
+    "bed": "joint",
     "height": 10
   },
   {
     "id": "T13",
-    "cc": 41.43,
-    "triangles": 11970,
-    "bed": "device",
+    "cc": 41.8,
+    "triangles": 13290,
+    "bed": "joint",
     "height": 10
   },
   {
     "id": "T14",
-    "cc": 45.48,
-    "triangles": 12412,
-    "bed": "device",
+    "cc": 50.6,
+    "triangles": 14180,
+    "bed": "joint",
     "height": 10
   },
   {
@@ -186,6 +186,13 @@
     "cc": 50.59,
     "triangles": 10150,
     "bed": "device",
+    "height": 10
+  },
+  {
+    "id": "T20",
+    "cc": 42.92,
+    "triangles": 13628,
+    "bed": "joint",
     "height": 10
   },
   {

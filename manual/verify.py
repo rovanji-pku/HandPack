@@ -16,6 +16,7 @@ from .parts import (
     mirror_z,
     NUT,
     hexagon,
+    nut_gap,
 )
 from .build import CAD, PRINT, volume, file_stem, EXAMPLE, BY_ID
 
@@ -81,8 +82,8 @@ def test_part(p):
                 head = cyl(r, 0.5, seat, x, y)
             else:
                 af, h = NUT[d]
-                seat = h + 0.6
-                head = offset(hexagon(af, 0.6, seat), x, y)
+                seat = h + nut_gap(p)
+                head = offset(hexagon(af, nut_gap(p), seat), x, y)
             assert overlap(s, head) < EPS, k
             assert overlap(s, offset(head, z=0.25)) > 0.5, k
     for x, y, diam, depth in p.get("pins", []):

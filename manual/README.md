@@ -10,7 +10,7 @@
 
 S68 is a manual, mechanical interface for bench experiments. An arm plate can stay on the wrist while you swap tool plates with a hex key. Each device keeps its own cable and electronics. The automatic rack uses a separate coupling.
 
-**Preview status** — 8 arm plates, 19 tool plates, 65 model or revision entries. All 152 plate pairs clear each other in nominal CAD. Use these first prints for unloaded, supported fit checks with the robot powered off. Physical fit, fatigue life and payload capacity have yet to be measured.
+**Preview status** — The [pair matrix](pairs.csv) covers the shared joint. The [device checks](references.csv) test the indicated factory interfaces separately. Use these prints for unloaded, supported fit checks with the robot powered off. Physical fit, fatigue life and payload capacity have yet to be measured.
 
 ## Choose a pair
 
@@ -25,7 +25,22 @@ S68 is a manual, mechanical interface for bench experiments. An arm plate can st
 | AgileX PiPER × Sharpa Wave W01 R | [PiPER · A03](print/Arm_AgileX_PiPER_PiPER-H_L_X_A03.stl) | [Wave W01 R · T03](print/Tool_Sharpa_Wave_W01_Right_T03.stl) | Bare joint 6 and retained Sharpa flange B |
 | UR5e × BrainCo Revo2 Pro | [UR5e · A05](print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl) | [Revo2 Pro · T06](print/Tool_BrainCo_Revo2_Pro_Touch_T06.stl) | Shoulder depth and radial driver access |
 
-The **drawing** label points to a dimensioned interface. **Geometry** indicates dimensions taken in part from CAD or meshes, where tap size and available depth can be ambiguous. **Family** gives a trial gauge for a shared pattern. A08 and T17 require the exact wrist or coupler drawing. T14 assumes clearance for M2 at eight Ø2.4 features. Confirm whether they are tapped before choosing hardware. T09 retains the original OmniHand Pro adapter.
+The **drawing** label points to a dimensioned interface. **Geometry** indicates dimensions taken in part from CAD or meshes, where tap size and available depth can be ambiguous. **Family** gives a trial gauge for a shared pattern. Inspect the notes for the exact version. The four holes in the RY-J1-0102-90 internal plate sit 42 mm behind the motor end and cannot mount a complete gripper.
+
+## Seats for thin rims
+
+Each ring seats axially against a flat shoulder. A pilot on the inside and a cup on the outside limit sideways movement. Nominal radial clearance is 0.35 mm per side. Screws supply retention. The lips have lead-in bevels and do not squeeze the factory ring during assembly.
+
+| Factory part retained | Plate | Pilot OD | Cup ID | Detail |
+| --- | --- | ---: | ---: | --- |
+| Ruiyan RY-H1 (16) | [T20](INDEX.md#t20) | 18.3 | 36.7 | Original Ø36 ring |
+| Ruiyan RY-H1 (16) A2, H2, H5 | [T11](INDEX.md#t11) | 17.3 | 34.7 | Smaller shoulder, same six screws |
+| Ruiyan RY-H2 A1 / W0611 | [T12](INDEX.md#t12) | open | 30.7 | Clear the keyed connector |
+| Ruiyan RY-H6 S611 | [T13](INDEX.md#t13) | open | 25.7 | Shallow outer seat |
+| Ruiyan RY-H7 TT | [T14](INDEX.md#t14) | 17.3 | 48.7 | Eight axial paths |
+| AGIBOT 230100169901 | [T09](INDEX.md#t09) | 62.7 | 69.7 | Shoulder seats inside the recess, with 0.4 mm under the lip |
+
+For each [reference STEP](references.csv), the model is placed 0.005 mm off the nominal face. An axial probe checks each indicated hole. A separate 0.05 mm overtravel must intersect the seating surface. This catches a false pass from a floating model. Download the original files through the [index](INDEX.md), name them as in the reference column and run `python -m manual.reference /path/to/reference/files`. The repository distributes the measurements and our plates only.
 
 ## Assemble the joint
 
@@ -44,7 +59,7 @@ The **drawing** label points to a dimensioned interface. **Geometry** indicates 
 ### Size the device screws
 
 - **Socket head into a tapped device.** Subtract the listed plate grip from the under-head length to get nominal entry at a flat face. On A01 an M4 × 10 gives 3.5 mm nominal entry. Check the actual blind depth, tap and end clearance first. On T04, add the projection height to entry if the tap starts at the raised land.
-- **Through the factory flange into a nut.** Place the specified nut in the central group of hex pockets on the joint face. Measure from the factory screw seat to the printed device face, including washers. Add the plate thickness to the nut-side face, normally 10 mm or 16.9 mm on T09. Choose a screw that ends 0.2–0.5 mm short of the joint plane while engaging the entire nut. The nominal recess above a seated nut is 0.6 mm. Account for countersunk head length where applicable.
+- **Through the factory flange into a nut.** Place the specified nut in the central group of hex pockets on the joint face. Measure from the factory screw seat to the printed device face, including washers. Add the distance from the printed seat to the joint plane, normally 10 mm or 16.9 mm on T09. The remaining gap from the screw tip to the joint must be positive and smaller than the nut setback in the index. Account for countersunk head length where applicable.
 - **Radial sleeve.** T05 and T06 use four M3 × 8 screws from the sides. The flat seats at R24.6 give 2.4 mm nominal engagement into a centered Ø38 stem. Check that actual entry remains under 3 mm and the shoulder seats fully.
 
 If the original screw heads, plugs, dowels or driver cannot clear the housing, revise the device face before mounting. No OEM torque specification or automatic coupling load result transfers to a printed S68 plate.
@@ -74,8 +89,9 @@ python -m pip install -r requirements-cad.txt
 python -m manual.build
 python -m manual.verify
 python -m manual.pack
+python -m unittest manual.test_catalog
 ```
 
-The build writes STEP and STL for 27 plates and two test strips. Verification reads the files back, checks single solids and closed meshes, probes the modeled fastener seats and sweeps all pairings with Open CASCADE solid intersections. The [matrix](pairs.csv) records overlap volumes. The acceptance threshold is 0.0001 mm³. Rotating T02 against A01 by 90°, 180° and 270° produces 91.4, 182.8 and 91.4 mm³ of interference. Device bodies, cables and print distortion are outside this test.
+The build writes STEP and STL for every plate and two test strips. Verification reads the files back, checks single solids and closed meshes, probes the modeled fastener seats and sweeps all pairings with Open CASCADE solid intersections. The [matrix](pairs.csv) records overlap volumes. The acceptance threshold is 0.0001 mm³. Rotating T02 against A01 by 90°, 180° and 270° produces 91.4, 182.8 and 91.4 mm³ of interference. Device bodies, cables and print distortion are outside this common-joint test.
 
 The browser uses [Three.js and OrbitControls](web/THREE-LICENSE.txt) with local mesh buffers. Edit [the template and scripts](web/) and run `python -m manual.pack` to regenerate the standalone HTML. To recreate the studio image, run `blender -b --factory-startup -P manual/render.py` with Blender 4.5 after packing the viewer.

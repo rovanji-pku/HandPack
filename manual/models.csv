@@ -35,7 +35,7 @@ Universal Robots UR20,arm,A07,print/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_
 Universal Robots UR30,arm,A07,print/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.stl,cad/Arm_UR20_UR30_ROKAE_CR35-45_CR20-25_CR20-17_A07.step,Ø80 PCD · 0°,drawing
 Universal Robots UR3e,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step,Ø50 PCD · 45°,drawing
 Universal Robots UR5e,arm,A05,print/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.stl,cad/Arm_Franka_FR3_FP3_Panda_UR3e_UR5e_UR10e_UR16e_ROKAE_CR7_CR12_CR18_A05.step,Ø50 PCD · 45°,drawing
-AGIBOT OmniHand Pro (factory adapter),tool,T09,print/Tool_AGIBOT_OmniHand_Pro_factory_adapter_T09.stl,cad/Tool_AGIBOT_OmniHand_Pro_factory_adapter_T09.step,Ø50 PCD · 45°,geometry
+AGIBOT OmniHand O12 (adapter 230100169901),tool,T09,print/Tool_AGIBOT_OmniHand_O12_adapter_230100169901_T09.stl,cad/Tool_AGIBOT_OmniHand_O12_adapter_230100169901_T09.step,Ø50 PCD · 45°,geometry
 AgileX PiPER two-finger gripper,tool,T01,print/Tool_AgileX_PiPER_two-finger_gripper_T01.stl,cad/Tool_AgileX_PiPER_two-finger_gripper_T01.step,Ø27 PCD · 105°,geometry
 BrainCo Revo2 Basic,tool,T05,print/Tool_BrainCo_Revo2_Basic_T05.stl,cad/Tool_BrainCo_Revo2_Basic_T05.step,Ø38 radial,drawing
 BrainCo Revo2 Pro,tool,T06,print/Tool_BrainCo_Revo2_Pro_Touch_T06.stl,cad/Tool_BrainCo_Revo2_Pro_Touch_T06.step,Ø38 radial,drawing
@@ -45,12 +45,12 @@ Franka Hand R50010,tool,T10,print/Tool_Franka_Hand_R50010_T10.stl,cad/Tool_Frank
 Robotiq 2F-140 (A50 coupling),tool,T17,print/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.stl,cad/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.step,Ø50 PCD · 45°,family
 Robotiq 2F-85 (A50 coupling),tool,T17,print/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.stl,cad/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.step,Ø50 PCD · 45°,family
 Robotiq Hand-E (A50 coupling),tool,T17,print/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.stl,cad/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.step,Ø50 PCD · 45°,family
-Ruiyan RY-H1 (16),tool,T11,print/Tool_Ruiyan_RY-H1-16_H1-16-A2_H2_H5_T11.stl,cad/Tool_Ruiyan_RY-H1-16_H1-16-A2_H2_H5_T11.step,Ø26 PCD · 0°,geometry
-Ruiyan RY-H1 (16) A2,tool,T11,print/Tool_Ruiyan_RY-H1-16_H1-16-A2_H2_H5_T11.stl,cad/Tool_Ruiyan_RY-H1-16_H1-16-A2_H2_H5_T11.step,Ø26 PCD · 0°,geometry
-Ruiyan RY-H2,tool,T11,print/Tool_Ruiyan_RY-H1-16_H1-16-A2_H2_H5_T11.stl,cad/Tool_Ruiyan_RY-H1-16_H1-16-A2_H2_H5_T11.step,Ø26 PCD · 0°,geometry
+Ruiyan RY-H1 (16),tool,T20,print/Tool_Ruiyan_RY-H1-16_36mm_T20.stl,cad/Tool_Ruiyan_RY-H1-16_36mm_T20.step,Ø26 PCD · 0°,geometry
+Ruiyan RY-H1 (16) A2,tool,T11,print/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.stl,cad/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.step,Ø26 PCD · 0°,geometry
+Ruiyan RY-H2,tool,T11,print/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.stl,cad/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.step,Ø26 PCD · 0°,geometry
 Ruiyan RY-H2 A1,tool,T12,print/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.stl,cad/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.step,Ø24 PCD · 0°,geometry
 Ruiyan RY-H2 W0611,tool,T12,print/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.stl,cad/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.step,Ø24 PCD · 0°,geometry
-Ruiyan RY-H5,tool,T11,print/Tool_Ruiyan_RY-H1-16_H1-16-A2_H2_H5_T11.stl,cad/Tool_Ruiyan_RY-H1-16_H1-16-A2_H2_H5_T11.step,Ø26 PCD · 0°,geometry
+Ruiyan RY-H5,tool,T11,print/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.stl,cad/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.step,Ø26 PCD · 0°,geometry
 Ruiyan RY-H6 S611,tool,T13,print/Tool_Ruiyan_RY-H6_S611_T13.stl,cad/Tool_Ruiyan_RY-H6_S611_T13.step,Ø20 PCD · 0°,geometry
 Ruiyan RY-H7 / TT,tool,T14,print/Tool_Ruiyan_RY-H7_TT_T14.stl,cad/Tool_Ruiyan_RY-H7_TT_T14.step,Ø34 PCD · 14.834°,geometry
 Ruiyan RY-J1-0102-110,tool,T15,print/Tool_Ruiyan_RY-J1-0102-110_T15.stl,cad/Tool_Ruiyan_RY-J1-0102-110_T15.step,Ø41 irregular,geometry

@@ -49,7 +49,7 @@ Manufacturer and model | Print | CAD | Plate and fit notes | Native pattern | Ba
 
 Manufacturer and model | Print | CAD | Plate and fit notes | Native pattern | Basis
 ---|---|---|---|---|---
-**AGIBOT OmniHand Pro (factory adapter)** | [STL](print/Tool_AGIBOT_OmniHand_Pro_factory_adapter_T09.stl) | [STEP](cad/Tool_AGIBOT_OmniHand_Pro_factory_adapter_T09.step) | [T09](#t09) | Ø50 PCD · 45° | geometry
+**AGIBOT OmniHand O12 (adapter 230100169901)** | [STL](print/Tool_AGIBOT_OmniHand_O12_adapter_230100169901_T09.stl) | [STEP](cad/Tool_AGIBOT_OmniHand_O12_adapter_230100169901_T09.step) | [T09](#t09) | Ø50 PCD · 45° | geometry
 **AgileX PiPER two-finger gripper** | [STL](print/Tool_AgileX_PiPER_two-finger_gripper_T01.stl) | [STEP](cad/Tool_AgileX_PiPER_two-finger_gripper_T01.step) | [T01](#t01) | Ø27 PCD · 105° | geometry
 **BrainCo Revo2 Basic** | [STL](print/Tool_BrainCo_Revo2_Basic_T05.stl) | [STEP](cad/Tool_BrainCo_Revo2_Basic_T05.step) | [T05](#t05) | Ø38 radial | drawing
 **BrainCo Revo2 Pro** | [STL](print/Tool_BrainCo_Revo2_Pro_Touch_T06.stl) | [STEP](cad/Tool_BrainCo_Revo2_Pro_Touch_T06.step) | [T06](#t06) | Ø38 radial | drawing
@@ -59,12 +59,12 @@ Manufacturer and model | Print | CAD | Plate and fit notes | Native pattern | Ba
 **Robotiq 2F-140 (A50 coupling)** | [STL](print/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.stl) | [STEP](cad/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.step) | [T17](#t17) | Ø50 PCD · 45° | family
 **Robotiq 2F-85 (A50 coupling)** | [STL](print/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.stl) | [STEP](cad/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.step) | [T17](#t17) | Ø50 PCD · 45° | family
 **Robotiq Hand-E (A50 coupling)** | [STL](print/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.stl) | [STEP](cad/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.step) | [T17](#t17) | Ø50 PCD · 45° | family
-**Ruiyan RY-H1 (16)** | [STL](print/Tool_Ruiyan_RY-H1-16_H1-16-A2_H2_H5_T11.stl) | [STEP](cad/Tool_Ruiyan_RY-H1-16_H1-16-A2_H2_H5_T11.step) | [T11](#t11) | Ø26 PCD · 0° | geometry
-**Ruiyan RY-H1 (16) A2** | [STL](print/Tool_Ruiyan_RY-H1-16_H1-16-A2_H2_H5_T11.stl) | [STEP](cad/Tool_Ruiyan_RY-H1-16_H1-16-A2_H2_H5_T11.step) | [T11](#t11) | Ø26 PCD · 0° | geometry
-**Ruiyan RY-H2** | [STL](print/Tool_Ruiyan_RY-H1-16_H1-16-A2_H2_H5_T11.stl) | [STEP](cad/Tool_Ruiyan_RY-H1-16_H1-16-A2_H2_H5_T11.step) | [T11](#t11) | Ø26 PCD · 0° | geometry
+**Ruiyan RY-H1 (16)** | [STL](print/Tool_Ruiyan_RY-H1-16_36mm_T20.stl) | [STEP](cad/Tool_Ruiyan_RY-H1-16_36mm_T20.step) | [T20](#t20) | Ø26 PCD · 0° | geometry
+**Ruiyan RY-H1 (16) A2** | [STL](print/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.stl) | [STEP](cad/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.step) | [T11](#t11) | Ø26 PCD · 0° | geometry
+**Ruiyan RY-H2** | [STL](print/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.stl) | [STEP](cad/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.step) | [T11](#t11) | Ø26 PCD · 0° | geometry
 **Ruiyan RY-H2 A1** | [STL](print/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.stl) | [STEP](cad/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.step) | [T12](#t12) | Ø24 PCD · 0° | geometry
 **Ruiyan RY-H2 W0611** | [STL](print/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.stl) | [STEP](cad/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.step) | [T12](#t12) | Ø24 PCD · 0° | geometry
-**Ruiyan RY-H5** | [STL](print/Tool_Ruiyan_RY-H1-16_H1-16-A2_H2_H5_T11.stl) | [STEP](cad/Tool_Ruiyan_RY-H1-16_H1-16-A2_H2_H5_T11.step) | [T11](#t11) | Ø26 PCD · 0° | geometry
+**Ruiyan RY-H5** | [STL](print/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.stl) | [STEP](cad/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.step) | [T11](#t11) | Ø26 PCD · 0° | geometry
 **Ruiyan RY-H6 S611** | [STL](print/Tool_Ruiyan_RY-H6_S611_T13.stl) | [STEP](cad/Tool_Ruiyan_RY-H6_S611_T13.step) | [T13](#t13) | Ø20 PCD · 0° | geometry
 **Ruiyan RY-H7 / TT** | [STL](print/Tool_Ruiyan_RY-H7_TT_T14.stl) | [STEP](cad/Tool_Ruiyan_RY-H7_TT_T14.step) | [T14](#t14) | Ø34 PCD · 14.834° | geometry
 **Ruiyan RY-J1-0102-110** | [STL](print/Tool_Ruiyan_RY-J1-0102-110_T15.stl) | [STEP](cad/Tool_Ruiyan_RY-J1-0102-110_T15.step) | [T15](#t15) | Ø41 irregular | geometry
@@ -167,7 +167,7 @@ Four-hole ISO subset only. The OEM documents six tapped positions. Verify which 
 
 **AgileX PiPER two-finger gripper**
 
-6 × M3 through OEM + nuts · 5.5 AF × 2.4 mm · Ø14 bore · Print joint face down.
+6 × M3 through OEM + nuts · 5.5 AF × 2.4 mm · 0.6 mm setback · Ø14 bore · Print joint face down.
 
 Retain the factory flange. Six 3.4 mm holes on Ø27. Check the terminal stop in the original slot. A short printed nub represents the stop for fit testing.
 
@@ -187,7 +187,7 @@ Right palm datum. Check inferred M3 in Ø2.50 bores and the two Ø4 locating poi
 
 **Sharpa Wave W01 R**
 
-4 × M6 through OEM + nuts · 10 AF × 5 mm · Ø26 bore · Print device face down.
+4 × M6 through OEM + nuts · 10 AF × 5 mm · 0.6 mm setback · Ø26 bore · Print device face down.
 
 W01 right with flange_B retained. Check pilot projection and screw head position before seating. Keep the original cable outside the joint.
 
@@ -227,7 +227,7 @@ Longer Ø38 sleeve for Pro/Touch. Check XT30 and cable exit during a dry fit. Re
 
 **Wuji Hand (Direct Adapter Mount)**
 
-4 × M6 through OEM + nuts · 10 AF × 5 mm · Ø24 bore · Print device face down.
+4 × M6 through OEM + nuts · 10 AF × 5 mm · 0.6 mm setback · Ø24 bore · Print device face down.
 
 With OEM Direct Adapter Mount retained. Use its four outer Ø6.1 holes, not the inner bolt group. Check the factory recess and clearance of the palm.
 
@@ -237,7 +237,7 @@ With OEM Direct Adapter Mount retained. Use its four outer Ø6.1 holes, not the 
 
 **Wuji Hand 2.1 · Wuji Hand 2.2 · Wuji Hand 2.3**
 
-4 × M6 through OEM + nuts · 10 AF × 5 mm · Ø25 bore · Print device face down.
+4 × M6 through OEM + nuts · 10 AF × 5 mm · 0.6 mm setback · Ø25 bore · Print device face down.
 
 Keep the manufacturer slotted flange. Use Ø50 on the 49–65 slots (2.1 / 2.2) or 50–65 slots (2.3). Check slot-end position, washer seating and palm orientation.
 
@@ -245,19 +245,19 @@ Keep the manufacturer slotted flange. Use Ø50 on the 49–65 slots (2.1 / 2.2) 
 
 ### T09
 
-**AGIBOT OmniHand Pro (factory adapter)**
+**AGIBOT OmniHand O12 (adapter 230100169901)**
 
-4 × M6 through OEM + nuts · 10 AF × 5 mm · Ø28 bore · Print joint face down.
+4 × M6 through OEM + nuts · 10 AF × 5 mm · 3.15 mm setback · Ø28 bore · Print joint face down.
 
-Use with the original adapter: its Ø63.4 recess opens toward the plate. A Ø62.6 raised pilot bears against the inner land at 6.9 mm. Verify the 10.7 mm OEM grip and side opening.
+Keep the factory 230100169901 adapter. Its Ø69 / Ø63.4 rim sits between a Ø62.7 pilot and Ø69.7 cup. The pilot top bears on the recess floor. The thin rim clears the plate by 0.4 mm. Use this version only with that adapter.
 
-[STL](print/Tool_AGIBOT_OmniHand_Pro_factory_adapter_T09.stl) · [STEP](cad/Tool_AGIBOT_OmniHand_Pro_factory_adapter_T09.step) · Sources [1](https://cms-tos.agibot.com/legacy-recovered/en/file/ueditor/php/upload/file/20260805/1785908749181188.zip) [2](https://cms-tos.agibot.com/legacy/agibot-en/en/file/ueditor/php/upload/file/20260213/1770965023602071.pdf) · [Back to models](#find-your-model)
+[STL](print/Tool_AGIBOT_OmniHand_O12_adapter_230100169901_T09.stl) · [STEP](cad/Tool_AGIBOT_OmniHand_O12_adapter_230100169901_T09.step) · Sources [1](https://agibot.com/DOCS/OS/omnihand) [2](https://cms-tos.agibot.com/legacy-recovered/en/file/ueditor/php/upload/file/20260805/1785908749181188.zip) [3](https://cms-tos.agibot.com/legacy/agibot-en/en/file/ueditor/php/upload/file/20260213/1770965023602071.pdf) · [Back to models](#find-your-model)
 
 ### T10
 
 **Franka Hand R50010**
 
-2 × M6 through OEM + nuts · 10 AF × 5 mm · Ø25 bore · Print device face down.
+2 × M6 through OEM + nuts · 10 AF × 5 mm · 0.6 mm setback · Ø25 bore · Print device face down.
 
 Retain both OEM mounting positions and use the OEM index. Blind pilot clearance requires a depth measurement before attachment. Do not rely on two screws alone.
 
@@ -265,21 +265,21 @@ Retain both OEM mounting positions and use the OEM index. Blind pilot clearance 
 
 ### T11
 
-**Ruiyan RY-H1 (16) · Ruiyan RY-H1 (16) A2 · Ruiyan RY-H2 · Ruiyan RY-H5**
+**Ruiyan RY-H1 (16) A2 · Ruiyan RY-H2 · Ruiyan RY-H5**
 
-6 × M3 through OEM + nuts · 5.5 AF × 2.4 mm · Ø16 bore · Print device face down.
+6 × M3 through OEM + nuts · 5.5 AF × 2.4 mm · 1.6 mm setback · Ø14 bore · Print joint face down.
 
-Use the original male wrist coupler. Its six through bores measure Ø3.3–3.4. Recheck the actual flange web and lead clearance.
+Retain the Ø34 × Ø18 male adapter. The Ø17.3 pilot and Ø34.7 cup clear the three-millimetre flange. Use T20 for the original H1 (16) with a Ø36 rim.
 
-[STL](print/Tool_Ruiyan_RY-H1-16_H1-16-A2_H2_H5_T11.stl) · [STEP](cad/Tool_Ruiyan_RY-H1-16_H1-16-A2_H2_H5_T11.step) · Sources [1](https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h1-16/mechanical.zip) [2](https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h1-16-a2/mechanical.zip) [3](https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h2/mechanical.zip) [4](https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h5/mechanical.zip) · [Back to models](#find-your-model)
+[STL](print/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.stl) · [STEP](cad/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.step) · Sources [1](https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h1-16-a2/mechanical.zip) [2](https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h2/mechanical.zip) [3](https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h5/mechanical.zip) · [Back to models](#find-your-model)
 
 ### T12
 
 **Ruiyan RY-H2 A1 · Ruiyan RY-H2 W0611**
 
-6 × M2.5 through OEM + nuts · 5 AF × 2 mm · Ø14 bore · Print device face down.
+6 × M2.5 through OEM + nuts · 5 AF × 2 mm · 0.6 mm setback · Ø14 bore · Print joint face down.
 
-Use the six Ø2.7 through bores on the original H2-0611B wrist adapter. M2.5 is inferred from the geometry.
+Fit the Ø30 0611B interface. A shallow outer cup leaves the noncircular connector area open. Six Ø2.7 bores suggest M2.5. Confirm countersink and cable access.
 
 [STL](print/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.stl) · [STEP](cad/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.step) · Sources [1](https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h2-a1/mechanical-cb7d24d5ef495098.zip) [2](https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h2-w0611/mechanical.zip) · [Back to models](#find-your-model)
 
@@ -287,9 +287,9 @@ Use the six Ø2.7 through bores on the original H2-0611B wrist adapter. M2.5 is 
 
 **Ruiyan RY-H6 S611**
 
-6 × M2 through OEM + nuts · 4 AF × 1.6 mm · Ø12 bore · Print device face down.
+6 × M2 through OEM + nuts · 4 AF × 1.6 mm · 0.6 mm setback · Ø12 bore · Print joint face down.
 
-Retain the S611 wrist coupler. Six Ø2.2 holes. Verify the miniature bolt head before assembly.
+Fit the Ø25 S611 interface. A shallow rim locates the outer wall without entering the keyed centre. Check the six Ø2.2 holes and head seat.
 
 [STL](print/Tool_Ruiyan_RY-H6_S611_T13.stl) · [STEP](cad/Tool_Ruiyan_RY-H6_S611_T13.step) · Sources [1](https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h6/mechanical.zip) · [Back to models](#find-your-model)
 
@@ -297,9 +297,9 @@ Retain the S611 wrist coupler. Six Ø2.2 holes. Verify the miniature bolt head b
 
 **Ruiyan RY-H7 / TT**
 
-8 × M2 through OEM + nuts · 4 AF × 1.6 mm · Ø15 bore · Print device face down.
+8 × M2 through OEM + nuts · 4 AF × 1.6 mm · 1.6 mm setback · Ø14 bore · Print joint face down.
 
-TT male adapter with eight Ø2.4 through holes on R17. Use the original connector. Verify head access and measure the clocking before assembly.
+Retain the Ø48 TT coupler. A Ø17.3 inner pilot supports its Ø18 bore. The eight Ø2.4 paths pass a Ø2 probe in CAD. Confirm head form and screw specification before fastening.
 
 [STL](print/Tool_Ruiyan_RY-H7_TT_T14.stl) · [STEP](cad/Tool_Ruiyan_RY-H7_TT_T14.step) · Sources [1](https://img.ruiyanrobot.com/ProductsCenter/zh-CN/bundles/hands/ry-h7/mechanical.zip) · [Back to models](#find-your-model)
 
@@ -317,9 +317,9 @@ Four Ø2.5 blind features from the rear cover. Confirm tapping and whether holes
 
 **Ruiyan RY-J1-0102-90**
 
-4 × M3 through OEM + nuts · 5.5 AF × 2.4 mm · Ø23 bore · Print device face down.
+4 × M3 through OEM + nuts · 5.5 AF × 2.4 mm · 0.6 mm setback · Ø23 bore · Print device face down.
 
-Use the original plate with four Ø3.2 mounting holes. Clock to the plate, not the assembly world axes. Confirm access to the screw heads.
+Internal subplate only. The assembled RY-J1-0102-90 motor extends 42 mm behind this face. This bolt pattern cannot mount the complete gripper.
 
 [STL](print/Tool_Ruiyan_RY-J1-0102-90_T16.stl) · [STEP](cad/Tool_Ruiyan_RY-J1-0102-90_T16.step) · Sources [1](https://img.ruiyanrobot.com/ProductsCenter/bundles/grippers/ry-j1-0102-90/mechanical.zip) · [Back to models](#find-your-model)
 
@@ -327,7 +327,7 @@ Use the original plate with four Ø3.2 mounting holes. Clock to the plate, not t
 
 **Robotiq 2F-85 (A50 coupling) · Robotiq 2F-140 (A50 coupling) · Robotiq Hand-E (A50 coupling) · TESOLLO Delto (A50 frame)**
 
-4 × M6 through OEM + nuts · 10 AF × 5 mm · Ø26 bore · Print device face down.
+4 × M6 through OEM + nuts · 10 AF × 5 mm · 0.6 mm setback · Ø26 bore · Print device face down.
 
 Pattern gauge for an existing A50 through-hole coupling only. Verify pilot, exit direction, wrist depth and mounting screw access on the exact supplied frame.
 
@@ -337,7 +337,7 @@ Pattern gauge for an existing A50 through-hole coupling only. Verify pilot, exit
 
 **BrainCo RevoTron (wrist connector)**
 
-4 × M6 through OEM + nuts · 10 AF × 5 mm · Ø20 bore · Print device face down.
+4 × M6 through OEM + nuts · 10 AF × 5 mm · 0.6 mm setback · Ø20 bore · Print device face down.
 
 Four Ø6.3 holes visible on the connector mesh at ±17.67. Verify which face is accessible and available shoulder clearance. Keep the OEM connector.
 
@@ -347,8 +347,18 @@ Four Ø6.3 holes visible on the connector mesh at ±17.67. Verify which face is 
 
 **Ruiyan RY-J1-0102-120**
 
-4 × M4 through OEM + nuts · 7 AF × 3.2 mm · Ø18 bore · Print device face down.
+4 × M4 through OEM + nuts · 7 AF × 3.2 mm · 0.6 mm setback · Ø18 bore · Print device face down.
 
-Four Ø4.1 through positions in the original 10 mm plate near X = −80.425, Z = 1000 in STEP. Check whether these bores are available and what head fits on the far side before use.
+Inspect the isolated 60 × 44 base only. The published assembly includes loose fasteners beyond the base. Confirm actuator and screw access before treating this as a mounting face.
 
 [STL](print/Tool_Ruiyan_RY-J1-0102-120_T19.stl) · [STEP](cad/Tool_Ruiyan_RY-J1-0102-120_T19.step) · Sources [1](https://img.ruiyanrobot.com/ProductsCenter/bundles/grippers/ry-j1-0102-120/mechanical.zip) · [Back to models](#find-your-model)
+
+### T20
+
+**Ruiyan RY-H1 (16)**
+
+6 × M3 through OEM + nuts · 5.5 AF × 2.4 mm · 1.6 mm setback · Ø14.6 bore · Print joint face down.
+
+Retain the Ø36 × Ø19 factory ring. The Ø18.3 pilot and Ø36.7 cup support the inner and outer edges of its three-millimetre base. Check the six countersinks before fitting.
+
+[STL](print/Tool_Ruiyan_RY-H1-16_36mm_T20.stl) · [STEP](cad/Tool_Ruiyan_RY-H1-16_36mm_T20.step) · Sources [1](https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h1-16/mechanical.zip) · [Back to models](#find-your-model)

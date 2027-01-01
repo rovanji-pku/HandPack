@@ -29,7 +29,7 @@ The robot returns a hand to an empty bay. The bay supports it, releases a spring
 
 For a fixed setup, choose one arm plate and one tool plate. Four M4 screws join them. Keep the arm plate when you change grippers. The **S68** joint works independently of the automatic rack and leaves wiring to the device.
 
-The [device index](manual/INDEX.md) covers 65 model and revision entries across **8 arm plates and 19 tool plates**. All 152 plate combinations passed nominal CAD interference checks. Physical fit and load capacity remain open.
+The [device index](manual/INDEX.md) lists each wrist, hand and gripper by model. A family of nested rims now supports thin-walled adapters on both sides. The [pair matrix](manual/pairs.csv) checks the common joint and the [reference checks](manual/references.csv) compare individual device faces with manufacturer CAD. Physical fit and load capacity remain open.
 
 [Find your arm](manual/INDEX.md#arms) · [Find your hand or gripper](manual/INDEX.md#hands-and-grippers) · [RM75-B + Dex3-1 STEP](manual/RealMan_RM75-B__Unitree_Dex3-1_Right__S68.step) · [Save the offline 3D selector](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/manual/index.html)
 

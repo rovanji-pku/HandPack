@@ -517,9 +517,9 @@
   {
     "id": "T09",
     "side": "tool",
-    "file": "Tool_AGIBOT_OmniHand_Pro_factory_adapter_T09",
+    "file": "Tool_AGIBOT_OmniHand_O12_adapter_230100169901_T09",
     "models": [
-      "AGIBOT OmniHand Pro (factory adapter)"
+      "AGIBOT OmniHand O12 (adapter 230100169901)"
     ],
     "basis": "geometry",
     "pattern": [
@@ -530,16 +530,25 @@
     "mode": "nut",
     "m": 6,
     "bore": 28,
-    "waist": 36,
+    "waist": 39.9,
     "sources": [
+      "https://agibot.com/DOCS/OS/omnihand",
       "https://cms-tos.agibot.com/legacy-recovered/en/file/ueditor/php/upload/file/20260805/1785908749181188.zip",
       "https://cms-tos.agibot.com/legacy/agibot-en/en/file/ueditor/php/upload/file/20260213/1770965023602071.pdf"
     ],
-    "note": "Use with the original adapter: its Ø63.4 recess opens toward the plate. A Ø62.6 raised pilot bears against the inner land at 6.9 mm. Verify the 10.7 mm OEM grip and side opening.",
+    "note": "Keep the factory 230100169901 adapter. Its Ø69 / Ø63.4 rim sits between a Ø62.7 pilot and Ø69.7 cup. The pilot top bears on the recess floor. The thin rim clears the plate by 0.4 mm. Use this version only with that adapter.",
     "spigot": [
-      62.6,
+      62.7,
       6.9
-    ]
+    ],
+    "register": {
+      "outside": [
+        69,
+        5.8,
+        3.25
+      ]
+    },
+    "nut_setback": 3.15
   },
   {
     "id": "T10",
@@ -578,9 +587,8 @@
   {
     "id": "T11",
     "side": "tool",
-    "file": "Tool_Ruiyan_RY-H1-16_H1-16-A2_H2_H5_T11",
+    "file": "Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11",
     "models": [
-      "Ruiyan RY-H1 (16)",
       "Ruiyan RY-H1 (16) A2",
       "Ruiyan RY-H2",
       "Ruiyan RY-H5"
@@ -593,15 +601,26 @@
     ],
     "mode": "nut",
     "m": 3,
-    "bore": 16,
+    "bore": 14,
     "waist": 26,
     "sources": [
-      "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h1-16/mechanical.zip",
       "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h1-16-a2/mechanical.zip",
       "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h2/mechanical.zip",
       "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h5/mechanical.zip"
     ],
-    "note": "Use the original male wrist coupler. Its six through bores measure Ø3.3–3.4. Recheck the actual flange web and lead clearance."
+    "note": "Retain the Ø34 × Ø18 male adapter. The Ø17.3 pilot and Ø34.7 cup clear the three-millimetre flange. Use T20 for the original H1 (16) with a Ø36 rim.",
+    "register": {
+      "inside": [
+        18,
+        2.2
+      ],
+      "outside": [
+        34,
+        2.3,
+        3
+      ]
+    },
+    "nut_setback": 1.6
   },
   {
     "id": "T12",
@@ -625,7 +644,14 @@
       "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h2-a1/mechanical-cb7d24d5ef495098.zip",
       "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h2-w0611/mechanical.zip"
     ],
-    "note": "Use the six Ø2.7 through bores on the original H2-0611B wrist adapter. M2.5 is inferred from the geometry."
+    "note": "Fit the Ø30 0611B interface. A shallow outer cup leaves the noncircular connector area open. Six Ø2.7 bores suggest M2.5. Confirm countersink and cable access.",
+    "register": {
+      "outside": [
+        30,
+        1.65,
+        2.65
+      ]
+    }
   },
   {
     "id": "T13",
@@ -647,7 +673,14 @@
     "sources": [
       "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h6/mechanical.zip"
     ],
-    "note": "Retain the S611 wrist coupler. Six Ø2.2 holes. Verify the miniature bolt head before assembly."
+    "note": "Fit the Ø25 S611 interface. A shallow rim locates the outer wall without entering the keyed centre. Check the six Ø2.2 holes and head seat.",
+    "register": {
+      "outside": [
+        25,
+        1.65,
+        2.65
+      ]
+    }
   },
   {
     "id": "T14",
@@ -664,12 +697,24 @@
     ],
     "mode": "nut",
     "m": 2,
-    "bore": 15,
-    "waist": 28,
+    "bore": 14,
+    "waist": 30,
     "sources": [
       "https://img.ruiyanrobot.com/ProductsCenter/zh-CN/bundles/hands/ry-h7/mechanical.zip"
     ],
-    "note": "TT male adapter with eight Ø2.4 through holes on R17. Use the original connector. Verify head access and measure the clocking before assembly."
+    "note": "Retain the Ø48 TT coupler. A Ø17.3 inner pilot supports its Ø18 bore. The eight Ø2.4 paths pass a Ø2 probe in CAD. Confirm head form and screw specification before fastening.",
+    "register": {
+      "inside": [
+        18,
+        3.3
+      ],
+      "outside": [
+        48,
+        3.2,
+        3
+      ]
+    },
+    "nut_setback": 1.6
   },
   {
     "id": "T15",
@@ -731,7 +776,8 @@
     "sources": [
       "https://img.ruiyanrobot.com/ProductsCenter/bundles/grippers/ry-j1-0102-90/mechanical.zip"
     ],
-    "note": "Use the original plate with four Ø3.2 mounting holes. Clock to the plate, not the assembly world axes. Confirm access to the screw heads."
+    "note": "Internal subplate only. The assembled RY-J1-0102-90 motor extends 42 mm behind this face. This bolt pattern cannot mount the complete gripper.",
+    "hold": true
   },
   {
     "id": "T17",
@@ -820,6 +866,41 @@
     "sources": [
       "https://img.ruiyanrobot.com/ProductsCenter/bundles/grippers/ry-j1-0102-120/mechanical.zip"
     ],
-    "note": "Four Ø4.1 through positions in the original 10 mm plate near X = −80.425, Z = 1000 in STEP. Check whether these bores are available and what head fits on the far side before use."
+    "note": "Inspect the isolated 60 × 44 base only. The published assembly includes loose fasteners beyond the base. Confirm actuator and screw access before treating this as a mounting face.",
+    "hold": true
+  },
+  {
+    "id": "T20",
+    "side": "tool",
+    "file": "Tool_Ruiyan_RY-H1-16_36mm_T20",
+    "models": [
+      "Ruiyan RY-H1 (16)"
+    ],
+    "basis": "geometry",
+    "pattern": [
+      26,
+      6,
+      0
+    ],
+    "mode": "nut",
+    "m": 3,
+    "bore": 14.6,
+    "waist": 26,
+    "sources": [
+      "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h1-16/mechanical.zip"
+    ],
+    "note": "Retain the Ø36 × Ø19 factory ring. The Ø18.3 pilot and Ø36.7 cup support the inner and outer edges of its three-millimetre base. Check the six countersinks before fitting.",
+    "register": {
+      "inside": [
+        19,
+        2.2
+      ],
+      "outside": [
+        36,
+        2.3,
+        3
+      ]
+    },
+    "nut_setback": 1.6
   }
 ]

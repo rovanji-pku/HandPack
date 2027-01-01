@@ -26,7 +26,10 @@ def describe(p):
         return "4 × M3 × 8 radial · 2.4 mm nominal entry"
     if p["mode"] == "nut":
         af, h = NUT[m]
-        return f"{n} × M{m} through OEM + nuts · {af} AF × {h:g} mm"
+        gap = p.get("nut_setback", 0.6)
+        return (
+            f"{n} × M{m} through OEM + nuts · {af} AF × {h:g} mm · {gap:g} mm setback"
+        )
     grip = height(p) - m - 0.5
     return f"{n} × M{m} socket head · {grip:g} mm grip to device plane"
 

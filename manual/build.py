@@ -80,7 +80,11 @@ def export(p):
     assert abs(volume(back) - vol) < 0.001, k
     # Only rigid transforms for printing. Preserve the handedness of OEM patterns.
     flip = p["side"] == "arm" or (
-        not coupon and any(key in p for key in ("stop", "spigot", "sleeve"))
+        not coupon
+        and any(
+            key in p
+            for key in ("stop", "spigot", "sleeve", "register", "socket_post", "nest")
+        )
     )
     bed = turn(s, (1, 0, 0), 180) if flip else s
     x0, y0, z0, x1, y1, z1 = bbox(bed).Get()
@@ -115,7 +119,9 @@ def main():
         dict(BY_ID["T01"], id="fit-tool"),
     ]
     # The coupon is the full-width keyed edge, trimmed clear of all native features.
-    jobs[-1].pop("stop")
+    for key in ("stop", "register"):
+        jobs[-1].pop(key, None)
+    jobs[-1]["waist"] = 29
     with ProcessPoolExecutor(4) as pool:
         details = list(pool.map(export, jobs))
     (ROOT / "sizes.json").write_text(

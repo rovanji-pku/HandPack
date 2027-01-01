@@ -98,6 +98,66 @@ def hexagon(af, z0, z1):
     return poly(af / math.sqrt(3), z0, z1)
 
 
+def nut_gap(p):
+    return p.get("nut_setback", 0.6)
+
+
+def register(s, p, t):
+    """Fit the native ring with independent inside and outside running clearances.
+
+    The stock screws seat the device on the flat datum. Lips only constrain lateral travel.
+    The central hole remains open through the full height of an integral pilot.
+    """
+    seat = p.get("register", {})
+    gap = seat.get("radial", 0.35)
+    end = t
+    if "inside" in seat:
+        inner, reach = seat["inside"]
+        r = inner / 2 - gap
+        assert r - p["bore"] / 2 >= 1.5
+        end = t + reach
+        s = fuse(
+            s,
+            rev(
+                [(1, t - 0.25), (r, t - 0.25), (r, end - 0.4), (r - 0.4, end), (1, end)]
+            ),
+        )
+    if "outside" in seat:
+        od, h, wall = seat["outside"]
+        r = od / 2 + gap
+        sections = seat.get("arcs", [[0, 360]])
+        profile = [
+            (r, t - 0.25),
+            (r + wall, t - 0.25),
+            (r + wall, t + h - 0.55),
+            (r + wall - 0.55, t + h),
+            (r + 0.4, t + h),
+            (r, t + h - 0.4),
+        ]
+        for start, span in sections:
+            s = fuse(s, rot(rev(profile, span), start))
+    if "track" in seat:
+        r1, r2, h, a, span = seat["track"]
+        s = fuse(
+            s,
+            rot(
+                rev(
+                    [
+                        (r1, t - 0.2),
+                        (r2, t - 0.2),
+                        (r2, t + h - 0.4),
+                        (r2 - 0.4, t + h),
+                        (r1 + 0.4, t + h),
+                        (r1, t + h - 0.4),
+                    ],
+                    span,
+                ),
+                a,
+            ),
+        )
+    return s, end
+
+
 def common_features(s, arm, t):
     for x, y in EARS:
         if y > 0:
@@ -149,7 +209,7 @@ def radial(s, p, t):
 
 def native(s, p, t):
     m = p["m"]
-    end = t
+    s, end = register(s, p, t)
     if "spigot" in p:
         d, h = p["spigot"]
         end += h
@@ -202,7 +262,7 @@ def native(s, p, t):
         s = cut(s, cyl((m + 0.5) / 2, -1, end + 1, x, y))
         if p["mode"] == "nut":
             af, h = NUT[m]
-            s = cut(s, offset(hexagon(af + 0.4, -1, h + 0.6), x, y))
+            s = cut(s, offset(hexagon(af + 0.4, -1, h + nut_gap(p)), x, y))
         else:
             s = cut(s, cyl(HEAD[m] / 2, -1, m + 0.5, x, y))
         if "bosses" in p:
