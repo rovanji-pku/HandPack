@@ -306,8 +306,8 @@
     "outside_mm": 66.0,
     "height_mm": 10,
     "clock_deg": 0.0,
-    "volume_cc": 32.789,
-    "triangles": 14722
+    "volume_cc": 32.792,
+    "triangles": 14170
   },
   {
     "id": "T23",
@@ -396,7 +396,7 @@
     "outside_mm": 66.0,
     "height_mm": 10,
     "clock_deg": 0.0,
-    "volume_cc": 37.786,
-    "triangles": 13012
+    "volume_cc": 37.791,
+    "triangles": 12634
   }
 ]

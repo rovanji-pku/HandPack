@@ -16,6 +16,7 @@ from handpack.kernel import (
     offset,
     rot,
     cut,
+    common,
     fuse,
     cyl,
     xcyl,
@@ -244,8 +245,15 @@ def cross_drive(s, p, t):
             s = cut(s, rot(clean(channel), angle))
         if "seat" in d:
             r, w = d["seat"]
-            s = cut(s, rot(xcyl(w / 2, r, 60 if "post" in p else 32, 0, z), angle))
-    return s
+            relief = xcyl(w / 2, r, 60 if "post" in p else 32, 0, z)
+            if p["id"] in ("T22", "T31"):
+                # The M3 head clears the plate by 0.25 mm. Clip the lower
+                # chord of the oversize entry at the shoulder to avoid
+                # cutting a radial line right across the flat front face.
+                assert z - 2.75 >= t + 0.24
+                relief = common(relief, box(0, -5, t, 61, 10, 10))
+            s = cut(s, rot(relief, angle))
+    return clean(s) if p["id"] in ("T22", "T31") else s
 
 
 def native(s, p, t):

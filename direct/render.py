@@ -84,7 +84,7 @@ def add(name, mat, v, f):
     q = bpy.data.objects.new(name, me)
     s.collection.objects.link(q)
     q.data.materials.append(mat)
-    if "--wrists" in sys.argv:
+    if "--wrists" in sys.argv or "--fit" not in sys.argv:
         # Keep the supplier-side pockets on their actual tessellation. A
         # geometry bevel can distort very narrow coplanar triangles.
         return
@@ -274,6 +274,15 @@ if "--wrists" in sys.argv:
 elif "--fit" in sys.argv:
     fit_photo()
 else:
+    s.view_settings.exposure = -0.67
+    for m in [tool, arm, steel, brass]:
+        nodes = m.node_tree.nodes
+        edge = nodes.new("ShaderNodeBevel")
+        edge.inputs["Radius"].default_value = 0.000075
+        edge.samples = 5
+        m.node_tree.links.new(
+            edge.outputs["Normal"], nodes.get("Principled BSDF").inputs["Normal"]
+        )
     stack("r66", "A01", "T02", -88, -10, 9)
     stack("r66", "A03", "T21", 0, 3, 22, 25)
     stack("r66", "A05", "T22", 88, -7, -15)

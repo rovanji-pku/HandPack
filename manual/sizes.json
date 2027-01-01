@@ -212,7 +212,7 @@
   {
     "id": "T22",
     "cc": 50.26,
-    "triangles": 16576,
+    "triangles": 16194,
     "bed": "joint",
     "height": 10
   },
@@ -274,8 +274,8 @@
   },
   {
     "id": "T31",
-    "cc": 60.04,
-    "triangles": 14584,
+    "cc": 60.07,
+    "triangles": 14372,
     "bed": "joint",
     "height": 10
   },

@@ -4,6 +4,34 @@
 
 An inner land resists inward deflection while an outer cuff limits outward motion. The device shoulder sets depth. Original screws still retain the joint. Slip clearances accommodate assembly and manufacturing differences. There is no interference fit or spring preload.
 
+## Choose the wrist before the plate
+
+Use the model and the part left on the hand together. **Read plate IDs within their system.** For example, T24 on the automatic wrist retains an H2 A1 factory ring, while T24 on the round direct joint fits the same hand after removal. R66 and S68 share native suffixes but require matching halves.
+
+| Hand and revision | Original part on the hand | C05 automatic | R66 round or S68 classic |
+| --- | --- | --- | --- |
+| Ruiyan H1(16) | Ø36 ring | T26L | T20 |
+| Ruiyan H1(16) | Exposed three-lobed stem | T32R | T22 |
+| H1(16)-A2, H2 or H5 | Ø34 ring | T26 | T11 |
+| H1(16)-A2, H2, H5 or H7 | Exposed Ø34 socket | T30R | T21 |
+| H7 TT | Ø48 coupler | T34 · gauge | T14 |
+| H2 A1 or W0611 | Original 5 mm ring | T24 | T12 |
+| H2 A1 or W0611 | Ring removed | T24D | T24 |
+| H6 S611 | Original 5 mm ring | T20 | T13 |
+| H6 S611 | Ring removed | T20D | T25 |
+| PiPER two-finger | Converter installed | T27 | T01 |
+| PiPER two-finger | Exposed D-shaped nose | T40G | T31 |
+| Wave W01 R | Exposed A / B wrist | T40A / T40B | T29 / T30 |
+| Wave W01 R | Original B flange | T50 | T03 |
+| OmniHand O12 | 230100169901 installed | T50O or T50 + S63 | T09 |
+| OmniHand Pro 2025 L or R | D-shaped wrist | T38P | T23 |
+| Revo 2 Basic | Exposed Ø38 stem | T38 | T05 |
+| Revo 2 Advanced (Pro) / Touch | Exposed Ø38 stem | T38 | T06 |
+
+[Choose an automatic plate](INDEX.md) · [Choose a round plate](../direct/INDEX.md) · [Match an existing S68 plate](../manual/INDEX.md)
+
+## Circular wrists
+
 All dimensions are nominal millimetres. Inside and outside refer to the two faces of the supplier wall.
 
 | Mount | Factory ID / OD | Inner support OD | Outer support ID | Nominal radial gaps inside / outside |

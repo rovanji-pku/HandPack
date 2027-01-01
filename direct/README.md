@@ -63,6 +63,8 @@ The [socket report](../adapters/results/socket_checks.csv) compares all three mo
 
 The mounting plane is Z = 0, with the arm on +Z. Viewed from +Z, the four sites lie at 30°, 150°, 210° and 330°. The nominal keys span R21.85–27.55, width 8.2 mm. One reaches 8.44 mm and the others 7.63 mm. The nominal side allowance is 0.20 mm per wall and the axial end gap is 0.25 mm. The head and square nut seat on planes normal to the same screw axis.
 
+On T22 and T31, each native side counterbore ends at the shoulder. The Ø5.5 head has 0.25 mm nominal clearance above the flat face. Check the actual screw head diameter and first-layer accuracy around these shallow edges.
+
 Use the [STEP assembly](examples/R66_A01_T02.step) to check the stack. Threads are represented by smooth cylinders. STL files are bed-oriented in mm. Review bridges, inside roofs, raised pilots, support removal, print shrinkage and nut fit. Use these first prints for supported, unpowered fit checks. Clamp force, load rating, loosening and fatigue need physical measurements.
 
 ## Verify
@@ -83,7 +85,7 @@ python -m direct.loads
 python -m direct.pack
 python -m direct.sequence_check
 python web/portable.py
-python -m unittest direct.test_release
+python -m unittest direct.test_release direct.test_seats manual.test_frames
 blender -b --factory-startup -P direct/render.py
 blender -b --factory-startup -P direct/render.py -- --fit
 ```
