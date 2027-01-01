@@ -1,0 +1,247 @@
+"""S68 printable plates. Build each from the joint toward the device, then reflect tools."""
+
+import math, json
+from pathlib import Path
+from OCP.GC import GC_MakeArcOfCircle
+from OCP.gp import gp_Trsf, gp_Ax2, gp_Dir
+from OCP.BRepBuilderAPI import (
+    BRepBuilderAPI_MakeEdge,
+    BRepBuilderAPI_MakeWire,
+    BRepBuilderAPI_Transform,
+)
+from OCP.BRepOffsetAPI import BRepOffsetAPI_ThruSections
+from handpack.kernel import (
+    P,
+    offset,
+    rot,
+    cut,
+    fuse,
+    cyl,
+    xcyl,
+    box,
+    rev,
+    poly,
+    xy,
+    clean,
+    check,
+)
+
+ROOT = Path(__file__).parent
+PROFILES = json.loads((ROOT / "catalog.json").read_text(encoding="utf8"))
+EARS = [(-34, 34), (34, 34), (-34, -34), (34, -34)]
+# Nominal nut width across flats and thickness, mm.
+NUT = {2: (4, 1.6), 2.5: (5, 2), 3: (5.5, 2.4), 4: (7, 3.2), 6: (10, 5)}
+HEAD = {3: 6.5, 4: 8, 6: 11.4, 8: 14.8}
+
+
+def height(p):
+    return p.get("height", 11 if p["side"] == "arm" else 10)
+
+
+def positions(p):
+    d, n, a = p["pattern"]
+    if "coords" in p:
+        return p["coords"]
+    return [xy(d / 2, a + i * 360 / n) for i in range(n)]
+
+
+def mirror_z(s):
+    tr = gp_Trsf()
+    tr.SetMirror(gp_Ax2(P(0, 0, 0), gp_Dir(0, 0, 1)))
+    return BRepBuilderAPI_Transform(s, tr, True).Shape()
+
+
+def outline(v, z, inset):
+    """Four tangent concave arcs and four circular lugs. Keep arc centers fixed through bevels."""
+    wire = BRepBuilderAPI_MakeWire()
+    if v > 40:
+        u = 29
+        radius = v - u - inset
+        p, q = u, v - inset
+    else:
+        u = 34
+        radius = 9.6 - inset
+        R = (34**2 + (v - 34) ** 2 - 9.6**2) / (2 * (9.6 - v + 34))
+        p = 34 * (R + inset) / (R + 9.6)
+        q = 34 + (v + R - 34) * radius / (R + 9.6)
+    h = u + radius / math.sqrt(2)
+    for i in range(4):
+
+        def point(x, y):
+            for _ in range(i):
+                x, y = y, -x
+            return P(x, y, z)
+
+        def arc(a, b, c):
+            return BRepBuilderAPI_MakeEdge(GC_MakeArcOfCircle(a, b, c).Value()).Edge()
+
+        a, b = point(-p, q), point(p, q)
+        wire.Add(
+            BRepBuilderAPI_MakeEdge(a, b).Edge()
+            if v > 40
+            else arc(a, point(0, v - inset), b)
+        )
+        wire.Add(arc(b, point(h, h), point(q, p)))
+    return wire.Wire()
+
+
+def blank(v, t):
+    loft = BRepOffsetAPI_ThruSections(True, True)
+    loft.CheckCompatibility(False)
+    for z, k in [(0, 0.65), (0.65, 0), (t - 1.45, 0), (t, 1.45)]:
+        loft.AddWire(outline(v, z, k))
+    loft.Build()
+    return check(loft.Shape())
+
+
+def hexagon(af, z0, z1):
+    return poly(af / math.sqrt(3), z0, z1)
+
+
+def common_features(s, arm, t):
+    for x, y in EARS:
+        if y > 0:
+            if arm:
+                boss = rev([(1, -1.55), (4.45, -1.55), (5, -1), (5, 0.2), (1, 0.2)])
+                s = fuse(s, offset(boss, x, y))
+            elif x < 0:
+                s = cut(s, cyl(5.325, -1, 2, x, y))
+            else:
+                pocket = box(x - 0.4, y - 5.325, -1, 0.8, 10.65, 3)
+                for dx in [-0.4, 0.4]:
+                    pocket = fuse(pocket, cyl(5.325, -1, 2, x + dx, y))
+                s = cut(s, clean(pocket))
+        s = cut(s, cyl(2.3, -3, t + 2, x, y))
+        if arm:
+            s = cut(s, offset(hexagon(7.4, 5, t + 1), x, y))
+        else:
+            s = cut(
+                s,
+                offset(
+                    rev([(1, t - 0.5), (2.3, t - 0.5), (3.8, t + 1), (1, t + 1)]), x, y
+                ),
+            )
+    # Witness flute on the +Y edge of the right ear.
+    if t < 14:
+        s = cut(s, cyl(1.8, -2, t + 2, 34, 44.25))
+    return s
+
+
+def radial(s, p, t):
+    end = t + p["sleeve"]
+    ring = rev(
+        [
+            (19.3, t - 0.5),
+            (25, t - 0.5),
+            (25, end - 0.65),
+            (24.35, end),
+            (19.7, end),
+            (19.3, end - 0.4),
+        ]
+    )
+    s = fuse(s, ring)
+    for a in (45, 135, 225, 315):
+        z = end - 4.1
+        s = cut(s, rot(xcyl(1.75, 17, 28, 0, z), a))
+        s = cut(s, rot(xcyl(3.4, 24.6, 28, 0, z), a))
+    return cut(s, box(-6.5, 0, t - 4, 13, 60, 24))
+
+
+def native(s, p, t):
+    m = p["m"]
+    end = t
+    if "spigot" in p:
+        d, h = p["spigot"]
+        end += h
+        s = fuse(
+            s,
+            rev(
+                [
+                    (2, t - 0.5),
+                    (d / 2, t - 0.5),
+                    (d / 2, end - 0.6),
+                    (d / 2 - 0.6, end),
+                    (2, end),
+                ]
+            ),
+        )
+    if "stop" in p:
+        r, a, d, h = p["stop"]
+        s = fuse(
+            s,
+            offset(
+                rev(
+                    [
+                        (0, t - 0.2),
+                        (d / 2, t - 0.2),
+                        (d / 2, t + h - 0.4),
+                        (d / 2 - 0.4, t + h),
+                        (0, t + h),
+                    ]
+                ),
+                *xy(r, a)
+            ),
+        )
+    r = p["bore"] / 2
+    s = cut(
+        s,
+        rev(
+            [
+                (0, -1),
+                (r + 1.55, -1),
+                (r, 0.55),
+                (r, end - 0.55),
+                (r + 1.55, end + 1),
+                (0, end + 1),
+            ]
+        ),
+    )
+    if p["mode"] == "radial":
+        return radial(s, p, t)
+    for x, y in positions(p):
+        s = cut(s, cyl((m + 0.5) / 2, -1, end + 1, x, y))
+        if p["mode"] == "nut":
+            af, h = NUT[m]
+            s = cut(s, offset(hexagon(af + 0.4, -1, h + 0.6), x, y))
+        else:
+            s = cut(s, cyl(HEAD[m] / 2, -1, m + 0.5, x, y))
+        if "bosses" in p:
+            d, h = p["bosses"]
+            s = cut(s, cyl(d / 2, t - h, t + 1, x, y))
+    for x, y, d, h in p.get("pins", []):
+        s = cut(s, cyl((d + 0.5) / 2, t - h, t + 1, x, y))
+    if "boss" in p:
+        d, h = p["boss"]
+        s = cut(s, cyl(d / 2, t - h, t + 1))
+    if "slot" in p:
+        a, w, h = p["slot"]
+        s = cut(s, rot(box(0, -w / 2, t - h, 60, w, h + 1), a))
+    return s
+
+
+def plate(p):
+    arm = p["side"] == "arm"
+    t = height(p)
+    s = common_features(blank(p["waist"], t), arm, t)
+    s = native(s, p, t)
+    return check(s if arm else mirror_z(s), p["id"])
+
+
+def hardware():
+    """Nominal envelopes. A smooth major cylinder represents each thread."""
+    screw = rev(
+        [
+            (0, -14.8),
+            (3.1, -14.8),
+            (3.5, -14.4),
+            (3.5, -10.8),
+            (2, -10.8),
+            (2, 8.8),
+            (1.6, 9.2),
+            (0, 9.2),
+        ]
+    )
+    screw = cut(screw, hexagon(3, -15, -12.65))
+    washer = cut(cyl(4.5, -10.8, -10), cyl(2.15, -11, -9))
+    nut = cut(hexagon(7, 5, 8.2), cyl(2, 4, 9))
+    return {"bolt": screw, "washer": washer, "nut": nut}

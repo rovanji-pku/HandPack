@@ -13,6 +13,8 @@
   <a href="#run-a-swap"><b>Run a swap</b></a>
   &nbsp; · &nbsp;
   <a href="docs/progress.md"><b>Build log</b></a>
+  &nbsp; · &nbsp;
+  <a href="manual/"><b>Printable adapters</b></a>
 </div>
 
 ## Why change hands?
@@ -20,6 +22,16 @@
 A parallel gripper can lift a box. Three fingers can wrap around a bottle. A five-finger hand can shift an object within its grasp. HandPack explores how a single arm could pick the appropriate hand for each part of a task.
 
 The robot returns a hand to an empty bay. The bay supports it, releases a spring pin and turns the collar. The wrist withdraws and moves to the next hand. Every tool uses the same mating face and parking rails. Only the device plate, short harness and local electronics change.
+
+## Print a manual adapter
+
+[![An assembled S68 joint, an exploded pair and a radial wrist sleeve](manual/studio.jpg)](manual/)
+
+For a fixed setup, choose one arm plate and one tool plate. Four M4 screws join them. Keep the arm plate when you change grippers. The **S68** joint works independently of the automatic rack and leaves wiring to the device.
+
+The [device index](manual/INDEX.md) covers 65 model and revision entries across **8 arm plates and 19 tool plates**. All 152 plate combinations passed nominal CAD interference checks. Physical fit and load capacity remain open.
+
+[Assembly guide](manual/) · [STL files](manual/print/) · [STEP example](manual/example.step) · [Offline 3D selector](manual/#choose-a-pair)
 
 ## What changed in C04
 
@@ -83,6 +95,10 @@ The exchange uses MuJoCo contact dynamics and offline RM75-B inverse kinematics.
 [Validation and reproduction](docs/validation.md) · [Electrical design](docs/electrical.md) · [Bench checklist](hardware/bench_checklist.csv) · [Model sources](docs/credits.md)
 
 ## Add a hand
+
+For a manual adapter, [add the device pattern](manual/#add-a-device) and keep the S68 corner holes fixed.
+
+For an automatic tool, use the C04 interface below.
 
 Keep the common keys, contact insert and parking ears. Start with a dimensioned mounting face and a photo of the cable exit. Include the hand revision, side, voltage range and protocol in an [adapter proposal](https://github.com/rovanji-pku/HandPack/issues/new).
 

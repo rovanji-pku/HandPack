@@ -1,0 +1,130 @@
+"""Geometric acceptance tests on the distributed files. Run without -O."""
+
+from concurrent.futures import ProcessPoolExecutor
+from functools import lru_cache
+import csv
+import trimesh
+from OCP.BRepAlgoAPI import BRepAlgoAPI_Common
+from handpack.kernel import cyl, xcyl, rot, offset, readstep, check, solids
+from .parts import (
+    PROFILES,
+    ROOT,
+    EARS,
+    hardware,
+    height,
+    positions,
+    mirror_z,
+    NUT,
+    hexagon,
+)
+from .build import CAD, PRINT, volume
+
+EPS = 1e-4
+
+
+@lru_cache(None)
+def load(k):
+    return check(readstep(CAD / (k + ".step")), k)
+
+
+def overlap(a, b):
+    op = BRepAlgoAPI_Common(a, b)
+    assert op.IsDone() and not op.Shape().IsNull()
+    return abs(volume(op.Shape()))
+
+
+def test_part(p):
+    k = p["id"]
+    s = load(k)
+    m = trimesh.load(PRINT / (k + ".stl"), force="mesh")
+    assert (
+        m.is_volume and m.body_count == 1 and abs(m.volume / volume(s) - 1) < 0.002
+    ), k
+    parts = [
+        offset(item, x, y)
+        for item in hardware().values()
+        for x, y in EARS
+        if (not k.startswith("fit") or y > 0)
+    ]
+    for item in parts:
+        assert overlap(s, item) < EPS, k
+    for x, y in EARS:
+        if k.startswith("fit") and y < 0:
+            continue
+        if p.get("side") == "arm" or k == "fit-arm":
+            # Nut bearing annulus at +5 and accessible nut insertion path.
+            assert overlap(s, cyl(3.45, 4.8, 5, x, y)) > 3.8, k
+            assert overlap(s, offset(hexagon(7, 5, 16), x, y)) < EPS, k
+        else:
+            # Washer bearing annulus and a straight approach for the driver.
+            assert overlap(s, cyl(4.5, -10, -9.8, x, y)) > 7, k
+            assert overlap(s, cyl(4.5, -34, -10, x, y)) < EPS, k
+    if k.startswith("fit"):
+        return k
+    t = height(p)
+    if p["side"] == "tool":
+        s = mirror_z(s)
+    # Probe the shaft, head/nut seats and the material directly under them.
+    d = p["m"]
+    if p["mode"] == "radial":
+        z = t + p["sleeve"] - 4.1
+        for angle in [45, 135, 225, 315]:
+            assert overlap(s, rot(xcyl(1.5, 16.6, 24.6, 0, z), angle)) < EPS
+            assert overlap(s, rot(xcyl(2.75, 24.6, 28, 0, z), angle)) < EPS
+            assert overlap(s, rot(xcyl(2.75, 24.35, 24.6, 0, z), angle)) > 2
+    else:
+        for x, y in positions(p):
+            assert overlap(s, cyl(d / 2, -1, t + 8, x, y)) < EPS, k
+            if p["mode"] == "socket":
+                r = {3: 2.75, 4: 3.5, 6: 5, 8: 6.5}[d]
+                seat = d + 0.5
+                head = cyl(r, 0.5, seat, x, y)
+            else:
+                af, h = NUT[d]
+                seat = h + 0.6
+                head = offset(hexagon(af, 0.6, seat), x, y)
+            assert overlap(s, head) < EPS, k
+            assert overlap(s, offset(head, z=0.25)) > 0.5, k
+    for x, y, diam, depth in p.get("pins", []):
+        assert overlap(s, cyl(diam / 2, t - depth, t + 1, x, y)) < EPS, k
+    assert overlap(s, cyl(p["bore"] / 2 - 0.02, -1, t + 16)) < EPS, k
+    return k
+
+
+def test_pair(pair):
+    a, b = map(load, pair)
+    v = overlap(a, b)
+    assert v < EPS, (pair, v)
+    return [*pair, round(v, 7)]
+
+
+def main():
+    assert __debug__, "Assertions required"
+    arms, tools = (
+        [p["id"] for p in PROFILES if p["side"] == side] for side in ("arm", "tool")
+    )
+    pairs = [(a, t) for a in arms for t in tools]
+    assert len(set(arms + tools)) == len(PROFILES)
+    assert solids(readstep(ROOT / "example.step")) == 14
+    with ProcessPoolExecutor(5) as pool:
+        checked = list(
+            pool.map(test_part, PROFILES + [{"id": "fit-arm"}, {"id": "fit-tool"}])
+        )
+        print("Checked parts", len(checked), flush=True)
+        rows = list(pool.map(test_pair, pairs))
+    assert overlap(load("fit-arm"), load("fit-tool")) < EPS
+    wrong = {
+        angle: round(overlap(load("A01"), rot(load("T02"), angle)), 3)
+        for angle in [90, 180, 270]
+    }
+    assert min(wrong.values()) > 50
+    print("A01/T02 wrong rotations, overlap in mm^3", wrong)
+    with (ROOT / "pairs.csv").open("w", newline="", encoding="utf8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["arm", "tool", "nominal_plate_overlap_mm3"])
+        w.writerows(rows)
+    print(len(rows), "plate pairs passed")
+
+
+if __name__ == "__main__":
+    main()

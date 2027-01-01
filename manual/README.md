@@ -1,0 +1,81 @@
+# HandPack S68
+
+**One plate per wrist. One plate per tool. Four screws between them.**
+
+![Teal and ivory S68 plates in three configurations](studio.jpg)
+
+*Left to right — RM75-B + Dex3-1 R, PiPER + Sharpa Wave W01 R, and the Revo2 Pro / Touch sleeve. The render shows the plates and shared hardware.*
+
+[Device index](INDEX.md) · [Print files](print/) · [STEP files](cad/) · [Example assembly](example.step) · [Pair checks](pairs.csv) · [Automatic HandPack](../README.md)
+
+S68 is a manual, mechanical interface for bench experiments. An arm plate can stay on the wrist while you swap tool plates with a hex key. Each device keeps its own cable and electronics. The automatic rack uses a separate coupling.
+
+**Preview status** — 8 arm plates, 19 tool plates, 65 model or revision entries. All 152 plate pairs clear each other in nominal CAD. Use these first prints for unloaded, supported fit checks with the robot powered off. Physical fit, fatigue life and payload capacity have yet to be measured.
+
+## Choose a pair
+
+1. Find the wrist and tool in the [index](INDEX.md). Check whether the factory flange stays on. Several revisions share one part.
+2. For the interactive selector, download the [repository ZIP](https://github.com/rovanji-pku/HandPack/archive/refs/heads/main.zip), extract it and open `manual/index.html` locally. Keep `web/` beside it. The viewer works offline. Orbit the assembly, separate the halves or inspect either device face.
+3. Download the **1:1 hole templates** from the selector. Print the SVG on A4 at actual size. Measure the 100 mm bar, then place each printed face against its device. Check the pilot, pin, bolt circle and cable exit separately. The Revo2 spokes indicate radial axes.
+4. Print the [arm strip](print/fit-arm.stl) and [tool strip](print/fit-tool.stl) first. These preserve the full 68 mm locator spacing and use two sets of the common hardware. Both faces should touch by hand before any screws are tightened.
+
+| Example | Arm plate | Tool plate | Check first |
+| --- | --- | --- | --- |
+| RealMan RM75-B × Unitree Dex3-1 R | [A01](print/A01.stl) | [T02](print/T02.stl) | Two palm locating holes and side cable slot |
+| AgileX PiPER × Sharpa Wave W01 R | [A03](print/A03.stl) | [T03](print/T03.stl) | Bare joint 6 and retained Sharpa flange B |
+| UR5e × BrainCo Revo2 Pro | [A05](print/A05.stl) | [T06](print/T06.stl) | Shoulder depth and radial driver access |
+
+The **drawing** label points to a dimensioned interface. **Geometry** indicates dimensions taken in part from CAD or meshes, where tap size and available depth can be ambiguous. **Family** gives a trial gauge for a shared pattern. A08 and T17 require the exact wrist or coupler drawing. T14 assumes clearance for M2 at eight Ø2.4 features. Confirm whether they are tapped before choosing hardware. T09 retains the original OmniHand Pro adapter.
+
+## Assemble the joint
+
+| Common hardware | Quantity | Nominal size |
+| --- | ---: | --- |
+| Fully threaded socket-head screw | 4 | M4 × 20, 0.7 pitch, 3 mm hex drive |
+| Flat washer under head | 4 | Ø4.3 ID × Ø9 OD × 0.8 |
+| Plain hex nut | 4 | M4, 7 across flats, 3.2 high |
+
+**Print.** STL units are mm. The meshes are oriented for the bed. Start with 0.2 mm layers and four perimeters for a fit sample. Inspect bridges over recesses in the slicer and add removable support where needed. Clear the nut wells, flatten any first-layer lip and measure the holes. Adjust hole compensation locally to preserve pitch.
+
+**Mount each half.** Seat the four M4 nuts at the bottom of the arm's rear hex pockets before the wrist covers them. The pockets prevent rotation. Hold the nuts against the seats during assembly, especially on A07. Use the native hardware in the [index](INDEX.md) and the length rules below. Keep all device hardware below the shared face. Support the tool and route its lead clear of the joint.
+
+**Join.** Match the two raised rings to the round and elongated sockets. Bring the faces together. Insert the four screws with washers from the tool side, start all four by hand and snug them evenly in a cross pattern. Stop if the faces rock or the plastic deforms. Support the tool before undoing any screws.
+
+### Size the device screws
+
+- **Socket head into a tapped device.** Subtract the listed plate grip from the under-head length to get nominal entry at a flat face. On A01 an M4 × 10 gives 3.5 mm nominal entry. Check the actual blind depth, tap and end clearance first. On T04, add the projection height to entry if the tap starts at the raised land.
+- **Through the factory flange into a nut.** Place the specified nut in the central group of hex pockets on the joint face. Measure from the factory screw seat to the printed device face, including washers. Add the plate thickness to the nut-side face, normally 10 mm or 16.9 mm on T09. Choose a screw that ends 0.2–0.5 mm short of the joint plane while engaging the entire nut. The nominal recess above a seated nut is 0.6 mm. Account for countersunk head length where applicable.
+- **Radial sleeve.** T05 and T06 use four M3 × 8 screws from the sides. The flat seats at R24.6 give 2.4 mm nominal engagement into a centered Ø38 stem. Check that actual entry remains under 3 mm and the shoulder seats fully.
+
+If the original screw heads, plugs, dowels or driver cannot clear the housing, revise the device face before mounting. No OEM torque specification or automatic coupling load result transfers to a printed S68 plate.
+
+## Interface dimensions
+
+STEP uses the assembled coordinate system. Look from the arm toward the tool along −Z. The shared plane is Z = 0. Angles increase counterclockwise from +X. Values are in mm.
+
+| Feature | Geometry |
+| --- | --- |
+| Shared fasteners | Ø4.6 through at X = ±34, Y = ±34 |
+| Arm keys | Two hollow Ø10 rings at Y = +34, projecting 1.55 with a tapered lead |
+| Tool seats | Ø10.65 × 2 deep at X = −34. At X = +34 the pocket has 0.8 extra length along X |
+| Nut seats | 7.4 across flats, bottom at Z = +5. Screw ends at +9.2 with the specified washer |
+| Device faces | Arm +11, A07 +14. Tool −10 before any sleeve or raised seat |
+
+The relieved pocket accommodates small pitch errors. The two plain corners block a quarter or half turn. The common joint has no electrical contacts.
+
+## Add a device
+
+Start from the nearest entry in [catalog.json](catalog.json). Provide the hardware revision, a public source and the face being measured. Use `pattern` for pitch diameter, count and start angle, or `coords` for explicit XY centers. Record the through bore, optional pin pockets and native fastener mode. Keep the shared features in [parts.py](parts.py) fixed.
+
+Run from the repository root with Python 3.12.
+
+```bash
+python -m pip install -r requirements-cad.txt
+python -m manual.build
+python -m manual.verify
+python -m manual.pack
+```
+
+The build writes STEP and STL for 27 plates and two test strips. Verification reads the files back, checks single solids and closed meshes, probes the modeled fastener seats and sweeps all pairings with Open CASCADE solid intersections. The [matrix](pairs.csv) records overlap volumes. The acceptance threshold is 0.0001 mm³. Rotating T02 against A01 by 90°, 180° and 270° produces 91.4, 182.8 and 91.4 mm³ of interference. Device bodies, cables and print distortion are outside this test.
+
+The browser uses [Three.js and OrbitControls](web/THREE-LICENSE.txt) with local mesh buffers. To recreate the studio image, run `blender -b --factory-startup -P manual/render.py` with Blender 4.5 after packing the viewer.

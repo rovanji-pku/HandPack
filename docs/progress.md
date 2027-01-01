@@ -2,6 +2,10 @@
 
 [Home](../README.md) · [Mechanical design](mechanics.md) · [Validation](validation.md)
 
+## S68 · Manual plates
+
+The [printed adapter library](../manual/) now includes eight arm plates and nineteen tool plates. The selector pairs them offline and exports full-scale hole templates. A [152-pair CAD check](../manual/pairs.csv) covers the common joint. Next, print the keyed sample strips, measure the clearances and try the RM75-B and Dex3-1 right plates on a supported bench.
+
 ## C04 · Independent bays and a shorter wrist
 
 ![Three tool interfaces on an RM75-B](media/station.jpg)

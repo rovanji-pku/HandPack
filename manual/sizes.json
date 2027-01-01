@@ -1,0 +1,205 @@
+[
+  {
+    "id": "A01",
+    "cc": 54.68,
+    "triangles": 13010,
+    "bed": "device",
+    "height": 11
+  },
+  {
+    "id": "A02",
+    "cc": 50.95,
+    "triangles": 13516,
+    "bed": "device",
+    "height": 11
+  },
+  {
+    "id": "A03",
+    "cc": 46.11,
+    "triangles": 13132,
+    "bed": "device",
+    "height": 11
+  },
+  {
+    "id": "A04",
+    "cc": 45.33,
+    "triangles": 13454,
+    "bed": "device",
+    "height": 11
+  },
+  {
+    "id": "A05",
+    "cc": 56.05,
+    "triangles": 10900,
+    "bed": "device",
+    "height": 11
+  },
+  {
+    "id": "A06",
+    "cc": 54.26,
+    "triangles": 11002,
+    "bed": "device",
+    "height": 11
+  },
+  {
+    "id": "A07",
+    "cc": 107.16,
+    "triangles": 11100,
+    "bed": "device",
+    "height": 14
+  },
+  {
+    "id": "A08",
+    "cc": 53.45,
+    "triangles": 10684,
+    "bed": "device",
+    "height": 11
+  },
+  {
+    "id": "T01",
+    "cc": 46.98,
+    "triangles": 12252,
+    "bed": "joint",
+    "height": 10
+  },
+  {
+    "id": "T02",
+    "cc": 43.53,
+    "triangles": 13328,
+    "bed": "device",
+    "height": 10
+  },
+  {
+    "id": "T03",
+    "cc": 50.21,
+    "triangles": 10468,
+    "bed": "device",
+    "height": 10
+  },
+  {
+    "id": "T04",
+    "cc": 47.34,
+    "triangles": 13680,
+    "bed": "device",
+    "height": 10
+  },
+  {
+    "id": "T05",
+    "cc": 51.65,
+    "triangles": 13612,
+    "bed": "joint",
+    "height": 10
+  },
+  {
+    "id": "T06",
+    "cc": 58.09,
+    "triangles": 13442,
+    "bed": "joint",
+    "height": 10
+  },
+  {
+    "id": "T07",
+    "cc": 50.27,
+    "triangles": 9910,
+    "bed": "device",
+    "height": 10
+  },
+  {
+    "id": "T08",
+    "cc": 48.26,
+    "triangles": 10032,
+    "bed": "device",
+    "height": 10
+  },
+  {
+    "id": "T09",
+    "cc": 67.93,
+    "triangles": 10394,
+    "bed": "joint",
+    "height": 10
+  },
+  {
+    "id": "T10",
+    "cc": 51.74,
+    "triangles": 9532,
+    "bed": "device",
+    "height": 10
+  },
+  {
+    "id": "T11",
+    "cc": 41.67,
+    "triangles": 11648,
+    "bed": "device",
+    "height": 10
+  },
+  {
+    "id": "T12",
+    "cc": 43.99,
+    "triangles": 11546,
+    "bed": "device",
+    "height": 10
+  },
+  {
+    "id": "T13",
+    "cc": 41.43,
+    "triangles": 11970,
+    "bed": "device",
+    "height": 10
+  },
+  {
+    "id": "T14",
+    "cc": 45.48,
+    "triangles": 12412,
+    "bed": "device",
+    "height": 10
+  },
+  {
+    "id": "T15",
+    "cc": 47.78,
+    "triangles": 11988,
+    "bed": "device",
+    "height": 10
+  },
+  {
+    "id": "T16",
+    "cc": 47.85,
+    "triangles": 10256,
+    "bed": "device",
+    "height": 10
+  },
+  {
+    "id": "T17",
+    "cc": 49.48,
+    "triangles": 9910,
+    "bed": "device",
+    "height": 10
+  },
+  {
+    "id": "T18",
+    "cc": 51.65,
+    "triangles": 9910,
+    "bed": "device",
+    "height": 10
+  },
+  {
+    "id": "T19",
+    "cc": 50.59,
+    "triangles": 10150,
+    "bed": "device",
+    "height": 10
+  },
+  {
+    "id": "fit-arm",
+    "cc": 9.93,
+    "triangles": 4106,
+    "bed": "device",
+    "height": 11
+  },
+  {
+    "id": "fit-tool",
+    "cc": 10.13,
+    "triangles": 4182,
+    "bed": "device",
+    "height": 10
+  }
+]

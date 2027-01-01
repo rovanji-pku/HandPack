@@ -1,0 +1,798 @@
+[
+  {
+    "id": "A01",
+    "side": "arm",
+    "models": [
+      "RealMan RM75-B",
+      "RealMan RM65",
+      "RealMan ECO63",
+      "RealMan ECO65",
+      "RealMan GEN72",
+      "RealMan RML63",
+      "RealMan RX75",
+      "RealMan RX75S",
+      "RealMan ECO2"
+    ],
+    "basis": "drawing",
+    "pattern": [
+      49,
+      6,
+      0
+    ],
+    "mode": "socket",
+    "m": 4,
+    "bore": 18,
+    "waist": 32,
+    "sources": [
+      "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RM75/dimension/RM75_End_Adapter_Hole_Position_Diagram.pdf",
+      "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RM65/dimension/RM65_End_Adapter_Hole_Position_Diagram.pdf",
+      "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/ECO63/dimension/ECO63_End_Adapter_Hole_Position_Diagram.pdf",
+      "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/ECO65/dimension/ECO65_End_Adapter_Hole_Position_Diagram.pdf",
+      "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/GEN72/dimension/GEN72_End_Adapter_Hole_Position_Diagram.pdf",
+      "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RML63/dimension/RML63_End_Adapter_Hole_Position_Diagram.pdf",
+      "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RX75/dimension/RX75_End_Adapter_Hole_Position_Diagram.pdf",
+      "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/RX75S/dimension/RX75S_End_Adapter_Hole_Position_Diagram.pdf",
+      "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/ECO62/dimension/ECO2_End_Adapter_Hole_Position_Diagram.pdf"
+    ],
+    "note": "RM001001 family. Gauge the recessed insert and the Ø4 index. Limit engagement to the model drawing. Check the exact wrist revision.",
+    "pins": [
+      [
+        17.324,
+        17.324,
+        4,
+        3.6
+      ]
+    ]
+  },
+  {
+    "id": "A02",
+    "side": "arm",
+    "models": [
+      "RealMan GEN62"
+    ],
+    "basis": "drawing",
+    "pattern": [
+      41,
+      6,
+      30
+    ],
+    "mode": "socket",
+    "m": 4,
+    "bore": 12,
+    "waist": 29,
+    "sources": [
+      "https://raw.githubusercontent.com/RealManRobot/rm_models/cff49bb40f5ed0728505c03bff0e521a0dc21acd/GEN62/dimension/GEN62_End_Adapter_Hole_Position_Diagram.pdf"
+    ],
+    "note": "GEN62 drawing. Ø4 index pocket is blind from the device face. Keep the index clear of the neighboring head recess.",
+    "pins": [
+      [
+        5.306,
+        -19.802,
+        4,
+        3.6
+      ]
+    ]
+  },
+  {
+    "id": "A03",
+    "side": "arm",
+    "models": [
+      "AgileX PiPER",
+      "AgileX PiPER H (check tap)",
+      "AgileX PiPER L (check tap)",
+      "AgileX PiPER X (check tap)"
+    ],
+    "basis": "geometry",
+    "pattern": [
+      27,
+      6,
+      0
+    ],
+    "mode": "socket",
+    "m": 3,
+    "bore": 14,
+    "waist": 26,
+    "sources": [
+      "https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/piper/meshes/link6.stl",
+      "https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/piper_h/meshes/link6.stl",
+      "https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/piper_l/meshes/link6.stl",
+      "https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/piper_x/meshes/link6.stl",
+      "https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/piper/meshes/flange.stl"
+    ],
+    "note": "Bare link 6, without factory plate. Original PiPER has six Ø2.5 bores. H/L/X models show Ø3.05 envelopes. Check actual M3 threads, screw depth and clocking."
+  },
+  {
+    "id": "A04",
+    "side": "arm",
+    "models": [
+      "AgileX NERO"
+    ],
+    "basis": "geometry",
+    "pattern": [
+      20,
+      6,
+      0
+    ],
+    "mode": "socket",
+    "m": 3,
+    "bore": 9,
+    "waist": 25,
+    "sources": [
+      "https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/nero/meshes/link7.stl",
+      "https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/nero/meshes/flange.stl"
+    ],
+    "note": "Bare link 7 only. Confirm six Ø3.05 mesh features are usable M3 taps. The fitted flange is a different interface."
+  },
+  {
+    "id": "A05",
+    "side": "arm",
+    "models": [
+      "Franka Research 3",
+      "Franka Production 3",
+      "Franka Panda (FER)",
+      "Universal Robots UR3e",
+      "Universal Robots UR5e",
+      "Universal Robots UR10e",
+      "Universal Robots UR16e",
+      "ROKAE xMate CR7",
+      "ROKAE xMate CR12",
+      "ROKAE xMate CR18"
+    ],
+    "basis": "drawing",
+    "pattern": [
+      50,
+      4,
+      45
+    ],
+    "mode": "socket",
+    "m": 6,
+    "bore": 25,
+    "waist": 35,
+    "sources": [
+      "https://franka.de/hubfs/Hardware%20Manual%20Franka%20Research%203_Arm%20v2.1_R02210_1.2_EN.pdf?hsLang=en",
+      "https://download.franka.de/documents/110010_Product%20Manual%20Franka%20Production%203_1.6_EN.pdf",
+      "https://www.universal-robots.com/media/1826690/01_2023_collective_data_sheet-1.pdf",
+      "https://static.rokae.com/Downloads/Manual/CR7-7%200.98C%20Hardware%20Installation%20Manual.pdf",
+      "https://static.rokae.com/Downloads/Manual/CR12-12%201.4C%20Hardware%20Installation%20Manual.pdf",
+      "https://static.rokae.com/Downloads/Manual/CR18-18%201.0C%20Hardware%20Installation%20Manual.pdf",
+      "https://blog.robotiq.com/knowledge/mounting-robotiq-2f-and-hand-e-grippers-on-franka-emika-robots"
+    ],
+    "note": "Four M6 positions on Ø50. Align the optional dowel with the OEM bore by rotating the entire assembly. Verify variant and thread depth. Use only as an unloaded pattern gauge on industrial arms.",
+    "pins": [
+      [
+        0,
+        -25,
+        6,
+        4.2
+      ]
+    ]
+  },
+  {
+    "id": "A06",
+    "side": "arm",
+    "models": [
+      "AGIBOT G2",
+      "Franka FR3 v2",
+      "Franka FR3 v2.1"
+    ],
+    "basis": "geometry",
+    "pattern": [
+      50,
+      4,
+      45
+    ],
+    "mode": "socket",
+    "m": 6,
+    "bore": 25,
+    "waist": 34,
+    "sources": [
+      "https://cdn.robotshop.com/media/A/Agb/RB-Agb-09/pdf/AgiBot-G2-User-Manual.pdf",
+      "https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/meshes/robots/fr3v2/visual/link7.dae",
+      "https://raw.githubusercontent.com/frankarobotics/franka_description/7aeeddc449edf8d62b594f9e36a81da53e7796f9/meshes/robots/fr3v2_1/visual/link7.dae"
+    ],
+    "note": "G2 manual p.13. Side index at X=+25 in the mesh convention. Check the index direction and USB lead clearance. FR3 revisions from visual mesh.",
+    "pins": [
+      [
+        25,
+        0,
+        6,
+        4.2
+      ]
+    ]
+  },
+  {
+    "id": "A07",
+    "side": "arm",
+    "models": [
+      "Universal Robots UR20",
+      "Universal Robots UR30",
+      "ROKAE xMate CR35-45 1.9C",
+      "ROKAE xMate CR20-25 1.8C-5",
+      "ROKAE xMate CR20-17 2.0C-5"
+    ],
+    "basis": "drawing",
+    "pattern": [
+      80,
+      6,
+      0
+    ],
+    "mode": "socket",
+    "m": 8,
+    "bore": 42,
+    "waist": 51,
+    "sources": [
+      "https://www.universal-robots.com/developer/hardware-and-motion/mounting-installation-robot-arm/",
+      "https://static.rokae.com/Downloads/Manual/CR35-45_1.9C%20Hardware%20Installation%20Manual.pdf",
+      "https://static.rokae.com/Downloads/Manual/CR20-25%201.8C-5%20Hardware%20Installation%20Manual.pdf",
+      "https://static.rokae.com/Downloads/Manual/CR20-17%202.0C-5%20Hardware%20Installation%20Manual.pdf"
+    ],
+    "note": "Large wrist gauge. Use the exact flange drawing to set the 8 mm index and depth. The arm-side nut wells must be loaded before the device covers them. No industrial tightening torque on polymer.",
+    "pins": [
+      [
+        0,
+        -40,
+        8,
+        4.8
+      ]
+    ],
+    "height": 14
+  },
+  {
+    "id": "A08",
+    "side": "arm",
+    "models": [
+      "UFACTORY xArm 5",
+      "UFACTORY xArm 6",
+      "UFACTORY xArm 7"
+    ],
+    "basis": "family",
+    "pattern": [
+      50,
+      4,
+      45
+    ],
+    "mode": "socket",
+    "m": 6,
+    "bore": 23,
+    "waist": 33,
+    "sources": [
+      "https://docs.xarm.ufactory.cc/4.robotic_electrical_interface.html"
+    ],
+    "note": "Four-hole ISO subset only. The OEM documents six tapped positions. Verify which four form the square, index location and firmware/hardware revision. No index pin in this gauge."
+  },
+  {
+    "id": "T01",
+    "side": "tool",
+    "models": [
+      "AgileX PiPER two-finger gripper"
+    ],
+    "basis": "geometry",
+    "pattern": [
+      27,
+      6,
+      105
+    ],
+    "mode": "nut",
+    "m": 3,
+    "bore": 14,
+    "waist": 29,
+    "sources": [
+      "https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/piper/meshes/flange.stl",
+      "https://github.com/rovanji-pku/HandPack/blob/b295cfc/docs/mechanics.md"
+    ],
+    "note": "Retain the factory flange. Six 3.4 mm holes on Ø27. Check the terminal stop in the original slot. A short printed nub represents the stop for fit testing.",
+    "stop": [
+      24.875,
+      120,
+      4.1,
+      1.8
+    ]
+  },
+  {
+    "id": "T02",
+    "side": "tool",
+    "models": [
+      "Unitree Dex3-1 R"
+    ],
+    "basis": "geometry",
+    "pattern": [
+      0,
+      4,
+      0
+    ],
+    "mode": "socket",
+    "m": 3,
+    "bore": 12,
+    "waist": 27,
+    "sources": [
+      "https://support.unitree.com/home/en/dex3-1_hand/about_dex3-1",
+      "https://github.com/rovanji-pku/HandPack/blob/b295cfc/docs/mechanics.md"
+    ],
+    "note": "Right palm datum. Check inferred M3 in Ø2.50 bores and the two Ø4 locating points against the physical controller version. Use a round and relieved pin if required.",
+    "coords": [
+      [
+        15,
+        5
+      ],
+      [
+        15,
+        -5
+      ],
+      [
+        -15,
+        5
+      ],
+      [
+        -15,
+        -5
+      ]
+    ],
+    "pins": [
+      [
+        7.5,
+        10,
+        4,
+        3.6
+      ],
+      [
+        -7.5,
+        -10,
+        4,
+        3.6
+      ]
+    ],
+    "slot": [
+      90,
+      8,
+      4.4
+    ]
+  },
+  {
+    "id": "T03",
+    "side": "tool",
+    "models": [
+      "Sharpa Wave W01 R"
+    ],
+    "basis": "geometry",
+    "pattern": [
+      50,
+      4,
+      45
+    ],
+    "mode": "nut",
+    "m": 6,
+    "bore": 26,
+    "waist": 35,
+    "sources": [
+      "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36/wave_01/right_sharpa_wave",
+      "https://github.com/sharpa-robotics/sharpa-opencad-library"
+    ],
+    "note": "W01 right with flange_B retained. Check pilot projection and screw head position before seating. Keep the original cable outside the joint.",
+    "pins": [
+      [
+        0,
+        -25,
+        6,
+        4.2
+      ]
+    ],
+    "boss": [
+      32.2,
+      2.7
+    ]
+  },
+  {
+    "id": "T04",
+    "side": "tool",
+    "models": [
+      "Unitree Dex5-1 (Ø37 drawing)"
+    ],
+    "basis": "drawing",
+    "pattern": [
+      37,
+      4,
+      0
+    ],
+    "mode": "socket",
+    "m": 4,
+    "bore": 22,
+    "waist": 31,
+    "sources": [
+      "https://oss-global-cdn.unitree.com/static/b302a7a0190a49c99544c5c5edd7d9ef_1745x1190.png",
+      "https://www.unitree.com/Dex5-1"
+    ],
+    "note": "Only for the four M4, 6 mm deep, Ø37 interface drawing. Includes four clearance pockets for the Ø7 projections. Gauge projection height. Add actual projection height to calculated thread entry.",
+    "bosses": [
+      7.7,
+      2
+    ]
+  },
+  {
+    "id": "T05",
+    "side": "tool",
+    "models": [
+      "BrainCo Revo2 Basic"
+    ],
+    "basis": "drawing",
+    "pattern": [
+      38,
+      4,
+      45
+    ],
+    "mode": "radial",
+    "m": 3,
+    "bore": 24,
+    "waist": 30,
+    "sources": [
+      "https://focus-resource.oss-cn-beijing.aliyuncs.com/revo2/cad/revo2_basic_interface.zip"
+    ],
+    "note": "Ø38 wrist sleeve. Shoulder to radial hole axis 4.1 mm. Bolt tips must enter the OEM metal by less than 3 mm. Install radial bolts before joining plates.",
+    "sleeve": 8.9
+  },
+  {
+    "id": "T06",
+    "side": "tool",
+    "models": [
+      "BrainCo Revo2 Pro",
+      "BrainCo Revo2 Touch"
+    ],
+    "basis": "drawing",
+    "pattern": [
+      38,
+      4,
+      45
+    ],
+    "mode": "radial",
+    "m": 3,
+    "bore": 25,
+    "waist": 32,
+    "sources": [
+      "https://focus-resource.oss-cn-beijing.aliyuncs.com/revo2/cad/revo2_pro_touch_interface.zip"
+    ],
+    "note": "Longer Ø38 sleeve for Pro/Touch. Check XT30 and cable exit during a dry fit. Respect the 3 mm maximum thread depth.",
+    "sleeve": 14.05
+  },
+  {
+    "id": "T07",
+    "side": "tool",
+    "models": [
+      "Wuji Hand (Direct Adapter Mount)"
+    ],
+    "basis": "geometry",
+    "pattern": [
+      50,
+      4,
+      45
+    ],
+    "mode": "nut",
+    "m": 6,
+    "bore": 24,
+    "waist": 34,
+    "sources": [
+      "https://raw.githubusercontent.com/wuji-technology/wuji-description/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand/attachment/step/Direct-Adapter-Mount.step"
+    ],
+    "note": "With OEM Direct Adapter Mount retained. Use its four outer Ø6.1 holes, not the inner bolt group. Check the factory recess and clearance of the palm."
+  },
+  {
+    "id": "T08",
+    "side": "tool",
+    "models": [
+      "Wuji Hand 2.1",
+      "Wuji Hand 2.2",
+      "Wuji Hand 2.3"
+    ],
+    "basis": "drawing",
+    "pattern": [
+      50,
+      4,
+      45
+    ],
+    "mode": "nut",
+    "m": 6,
+    "bore": 25,
+    "waist": 33,
+    "sources": [
+      "https://raw.githubusercontent.com/wuji-technology/wuji-description/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand2/hand2_1/attachment/wuji-hand2-description-adapter-flange_hand2_1.pdf",
+      "https://raw.githubusercontent.com/wuji-technology/wuji-description/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand2/hand2_2/attachment/wuji-hand2-description-adapter-flange_hand2_2.pdf",
+      "https://raw.githubusercontent.com/wuji-technology/wuji-description/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand2/hand2_3/attachment/wuji-hand2-description-adapter-flange_hand2_3.pdf"
+    ],
+    "note": "Keep the manufacturer slotted flange. Use Ø50 on the 49–65 slots (2.1 / 2.2) or 50–65 slots (2.3). Check slot-end position, washer seating and palm orientation."
+  },
+  {
+    "id": "T09",
+    "side": "tool",
+    "models": [
+      "AGIBOT OmniHand Pro (factory adapter)"
+    ],
+    "basis": "geometry",
+    "pattern": [
+      50,
+      4,
+      45
+    ],
+    "mode": "nut",
+    "m": 6,
+    "bore": 28,
+    "waist": 36,
+    "sources": [
+      "https://cms-tos.agibot.com/legacy-recovered/en/file/ueditor/php/upload/file/20260805/1785908749181188.zip",
+      "https://cms-tos.agibot.com/legacy/agibot-en/en/file/ueditor/php/upload/file/20260213/1770965023602071.pdf"
+    ],
+    "note": "Use with the original adapter: its Ø63.4 recess opens toward the plate. A Ø62.6 raised pilot bears against the inner land at 6.9 mm. Verify the 10.7 mm OEM grip and side opening.",
+    "spigot": [
+      62.6,
+      6.9
+    ]
+  },
+  {
+    "id": "T10",
+    "side": "tool",
+    "models": [
+      "Franka Hand R50010"
+    ],
+    "basis": "drawing",
+    "pattern": [
+      50,
+      2,
+      90
+    ],
+    "mode": "nut",
+    "m": 6,
+    "bore": 25,
+    "waist": 35,
+    "sources": [
+      "https://franka.de/hubfs/Product%20Manual%20Franka%20Hand_R50010_1.2_EN.pdf"
+    ],
+    "note": "Retain both OEM mounting positions and use the OEM index. Blind pilot clearance requires a depth measurement before attachment. Do not rely on two screws alone.",
+    "pins": [
+      [
+        17.678,
+        17.678,
+        6,
+        4.5
+      ]
+    ],
+    "boss": [
+      32.2,
+      3
+    ]
+  },
+  {
+    "id": "T11",
+    "side": "tool",
+    "models": [
+      "Ruiyan RY-H1 (16)",
+      "Ruiyan RY-H1 (16) A2",
+      "Ruiyan RY-H2",
+      "Ruiyan RY-H5"
+    ],
+    "basis": "geometry",
+    "pattern": [
+      26,
+      6,
+      0
+    ],
+    "mode": "nut",
+    "m": 3,
+    "bore": 16,
+    "waist": 26,
+    "sources": [
+      "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h1-16/mechanical.zip",
+      "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h1-16-a2/mechanical.zip",
+      "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h2/mechanical.zip",
+      "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h5/mechanical.zip"
+    ],
+    "note": "Use the original male wrist coupler. Its six through bores measure Ø3.3–3.4. Recheck the actual flange web and lead clearance."
+  },
+  {
+    "id": "T12",
+    "side": "tool",
+    "models": [
+      "Ruiyan RY-H2 A1",
+      "Ruiyan RY-H2 W0611"
+    ],
+    "basis": "geometry",
+    "pattern": [
+      24,
+      6,
+      0
+    ],
+    "mode": "nut",
+    "m": 2.5,
+    "bore": 14,
+    "waist": 27,
+    "sources": [
+      "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h2-a1/mechanical-cb7d24d5ef495098.zip",
+      "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h2-w0611/mechanical.zip"
+    ],
+    "note": "Use the six Ø2.7 through bores on the original H2-0611B wrist adapter. M2.5 is inferred from the geometry."
+  },
+  {
+    "id": "T13",
+    "side": "tool",
+    "models": [
+      "Ruiyan RY-H6 S611"
+    ],
+    "basis": "geometry",
+    "pattern": [
+      20,
+      6,
+      0
+    ],
+    "mode": "nut",
+    "m": 2,
+    "bore": 12,
+    "waist": 25,
+    "sources": [
+      "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h6/mechanical.zip"
+    ],
+    "note": "Retain the S611 wrist coupler. Six Ø2.2 holes. Verify the miniature bolt head before assembly."
+  },
+  {
+    "id": "T14",
+    "side": "tool",
+    "models": [
+      "Ruiyan RY-H7 / TT"
+    ],
+    "basis": "geometry",
+    "pattern": [
+      34,
+      8,
+      14.834
+    ],
+    "mode": "nut",
+    "m": 2,
+    "bore": 15,
+    "waist": 28,
+    "sources": [
+      "https://img.ruiyanrobot.com/ProductsCenter/zh-CN/bundles/hands/ry-h7/mechanical.zip"
+    ],
+    "note": "TT male adapter with eight Ø2.4 through holes on R17. Use the original connector. Verify head access and measure the clocking before assembly."
+  },
+  {
+    "id": "T15",
+    "side": "tool",
+    "models": [
+      "Ruiyan RY-J1-0102-110"
+    ],
+    "basis": "geometry",
+    "pattern": [
+      41,
+      4,
+      18
+    ],
+    "mode": "socket",
+    "m": 3,
+    "bore": 18,
+    "waist": 30,
+    "sources": [
+      "https://img.ruiyanrobot.com/ProductsCenter/bundles/grippers/ry-j1-0102-110/mechanical.zip"
+    ],
+    "note": "Four Ø2.5 blind features from the rear cover. Confirm tapping and whether holes are free. Datum is the Y-axis face of the OEM plate.",
+    "coords": [
+      [
+        19.4967,
+        6.3348
+      ],
+      [
+        6.3348,
+        19.4967
+      ],
+      [
+        -19.4967,
+        -6.3348
+      ],
+      [
+        -6.3348,
+        -19.4967
+      ]
+    ]
+  },
+  {
+    "id": "T16",
+    "side": "tool",
+    "models": [
+      "Ruiyan RY-J1-0102-90"
+    ],
+    "basis": "geometry",
+    "pattern": [
+      41,
+      4,
+      0
+    ],
+    "mode": "nut",
+    "m": 3,
+    "bore": 23,
+    "waist": 31,
+    "sources": [
+      "https://img.ruiyanrobot.com/ProductsCenter/bundles/grippers/ry-j1-0102-90/mechanical.zip"
+    ],
+    "note": "Use the original plate with four Ø3.2 mounting holes. Clock to the plate, not the assembly world axes. Confirm access to the screw heads."
+  },
+  {
+    "id": "T17",
+    "side": "tool",
+    "models": [
+      "Robotiq 2F-85 (A50 coupling)",
+      "Robotiq 2F-140 (A50 coupling)",
+      "Robotiq Hand-E (A50 coupling)",
+      "TESOLLO Delto (A50 frame)"
+    ],
+    "basis": "family",
+    "pattern": [
+      50,
+      4,
+      45
+    ],
+    "mode": "nut",
+    "m": 6,
+    "bore": 26,
+    "waist": 34,
+    "sources": [
+      "https://blog.robotiq.com/knowledge/mounting-robotiq-2f-and-hand-e-grippers-on-franka-emika-robots",
+      "https://en.tesollo.com/faq"
+    ],
+    "note": "Pattern gauge for an existing A50 through-hole coupling only. Verify pilot, exit direction, wrist depth and mounting screw access on the exact supplied frame."
+  },
+  {
+    "id": "T18",
+    "side": "tool",
+    "models": [
+      "BrainCo RevoTron (wrist connector)"
+    ],
+    "basis": "geometry",
+    "pattern": [
+      50,
+      4,
+      45
+    ],
+    "mode": "nut",
+    "m": 6,
+    "bore": 20,
+    "waist": 34,
+    "sources": [
+      "https://raw.githubusercontent.com/BrainCoTech/brainco-description/17aefcdbb56efc03c78ac5a4a56f19f3ec71c466/revotron_system/meshes/connector/visual/right_connector_wrist_link.STL",
+      "https://raw.githubusercontent.com/BrainCoTech/brainco-description/17aefcdbb56efc03c78ac5a4a56f19f3ec71c466/revotron_system/meshes/connector/visual/left_connector_wrist_link.STL"
+    ],
+    "note": "Four Ø6.3 holes visible on the connector mesh at ±17.67. Verify which face is accessible and available shoulder clearance. Keep the OEM connector."
+  },
+  {
+    "id": "T19",
+    "side": "tool",
+    "models": [
+      "Ruiyan RY-J1-0102-120"
+    ],
+    "basis": "geometry",
+    "pattern": [
+      0,
+      4,
+      0
+    ],
+    "coords": [
+      [
+        10,
+        19
+      ],
+      [
+        -10,
+        19
+      ],
+      [
+        10,
+        -19
+      ],
+      [
+        -10,
+        -19
+      ]
+    ],
+    "mode": "nut",
+    "m": 4,
+    "bore": 18,
+    "waist": 32,
+    "sources": [
+      "https://img.ruiyanrobot.com/ProductsCenter/bundles/grippers/ry-j1-0102-120/mechanical.zip"
+    ],
+    "note": "Four Ø4.1 through positions in the original 10 mm plate near X = −80.425, Z = 1000 in STEP. Check whether these bores are available and what head fits on the far side before use."
+  }
+]
