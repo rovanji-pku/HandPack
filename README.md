@@ -58,7 +58,7 @@ The robot returns a hand to an empty bay. The bay supports it, releases a spring
 
 Two hands with the same bolt circle can need different plates. A factory ring can hide another pattern, reverse the screw direction or carry a breakaway mechanism. [C05](adapters/) lets you choose the face that stays on your hardware.
 
-The catalogue lists **128 model and revision entries from 22 brands**. For 28 entries you can [compare direct mounting with a retained adapter](adapters/ROUTES.md). Eight arm designs and 27 tool designs, including fit gauges, share the C04 automatic interface. The [reference checks](adapters/CHECKS.md) cover selected wrist parts, adapter rings and housings. The film above shows the original C04 rack.
+The catalogue lists **128 model and revision entries from 22 brands**. For 28 entries you can [compare direct mounting with a retained adapter](adapters/ROUTES.md). Eight arm designs and 28 tool designs, including fit gauges, share the C04 automatic interface. The [reference checks](adapters/CHECKS.md) cover selected wrist parts, adapter rings and housings. The film above shows the original C04 rack.
 
 Try [RM75-B with a Revo 2 cuff](adapters/library/examples/A49-T38.step) or [PiPER with a direct gripper mount](adapters/library/examples/A27-T40G.step). Signal and power components in C05 reserve space for future electronics.
 

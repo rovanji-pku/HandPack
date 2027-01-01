@@ -394,8 +394,8 @@
     "key": "T26",
     "side": "tool",
     "style": "threaded",
-    "name": "RY stock 26 mm circle",
-    "zh": "睿研 26 原配法兰",
+    "name": "RY Ø34 supported ring",
+    "zh": "睿研 Ø34 内外护圈",
     "plate": 6.5,
     "od": 78,
     "n": 6,
@@ -404,16 +404,16 @@
     "phase": 0,
     "bore": 2.5,
     "layout": "tap",
-    "port": 16,
+    "port": 14.2,
     "pins": [],
     "lip": [
-      36.4,
-      39.5,
-      1.2
+      34.36,
+      38.8,
+      2.3
     ],
     "pilot": [
-      17.82,
-      1.25
+      17.72,
+      2.2
     ]
   },
   {
@@ -498,7 +498,7 @@
     "phase": 14.833,
     "bore": 2.75,
     "layout": "clearance",
-    "port": 17,
+    "port": 14.2,
     "pins": [],
     "head": 4.85,
     "sink": 2.15,
@@ -506,6 +506,10 @@
       48.4,
       51.5,
       1.15
+    ],
+    "pilot": [
+      17.66,
+      3.1
     ]
   },
   {
@@ -612,8 +616,8 @@
     "key": "T30R",
     "side": "tool",
     "style": "spigot",
-    "name": "RY five-hole insert",
-    "zh": "睿研 30 五孔内插头",
+    "name": "RY nested five-hole seat",
+    "zh": "睿研五孔内外护圈",
     "plate": 5.5,
     "od": 78,
     "n": 5,
@@ -637,14 +641,21 @@
     "notch": [
       12.8,
       10
-    ]
+    ],
+    "shield": [
+      34.34,
+      40.4,
+      7.35
+    ],
+    "gate": 7.7,
+    "lead_exit": 22.0
   },
   {
     "key": "T32R",
     "side": "tool",
     "style": "socket",
-    "name": "RY three-lug cuff",
-    "zh": "睿研 32 三瓣套筒",
+    "name": "RY three-lug supported cuff",
+    "zh": "睿研三瓣内撑套筒",
     "plate": 5.5,
     "od": 78,
     "n": 6,
@@ -669,6 +680,12 @@
     "spot": [
       6.3,
       19.55
+    ],
+    "core": [
+      22.68,
+      19,
+      7.25,
+      7.85
     ]
   },
   {
@@ -1130,6 +1147,32 @@
       49.98,
       54,
       4.0
+    ]
+  },
+  {
+    "key": "T26L",
+    "side": "tool",
+    "style": "threaded",
+    "name": "RY Ø36 supported ring",
+    "zh": "睿研 Ø36 内外护圈",
+    "plate": 6.5,
+    "od": 78,
+    "n": 6,
+    "pcd": 26,
+    "m": 3,
+    "phase": 0,
+    "bore": 2.5,
+    "layout": "tap",
+    "port": 14.8,
+    "pins": [],
+    "lip": [
+      36.36,
+      40.8,
+      2.3
+    ],
+    "pilot": [
+      18.72,
+      2.2
     ]
   }
 ]

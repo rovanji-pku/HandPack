@@ -1,0 +1,90 @@
+{
+ "seating": [
+  {
+   "reference": "ry-h1-16_2",
+   "plate": "T26L",
+   "steps": 7,
+   "worst_mm3": 0.0,
+   "stop_mm3": 31.61777
+  },
+  {
+   "reference": "ry-h1-16-a2_2",
+   "plate": "T26",
+   "steps": 7,
+   "worst_mm3": 0.0,
+   "stop_mm3": 27.86043
+  },
+  {
+   "reference": "ry-h2_2",
+   "plate": "T26",
+   "steps": 7,
+   "worst_mm3": 0.0,
+   "stop_mm3": 27.86043
+  },
+  {
+   "reference": "ry-h5_2",
+   "plate": "T26",
+   "steps": 7,
+   "worst_mm3": 0.0,
+   "stop_mm3": 27.86043
+  },
+  {
+   "reference": "ry-h7_1",
+   "plate": "T34",
+   "steps": 7,
+   "worst_mm3": 0.0,
+   "stop_mm3": 69.5154
+  },
+  {
+   "reference": "full_ry-h1-16",
+   "plate": "T32R",
+   "steps": 7,
+   "worst_mm3": 0.0,
+   "stop_mm3": 5.89201
+  },
+  {
+   "reference": "full_ry-h1-16-a2",
+   "plate": "T30R",
+   "steps": 7,
+   "worst_mm3": 0.0,
+   "stop_mm3": 7.60448
+  },
+  {
+   "reference": "full_ry-h2",
+   "plate": "T30R",
+   "steps": 7,
+   "worst_mm3": 0.0,
+   "stop_mm3": 8.31392
+  },
+  {
+   "reference": "full_ry-h5",
+   "plate": "T30R",
+   "steps": 7,
+   "worst_mm3": 0.0,
+   "stop_mm3": 8.29325
+  },
+  {
+   "reference": "full_ry-h7",
+   "plate": "T30R",
+   "steps": 7,
+   "worst_mm3": 0.0,
+   "stop_mm3": 8.3721
+  }
+ ],
+ "paths": [
+  {
+   "plate": "T30R",
+   "axes": 5,
+   "solids": 7,
+   "candidate_pairs": 6,
+   "overlap": []
+  },
+  {
+   "plate": "T32R",
+   "axes": 6,
+   "solids": 14,
+   "candidate_pairs": 23,
+   "overlap": []
+  }
+ ]
+}

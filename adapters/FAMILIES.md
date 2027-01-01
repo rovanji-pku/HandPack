@@ -6,7 +6,7 @@ Each folder contains the device plate, one side module, an interface sheet, a DX
 
 Arm plates  ·  [A49](#a49) · [A49P](#a49p) · [A50](#a50) · [A27](#a27) · [A20](#a20) · [A41](#a41) · [A80](#a80) · [A40G](#a40g)
 
-Tool plates and gauges  ·  [T27](#t27) · [T30x10](#t30x10) · [T37](#t37) · [T50](#t50) · [T38](#t38) · [T38P](#t38p) · [T26](#t26) · [T24](#t24) · [T20](#t20) · [T34](#t34) · [T41R](#t41r) · [T20x38](#t20x38) · [T49](#t49) · [T30R](#t30r) · [T32R](#t32r) · [T24D](#t24d) · [T20D](#t20d) · [T18W](#t18w) · [T23W](#t23w) · [T22W](#t22w) · [T38O](#t38o) · [T40A](#t40a) · [T40B](#t40b) · [T40G](#t40g) · [T38I](#t38i) · [T48B](#t48b) · [T49G](#t49g)
+Tool plates and gauges  ·  [T27](#t27) · [T30x10](#t30x10) · [T37](#t37) · [T50](#t50) · [T38](#t38) · [T38P](#t38p) · [T26](#t26) · [T24](#t24) · [T20](#t20) · [T34](#t34) · [T41R](#t41r) · [T20x38](#t20x38) · [T49](#t49) · [T30R](#t30r) · [T32R](#t32r) · [T24D](#t24d) · [T20D](#t20d) · [T18W](#t18w) · [T23W](#t23w) · [T22W](#t22w) · [T38O](#t38o) · [T40A](#t40a) · [T40B](#t40b) · [T40G](#t40g) · [T38I](#t38i) · [T48B](#t48b) · [T49G](#t49g) · [T26L](#t26l)
 
 ## A49
 
@@ -140,13 +140,13 @@ Side bores Ø3.3, 5 from the device seat. Azimuths (°) 30, 150, 210, 330. Inser
 
 ## T26
 
-**RY stock 26 mm circle** · 6 positions / Ø26 circle · sheet 14
+**RY Ø34 supported ring** · 6 positions / Ø26 circle · sheet 14
 
 [Plate STEP](library/tools/T26/plate.step) · [STL](library/tools/T26/plate.stl) · [Module STEP](library/tools/T26/module.step) · [1:1 SVG](library/tools/T26/face.svg) · [DXF](library/tools/T26/face.dxf) · [Parts](library/tools/T26/parts.csv)
 
-Ruiyan RY-H1(16), Ruiyan RY-H1(16)-A2, Ruiyan RY-H2, Ruiyan RY-H5
+Ruiyan RY-H1(16)-A2, Ruiyan RY-H2, Ruiyan RY-H5
 
-Tap core Ø2.5 for intended M3. Start 0° from +X, pitch 60°. Centring land Ø17.82 × 1.25. Guide ID Ø36.4, height 1.2. Central opening Ø16.
+Tap core Ø2.5 for intended M3. Start 0° from +X, pitch 60°. Centring land Ø17.72 × 2.2. Guide ID Ø34.36, height 2.3. Central opening Ø14.2.
 
 ## T24
 
@@ -176,7 +176,7 @@ Side bores Ø2.8, 2.2 from the device seat. Azimuths (°) 30, 90, 150, 210, 270,
 
 Ruiyan RY-H7
 
-Clearance Ø2.75. Gauge only. Head pocket Ø4.85 × 2.15 deep. Confirm head type. Start 14.833° from +X, pitch 45°. Guide ID Ø48.4, height 1.15. Central opening Ø17.
+Clearance Ø2.75. Gauge only. Head pocket Ø4.85 × 2.15 deep. Confirm head type. Start 14.833° from +X, pitch 45°. Centring land Ø17.66 × 3.1. Guide ID Ø48.4, height 1.15. Central opening Ø14.2.
 
 ## T41R
 
@@ -210,23 +210,23 @@ Tap core Ø3.3 for intended M4. Start 0° from +X, pitch 60°. Use only the subs
 
 ## T30R
 
-**RY five-hole insert** · 5 radial axes / Ø2.5 bores · sheet 21
+**RY nested five-hole seat** · 5 radial axes / Ø2.5 bores · sheet 21
 
 [Plate STEP](library/tools/T30R/plate.step) · [STL](library/tools/T30R/plate.stl) · [Module STEP](library/tools/T30R/module.step) · [1:1 SVG](library/tools/T30R/face.svg) · [DXF](library/tools/T30R/face.dxf) · [Parts](library/tools/T30R/parts.csv)
 
 Ruiyan RY-H1(16)-A2, Ruiyan RY-H2, Ruiyan RY-H5, Ruiyan RY-H7
 
-Side bores Ø2.5, 4.5 from the device seat. Azimuths (°) 30, 90, 150, 210, 330. Insert Ø29.8 × 8.55. Confirm usable thread depth. The cable slot replaces the sixth hole at 270°. Central opening Ø18.6.
+Side bores Ø2.5, 4.5 from the device seat. Azimuths (°) 30, 90, 150, 210, 330. Insert Ø29.8 × 8.55. Confirm usable thread depth. Outer cuff ID Ø34.34, OD Ø40.4, reach 7.35. The cable slot replaces the sixth hole at 270°. Central opening Ø18.6.
 
 ## T32R
 
-**RY three-lug cuff** · 6 radial axes / Ø3.4 bores · sheet 22
+**RY three-lug supported cuff** · 6 radial axes / Ø3.4 bores · sheet 22
 
 [Plate STEP](library/tools/T32R/plate.step) · [STL](library/tools/T32R/plate.stl) · [Module STEP](library/tools/T32R/module.step) · [1:1 SVG](library/tools/T32R/face.svg) · [DXF](library/tools/T32R/face.dxf) · [Parts](library/tools/T32R/parts.csv) · [Driver gauges](library/access/T32R.step)
 
 Ruiyan RY-H1(16)
 
-Side bores Ø3.4, 4.5 from the device seat. Azimuths (°) 15, 105, 135, 225, 255, 345. Spot faces Ø6.3 at R19.55. Sleeve ID Ø32.24, OD Ø40. Lip projects 8.15.
+Side bores Ø3.4, 4.5 from the device seat. Azimuths (°) 15, 105, 135, 225, 255, 345. Spot faces Ø6.3 at R19.55. Sleeve ID Ø32.24, OD Ø40. Lip projects 8.15. Inside support Ø22.68 × 7.25, central opening Ø19.
 
 ## T24D
 
@@ -357,3 +357,13 @@ Side bores Ø3.4, 8.5 from the device seat. Azimuths (°) 0, 90, 180, 270. Spot 
 Ruiyan RY-J1-0102-90
 
 No retention. Clear the Ø49.4 housing. The Ø41 holes lie inside the assembly. Guide ID Ø49.98, height 4. Central opening Ø19.
+
+## T26L
+
+**RY Ø36 supported ring** · 6 positions / Ø26 circle · sheet 36
+
+[Plate STEP](library/tools/T26L/plate.step) · [STL](library/tools/T26L/plate.stl) · [Module STEP](library/tools/T26L/module.step) · [1:1 SVG](library/tools/T26L/face.svg) · [DXF](library/tools/T26L/face.dxf) · [Parts](library/tools/T26L/parts.csv)
+
+Ruiyan RY-H1(16)
+
+Tap core Ø2.5 for intended M3. Start 0° from +X, pitch 60°. Centring land Ø18.72 × 2.2. Guide ID Ø36.36, height 2.3. Central opening Ø14.8.

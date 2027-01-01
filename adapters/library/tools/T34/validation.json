@@ -5,9 +5,9 @@
  "key": "T34",
  "side": "tool",
  "step_ok": true,
- "plate_g_7075": 67.592,
+ "plate_g_7075": 69.404,
  "assembly_face_z_mm": -29.0,
- "z_min": -30.161,
+ "z_min": -32.1046,
  "z_max": -23.4877,
  "signal_only": true
 }

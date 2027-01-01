@@ -45,6 +45,7 @@ python adapters/source/oem_check.py /path/to/reference-files
 python adapters/source/mesh_check.py /path/to/reference-files
 python adapters/source/wrist_check.py /path/to/reference-files
 python adapters/source/profile_checks.py /path/to/reference-files
+python adapters/source/ring_check.py /path/to/reference-files
 ```
 
 For a smaller check, supply the named reference parts only. Use a separate output so that the full report stays intact.

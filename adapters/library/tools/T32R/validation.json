@@ -5,9 +5,9 @@
  "key": "T32R",
  "side": "tool",
  "step_ok": true,
- "plate_g_7075": 68.402,
+ "plate_g_7075": 79.526,
  "assembly_face_z_mm": -37.15,
- "z_min": -37.163,
- "z_max": -23.487,
+ "z_min": -37.1629,
+ "z_max": -23.4877,
  "signal_only": true
 }

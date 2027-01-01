@@ -2360,13 +2360,13 @@
     "routes": [
       {
         "mode": "keep",
-        "family": "T26",
+        "family": "T26L",
         "level": "STEP",
         "refs": [
           "ry-h1-16_2"
         ],
-        "note": "Keep the matching Ø36 outer ring. Mount it before closing the wrist. Check the countersink and side port.",
-        "note_zh": "保留本型号 Ø36 原厂圈，先装圈再合腕，确认沉头和侧出口。",
+        "note": "Keep the Ø36 / Ø19 stock ring. Seat it between the inner register and outer lip before joining it to the hand.",
+        "note_zh": "保留 Ø36 / Ø19 原配圈，放入内外双止口后再与手部装配。",
         "oem_mm": 12
       },
       {
@@ -2376,8 +2376,8 @@
         "refs": [
           "full_ry-h1-16"
         ],
-        "note": "Three-lobed male wrist. Align all six side holes and the shoulder.",
-        "note_zh": "三瓣凸腕，按六个侧孔与肩面定位。"
+        "note": "Keep the Ø32 stem between the cuff and a Ø22.68 inner core. Start the six side screws only after the shoulder seats.",
+        "note_zh": "Ø32 三瓣腕与内芯、外套筒嵌合。贴肩后开始装六个侧向螺钉。"
       }
     ],
     "id": "tool-ruiyan-ry-h1-16"
@@ -2397,8 +2397,8 @@
         "refs": [
           "ry-h1-16-a2_2"
         ],
-        "note": "Keep the matching Ø34 outer ring. Mount it before closing the wrist. Check the countersink and side port.",
-        "note_zh": "保留本型号 Ø34 原厂圈，先装圈再合腕，确认沉头和侧出口。",
+        "note": "Keep the Ø34 / Ø18 stock ring. Seat it between the inner register and outer lip before joining it to the hand.",
+        "note_zh": "保留 Ø34 / Ø18 原配圈，放入内外双止口后再与手部装配。",
         "oem_mm": 3
       },
       {
@@ -2408,8 +2408,8 @@
         "refs": [
           "full_ry-h1-16-a2"
         ],
-        "note": "A Ø30 female wrist receives the insert. Clock the open cable sector toward the missing sixth hole.",
-        "note_zh": "Ø30 腕孔接内插头，线槽对准缺失的第六孔。"
+        "note": "Support the Ø30 / Ø34 socket on both sides. Align the open sector with the cable and use the five radial driver windows.",
+        "note_zh": "Ø30 / Ø34 薄壁腕孔内外支承，缺口朝向电缆，五个侧向窗口供螺钉和工具进出。"
       }
     ],
     "id": "tool-ruiyan-ry-h1-16-a2"
@@ -2429,8 +2429,8 @@
         "refs": [
           "ry-h2_2"
         ],
-        "note": "Keep the matching Ø34 outer ring. Mount it before closing the wrist. Check the countersink and side port.",
-        "note_zh": "保留本型号 Ø34 原厂圈，先装圈再合腕，确认沉头和侧出口。",
+        "note": "Keep the Ø34 / Ø18 stock ring. Seat it between the inner register and outer lip before joining it to the hand.",
+        "note_zh": "保留 Ø34 / Ø18 原配圈，放入内外双止口后再与手部装配。",
         "oem_mm": 3
       },
       {
@@ -2440,8 +2440,8 @@
         "refs": [
           "full_ry-h2"
         ],
-        "note": "A Ø30 female wrist receives the insert. Clock the open cable sector toward the missing sixth hole.",
-        "note_zh": "Ø30 腕孔接内插头，线槽对准缺失的第六孔。"
+        "note": "Support the Ø30 / Ø34 socket on both sides. Align the open sector with the cable and use the five radial driver windows.",
+        "note_zh": "Ø30 / Ø34 薄壁腕孔内外支承，缺口朝向电缆，五个侧向窗口供螺钉和工具进出。"
       }
     ],
     "id": "tool-ruiyan-ry-h2"
@@ -2527,8 +2527,8 @@
         "refs": [
           "ry-h5_2"
         ],
-        "note": "Keep the matching Ø34 outer ring. Mount it before closing the wrist. Check the countersink and side port.",
-        "note_zh": "保留本型号 Ø34 原厂圈，先装圈再合腕，确认沉头和侧出口。",
+        "note": "Keep the Ø34 / Ø18 stock ring. Seat it between the inner register and outer lip before joining it to the hand.",
+        "note_zh": "保留 Ø34 / Ø18 原配圈，放入内外双止口后再与手部装配。",
         "oem_mm": 3
       },
       {
@@ -2538,8 +2538,8 @@
         "refs": [
           "full_ry-h5"
         ],
-        "note": "A Ø30 female wrist receives the insert. Clock the open cable sector toward the missing sixth hole.",
-        "note_zh": "Ø30 腕孔接内插头，线槽对准缺失的第六孔。"
+        "note": "Support the Ø30 / Ø34 socket on both sides. Align the open sector with the cable and use the five radial driver windows.",
+        "note_zh": "Ø30 / Ø34 薄壁腕孔内外支承，缺口朝向电缆，五个侧向窗口供螺钉和工具进出。"
       }
     ],
     "id": "tool-ruiyan-ry-h5"
@@ -2603,8 +2603,8 @@
         "refs": [
           "full_ry-h7"
         ],
-        "note": "A Ø30 female wrist receives the insert. Clock the open cable sector toward the missing sixth hole.",
-        "note_zh": "Ø30 腕孔接内插头，线槽对准缺失的第六孔。"
+        "note": "Support the Ø30 / Ø34 socket on both sides. Align the open sector with the cable and use the five radial driver windows.",
+        "note_zh": "Ø30 / Ø34 薄壁腕孔内外支承，缺口朝向电缆，五个侧向窗口供螺钉和工具进出。"
       }
     ],
     "id": "tool-ruiyan-ry-h7"

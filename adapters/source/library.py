@@ -189,6 +189,26 @@ def tool_plate(s):
 
             a = cut(a, radial(s["bore"] / 2, s["port"] / 2 - 0.6))
             a = cut(a, radial(s["spot"][0] / 2, s["spot"][1]))
+        if "core" in s:
+            # A Ø23 opening passes all the way through the three-lobed stem.
+            # Close the annulus behind its projecting end, leaving axial clearance.
+            od, bore, reach, depth = s["core"]
+            ir, post, lip = bore / 2, od / 2, s["port"] / 2
+            heel = seat + depth
+            nose = heel - reach
+            core = rev(
+                [
+                    (ir, CH),
+                    (ir, nose + 0.26),
+                    (ir + 0.26, nose),
+                    (post - 0.32, nose),
+                    (post, nose + 0.32),
+                    (post, heel),
+                    (lip + 0.2, heel),
+                    (lip + 0.2, CH),
+                ]
+            )
+            a = fuse(a, core)
     elif s["style"] == "ring":
         # The original axial screws already attach the ring to the palm.
         # Raise the contact floor so that the radial heads clear the plate.
@@ -262,6 +282,40 @@ def tool_plate(s):
         if "notch" in s:
             w, v = s["notch"]
             a = cut(a, box(-w / 2, -19, end - 0.1, w, 19.0, v))
+        if "shield" in s:
+            # The factory thin female wrist surrounds the post. Leave a U gate
+            # at each native countersink and a wider gap for the connector.
+            inside, od, depth = s["shield"]
+            ir, r = inside / 2, od / 2
+            tip = z - depth
+            lip = rev(
+                [
+                    (ir, z + 0.2),
+                    (ir, tip + 0.38),
+                    (ir + 0.38, tip),
+                    (r - 0.42, tip),
+                    (r, tip + 0.42),
+                    (r, z + 0.2),
+                ]
+            )
+            w = s["lead_exit"]
+            lip = cut(lip, box(-w / 2, -r - 2, tip - 1, w, r + 2, depth + 2))
+            for deg in s["angles"]:
+                radius = s["gate"] / 2
+                cross = z - s["station"]
+                gate = fuse(
+                    xcyl(radius, ir - 2, r + 1, 0, cross),
+                    box(
+                        ir - 2,
+                        -radius,
+                        tip - 1,
+                        r - ir + 3,
+                        radius * 2,
+                        cross - tip + 1,
+                    ),
+                )
+                lip = cut(lip, rot(gate, deg))
+            a = fuse(a, lip)
     elif s["style"] == "tongue":
         seat = z - s["skirt"]
         r = s["span"] / 2
@@ -581,6 +635,17 @@ def families():
     return list(REGISTRY.values())
 
 
+def integrated_volume(shape):
+    from OCP.GProp import GProp_GProps
+    from OCP.BRepGProp import BRepGProp
+
+    # Use the same adaptive quadrature on both STEP boundaries. Trimmed
+    # cylindrical driver openings can be split differently by a round-trip.
+    props = GProp_GProps()
+    BRepGProp.VolumeProperties_s(shape, props, 1e-8)
+    return abs(props.Mass())
+
+
 def emit(k):
     s = family(k)
     side = s["side"]
@@ -609,13 +674,13 @@ def emit(k):
     t = readstep(path / "module.step")
     valid = BRepCheck_Analyzer(t).IsValid()
     assert valid and solids(t) == len(parts), (k, solids(t), len(parts), valid)
-    assert abs(volume(plate) - volume(q)) < 0.02
+    assert abs(integrated_volume(plate) - integrated_volume(q)) < 0.02
     b = bbox(plate).Get()
     res.update(
         key=k,
         side=side,
         step_ok=valid,
-        plate_g_7075=round(volume(plate) * 0.00281, 3),
+        plate_g_7075=round(integrated_volume(plate) * 0.00281, 3),
         assembly_face_z_mm=plane_z(s),
         z_min=round(b[2], 4),
         z_max=round(b[5], 4),

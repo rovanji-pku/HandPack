@@ -175,9 +175,9 @@
   "key": "T26",
   "side": "tool",
   "step_ok": true,
-  "plate_g_7075": 81.463,
+  "plate_g_7075": 83.645,
   "assembly_face_z_mm": -30.0,
-  "z_min": -31.2546,
+  "z_min": -32.3086,
   "z_max": -23.4877,
   "signal_only": true
  },
@@ -214,9 +214,9 @@
   "key": "T34",
   "side": "tool",
   "step_ok": true,
-  "plate_g_7075": 67.592,
+  "plate_g_7075": 69.404,
   "assembly_face_z_mm": -29.0,
-  "z_min": -30.161,
+  "z_min": -32.1046,
   "z_max": -23.4877,
   "signal_only": true
  },
@@ -266,7 +266,7 @@
   "key": "T30R",
   "side": "tool",
   "step_ok": true,
-  "plate_g_7075": 74.983,
+  "plate_g_7075": 78.894,
   "assembly_face_z_mm": -29.0,
   "z_min": -37.5587,
   "z_max": -23.4877,
@@ -279,10 +279,10 @@
   "key": "T32R",
   "side": "tool",
   "step_ok": true,
-  "plate_g_7075": 68.402,
+  "plate_g_7075": 79.526,
   "assembly_face_z_mm": -37.15,
-  "z_min": -37.163,
-  "z_max": -23.487,
+  "z_min": -37.1629,
+  "z_max": -23.4877,
   "signal_only": true
  },
  {
@@ -451,6 +451,19 @@
   "plate_g_7075": 70.962,
   "assembly_face_z_mm": -29.0,
   "z_min": -33.0113,
+  "z_max": -23.4877,
+  "signal_only": true
+ },
+ {
+  "solids": 23,
+  "candidate_pairs": 33,
+  "overlap": [],
+  "key": "T26L",
+  "side": "tool",
+  "step_ok": true,
+  "plate_g_7075": 83.576,
+  "assembly_face_z_mm": -30.0,
+  "z_min": -32.309,
   "z_max": -23.4877,
   "signal_only": true
  }

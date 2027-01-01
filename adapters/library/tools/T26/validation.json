@@ -5,9 +5,9 @@
  "key": "T26",
  "side": "tool",
  "step_ok": true,
- "plate_g_7075": 81.463,
+ "plate_g_7075": 83.645,
  "assembly_face_z_mm": -30.0,
- "z_min": -31.2546,
+ "z_min": -32.3086,
  "z_max": -23.4877,
  "signal_only": true
 }

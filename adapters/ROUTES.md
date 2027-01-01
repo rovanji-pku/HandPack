@@ -20,7 +20,7 @@ The two columns end at the same device datum where a reference offset is known. 
 | BrainCo Revo 2 Touch RMQN01002 | [T38](FAMILIES.md#t38) · STEP | [T49](FAMILIES.md#t49) · STEP | 15.25 / 32.1 mm | 16.85 mm |
 | Inspire Robots RH56BFX RMU01027 | [T38I](FAMILIES.md#t38i) · PROFILE | [T49](FAMILIES.md#t49) · STEP | 5.5 / 10.5 mm | 5 mm |
 | Inspire Robots RH56DFX RMU01027 | [T38I](FAMILIES.md#t38i) · PROFILE | [T49](FAMILIES.md#t49) · STEP | 5.5 / 10.5 mm | 5 mm |
-| Ruiyan RY-H1(16)  | [T32R](FAMILIES.md#t32r) · STEP | [T26](FAMILIES.md#t26) · STEP | 13.65 / 18.5 mm | 4.85 mm |
+| Ruiyan RY-H1(16)  | [T32R](FAMILIES.md#t32r) · STEP | [T26L](FAMILIES.md#t26l) · STEP | 13.65 / 18.5 mm | 4.85 mm |
 | Ruiyan RY-H1(16)-A2  | [T30R](FAMILIES.md#t30r) · STEP | [T26](FAMILIES.md#t26) · STEP | 5.5 / 9.5 mm | 4 mm |
 | Ruiyan RY-H2  | [T30R](FAMILIES.md#t30r) · STEP | [T26](FAMILIES.md#t26) · STEP | 5.5 / 9.5 mm | 4 mm |
 | Ruiyan RY-H2-A1  | [T24D](FAMILIES.md#t24d) · STEP | [T24](FAMILIES.md#t24) · STEP | 5.5 / 11.3 mm | 5.8 mm |

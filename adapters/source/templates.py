@@ -81,6 +81,12 @@ def spec(s):
             a.append(
                 f"Sleeve ID Ø{fmt(s['port'])}, OD Ø{fmt(s['outer'])}. Lip projects {fmt(s['skirt'])}."
             )
+        if "core" in s:
+            d, b, h, _ = s["core"]
+            a.append(f"Inside support Ø{d} × {h}, central opening Ø{b}.")
+        if "shield" in s:
+            b, d, h = s["shield"]
+            a.append(f"Outer cuff ID Ø{b}, OD Ø{d}, reach {h}.")
         if "throat" in s:
             a.append(
                 "Socket Ø"
@@ -246,6 +252,10 @@ def entities(s):
         )
     if rad:
         C("RELIEF", 0, 0, s["outer"])
+        for name in ("shield", "core"):
+            if name in s:
+                for d in s[name][:2]:
+                    C("GUIDE", 0, 0, d)
         if "throat" in s:
             C("RELIEF", 0, 0, s["throat"])
         for a in s["angles"]:

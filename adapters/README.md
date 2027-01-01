@@ -8,7 +8,11 @@ One arm plate, one tool plate and the same [C04 coupling](../hardware/HandPack-C
 
 [**Save the offline 3D selector**](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/adapters/index.html) · [Arms](INDEX.md#arms) · [Hands and grippers](INDEX.md#hands-and-grippers) · [Direct vs. retained](ROUTES.md) · [A4 gauge book](faces.pdf) · [CSV](models.csv)
 
-The catalogue has **128 model and revision entries across 22 brands**. Eight arm designs and 27 tool designs, including gauges, share the automatic interface. Twenty-eight entries offer both mounting routes. Six entries identify interfaces that still need a drawing. Four routes provide measurement gauges only. The [S68 manual joint](../manual/) has its own parts and fastening method.
+The catalogue has **128 model and revision entries across 22 brands**. Eight arm designs and 28 tool designs, including gauges, share the automatic interface. Twenty-eight entries offer both mounting routes. Six entries identify interfaces that still need a drawing. Four routes provide measurement gauges only. The [S68 manual joint](../manual/) has its own parts and fastening method.
+
+## Support both sides of the wrist
+
+The [nested seats](RINGS.md) follow the inside and outside surfaces of the original Ruiyan rings. T30R adds a slotted outer guard around the five-hole post. T32R supports the inside of the three-lobed wrist. The original Ø34 and Ø36 accessories share six screw centres but need different inner and outer registers. Choose T26 or T26L by the measured ring.
 
 ## Keep the ring or remove it?
 
@@ -47,7 +51,7 @@ These STEP assemblies contain HandPack parts in the locked position. Original wr
 
 ## What has been checked
 
-The [reference checks](CHECKS.md) cover 95 STEP registrations and 12 mesh registrations. The [216-row matrix](results/pairings.csv) describes the common side and separation of the arm and tool modules. The [C04 film and simulation](../README.md#run-a-swap) cover the original three-tool rack. Physical fit, screw retention, loaded cycling and device-level electrical operation remain open.
+The [reference checks](CHECKS.md) cover 95 STEP registrations and 12 mesh registrations. The [224-row matrix](results/pairings.csv) describes the common side and separation of the arm and tool modules. The [C04 film and simulation](../README.md#run-a-swap) cover the original three-tool rack. Physical fit, screw retention, loaded cycling and device-level electrical operation remain open.
 
 Teal and orange signal parts reserve packaging space. Each tool keeps its own connector and short harness. The two leads stay on the arm. Power conversion, transceivers and pin assignments need a separate design for each device.
 
