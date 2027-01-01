@@ -13,7 +13,7 @@ function gaugeSVG(a,t) {
   for(const [p,cy,flip] of [[a,86,1],[t,203,-1]]){
     const cx=108;
     const [d,n]=p.pattern;
-    const radial=p.mode==="radial";
+    const radial=p.mode==="radial"||p.mode==="cross";
     text(14,cy-51,p.id+"    /    "+document.getElementById(p.side).value,4.5);
     text(14,cy-27,p.side.toUpperCase()+" PLATE",3.6);
     text(14,cy-19,n+" × M"+p.m+(radial?" radial":""));
@@ -25,7 +25,7 @@ function gaugeSVG(a,t) {
     text(158,cy-11,"68 × 68");
     text(158,cy+1,radial?"Spokes show":"Dashed rings");
     text(158,cy+8,radial?"radial axes":"PCD / pilot");
-    if(radial)text(158,cy+15,"4.1 below lip");
+    if(radial)text(158,cy+15,p.drive?p.drive.z+" from seat":"4.1 below lip");
     line(cx-46,cy,cx+46,cy,.1);line(cx,cy-46,cx,cy+46,.1);
     circle(cx,cy,p.bore/2);
     const dash='stroke-dasharray="1.4 1"';

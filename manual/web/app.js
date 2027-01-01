@@ -9,12 +9,13 @@ const modelSlug = side => $(side).value.normalize("NFKC").replace(/Ø/g,"D").rep
 
 function describe(p){
   const [diam,n,angle]=p.pattern;
-  const layout = p.mode==="radial" ? "Ø38 sleeve" :
+  const layout = p.drive ? "Ø"+diam+" radial" : p.mode==="radial" ? "Ø38 sleeve" :
     p.coords ? p.id==="T15" ? "Ø41 irregular" : p.id==="T02" ? "30 × 10" : "20 × 38" :
     "Ø"+diam+" PCD";
   const id=p.id;
   const reg=p.register;
-  const feature = p.hold ? "Subplate gauge only · blocked on the complete device" :
+  const feature = p.hold ? "Gauge only · check the exposed mounting face" :
+    p.drive ? (p.id==="T23"?"Bare wrist · D-shaped post":"Bare wrist · inner pilot + outer cuff") :
     reg?.outside ? ((reg.inside||p.spigot)?"Inner pilot + outer cup":"Outer support cup")+" · Ø"+reg.outside[0]+" mm rim" : "";
   const sources=p.sources.map((url,i)=>'<a href="'+url+'" target="_blank" rel="noopener">['+(i+1)+']</a>').join(" ");
   $(p.side+"Code").textContent=id;
@@ -25,7 +26,22 @@ function describe(p){
     <details><summary>${labels[p.basis]} · fit notes &amp; sources</summary>
     <p>${p.note}</p><p>Print ${p.bed} face down. Sources ${sources}</p></details>
     <div class="links"><a href="print/${p.file}.stl" download="${modelSlug(p.side)}_${id}.stl">↓ STL</a>
-    <a href="cad/${p.file}.step" download="${modelSlug(p.side)}_${id}.step">↓ STEP</a></div>`;
+    <a href="cad/${p.file}.step" download="${modelSlug(p.side)}_${id}.step">↓ STEP</a>
+    <button type="button" class="inspect">View face</button></div>`;
+  const info=$(p.side+"Info");
+  info.querySelector(".inspect").onclick=()=>{
+    document.querySelector('[data-mode="'+p.side+'"]').click();
+    $("stage").scrollIntoView({block:"nearest"});
+  };
+  const current=$(p.side).value;
+  const alternatives=profiles.flatMap(row=>row.models).filter(name=>name!==current&&name.split(" · ")[0]===current.split(" · ")[0]);
+  for(const name of alternatives){
+    const link=document.createElement("button");
+    link.className="switchMount";
+    link.textContent="Switch to "+name.split(" · ")[1]+" →";
+    link.onclick=()=>{$(p.side).value=name;refresh()};
+    info.appendChild(link);
+  }
 }
 
 function refresh(){

@@ -1,0 +1,8 @@
+model,plate,solid_index,axial_samples,max_intersection_mm3,radial_holes,probe_diameter_mm,probe_intersection_mm3,overtravel_mm3
+ry-h1-16,T22,368,6,0.0,6,2.34,0.0,7.7519
+ry-h1-16-a2,T21,78,6,0.0,5,3.0,0.0,8.615
+ry-h2,T21,141,6,0.0,5,3.0,0.0,8.9745
+ry-h5,T21,4,6,0.0,5,3.0,0.0,8.9522
+ry-h7,T21,62,6,0.0,5,3.0,0.0,9.7036
+Pro_Right,T23,0,6,0.0,4,4.0,0.0,64.4799
+Pro_Left,T23,34,6,0.0,4,4.0,0.0,64.4377

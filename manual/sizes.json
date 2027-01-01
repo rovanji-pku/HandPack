@@ -196,6 +196,27 @@
     "height": 10
   },
   {
+    "id": "T21",
+    "cc": 50.66,
+    "triangles": 16476,
+    "bed": "joint",
+    "height": 10
+  },
+  {
+    "id": "T22",
+    "cc": 49.95,
+    "triangles": 16576,
+    "bed": "joint",
+    "height": 10
+  },
+  {
+    "id": "T23",
+    "cc": 58.04,
+    "triangles": 13650,
+    "bed": "joint",
+    "height": 10
+  },
+  {
     "id": "fit-arm",
     "cc": 9.93,
     "triangles": 4106,

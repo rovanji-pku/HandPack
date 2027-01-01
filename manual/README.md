@@ -27,6 +27,25 @@ S68 is a manual, mechanical interface for bench experiments. An arm plate can st
 
 The **drawing** label points to a dimensioned interface. **Geometry** indicates dimensions taken in part from CAD or meshes, where tap size and available depth can be ambiguous. **Family** gives a trial gauge for a shared pattern. Inspect the notes for the exact version. The four holes in the RY-J1-0102-90 internal plate sit 42 mm behind the motor end and cannot mount a complete gripper.
 
+## Bare wrist or factory adapter
+
+Look at the hardware on the hand before choosing a plate. The selector can switch between the two mounting states on the same Ruiyan model. Use **View face** to see the device side. The two paths use different screws.
+
+| Device | Bare wrist | With the factory part in place |
+| --- | --- | --- |
+| Ruiyan RY-H1 (16) | [T22](INDEX.md#t22) · Ø32 stem, six radial holes | [T20](INDEX.md#t20) · Ø36 flange |
+| Ruiyan RY-H1 (16) A2, H2, H5 | [T21](INDEX.md#t21) · Ø34 socket, five radial holes | [T11](INDEX.md#t11) · Ø34 adapter |
+| Ruiyan RY-H7 | [T21](INDEX.md#t21) · Ø34 socket, five radial holes | [T14](INDEX.md#t14) · Ø48 TT adapter |
+| AGIBOT OmniHand Pro 2025 L / R | [T23](INDEX.md#t23) · Ø38.2 socket and two pins | [T09](INDEX.md#t09) only for flange 230100169901 |
+
+**T21.** Slide five plain M3 nuts into the open pockets at the tip of the Ø29.3 post. Keep the flats against the guide walls. Align the port with the split in the outer cuff. The 2 mm wrist wall sits between the post and the Ø34.7 seat. The wider opening clears the connector housing. Fit the radial screws through the five scallops. A tip must pass the nut and stay outside the Ø18 cable passage. Verify countersink depth and screw length on the actual wrist.
+
+**T22.** The original H1 uses the opposite arrangement. Slide its Ø32 stem into the sleeve, then insert the six radial screws from the outside. Check M3 tapping and depth in the factory part before fitting.
+
+**T23.** Load four M4 nuts into the D-shaped post, align the two pin pockets and insert the hand. Follow the positions of the four factory radial holes. Check screw and plug reach with the hand supported.
+
+The [bare wrist checks](bare-wrists.csv) use the wrist component extracted from each full hand STEP. The [registration table](wrist_fit.py) records the component index, origin and clocking. Run `python -m manual.wrist_fit /path/to/assemblies` with the STEP files named after the first CSV column plus `.step`. The test checks six axial positions, radial bore paths and a positive seating stop. Loose wiring, thread strength and the rest of the moving hand require separate checks.
+
 ## Seats for thin rims
 
 Each ring seats axially against a flat shoulder. A pilot on the inside and a cup on the outside limit sideways movement. Nominal radial clearance is 0.35 mm per side. Screws supply retention. The lips have lead-in bevels and do not squeeze the factory ring during assembly.

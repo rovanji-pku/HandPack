@@ -9,16 +9,19 @@ A01,T07,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / Real
 A01,T08,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan GEN72 / RealMan RML63 / RealMan RX75 / RealMan RX75S / RealMan ECO2,Wuji Hand 2.1 / Wuji Hand 2.2 / Wuji Hand 2.3
 A01,T09,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan GEN72 / RealMan RML63 / RealMan RX75 / RealMan RX75S / RealMan ECO2,AGIBOT OmniHand O12 (adapter 230100169901)
 A01,T10,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan GEN72 / RealMan RML63 / RealMan RX75 / RealMan RX75S / RealMan ECO2,Franka Hand R50010
-A01,T11,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan GEN72 / RealMan RML63 / RealMan RX75 / RealMan RX75S / RealMan ECO2,Ruiyan RY-H1 (16) A2 / Ruiyan RY-H2 / Ruiyan RY-H5
+A01,T11,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan GEN72 / RealMan RML63 / RealMan RX75 / RealMan RX75S / RealMan ECO2,Ruiyan RY-H1 (16) A2 · factory adapter / Ruiyan RY-H2 · factory adapter / Ruiyan RY-H5 · factory adapter
 A01,T12,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan GEN72 / RealMan RML63 / RealMan RX75 / RealMan RX75S / RealMan ECO2,Ruiyan RY-H2 A1 / Ruiyan RY-H2 W0611
 A01,T13,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan GEN72 / RealMan RML63 / RealMan RX75 / RealMan RX75S / RealMan ECO2,Ruiyan RY-H6 S611
-A01,T14,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan GEN72 / RealMan RML63 / RealMan RX75 / RealMan RX75S / RealMan ECO2,Ruiyan RY-H7 / TT
+A01,T14,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan GEN72 / RealMan RML63 / RealMan RX75 / RealMan RX75S / RealMan ECO2,Ruiyan RY-H7 · factory adapter
 A01,T15,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan GEN72 / RealMan RML63 / RealMan RX75 / RealMan RX75S / RealMan ECO2,Ruiyan RY-J1-0102-110
 A01,T16,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan GEN72 / RealMan RML63 / RealMan RX75 / RealMan RX75S / RealMan ECO2,Ruiyan RY-J1-0102-90
 A01,T17,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan GEN72 / RealMan RML63 / RealMan RX75 / RealMan RX75S / RealMan ECO2,Robotiq 2F-85 (A50 coupling) / Robotiq 2F-140 (A50 coupling) / Robotiq Hand-E (A50 coupling) / TESOLLO Delto (A50 frame)
 A01,T18,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan GEN72 / RealMan RML63 / RealMan RX75 / RealMan RX75S / RealMan ECO2,BrainCo RevoTron (wrist connector)
 A01,T19,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan GEN72 / RealMan RML63 / RealMan RX75 / RealMan RX75S / RealMan ECO2,Ruiyan RY-J1-0102-120
-A01,T20,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan GEN72 / RealMan RML63 / RealMan RX75 / RealMan RX75S / RealMan ECO2,Ruiyan RY-H1 (16)
+A01,T20,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan GEN72 / RealMan RML63 / RealMan RX75 / RealMan RX75S / RealMan ECO2,Ruiyan RY-H1 (16) · factory adapter
+A01,T21,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan GEN72 / RealMan RML63 / RealMan RX75 / RealMan RX75S / RealMan ECO2,Ruiyan RY-H1 (16) A2 · bare wrist / Ruiyan RY-H2 · bare wrist / Ruiyan RY-H5 · bare wrist / Ruiyan RY-H7 · bare wrist
+A01,T22,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan GEN72 / RealMan RML63 / RealMan RX75 / RealMan RX75S / RealMan ECO2,Ruiyan RY-H1 (16) · bare wrist
+A01,T23,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan GEN72 / RealMan RML63 / RealMan RX75 / RealMan RX75S / RealMan ECO2,AGIBOT OmniHand Pro 2025 R · bare wrist / AGIBOT OmniHand Pro 2025 L · bare wrist
 A02,T01,0.0,RealMan GEN62,AgileX PiPER two-finger gripper
 A02,T02,0.0,RealMan GEN62,Unitree Dex3-1 R
 A02,T03,0.0,RealMan GEN62,Sharpa Wave W01 R
@@ -29,16 +32,19 @@ A02,T07,0.0,RealMan GEN62,Wuji Hand (Direct Adapter Mount)
 A02,T08,0.0,RealMan GEN62,Wuji Hand 2.1 / Wuji Hand 2.2 / Wuji Hand 2.3
 A02,T09,0.0,RealMan GEN62,AGIBOT OmniHand O12 (adapter 230100169901)
 A02,T10,0.0,RealMan GEN62,Franka Hand R50010
-A02,T11,0.0,RealMan GEN62,Ruiyan RY-H1 (16) A2 / Ruiyan RY-H2 / Ruiyan RY-H5
+A02,T11,0.0,RealMan GEN62,Ruiyan RY-H1 (16) A2 · factory adapter / Ruiyan RY-H2 · factory adapter / Ruiyan RY-H5 · factory adapter
 A02,T12,0.0,RealMan GEN62,Ruiyan RY-H2 A1 / Ruiyan RY-H2 W0611
 A02,T13,0.0,RealMan GEN62,Ruiyan RY-H6 S611
-A02,T14,0.0,RealMan GEN62,Ruiyan RY-H7 / TT
+A02,T14,0.0,RealMan GEN62,Ruiyan RY-H7 · factory adapter
 A02,T15,0.0,RealMan GEN62,Ruiyan RY-J1-0102-110
 A02,T16,0.0,RealMan GEN62,Ruiyan RY-J1-0102-90
 A02,T17,0.0,RealMan GEN62,Robotiq 2F-85 (A50 coupling) / Robotiq 2F-140 (A50 coupling) / Robotiq Hand-E (A50 coupling) / TESOLLO Delto (A50 frame)
 A02,T18,0.0,RealMan GEN62,BrainCo RevoTron (wrist connector)
 A02,T19,0.0,RealMan GEN62,Ruiyan RY-J1-0102-120
-A02,T20,0.0,RealMan GEN62,Ruiyan RY-H1 (16)
+A02,T20,0.0,RealMan GEN62,Ruiyan RY-H1 (16) · factory adapter
+A02,T21,0.0,RealMan GEN62,Ruiyan RY-H1 (16) A2 · bare wrist / Ruiyan RY-H2 · bare wrist / Ruiyan RY-H5 · bare wrist / Ruiyan RY-H7 · bare wrist
+A02,T22,0.0,RealMan GEN62,Ruiyan RY-H1 (16) · bare wrist
+A02,T23,0.0,RealMan GEN62,AGIBOT OmniHand Pro 2025 R · bare wrist / AGIBOT OmniHand Pro 2025 L · bare wrist
 A03,T01,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),AgileX PiPER two-finger gripper
 A03,T02,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),Unitree Dex3-1 R
 A03,T03,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),Sharpa Wave W01 R
@@ -49,16 +55,19 @@ A03,T07,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check ta
 A03,T08,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),Wuji Hand 2.1 / Wuji Hand 2.2 / Wuji Hand 2.3
 A03,T09,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),AGIBOT OmniHand O12 (adapter 230100169901)
 A03,T10,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),Franka Hand R50010
-A03,T11,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),Ruiyan RY-H1 (16) A2 / Ruiyan RY-H2 / Ruiyan RY-H5
+A03,T11,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),Ruiyan RY-H1 (16) A2 · factory adapter / Ruiyan RY-H2 · factory adapter / Ruiyan RY-H5 · factory adapter
 A03,T12,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),Ruiyan RY-H2 A1 / Ruiyan RY-H2 W0611
 A03,T13,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),Ruiyan RY-H6 S611
-A03,T14,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),Ruiyan RY-H7 / TT
+A03,T14,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),Ruiyan RY-H7 · factory adapter
 A03,T15,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),Ruiyan RY-J1-0102-110
 A03,T16,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),Ruiyan RY-J1-0102-90
 A03,T17,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),Robotiq 2F-85 (A50 coupling) / Robotiq 2F-140 (A50 coupling) / Robotiq Hand-E (A50 coupling) / TESOLLO Delto (A50 frame)
 A03,T18,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),BrainCo RevoTron (wrist connector)
 A03,T19,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),Ruiyan RY-J1-0102-120
-A03,T20,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),Ruiyan RY-H1 (16)
+A03,T20,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),Ruiyan RY-H1 (16) · factory adapter
+A03,T21,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),Ruiyan RY-H1 (16) A2 · bare wrist / Ruiyan RY-H2 · bare wrist / Ruiyan RY-H5 · bare wrist / Ruiyan RY-H7 · bare wrist
+A03,T22,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),Ruiyan RY-H1 (16) · bare wrist
+A03,T23,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),AGIBOT OmniHand Pro 2025 R · bare wrist / AGIBOT OmniHand Pro 2025 L · bare wrist
 A04,T01,0.0,AgileX NERO,AgileX PiPER two-finger gripper
 A04,T02,0.0,AgileX NERO,Unitree Dex3-1 R
 A04,T03,0.0,AgileX NERO,Sharpa Wave W01 R
@@ -69,16 +78,19 @@ A04,T07,0.0,AgileX NERO,Wuji Hand (Direct Adapter Mount)
 A04,T08,0.0,AgileX NERO,Wuji Hand 2.1 / Wuji Hand 2.2 / Wuji Hand 2.3
 A04,T09,0.0,AgileX NERO,AGIBOT OmniHand O12 (adapter 230100169901)
 A04,T10,0.0,AgileX NERO,Franka Hand R50010
-A04,T11,0.0,AgileX NERO,Ruiyan RY-H1 (16) A2 / Ruiyan RY-H2 / Ruiyan RY-H5
+A04,T11,0.0,AgileX NERO,Ruiyan RY-H1 (16) A2 · factory adapter / Ruiyan RY-H2 · factory adapter / Ruiyan RY-H5 · factory adapter
 A04,T12,0.0,AgileX NERO,Ruiyan RY-H2 A1 / Ruiyan RY-H2 W0611
 A04,T13,0.0,AgileX NERO,Ruiyan RY-H6 S611
-A04,T14,0.0,AgileX NERO,Ruiyan RY-H7 / TT
+A04,T14,0.0,AgileX NERO,Ruiyan RY-H7 · factory adapter
 A04,T15,0.0,AgileX NERO,Ruiyan RY-J1-0102-110
 A04,T16,0.0,AgileX NERO,Ruiyan RY-J1-0102-90
 A04,T17,0.0,AgileX NERO,Robotiq 2F-85 (A50 coupling) / Robotiq 2F-140 (A50 coupling) / Robotiq Hand-E (A50 coupling) / TESOLLO Delto (A50 frame)
 A04,T18,0.0,AgileX NERO,BrainCo RevoTron (wrist connector)
 A04,T19,0.0,AgileX NERO,Ruiyan RY-J1-0102-120
-A04,T20,0.0,AgileX NERO,Ruiyan RY-H1 (16)
+A04,T20,0.0,AgileX NERO,Ruiyan RY-H1 (16) · factory adapter
+A04,T21,0.0,AgileX NERO,Ruiyan RY-H1 (16) A2 · bare wrist / Ruiyan RY-H2 · bare wrist / Ruiyan RY-H5 · bare wrist / Ruiyan RY-H7 · bare wrist
+A04,T22,0.0,AgileX NERO,Ruiyan RY-H1 (16) · bare wrist
+A04,T23,0.0,AgileX NERO,AGIBOT OmniHand Pro 2025 R · bare wrist / AGIBOT OmniHand Pro 2025 L · bare wrist
 A05,T01,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18,AgileX PiPER two-finger gripper
 A05,T02,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18,Unitree Dex3-1 R
 A05,T03,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18,Sharpa Wave W01 R
@@ -89,16 +101,19 @@ A05,T07,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Unive
 A05,T08,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18,Wuji Hand 2.1 / Wuji Hand 2.2 / Wuji Hand 2.3
 A05,T09,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18,AGIBOT OmniHand O12 (adapter 230100169901)
 A05,T10,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18,Franka Hand R50010
-A05,T11,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18,Ruiyan RY-H1 (16) A2 / Ruiyan RY-H2 / Ruiyan RY-H5
+A05,T11,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18,Ruiyan RY-H1 (16) A2 · factory adapter / Ruiyan RY-H2 · factory adapter / Ruiyan RY-H5 · factory adapter
 A05,T12,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18,Ruiyan RY-H2 A1 / Ruiyan RY-H2 W0611
 A05,T13,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18,Ruiyan RY-H6 S611
-A05,T14,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18,Ruiyan RY-H7 / TT
+A05,T14,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18,Ruiyan RY-H7 · factory adapter
 A05,T15,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18,Ruiyan RY-J1-0102-110
 A05,T16,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18,Ruiyan RY-J1-0102-90
 A05,T17,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18,Robotiq 2F-85 (A50 coupling) / Robotiq 2F-140 (A50 coupling) / Robotiq Hand-E (A50 coupling) / TESOLLO Delto (A50 frame)
 A05,T18,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18,BrainCo RevoTron (wrist connector)
 A05,T19,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18,Ruiyan RY-J1-0102-120
-A05,T20,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18,Ruiyan RY-H1 (16)
+A05,T20,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18,Ruiyan RY-H1 (16) · factory adapter
+A05,T21,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18,Ruiyan RY-H1 (16) A2 · bare wrist / Ruiyan RY-H2 · bare wrist / Ruiyan RY-H5 · bare wrist / Ruiyan RY-H7 · bare wrist
+A05,T22,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18,Ruiyan RY-H1 (16) · bare wrist
+A05,T23,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18,AGIBOT OmniHand Pro 2025 R · bare wrist / AGIBOT OmniHand Pro 2025 L · bare wrist
 A06,T01,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,AgileX PiPER two-finger gripper
 A06,T02,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Unitree Dex3-1 R
 A06,T03,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Sharpa Wave W01 R
@@ -109,16 +124,19 @@ A06,T07,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Wuji Hand (Direct Adapte
 A06,T08,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Wuji Hand 2.1 / Wuji Hand 2.2 / Wuji Hand 2.3
 A06,T09,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,AGIBOT OmniHand O12 (adapter 230100169901)
 A06,T10,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Franka Hand R50010
-A06,T11,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Ruiyan RY-H1 (16) A2 / Ruiyan RY-H2 / Ruiyan RY-H5
+A06,T11,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Ruiyan RY-H1 (16) A2 · factory adapter / Ruiyan RY-H2 · factory adapter / Ruiyan RY-H5 · factory adapter
 A06,T12,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Ruiyan RY-H2 A1 / Ruiyan RY-H2 W0611
 A06,T13,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Ruiyan RY-H6 S611
-A06,T14,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Ruiyan RY-H7 / TT
+A06,T14,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Ruiyan RY-H7 · factory adapter
 A06,T15,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Ruiyan RY-J1-0102-110
 A06,T16,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Ruiyan RY-J1-0102-90
 A06,T17,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Robotiq 2F-85 (A50 coupling) / Robotiq 2F-140 (A50 coupling) / Robotiq Hand-E (A50 coupling) / TESOLLO Delto (A50 frame)
 A06,T18,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,BrainCo RevoTron (wrist connector)
 A06,T19,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Ruiyan RY-J1-0102-120
-A06,T20,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Ruiyan RY-H1 (16)
+A06,T20,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Ruiyan RY-H1 (16) · factory adapter
+A06,T21,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Ruiyan RY-H1 (16) A2 · bare wrist / Ruiyan RY-H2 · bare wrist / Ruiyan RY-H5 · bare wrist / Ruiyan RY-H7 · bare wrist
+A06,T22,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Ruiyan RY-H1 (16) · bare wrist
+A06,T23,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,AGIBOT OmniHand Pro 2025 R · bare wrist / AGIBOT OmniHand Pro 2025 L · bare wrist
 A07,T01,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5,AgileX PiPER two-finger gripper
 A07,T02,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5,Unitree Dex3-1 R
 A07,T03,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5,Sharpa Wave W01 R
@@ -129,16 +147,19 @@ A07,T07,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 
 A07,T08,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5,Wuji Hand 2.1 / Wuji Hand 2.2 / Wuji Hand 2.3
 A07,T09,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5,AGIBOT OmniHand O12 (adapter 230100169901)
 A07,T10,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5,Franka Hand R50010
-A07,T11,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5,Ruiyan RY-H1 (16) A2 / Ruiyan RY-H2 / Ruiyan RY-H5
+A07,T11,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5,Ruiyan RY-H1 (16) A2 · factory adapter / Ruiyan RY-H2 · factory adapter / Ruiyan RY-H5 · factory adapter
 A07,T12,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5,Ruiyan RY-H2 A1 / Ruiyan RY-H2 W0611
 A07,T13,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5,Ruiyan RY-H6 S611
-A07,T14,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5,Ruiyan RY-H7 / TT
+A07,T14,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5,Ruiyan RY-H7 · factory adapter
 A07,T15,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5,Ruiyan RY-J1-0102-110
 A07,T16,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5,Ruiyan RY-J1-0102-90
 A07,T17,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5,Robotiq 2F-85 (A50 coupling) / Robotiq 2F-140 (A50 coupling) / Robotiq Hand-E (A50 coupling) / TESOLLO Delto (A50 frame)
 A07,T18,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5,BrainCo RevoTron (wrist connector)
 A07,T19,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5,Ruiyan RY-J1-0102-120
-A07,T20,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5,Ruiyan RY-H1 (16)
+A07,T20,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5,Ruiyan RY-H1 (16) · factory adapter
+A07,T21,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5,Ruiyan RY-H1 (16) A2 · bare wrist / Ruiyan RY-H2 · bare wrist / Ruiyan RY-H5 · bare wrist / Ruiyan RY-H7 · bare wrist
+A07,T22,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5,Ruiyan RY-H1 (16) · bare wrist
+A07,T23,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5,AGIBOT OmniHand Pro 2025 R · bare wrist / AGIBOT OmniHand Pro 2025 L · bare wrist
 A08,T01,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,AgileX PiPER two-finger gripper
 A08,T02,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Unitree Dex3-1 R
 A08,T03,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Sharpa Wave W01 R
@@ -149,13 +170,16 @@ A08,T07,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Wuji Hand (Direc
 A08,T08,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Wuji Hand 2.1 / Wuji Hand 2.2 / Wuji Hand 2.3
 A08,T09,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,AGIBOT OmniHand O12 (adapter 230100169901)
 A08,T10,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Franka Hand R50010
-A08,T11,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Ruiyan RY-H1 (16) A2 / Ruiyan RY-H2 / Ruiyan RY-H5
+A08,T11,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Ruiyan RY-H1 (16) A2 · factory adapter / Ruiyan RY-H2 · factory adapter / Ruiyan RY-H5 · factory adapter
 A08,T12,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Ruiyan RY-H2 A1 / Ruiyan RY-H2 W0611
 A08,T13,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Ruiyan RY-H6 S611
-A08,T14,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Ruiyan RY-H7 / TT
+A08,T14,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Ruiyan RY-H7 · factory adapter
 A08,T15,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Ruiyan RY-J1-0102-110
 A08,T16,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Ruiyan RY-J1-0102-90
 A08,T17,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Robotiq 2F-85 (A50 coupling) / Robotiq 2F-140 (A50 coupling) / Robotiq Hand-E (A50 coupling) / TESOLLO Delto (A50 frame)
 A08,T18,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,BrainCo RevoTron (wrist connector)
 A08,T19,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Ruiyan RY-J1-0102-120
-A08,T20,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Ruiyan RY-H1 (16)
+A08,T20,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Ruiyan RY-H1 (16) · factory adapter
+A08,T21,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Ruiyan RY-H1 (16) A2 · bare wrist / Ruiyan RY-H2 · bare wrist / Ruiyan RY-H5 · bare wrist / Ruiyan RY-H7 · bare wrist
+A08,T22,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Ruiyan RY-H1 (16) · bare wrist
+A08,T23,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,AGIBOT OmniHand Pro 2025 R · bare wrist / AGIBOT OmniHand Pro 2025 L · bare wrist

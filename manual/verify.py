@@ -5,7 +5,7 @@ from functools import lru_cache
 import csv
 import trimesh
 from OCP.BRepAlgoAPI import BRepAlgoAPI_Common
-from handpack.kernel import cyl, xcyl, rot, offset, readstep, check, solids
+from handpack.kernel import cyl, xcyl, rot, offset, readstep, check, solids, turn
 from .parts import (
     PROFILES,
     ROOT,
@@ -67,7 +67,23 @@ def test_part(p):
         s = mirror_z(s)
     # Probe the shaft, head/nut seats and the material directly under them.
     d = p["m"]
-    if p["mode"] == "radial":
+    if "drive" in p:
+        spec = p["drive"]
+        z = t + spec["z"]
+        for a in spec["angles"]:
+            shaft = xcyl(d / 2, spec.get("begin", 1), 32, 0, z)
+            assert overlap(s, rot(shaft, a)) < EPS, k
+            if "pocket" in spec:
+                af, h = NUT[d]
+                r = spec["pocket"][1]
+                nut = turn(hexagon(af, r - h, r), (0, 1, 0), 90)
+                for shift in [0, 1, 3, 6]:
+                    assert overlap(s, rot(offset(nut, z=z + shift), a)) < EPS, k
+                assert overlap(s, rot(offset(nut, x=0.2, z=z), a)) > 0.5, k
+            if "seat" in spec:
+                seat = spec["seat"][0]
+                assert overlap(s, rot(xcyl(2.75, seat, 35, 0, z), a)) < EPS, k
+    elif p["mode"] == "radial":
         z = t + p["sleeve"] - 4.1
         for angle in [45, 135, 225, 315]:
             assert overlap(s, rot(xcyl(1.5, 16.6, 24.6, 0, z), angle)) < EPS

@@ -50,6 +50,8 @@ Manufacturer and model | Print | CAD | Plate and fit notes | Native pattern | Ba
 Manufacturer and model | Print | CAD | Plate and fit notes | Native pattern | Basis
 ---|---|---|---|---|---
 **AGIBOT OmniHand O12 (adapter 230100169901)** | [STL](print/Tool_AGIBOT_OmniHand_O12_adapter_230100169901_T09.stl) | [STEP](cad/Tool_AGIBOT_OmniHand_O12_adapter_230100169901_T09.step) | [T09](#t09) | Ø50 PCD · 45° | geometry
+**AGIBOT OmniHand Pro 2025 L · bare wrist** | [STL](print/Tool_AGIBOT_OmniHand_Pro_2025_bare_wrist_T23.stl) | [STEP](cad/Tool_AGIBOT_OmniHand_Pro_2025_bare_wrist_T23.step) | [T23](#t23) | Ø38.2 · 4 radial | geometry
+**AGIBOT OmniHand Pro 2025 R · bare wrist** | [STL](print/Tool_AGIBOT_OmniHand_Pro_2025_bare_wrist_T23.stl) | [STEP](cad/Tool_AGIBOT_OmniHand_Pro_2025_bare_wrist_T23.step) | [T23](#t23) | Ø38.2 · 4 radial | geometry
 **AgileX PiPER two-finger gripper** | [STL](print/Tool_AgileX_PiPER_two-finger_gripper_T01.stl) | [STEP](cad/Tool_AgileX_PiPER_two-finger_gripper_T01.step) | [T01](#t01) | Ø27 PCD · 105° | geometry
 **BrainCo Revo2 Basic** | [STL](print/Tool_BrainCo_Revo2_Basic_T05.stl) | [STEP](cad/Tool_BrainCo_Revo2_Basic_T05.step) | [T05](#t05) | Ø38 radial | drawing
 **BrainCo Revo2 Pro** | [STL](print/Tool_BrainCo_Revo2_Pro_Touch_T06.stl) | [STEP](cad/Tool_BrainCo_Revo2_Pro_Touch_T06.step) | [T06](#t06) | Ø38 radial | drawing
@@ -59,17 +61,22 @@ Manufacturer and model | Print | CAD | Plate and fit notes | Native pattern | Ba
 **Robotiq 2F-140 (A50 coupling)** | [STL](print/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.stl) | [STEP](cad/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.step) | [T17](#t17) | Ø50 PCD · 45° | family
 **Robotiq 2F-85 (A50 coupling)** | [STL](print/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.stl) | [STEP](cad/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.step) | [T17](#t17) | Ø50 PCD · 45° | family
 **Robotiq Hand-E (A50 coupling)** | [STL](print/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.stl) | [STEP](cad/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.step) | [T17](#t17) | Ø50 PCD · 45° | family
-**Ruiyan RY-H1 (16)** | [STL](print/Tool_Ruiyan_RY-H1-16_36mm_T20.stl) | [STEP](cad/Tool_Ruiyan_RY-H1-16_36mm_T20.step) | [T20](#t20) | Ø26 PCD · 0° | geometry
-**Ruiyan RY-H1 (16) A2** | [STL](print/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.stl) | [STEP](cad/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.step) | [T11](#t11) | Ø26 PCD · 0° | geometry
-**Ruiyan RY-H2** | [STL](print/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.stl) | [STEP](cad/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.step) | [T11](#t11) | Ø26 PCD · 0° | geometry
+**Ruiyan RY-H1 (16) A2 · bare wrist** | [STL](print/Tool_Ruiyan_RY-H1-16-A2_H2_H5_H7_bare_wrist_T21.stl) | [STEP](cad/Tool_Ruiyan_RY-H1-16-A2_H2_H5_H7_bare_wrist_T21.step) | [T21](#t21) | Ø34 · 5 radial | geometry
+**Ruiyan RY-H1 (16) A2 · factory adapter** | [STL](print/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.stl) | [STEP](cad/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.step) | [T11](#t11) | Ø26 PCD · 0° | geometry
+**Ruiyan RY-H1 (16) · bare wrist** | [STL](print/Tool_Ruiyan_RY-H1-16_bare_wrist_T22.stl) | [STEP](cad/Tool_Ruiyan_RY-H1-16_bare_wrist_T22.step) | [T22](#t22) | Ø32 · 6 radial | geometry
+**Ruiyan RY-H1 (16) · factory adapter** | [STL](print/Tool_Ruiyan_RY-H1-16_36mm_T20.stl) | [STEP](cad/Tool_Ruiyan_RY-H1-16_36mm_T20.step) | [T20](#t20) | Ø26 PCD · 0° | geometry
 **Ruiyan RY-H2 A1** | [STL](print/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.stl) | [STEP](cad/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.step) | [T12](#t12) | Ø24 PCD · 0° | geometry
 **Ruiyan RY-H2 W0611** | [STL](print/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.stl) | [STEP](cad/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.step) | [T12](#t12) | Ø24 PCD · 0° | geometry
-**Ruiyan RY-H5** | [STL](print/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.stl) | [STEP](cad/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.step) | [T11](#t11) | Ø26 PCD · 0° | geometry
+**Ruiyan RY-H2 · bare wrist** | [STL](print/Tool_Ruiyan_RY-H1-16-A2_H2_H5_H7_bare_wrist_T21.stl) | [STEP](cad/Tool_Ruiyan_RY-H1-16-A2_H2_H5_H7_bare_wrist_T21.step) | [T21](#t21) | Ø34 · 5 radial | geometry
+**Ruiyan RY-H2 · factory adapter** | [STL](print/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.stl) | [STEP](cad/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.step) | [T11](#t11) | Ø26 PCD · 0° | geometry
+**Ruiyan RY-H5 · bare wrist** | [STL](print/Tool_Ruiyan_RY-H1-16-A2_H2_H5_H7_bare_wrist_T21.stl) | [STEP](cad/Tool_Ruiyan_RY-H1-16-A2_H2_H5_H7_bare_wrist_T21.step) | [T21](#t21) | Ø34 · 5 radial | geometry
+**Ruiyan RY-H5 · factory adapter** | [STL](print/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.stl) | [STEP](cad/Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11.step) | [T11](#t11) | Ø26 PCD · 0° | geometry
 **Ruiyan RY-H6 S611** | [STL](print/Tool_Ruiyan_RY-H6_S611_T13.stl) | [STEP](cad/Tool_Ruiyan_RY-H6_S611_T13.step) | [T13](#t13) | Ø20 PCD · 0° | geometry
-**Ruiyan RY-H7 / TT** | [STL](print/Tool_Ruiyan_RY-H7_TT_T14.stl) | [STEP](cad/Tool_Ruiyan_RY-H7_TT_T14.step) | [T14](#t14) | Ø34 PCD · 14.834° | geometry
+**Ruiyan RY-H7 · bare wrist** | [STL](print/Tool_Ruiyan_RY-H1-16-A2_H2_H5_H7_bare_wrist_T21.stl) | [STEP](cad/Tool_Ruiyan_RY-H1-16-A2_H2_H5_H7_bare_wrist_T21.step) | [T21](#t21) | Ø34 · 5 radial | geometry
+**Ruiyan RY-H7 · factory adapter** | [STL](print/Tool_Ruiyan_RY-H7_TT_T14.stl) | [STEP](cad/Tool_Ruiyan_RY-H7_TT_T14.step) | [T14](#t14) | Ø34 PCD · 14.834° | geometry
 **Ruiyan RY-J1-0102-110** | [STL](print/Tool_Ruiyan_RY-J1-0102-110_T15.stl) | [STEP](cad/Tool_Ruiyan_RY-J1-0102-110_T15.step) | [T15](#t15) | Ø41 irregular | geometry
-**Ruiyan RY-J1-0102-120** | [STL](print/Tool_Ruiyan_RY-J1-0102-120_T19.stl) | [STEP](cad/Tool_Ruiyan_RY-J1-0102-120_T19.step) | [T19](#t19) | 20 × 38 rectangle | geometry
-**Ruiyan RY-J1-0102-90** | [STL](print/Tool_Ruiyan_RY-J1-0102-90_T16.stl) | [STEP](cad/Tool_Ruiyan_RY-J1-0102-90_T16.step) | [T16](#t16) | Ø41 PCD · 0° | geometry
+**Ruiyan RY-J1-0102-120** | [STL](print/Tool_Ruiyan_RY-J1-0102-120_T19.stl) | [STEP](cad/Tool_Ruiyan_RY-J1-0102-120_T19.step) | [T19](#t19) | SUBPLATE ONLY · 20 × 38 rectangle | geometry
+**Ruiyan RY-J1-0102-90** | [STL](print/Tool_Ruiyan_RY-J1-0102-90_T16.stl) | [STEP](cad/Tool_Ruiyan_RY-J1-0102-90_T16.step) | [T16](#t16) | SUBPLATE ONLY · Ø41 PCD · 0° | geometry
 **Sharpa Wave W01 R** | [STL](print/Tool_Sharpa_Wave_W01_Right_T03.stl) | [STEP](cad/Tool_Sharpa_Wave_W01_Right_T03.step) | [T03](#t03) | Ø50 PCD · 45° | geometry
 **TESOLLO Delto (A50 frame)** | [STL](print/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.stl) | [STEP](cad/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.step) | [T17](#t17) | Ø50 PCD · 45° | family
 **Unitree Dex3-1 R** | [STL](print/Tool_Unitree_Dex3-1_Right_T02.stl) | [STEP](cad/Tool_Unitree_Dex3-1_Right_T02.step) | [T02](#t02) | 30 × 10 rectangle | geometry
@@ -265,7 +272,7 @@ Retain both OEM mounting positions and use the OEM index. Blind pilot clearance 
 
 ### T11
 
-**Ruiyan RY-H1 (16) A2 · Ruiyan RY-H2 · Ruiyan RY-H5**
+**Ruiyan RY-H1 (16) A2 · factory adapter · Ruiyan RY-H2 · factory adapter · Ruiyan RY-H5 · factory adapter**
 
 6 × M3 through OEM + nuts · 5.5 AF × 2.4 mm · 1.6 mm setback · Ø14 bore · Print joint face down.
 
@@ -295,7 +302,7 @@ Fit the Ø25 S611 interface. A shallow rim locates the outer wall without enteri
 
 ### T14
 
-**Ruiyan RY-H7 / TT**
+**Ruiyan RY-H7 · factory adapter**
 
 8 × M2 through OEM + nuts · 4 AF × 1.6 mm · 1.6 mm setback · Ø14 bore · Print joint face down.
 
@@ -355,10 +362,40 @@ Inspect the isolated 60 × 44 base only. The published assembly includes loose f
 
 ### T20
 
-**Ruiyan RY-H1 (16)**
+**Ruiyan RY-H1 (16) · factory adapter**
 
 6 × M3 through OEM + nuts · 5.5 AF × 2.4 mm · 1.6 mm setback · Ø14.6 bore · Print joint face down.
 
 Retain the Ø36 × Ø19 factory ring. The Ø18.3 pilot and Ø36.7 cup support the inner and outer edges of its three-millimetre base. Check the six countersinks before fitting.
 
 [STL](print/Tool_Ruiyan_RY-H1-16_36mm_T20.stl) · [STEP](cad/Tool_Ruiyan_RY-H1-16_36mm_T20.step) · Sources [1](https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h1-16/mechanical.zip) · [Back to models](#find-your-model)
+
+### T21
+
+**Ruiyan RY-H1 (16) A2 · bare wrist · Ruiyan RY-H2 · bare wrist · Ruiyan RY-H5 · bare wrist · Ruiyan RY-H7 · bare wrist**
+
+5 × M3 radial · metal nuts in post · axis 4.5 mm from seat · Ø18 bore · Print joint face down.
+
+Bare Ø34 / Ø30 socket. Remove the original male adapter. Load five M3 nuts from the pilot tip. Align the side port with the open sector. Measure countersunk fastener reach at the actual shell and keep all tips out of the Ø18 passage.
+
+[STL](print/Tool_Ruiyan_RY-H1-16-A2_H2_H5_H7_bare_wrist_T21.stl) · [STEP](cad/Tool_Ruiyan_RY-H1-16-A2_H2_H5_H7_bare_wrist_T21.step) · Sources [1](https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h1-16-a2/mechanical.zip) [2](https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h2/mechanical.zip) [3](https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h5/mechanical.zip) [4](https://img.ruiyanrobot.com/ProductsCenter/zh-CN/bundles/hands/ry-h7/mechanical.zip) · [Back to models](#find-your-model)
+
+### T22
+
+**Ruiyan RY-H1 (16) · bare wrist**
+
+6 × M3 radial · into factory taps · axis 3 mm from seat · Ø19 bore · Print joint face down.
+
+Remove the original wrist flange. The Ø32 stem sits inside the cuff and the Ø22.3 pilot enters the Ø23 bore. Gauge the six Ø2.5 radial holes for M3 threads. Distinct from H1 A2.
+
+[STL](print/Tool_Ruiyan_RY-H1-16_bare_wrist_T22.stl) · [STEP](cad/Tool_Ruiyan_RY-H1-16_bare_wrist_T22.step) · Sources [1](https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h1-16/mechanical.zip) · [Back to models](#find-your-model)
+
+### T23
+
+**AGIBOT OmniHand Pro 2025 R · bare wrist · AGIBOT OmniHand Pro 2025 L · bare wrist**
+
+4 × M4 radial · metal nuts in post · axis 5 mm from seat · Ø22 bore · Print joint face down.
+
+Remove the rear cover, then align the two dowels with the plate. The D-cut post enters the Ø38.2 wrist. Preload four M4 nuts. Check engagement of the original screws, the plug and the flat.
+
+[STL](print/Tool_AGIBOT_OmniHand_Pro_2025_bare_wrist_T23.stl) · [STEP](cad/Tool_AGIBOT_OmniHand_Pro_2025_bare_wrist_T23.step) · Sources [1](https://agibot.com/DOCS/OS/omnihand-pro) [2](https://cms-tos.agibot.com/legacy/agibot-en/en/file/ueditor/php/upload/file/20251216/1765851409229988.zip) [3](https://cms-tos.agibot.com/legacy/agibot-en/en/file/ueditor/php/upload/file/20260213/1770965023602071.pdf) · [Back to models](#find-your-model)

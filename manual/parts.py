@@ -24,6 +24,7 @@ from handpack.kernel import (
     xy,
     clean,
     check,
+    turn,
 )
 
 ROOT = Path(__file__).parent
@@ -40,6 +41,8 @@ def height(p):
 
 def positions(p):
     d, n, a = p["pattern"]
+    if "drive" in p:
+        return [xy(d / 2, theta) for theta in p["drive"]["angles"]]
     if "coords" in p:
         return p["coords"]
     return [xy(d / 2, a + i * 360 / n) for i in range(n)]
@@ -207,6 +210,37 @@ def radial(s, p, t):
     return cut(s, box(-6.5, 0, t - 4, 13, 60, 24))
 
 
+def cross_drive(s, p, t):
+    """Radial access. A straight-loading metal nut is retained by its flats."""
+    d = p["drive"]
+    m = p["m"]
+    z = t + d["z"]
+    if "flat" in d:
+        s = cut(s, box(-30, d["flat"], t, 60, 30, 20))
+    if "window" in d:
+        w = d["window"]
+        s = cut(s, box(-w / 2, 0, t, w, 32, 20))
+        w = d["outer_window"]
+        mask = cut(box(-w / 2, 0, t, w, 32, 20), cyl(15.1, t - 0.1, t + 21))
+        s = cut(s, mask)
+    for angle in d["angles"]:
+        s = cut(s, rot(xcyl((m + 0.5) / 2, d.get("begin", 1), 32, 0, z), angle))
+        if "pocket" in d:
+            r1, r2 = d["pocket"]
+            af = NUT[m][0] + 0.4
+            nut = offset(turn(hexagon(af, r1, r2), (0, 1, 0), 90), z=z)
+            chute = box(r1, -af / 2, z - af / math.sqrt(12), r2 - r1, af, 18)
+            s = cut(s, rot(clean(fuse(nut, chute)), angle))
+        if "open" in d:
+            r, w = d["open"]
+            channel = fuse(xcyl(w / 2, r, 30, 0, z), box(r, -w / 2, z, 30 - r, w, 12))
+            s = cut(s, rot(clean(channel), angle))
+        if "seat" in d:
+            r, w = d["seat"]
+            s = cut(s, rot(xcyl(w / 2, r, 32, 0, z), angle))
+    return s
+
+
 def native(s, p, t):
     m = p["m"]
     s, end = register(s, p, t)
@@ -258,7 +292,9 @@ def native(s, p, t):
     )
     if p["mode"] == "radial":
         return radial(s, p, t)
-    for x, y in positions(p):
+    if "drive" in p:
+        s = cross_drive(s, p, t)
+    for x, y in [] if "drive" in p else positions(p):
         s = cut(s, cyl((m + 0.5) / 2, -1, end + 1, x, y))
         if p["mode"] == "nut":
             af, h = NUT[m]

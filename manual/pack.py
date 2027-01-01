@@ -22,6 +22,9 @@ def encode(s):
 def describe(p):
     m = p["m"]
     n = p["pattern"][1]
+    if "drive" in p:
+        mnt = "metal nuts in post" if "pocket" in p["drive"] else "into factory taps"
+        return f"{n} × M{m} radial · {mnt} · axis {p['drive']['z']:g} mm from seat"
     if p["mode"] == "radial":
         return "4 × M3 × 8 radial · 2.4 mm nominal entry"
     if p["mode"] == "nut":
@@ -95,6 +98,8 @@ def portable(bundle):
 
 def pattern_label(p):
     d, n, a = p["pattern"]
+    if "drive" in p:
+        return f"Ø{d} · {n} radial"
     return {
         "T02": "30 × 10 rectangle",
         "T15": "Ø41 irregular",
@@ -129,7 +134,7 @@ def write_index(profiles):
             k = p["id"]
             stl = "print/" + p["file"] + ".stl"
             step = "cad/" + p["file"] + ".step"
-            native = pattern_label(p)
+            native = ("SUBPLATE ONLY · " if p.get("hold") else "") + pattern_label(p)
             index.append(
                 f"**{name}** | [STL]({stl}) | [STEP]({step}) | [{k}](#{k.lower()}) | {native} | {p['basis']}"
             )

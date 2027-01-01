@@ -295,7 +295,8 @@
       120,
       4.1,
       1.8
-    ]
+    ],
+    "mount": "Factory adapter"
   },
   {
     "id": "T02",
@@ -390,7 +391,8 @@
     "boss": [
       32.2,
       2.7
-    ]
+    ],
+    "mount": "Factory adapter"
   },
   {
     "id": "T04",
@@ -486,7 +488,8 @@
     "sources": [
       "https://raw.githubusercontent.com/wuji-technology/wuji-description/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand/attachment/step/Direct-Adapter-Mount.step"
     ],
-    "note": "With OEM Direct Adapter Mount retained. Use its four outer Ø6.1 holes, not the inner bolt group. Check the factory recess and clearance of the palm."
+    "note": "With OEM Direct Adapter Mount retained. Use its four outer Ø6.1 holes, not the inner bolt group. Check the factory recess and clearance of the palm.",
+    "mount": "Factory adapter"
   },
   {
     "id": "T08",
@@ -512,7 +515,8 @@
       "https://raw.githubusercontent.com/wuji-technology/wuji-description/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand2/hand2_2/attachment/wuji-hand2-description-adapter-flange_hand2_2.pdf",
       "https://raw.githubusercontent.com/wuji-technology/wuji-description/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand2/hand2_3/attachment/wuji-hand2-description-adapter-flange_hand2_3.pdf"
     ],
-    "note": "Keep the manufacturer slotted flange. Use Ø50 on the 49–65 slots (2.1 / 2.2) or 50–65 slots (2.3). Check slot-end position, washer seating and palm orientation."
+    "note": "Keep the manufacturer slotted flange. Use Ø50 on the 49–65 slots (2.1 / 2.2) or 50–65 slots (2.3). Check slot-end position, washer seating and palm orientation.",
+    "mount": "Factory adapter"
   },
   {
     "id": "T09",
@@ -548,7 +552,8 @@
         3.25
       ]
     },
-    "nut_setback": 3.15
+    "nut_setback": 3.15,
+    "mount": "Factory adapter"
   },
   {
     "id": "T10",
@@ -589,9 +594,9 @@
     "side": "tool",
     "file": "Tool_Ruiyan_RY-H1-16-A2_H2_H5_34mm_T11",
     "models": [
-      "Ruiyan RY-H1 (16) A2",
-      "Ruiyan RY-H2",
-      "Ruiyan RY-H5"
+      "Ruiyan RY-H1 (16) A2 · factory adapter",
+      "Ruiyan RY-H2 · factory adapter",
+      "Ruiyan RY-H5 · factory adapter"
     ],
     "basis": "geometry",
     "pattern": [
@@ -620,7 +625,8 @@
         3
       ]
     },
-    "nut_setback": 1.6
+    "nut_setback": 1.6,
+    "mount": "Factory adapter"
   },
   {
     "id": "T12",
@@ -651,7 +657,8 @@
         1.65,
         2.65
       ]
-    }
+    },
+    "mount": "Factory adapter"
   },
   {
     "id": "T13",
@@ -680,14 +687,15 @@
         1.65,
         2.65
       ]
-    }
+    },
+    "mount": "Factory adapter"
   },
   {
     "id": "T14",
     "side": "tool",
     "file": "Tool_Ruiyan_RY-H7_TT_T14",
     "models": [
-      "Ruiyan RY-H7 / TT"
+      "Ruiyan RY-H7 · factory adapter"
     ],
     "basis": "geometry",
     "pattern": [
@@ -714,7 +722,8 @@
         3
       ]
     },
-    "nut_setback": 1.6
+    "nut_setback": 1.6,
+    "mount": "Factory adapter"
   },
   {
     "id": "T15",
@@ -803,7 +812,8 @@
       "https://blog.robotiq.com/knowledge/mounting-robotiq-2f-and-hand-e-grippers-on-franka-emika-robots",
       "https://en.tesollo.com/faq"
     ],
-    "note": "Pattern gauge for an existing A50 through-hole coupling only. Verify pilot, exit direction, wrist depth and mounting screw access on the exact supplied frame."
+    "note": "Pattern gauge for an existing A50 through-hole coupling only. Verify pilot, exit direction, wrist depth and mounting screw access on the exact supplied frame.",
+    "mount": "Factory adapter"
   },
   {
     "id": "T18",
@@ -826,7 +836,8 @@
       "https://raw.githubusercontent.com/BrainCoTech/brainco-description/17aefcdbb56efc03c78ac5a4a56f19f3ec71c466/revotron_system/meshes/connector/visual/right_connector_wrist_link.STL",
       "https://raw.githubusercontent.com/BrainCoTech/brainco-description/17aefcdbb56efc03c78ac5a4a56f19f3ec71c466/revotron_system/meshes/connector/visual/left_connector_wrist_link.STL"
     ],
-    "note": "Four Ø6.3 holes visible on the connector mesh at ±17.67. Verify which face is accessible and available shoulder clearance. Keep the OEM connector."
+    "note": "Four Ø6.3 holes visible on the connector mesh at ±17.67. Verify which face is accessible and available shoulder clearance. Keep the OEM connector.",
+    "mount": "Factory adapter"
   },
   {
     "id": "T19",
@@ -874,7 +885,7 @@
     "side": "tool",
     "file": "Tool_Ruiyan_RY-H1-16_36mm_T20",
     "models": [
-      "Ruiyan RY-H1 (16)"
+      "Ruiyan RY-H1 (16) · factory adapter"
     ],
     "basis": "geometry",
     "pattern": [
@@ -901,6 +912,177 @@
         3
       ]
     },
-    "nut_setback": 1.6
+    "nut_setback": 1.6,
+    "mount": "Factory adapter"
+  },
+  {
+    "id": "T21",
+    "side": "tool",
+    "file": "Tool_Ruiyan_RY-H1-16-A2_H2_H5_H7_bare_wrist_T21",
+    "models": [
+      "Ruiyan RY-H1 (16) A2 · bare wrist",
+      "Ruiyan RY-H2 · bare wrist",
+      "Ruiyan RY-H5 · bare wrist",
+      "Ruiyan RY-H7 · bare wrist"
+    ],
+    "basis": "geometry",
+    "pattern": [
+      34,
+      5,
+      30
+    ],
+    "mode": "cross",
+    "m": 3,
+    "bore": 18,
+    "waist": 29,
+    "register": {
+      "inside": [
+        30,
+        8.35
+      ],
+      "outside": [
+        34,
+        7.4,
+        3.25
+      ]
+    },
+    "drive": {
+      "angles": [
+        30,
+        150,
+        210,
+        270,
+        330
+      ],
+      "z": 4.5,
+      "pocket": [
+        10.25,
+        13.05
+      ],
+      "window": 12.8,
+      "open": [
+        15.2,
+        7.6
+      ],
+      "outer_window": 21.5
+    },
+    "sources": [
+      "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h1-16-a2/mechanical.zip",
+      "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h2/mechanical.zip",
+      "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h5/mechanical.zip",
+      "https://img.ruiyanrobot.com/ProductsCenter/zh-CN/bundles/hands/ry-h7/mechanical.zip"
+    ],
+    "note": "Bare Ø34 / Ø30 socket. Remove the original male adapter. Load five M3 nuts from the pilot tip. Align the side port with the open sector. Measure countersunk fastener reach at the actual shell and keep all tips out of the Ø18 passage.",
+    "mount": "Bare wrist"
+  },
+  {
+    "id": "T22",
+    "side": "tool",
+    "file": "Tool_Ruiyan_RY-H1-16_bare_wrist_T22",
+    "models": [
+      "Ruiyan RY-H1 (16) · bare wrist"
+    ],
+    "basis": "geometry",
+    "pattern": [
+      32,
+      6,
+      15
+    ],
+    "mode": "cross",
+    "m": 3,
+    "bore": 19,
+    "waist": 29,
+    "register": {
+      "inside": [
+        23,
+        3.6
+      ],
+      "outside": [
+        32,
+        6.65,
+        4.25
+      ]
+    },
+    "drive": {
+      "angles": [
+        15,
+        105,
+        135,
+        225,
+        255,
+        345
+      ],
+      "z": 3,
+      "begin": 16.1,
+      "seat": [
+        20.15,
+        6.1
+      ]
+    },
+    "sources": [
+      "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h1-16/mechanical.zip"
+    ],
+    "note": "Remove the original wrist flange. The Ø32 stem sits inside the cuff and the Ø22.3 pilot enters the Ø23 bore. Gauge the six Ø2.5 radial holes for M3 threads. Distinct from H1 A2.",
+    "mount": "Bare wrist"
+  },
+  {
+    "id": "T23",
+    "side": "tool",
+    "file": "Tool_AGIBOT_OmniHand_Pro_2025_bare_wrist_T23",
+    "models": [
+      "AGIBOT OmniHand Pro 2025 R · bare wrist",
+      "AGIBOT OmniHand Pro 2025 L · bare wrist"
+    ],
+    "basis": "geometry",
+    "pattern": [
+      38.2,
+      4,
+      30
+    ],
+    "mode": "cross",
+    "m": 4,
+    "bore": 22,
+    "waist": 34,
+    "register": {
+      "inside": [
+        38.2,
+        8.35
+      ]
+    },
+    "pins": [
+      [
+        22.5,
+        0,
+        4,
+        3.6
+      ],
+      [
+        -22.5,
+        0,
+        4,
+        3.6
+      ]
+    ],
+    "drive": {
+      "angles": [
+        30,
+        150,
+        210,
+        330
+      ],
+      "z": 5,
+      "pocket": [
+        13.85,
+        17.4
+      ],
+      "flat": 14.4
+    },
+    "sources": [
+      "https://agibot.com/DOCS/OS/omnihand-pro",
+      "https://cms-tos.agibot.com/legacy/agibot-en/en/file/ueditor/php/upload/file/20251216/1765851409229988.zip",
+      "https://cms-tos.agibot.com/legacy/agibot-en/en/file/ueditor/php/upload/file/20260213/1770965023602071.pdf"
+    ],
+    "note": "Remove the rear cover, then align the two dowels with the plate. The D-cut post enters the Ø38.2 wrist. Preload four M4 nuts. Check engagement of the original screws, the plug and the flat.",
+    "mount": "Bare wrist"
   }
 ]

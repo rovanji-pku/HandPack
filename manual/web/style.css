@@ -37,7 +37,9 @@ i{width:10px;height:10px;border-radius:50%;background:#116070}
 [for=tool] i{background:#e3ded3;border:1px solid #b8b8ad}
 select{margin:10px 0;width:100%;padding:11px}
 .links{gap:7px;margin-top:12px}
-.links a{padding:7px 14px;font-size:13px}
+.links a,.links button{padding:7px 12px;font-size:13px}
+.switchMount{border:0;color:#146671;background:none;padding:8px 0 0;font-size:13px}
+.switchMount:hover{text-decoration:underline}
 a{color:#176874;text-decoration:none}a:hover{text-decoration:underline}
 .links a:hover{text-decoration:none}
 summary{cursor:pointer;color:#12646b;margin-top:8px}
