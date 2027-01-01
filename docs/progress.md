@@ -6,7 +6,7 @@
 
 [Inspect the pair](https://rovanji-pku.github.io/HandPack/?system=r66&gap=65) or [compare the envelopes](../direct/comparison.jpg). The new joint uses four recessed M3 screws, captured square nuts and a longer key at 30°. A01 and T02 keep a 21 mm stack. The centred diameter falls from 115.37 to 66 mm. Six of the 40 plates need a larger circular rim for the original device.
 
-The [pair sweep](../direct/pairs.csv) covers all 279 nominal combinations. [Device comparisons](../direct/references.csv) record which tests used solids, meshes or surfaces. The next step is a supported print and fastener test. Check thread engagement, nut capture and the load response before powered use.
+The [pair sweep](../direct/pairs.csv) covers all 279 nominal combinations. [Device comparisons](../direct/references.csv) record which tests used solids, meshes or surfaces. [Single-station samples](../direct/fit/) let you check nut insertion and the 0.20 mm nominal side clearance. The [contact calculation](../direct/LOADS.md) compares six gravity directions on each pair. The 10° angle results in a high screw tension at first edge lift. Measure joint slip, head indentation and retained force on supported hardware.
 
 ## Online 3D library
 

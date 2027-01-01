@@ -1,0 +1,2 @@
+-r ../adapters/requirements.txt
+shapely>=2.0,<3

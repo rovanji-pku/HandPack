@@ -1,5 +1,6 @@
 """Blender 4.5. R66 + S68, no external manufacturer models required."""
 
+import sys
 import bpy, bmesh, math, json, gzip, struct, numpy as np
 from pathlib import Path
 from mathutils import Vector, Matrix
@@ -167,13 +168,62 @@ def render(name, w, h, scale, eye, aim):
     bpy.ops.render.render(write_still=True)
 
 
-stack("r66", "A01", "T02", -88, -10, 9)
-stack("r66", "A03", "T21", 0, 3, 22, 25)
-stack("r66", "A05", "T22", 88, -7, -15)
-render("studio.jpg", 1840, 916, 0.285, (0.032, -0.53, 0.374), (0, 0, 0.022))
-for item in list(s.objects):
-    if item.type == "MESH" and item.data.materials and item.data.materials[0] != ground:
-        bpy.data.objects.remove(item, do_unlink=True)
-stack("s68", "A01", "T02", -49, 0, 0)
-stack("r66", "A01", "T02", 51, 0, 0)
-render("comparison.jpg", 1640, 876, 0.217, (0, -0.05, 0.63), (-0.004, 0, 0.016))
+def fit_photo():
+    # Read the actual two binary print meshes. The nut and screw come
+    # from the same hardware data used in the assembled R66 viewer.
+    def zrot(deg):
+        return np.array(Matrix.Rotation(math.radians(deg), 3, "Z"))
+
+    def printed(k):
+        path = out / "fit" / ("R66_long_" + k + ".stl")
+        t = np.fromfile(
+            path, dtype=[("n", "<3f4"), ("v", "<9f4"), ("extra", "<u2")], offset=84
+        )
+        v = t["v"].reshape(-1, 3).astype(float)
+        return v, np.arange(len(v)).reshape(-1, 3)
+
+    flip = np.diag([1.0, -1.0, -1.0])
+
+    def place(label, m, geo, alpha, xyz):
+        v, f = geo
+        add(label, m, v @ zrot(alpha).T + xyz, f)
+
+    a, af = printed("key")
+    b, bf = printed("pocket")
+    place("Long key", arm, (a, af), 68, [-34.0, 0.0, 0.005])
+    place("Socket", tool, (b @ flip.T, bf), -65, [0.0, 1.0, 10.005])
+    place("Joined key", arm, (a, af), -77, [34.0, 0.0, 0.005])
+    place("Joined socket", tool, (b, bf), -77, [34.0, 0.0, 11.005])
+    for n, g, v, f in meshpack("r66", "bolts"):
+        if not n.endswith("_1"):
+            continue
+        v = (v @ zrot(-30).T - [23.5, 0, 0]) @ flip.T
+        if g == "nut":
+            place("Square nut", brass, (v, f), 68, [-34.0, 0.0, 11.005])
+        place(
+            "Installed " + g,
+            brass if g == "nut" else steel,
+            (v, f),
+            -77,
+            [34.0, 0.0, 11.005],
+        )
+    render("fit/stations.jpg", 1728, 768, 0.110, (0.018, -0.192, 0.167), (0, 0, 0.009))
+
+
+if "--fit" in sys.argv:
+    fit_photo()
+else:
+    stack("r66", "A01", "T02", -88, -10, 9)
+    stack("r66", "A03", "T21", 0, 3, 22, 25)
+    stack("r66", "A05", "T22", 88, -7, -15)
+    render("studio.jpg", 1840, 916, 0.285, (0.032, -0.53, 0.374), (0, 0, 0.022))
+    for item in list(s.objects):
+        if (
+            item.type == "MESH"
+            and item.data.materials
+            and item.data.materials[0] != ground
+        ):
+            bpy.data.objects.remove(item, do_unlink=True)
+    stack("s68", "A01", "T02", -49, 0, 0)
+    stack("r66", "A01", "T02", 51, 0, 0)
+    render("comparison.jpg", 1640, 876, 0.217, (0, -0.05, 0.63), (-0.004, 0, 0.016))

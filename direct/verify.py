@@ -59,10 +59,9 @@ def plate_test(k):
             axes.append(u)
             limit(item + "/" + str(i), u)
         if arm:
-            # Union of all nut positions while translating along its loading axis.
-            chute = box(-5.55, -NUT_AF / 2, -NUT_AF / 2, 5.55, NUT_AF, NUT_AF)
-            v = overlap(a, place(chute, theta))
-            limit("nut_loading/" + str(i), v)
+            lift, chute = nut_entry(theta)
+            limit("nut_lift/" + str(i), overlap(a, lift))
+            limit("nut_loading/" + str(i), overlap(a, chute))
             bearing = overlap(a, place(offset(nut(), x=0.05), theta)) / 0.05
             lower("nut_stop/" + str(i), bearing, 12)
         else:
@@ -182,6 +181,8 @@ def main():
             reports.append(row)
             print("PART", row["id"], row["errors"] or "ok", flush=True)
         if sys.argv[1:]:
+            for row in reports:
+                assert not row["errors"], row
             return
         (ROOT / "checks.json").write_text(json.dumps(reports, indent=1) + "\n")
         pairs = list(

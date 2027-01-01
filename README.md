@@ -71,7 +71,9 @@ Try [RM75-B with a Revo 2 cuff](adapters/library/examples/A49-T38.step) or [PiPE
 
 Move the four fasteners to the edge and the RM75-B / Dex3-1 pair fits a **66 mm circle** at the same 21 mm face spacing. Four keyed tongues locate the halves. Recessed M3 button-head screws approach at 10° and seat against captive square nuts. Choose R66 on both sides. Keep existing S68 plates together as a separate system.
 
-[Explore the assembly in 3D](https://rovanji-pku.github.io/HandPack/?system=r66&gap=72) · [Round plate index](direct/INDEX.md) · [Hardware and assembly](direct/) · [Assembled STEP](direct/examples/R66_A01_T02.step) · [Exploded STEP](direct/examples/R66_A01_T02_exploded.step) · [Pair checks](direct/pairs.csv)
+[Explore the assembly in 3D](https://rovanji-pku.github.io/HandPack/?system=r66&gap=72) · [Print one fastening point](direct/fit/) · [Round plate index](direct/INDEX.md) · [Hardware and assembly](direct/) · [Assembled STEP](direct/examples/R66_A01_T02.step) · [Exploded STEP](direct/examples/R66_A01_T02_exploded.step) · [Pair checks](direct/pairs.csv)
+
+For an initial fit check, the [two small R66 samples](direct/fit/) use 6.96 cm³ of solid material together. The [3 kg static screen](direct/LOADS.md) shows how the 10° screw angle raises the pressure at the nut and screw seats. Keep printed tests supported.
 
 ## How the thin wrist fits
 

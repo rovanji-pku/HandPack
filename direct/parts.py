@@ -43,6 +43,7 @@ LONG = 8.44
 REGULAR = 7.63
 NUT_AF = 5.5
 NUT_T = 1.8
+FEED = 3.75
 SQUARE = 5.86
 PAD_T = 2.04
 HEAD = 2.85
@@ -187,6 +188,20 @@ def nut():
     t = NUT_T
     u = NUT_AF
     return cut(box(-t, -u / 2, -u / 2, t, u, u), xcyl(1.50, -t - 0.1, 0.1))
+
+
+def nut_entry(theta):
+    """Swept boxes for a free-side lift followed by a short slide into the key."""
+    a = math.radians(SLOPE)
+    c, s = math.cos(a), math.sin(a)
+    b = NUT_AF / 2
+    x0 = NUT_R - (FEED + NUT_T) * c - b * s
+    x1 = NUT_R - FEED * c + b * s
+    z1 = Z_AXIS + (FEED + NUT_T) * s + b * c
+    assert x1 < R0 - 0.25 and z1 < -0.25
+    lift = rot(box(x0, -b, -18, x1 - x0, NUT_AF, 18 + z1), theta)
+    slide = place(box(-FEED - NUT_T, -b, -b, FEED + NUT_T, NUT_AF, NUT_AF), theta)
+    return lift, slide
 
 
 @lru_cache(None)
