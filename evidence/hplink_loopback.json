@@ -1,0 +1,624 @@
+[
+ {
+  "request": {
+   "v": "HPLink/1",
+   "op": "describe",
+   "tool": "A",
+   "model": "PiPER-2F-original",
+   "generation": 1,
+   "seq": 1
+  },
+  "response": {
+   "v": "HPLink/1",
+   "op": "describe",
+   "tool": "A",
+   "model": "PiPER-2F-original",
+   "generation": 1,
+   "seq": 1,
+   "result": {
+    "model": "PiPER-2F-original",
+    "transport": "CAN11-1M",
+    "unit": "m",
+    "axes": [
+     "width"
+    ],
+    "id_ohm": 2200,
+    "preview_bounds": [
+     [
+      0.0,
+      0.07
+     ]
+    ],
+    "can_actuate": false
+   },
+   "actuated": false
+  }
+ },
+ {
+  "request": {
+   "v": "HPLink/1",
+   "op": "read",
+   "tool": "A",
+   "model": "PiPER-2F-original",
+   "generation": 1,
+   "seq": 2
+  },
+  "response": {
+   "v": "HPLink/1",
+   "op": "read",
+   "tool": "A",
+   "model": "PiPER-2F-original",
+   "generation": 1,
+   "seq": 2,
+   "result": {
+    "tool": "A",
+    "model": "PiPER-2F-original",
+    "transport": "CAN11-1M",
+    "unit": "m",
+    "axes": [
+     "width"
+    ],
+    "q": [
+     0.04
+    ],
+    "ok": true,
+    "diagnostic": {
+     "effort_raw": 1000,
+     "status": 64,
+     "enabled": true,
+     "homed": false
+    }
+   },
+   "actuated": false
+  }
+ },
+ {
+  "request": {
+   "v": "HPLink/1",
+   "op": "preview",
+   "tool": "A",
+   "model": "PiPER-2F-original",
+   "generation": 1,
+   "seq": 3,
+   "unit": "m",
+   "axes": [
+    "width"
+   ],
+   "q": [
+    0.04
+   ]
+  },
+  "response": {
+   "v": "HPLink/1",
+   "op": "preview",
+   "tool": "A",
+   "model": "PiPER-2F-original",
+   "generation": 1,
+   "seq": 3,
+   "result": {
+    "id_hex": "0x159",
+    "dlc": 8,
+    "data_hex": "00009c4000000000",
+    "enabled": false,
+    "field": "width_m",
+    "effort_raw": 0,
+    "transport": "CAN11-1M"
+   },
+   "actuated": false
+  }
+ },
+ {
+  "request": {
+   "v": "HPLink/1",
+   "op": "describe",
+   "tool": "B",
+   "model": "Dex3-1-R",
+   "generation": 2,
+   "seq": 1
+  },
+  "response": {
+   "v": "HPLink/1",
+   "op": "describe",
+   "tool": "B",
+   "model": "Dex3-1-R",
+   "generation": 2,
+   "seq": 1,
+   "result": {
+    "model": "Dex3-1-R",
+    "transport": "Dex3-USB2-DDS",
+    "unit": "rad",
+    "axes": [
+     "thumb_0",
+     "thumb_1",
+     "thumb_2",
+     "middle_0",
+     "middle_1",
+     "index_0",
+     "index_1"
+    ],
+    "id_ohm": 6800,
+    "preview_bounds": [
+     [
+      -1.04719755,
+      1.04719755
+     ],
+     [
+      -1.04719755,
+      0.61086523
+     ],
+     [
+      -1.74532925,
+      0.0
+     ],
+     [
+      0.0,
+      1.57079632
+     ],
+     [
+      0.0,
+      1.74532925
+     ],
+     [
+      0.0,
+      1.57079632
+     ],
+     [
+      0.0,
+      1.74532925
+     ]
+    ],
+    "can_actuate": false
+   },
+   "actuated": false
+  }
+ },
+ {
+  "request": {
+   "v": "HPLink/1",
+   "op": "read",
+   "tool": "B",
+   "model": "Dex3-1-R",
+   "generation": 2,
+   "seq": 2
+  },
+  "response": {
+   "v": "HPLink/1",
+   "op": "read",
+   "tool": "B",
+   "model": "Dex3-1-R",
+   "generation": 2,
+   "seq": 2,
+   "result": {
+    "tool": "B",
+    "model": "Dex3-1-R",
+    "transport": "Dex3-USB2-DDS",
+    "unit": "rad",
+    "axes": [
+     "thumb_0",
+     "thumb_1",
+     "thumb_2",
+     "middle_0",
+     "middle_1",
+     "index_0",
+     "index_1"
+    ],
+    "q": [
+     0.04,
+     -0.05,
+     -0.06,
+     0.07,
+     0.08,
+     0.09,
+     0.1
+    ],
+    "ok": true,
+    "diagnostic": {
+     "error": [
+      0,
+      0
+     ]
+    }
+   },
+   "actuated": false
+  }
+ },
+ {
+  "request": {
+   "v": "HPLink/1",
+   "op": "preview",
+   "tool": "B",
+   "model": "Dex3-1-R",
+   "generation": 2,
+   "seq": 3,
+   "unit": "rad",
+   "axes": [
+    "thumb_0",
+    "thumb_1",
+    "thumb_2",
+    "middle_0",
+    "middle_1",
+    "index_0",
+    "index_1"
+   ],
+   "q": [
+    0.04,
+    -0.05,
+    -0.06,
+    0.07,
+    0.08,
+    0.09,
+    0.1
+   ]
+  },
+  "response": {
+   "v": "HPLink/1",
+   "op": "preview",
+   "tool": "B",
+   "model": "Dex3-1-R",
+   "generation": 2,
+   "seq": 3,
+   "result": {
+    "topic": "rt/dex3/right/cmd",
+    "type": "unitree_hg::msg::dds_::HandCmd_",
+    "motor_cmd": [
+     {
+      "index": 0,
+      "q": 0.04
+     },
+     {
+      "index": 1,
+      "q": -0.05
+     },
+     {
+      "index": 2,
+      "q": -0.06
+     },
+     {
+      "index": 3,
+      "q": 0.07
+     },
+     {
+      "index": 4,
+      "q": 0.08
+     },
+     {
+      "index": 5,
+      "q": 0.09
+     },
+     {
+      "index": 6,
+      "q": 0.1
+     }
+    ],
+    "unbound": [
+     "mode",
+     "kp",
+     "kd",
+     "dq",
+     "tau",
+     "watchdog"
+    ]
+   },
+   "actuated": false
+  }
+ },
+ {
+  "request": {
+   "v": "HPLink/1",
+   "op": "describe",
+   "tool": "C",
+   "model": "Sharpa-W01-R+Flange_B",
+   "generation": 3,
+   "seq": 1
+  },
+  "response": {
+   "v": "HPLink/1",
+   "op": "describe",
+   "tool": "C",
+   "model": "Sharpa-W01-R+Flange_B",
+   "generation": 3,
+   "seq": 1,
+   "result": {
+    "model": "Sharpa-W01-R+Flange_B",
+    "transport": "W01-1000BASE-T",
+    "unit": "rad",
+    "axes": [
+     "thumb_CMC_FE",
+     "thumb_CMC_AA",
+     "thumb_MCP_FE",
+     "thumb_MCP_AA",
+     "thumb_IP",
+     "index_MCP_FE",
+     "index_MCP_AA",
+     "index_PIP",
+     "index_DIP",
+     "middle_MCP_FE",
+     "middle_MCP_AA",
+     "middle_PIP",
+     "middle_DIP",
+     "ring_MCP_FE",
+     "ring_MCP_AA",
+     "ring_PIP",
+     "ring_DIP",
+     "pinky_CMC",
+     "pinky_MCP_FE",
+     "pinky_MCP_AA",
+     "pinky_PIP",
+     "pinky_DIP"
+    ],
+    "id_ohm": 15000,
+    "preview_bounds": [
+     [
+      -0.1745,
+      1.9199
+     ],
+     [
+      -0.3491,
+      0.3491
+     ],
+     [
+      -0.5236,
+      1.3963
+     ],
+     [
+      -0.3491,
+      0.3491
+     ],
+     [
+      0.0,
+      1.7453
+     ],
+     [
+      -0.17453293,
+      1.5708
+     ],
+     [
+      -0.3491,
+      0.3491
+     ],
+     [
+      0.0,
+      1.7453
+     ],
+     [
+      0.0,
+      1.3963
+     ],
+     [
+      -0.17453293,
+      1.5708
+     ],
+     [
+      -0.3491,
+      0.3491
+     ],
+     [
+      0.0,
+      1.7453
+     ],
+     [
+      0.0,
+      1.3963
+     ],
+     [
+      -0.17453293,
+      1.5708
+     ],
+     [
+      -0.3491,
+      0.3491
+     ],
+     [
+      0.0,
+      1.7453
+     ],
+     [
+      0.0,
+      1.3963
+     ],
+     [
+      0.0,
+      0.2618
+     ],
+     [
+      -0.17453293,
+      1.5708
+     ],
+     [
+      -0.3491,
+      0.3491
+     ],
+     [
+      0.0,
+      1.7453
+     ],
+     [
+      0.0,
+      1.3963
+     ]
+    ],
+    "can_actuate": false
+   },
+   "actuated": false
+  }
+ },
+ {
+  "request": {
+   "v": "HPLink/1",
+   "op": "read",
+   "tool": "C",
+   "model": "Sharpa-W01-R+Flange_B",
+   "generation": 3,
+   "seq": 2
+  },
+  "response": {
+   "v": "HPLink/1",
+   "op": "read",
+   "tool": "C",
+   "model": "Sharpa-W01-R+Flange_B",
+   "generation": 3,
+   "seq": 2,
+   "result": {
+    "tool": "C",
+    "model": "Sharpa-W01-R+Flange_B",
+    "transport": "W01-1000BASE-T",
+    "unit": "rad",
+    "axes": [
+     "thumb_CMC_FE",
+     "thumb_CMC_AA",
+     "thumb_MCP_FE",
+     "thumb_MCP_AA",
+     "thumb_IP",
+     "index_MCP_FE",
+     "index_MCP_AA",
+     "index_PIP",
+     "index_DIP",
+     "middle_MCP_FE",
+     "middle_MCP_AA",
+     "middle_PIP",
+     "middle_DIP",
+     "ring_MCP_FE",
+     "ring_MCP_AA",
+     "ring_PIP",
+     "ring_DIP",
+     "pinky_CMC",
+     "pinky_MCP_FE",
+     "pinky_MCP_AA",
+     "pinky_PIP",
+     "pinky_DIP"
+    ],
+    "q": [
+     0.01,
+     0.02,
+     0.03,
+     0.04,
+     0.05,
+     0.06,
+     0.07,
+     0.08,
+     0.09,
+     0.1,
+     0.11,
+     0.12,
+     0.13,
+     0.14,
+     0.15,
+     0.16,
+     0.17,
+     0.18,
+     0.19,
+     0.2,
+     0.21,
+     0.22
+    ],
+    "ok": true,
+    "diagnostic": {
+     "sdk_code": 0
+    }
+   },
+   "actuated": false
+  }
+ },
+ {
+  "request": {
+   "v": "HPLink/1",
+   "op": "preview",
+   "tool": "C",
+   "model": "Sharpa-W01-R+Flange_B",
+   "generation": 3,
+   "seq": 3,
+   "unit": "rad",
+   "axes": [
+    "thumb_CMC_FE",
+    "thumb_CMC_AA",
+    "thumb_MCP_FE",
+    "thumb_MCP_AA",
+    "thumb_IP",
+    "index_MCP_FE",
+    "index_MCP_AA",
+    "index_PIP",
+    "index_DIP",
+    "middle_MCP_FE",
+    "middle_MCP_AA",
+    "middle_PIP",
+    "middle_DIP",
+    "ring_MCP_FE",
+    "ring_MCP_AA",
+    "ring_PIP",
+    "ring_DIP",
+    "pinky_CMC",
+    "pinky_MCP_FE",
+    "pinky_MCP_AA",
+    "pinky_PIP",
+    "pinky_DIP"
+   ],
+   "q": [
+    0.01,
+    0.02,
+    0.03,
+    0.04,
+    0.05,
+    0.06,
+    0.07,
+    0.08,
+    0.09,
+    0.1,
+    0.11,
+    0.12,
+    0.13,
+    0.14,
+    0.15,
+    0.16,
+    0.17,
+    0.18,
+    0.19,
+    0.2,
+    0.21,
+    0.22
+   ]
+  },
+  "response": {
+   "v": "HPLink/1",
+   "op": "preview",
+   "tool": "C",
+   "model": "Sharpa-W01-R+Flange_B",
+   "generation": 3,
+   "seq": 3,
+   "result": {
+    "python_call": "wave.set_joint_position",
+    "q_rad": [
+     0.01,
+     0.02,
+     0.03,
+     0.04,
+     0.05,
+     0.06,
+     0.07,
+     0.08,
+     0.09,
+     0.1,
+     0.11,
+     0.12,
+     0.13,
+     0.14,
+     0.15,
+     0.16,
+     0.17,
+     0.18,
+     0.19,
+     0.2,
+     0.21,
+     0.22
+    ],
+    "side": "right",
+    "unbound": [
+     "ControlMode.POSITION",
+     "calibration",
+     "enable",
+     "watchdog"
+    ]
+   },
+   "actuated": false
+  }
+ }
+]

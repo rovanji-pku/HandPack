@@ -1,5 +1,5 @@
 """Small-strain 3D tetrahedral (P1) linear elastic screen, N, mm, MPa.
-No substitution for a joint/contact fatigue evaluation. Run python -m handpack.statics.
+No substitution for a joint/contact fatigue evaluation. Run python statics.py.
 """
 
 from .geometry import *

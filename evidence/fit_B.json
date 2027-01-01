@@ -1,0 +1,15 @@
+{
+ "solids": 137,
+ "candidate_pairs": 183,
+ "overlap": [],
+ "name": "RM75B_Dex3_1_R",
+ "valid": true,
+ "bbox_mm": [
+  -56.0,
+  -43.5,
+  -31.9,
+  56.0,
+  49.65,
+  22.2
+ ]
+}

@@ -2,20 +2,21 @@
  "checks": [
   {
    "order": "ABC",
-   "frames": 1080,
-   "pairs": 13311
+   "frames": 1307,
+   "pairs": 81156
   },
   {
    "order": "BCA",
-   "frames": 1080,
-   "pairs": 10771
+   "frames": 1307,
+   "pairs": 65313
   },
   {
    "order": "CAB",
-   "frames": 1080,
-   "pairs": 10771
+   "frames": 1307,
+   "pairs": 65313
   }
  ],
- "triangle_queries": 63865,
+ "local_queries": 48,
+ "triangle_queries": 111290,
  "intersections": {}
 }

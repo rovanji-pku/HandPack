@@ -75,7 +75,7 @@ def sweep(n=48):
         a = 2 * math.pi * (idx % 8) / 8
         level = idx // 8
         b = a + math.pi * ([0, 1 / 2, 1, 3 / 2, 3 / 4, 5 / 4][level % 6])
-        mass = [1.1, 1.9, 4.0, 4.0, 4.0, 4.0][level % 6]
+        mass = [1.60, 2.40, 4.2, 4.2, 4.2, 4.2][level % 6]
         conditions.append(
             Trial(
                 round(2 * math.cos(a), 5),
@@ -90,9 +90,9 @@ def sweep(n=48):
         )
     conditions.extend(
         [
-            Trial(mass=4.0, axial=True),
-            Trial(mass=4.0, dt=0.000125, axial=True),
-            Trial(2, 0, 1, 0, 2, 4.0, 1.0, 0.000125, True),
+            Trial(mass=4.2, axial=True),
+            Trial(mass=4.2, dt=0.000125, axial=True),
+            Trial(2, 0, 1, 0, 2, 4.2, 1.0, 0.000125, True),
         ]
     )
     with cf.ProcessPoolExecutor(max_workers=5) as ex:
@@ -107,7 +107,7 @@ def sweep(n=48):
 def loads(mult=1):
     # Conservation of force: all bodies incl collar and pin actually see gravity vector.
     rows = []
-    r = Rig(("A",), Trial(mass=4.0, axial=True, dt=DT / mult))
+    r = Rig(("A",), Trial(mass=4.2, axial=True, dt=DT / mult))
     r.insert("A")
     r.couple("A")
     r.leave("A")
@@ -181,8 +181,8 @@ def loads(mult=1):
                 gx=g[0],
                 gy=g[1],
                 gz=g[2],
-                force_N=round(4.0 * np.linalg.norm(g) * 9.81, 3),
-                Mxy_Nm=round(4.0 * 0.2 * 9.81 * np.linalg.norm(g[:2]), 3),
+                force_N=round(4.2 * np.linalg.norm(g) * 9.81, 3),
+                Mxy_Nm=round(4.2 * 0.2 * 9.81 * np.linalg.norm(g[:2]), 3),
                 Tz_Nm=tor,
                 peak_mm=round(ma[0], 5),
                 peak_angle_deg=round(ma[1], 5),
@@ -208,7 +208,7 @@ def loads(mult=1):
 def negative():
     rows = []
     # A control: hold the arm on the seat but DO NOT turn the ring.
-    t = Rig(("A",), Trial(mass=4.0, axial=True))
+    t = Rig(("A",), Trial(mass=4.2, axial=True))
     t.insert("A")
     t.phase_to("pull_without_lock", 0.32, (0.0, 0.0, 20.0), mode="firm")
     rows.append(
@@ -216,7 +216,9 @@ def negative():
             case="no_rotation",
             value=round(t.gaps()[2], 4),
             unit="mm",
-            passed=int(t.gaps()[2] > 18 and t.bot["A"].xpos[2] < 0.0002),
+            passed=int(
+                t.gaps()[2] > 18 and t.bot["A"].xpos[2] - 0.001 * t.deck()[2] < 0.0002
+            ),
         )
     )
     t.save("no_rotation")
@@ -233,7 +235,7 @@ def negative():
         )
     )
     # Obstruct the drive by keeping the positive lock engaged, and apply reverse torque while undocked.
-    r = Rig(("A",), Trial(mass=4.0, axial=True))
+    r = Rig(("A",), Trial(mass=4.2, axial=True))
     r.insert("A")
     r.couple("A")
     r.leave("A")

@@ -3,11 +3,19 @@ Rigid patch BC approximations; fixture reaction & transmitted moment are reconst
 """
 
 from .statics import *
-from .adapters import SPECS, holes, prof, padspec
+
 from . import statics as fe
 from .geometry import *
 
-ARMSETS = ["RM75B", "PiPER_2F", "Dex3_1_R", "Wave_W01_R"]
+ARMSETS = [
+    "M01_RM75B",
+    "H01_A",
+    "H01_B",
+    "H01_C",
+    "N01_PiPER_2F",
+    "N02_Dex3_1_R",
+    "N03_Wave_W01_R",
+]
 
 
 def react(p, t, w, origin, F, M):
@@ -31,78 +39,56 @@ def react(p, t, w, origin, F, M):
 
 
 def face_cases(name, p, t):
-    a = prof(name)
-    sign = 1 if a["side"] == "arm" else -1
-    H = padspec(a)[0]
     tri = p[t]
     x, y, z = tri.mean(1).T
     A = 0.5 * np.linalg.norm(
         np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]), axis=1
     )
     Z = lambda h: abs(tri[:, :, 2] - h).max(1) < 0.0005
-    near = np.minimum.reduce([np.hypot(x - x0, y - y0) for x0, y0 in holes(a)])
-    radius = a["M"] * 0.5 + 2.5
-    anchor = Z(H * sign) & (near < radius)
-    fix = np.unique(t[anchor])
+
+    def near(centres, r):
+        return np.minimum.reduce([np.hypot(x - a, y - b) for a, b in centres]) < r
+
+    base = [xy(17.75, a) for a in BOLT]
+    pods = [xy(35.0, 22.5 + 45 * i) for i in range(8)]
+    if name.startswith("M"):
+        fixed = Z(19) & near([xy(24.5, 60 * i) for i in range(6)], 4.85)
+        sel = Z(9) & near(base, 5.3)
+        z1 = 9.0
+    elif name.startswith("H"):
+        fixed = Z(-9) & near(base, 5.0)
+        sel = Z(-23.5) & near(pods, 4.6)
+        z1 = -23.5
+    else:
+        j = int(name[2]) - 1
+        z1 = -23.5 - END_H[j]
+        holes = (
+            [xy(13.5, 105 + 60 * i) for i in range(6)],
+            [(x, y) for x in (-15, 15) for y in (-5, 5)],
+            [xy(25, a) for a in BOLT],
+        )[j]
+        fixed = Z(-23.5) & near(pods, 4.50)
+        sel = Z(z1) & near(holes, [3.65, 3.5, 5.6][j])
+    fix = np.unique(t[fixed])
     assert len(fix) > 18
-    inb = np.minimum.reduce(
-        [np.hypot(x - x0, y - y0) for x0, y0 in [xy(R_BOLT, a) for a in BOLT]]
-    )
-    sel = Z(0) & (inb < 5.25)
     weights = np.bincount(t[sel].ravel(), np.repeat(A[sel] / 3, 3), minlength=len(p))
-    load = 4.0 * 9.81 * 2
+    assert A[sel].sum() > 30
+    # 4.2 kg at 200 mm from z=0 is conservative for each downstream plate.
+    load = 4.2 * 9.81
+    origin = [0.0, 0.0, z1]
     for ix, u in enumerate(np.eye(3)):
         for sg in [-1, 1]:
             F = u * load * sg
-            M = np.cross(np.array([0.0, 0.0, -200.0 - sign * 9.0]), F)
-            f = react(p, t, weights, [0, 0, 0], F, M)
+            M = np.cross(np.array([0.0, 0.0, -200.0 - z1]), F)
+            f = react(p, t, weights, origin, F, M)
             yield name, "XYZ"[ix] + ("+" if sg == 1 else "-"), fix, f, A[sel].sum()
     for sg in [-1, 1]:
-        f = react(p, t, weights, [0, 0, 0], [0, 0, -load], [0, 0, 16000 * sg])
+        f = react(p, t, weights, origin, [0, 0, -load], [0, 0, 8240 * sg])
         yield name, "twist" + str(sg), fix, f, A[sel].sum()
 
 
-def back_cases(name, p, t):
-    tri = p[t]
-    x, y, z = tri.mean(1).T
-    A = 0.5 * np.linalg.norm(
-        np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]), axis=1
-    )
-    Y = lambda h: abs(tri[:, :, 1] - h).max(1) < 0.0005
-    # back mounting to flat rigid host via twelve M6 fasteners
-    anchor = np.minimum.reduce(
-        [
-            np.hypot(x - B - sx * 32, z - z0)
-            for B in BAYS
-            for sx in (-1, 1)
-            for z0 in (-38, 22)
-        ]
-    )
-    fix = np.unique(t[Y(86) & (anchor < 8.0)])
-    load = 5.5 * 2 * 9.81  # conservative for each dock including carrier and actuators
-    for ix, u in enumerate(np.eye(3)):
-        F = u * load
-        f = np.zeros_like(p)
-        ar = 0
-        for xx in BAYS:
-            near = np.minimum.reduce(
-                [
-                    np.hypot(x - xx - sx * 53.50, z - z0)
-                    for sx in (-1, 1)
-                    for z0 in (-20, -5, 10)
-                ]
-            )
-            sel = Y(78) & (near < 8.0)
-            weights = np.bincount(
-                t[sel].ravel(), np.repeat(A[sel] / 3, 3), minlength=len(p)
-            )
-            f += react(p, t, weights, [xx, 78, 0], F, np.cross([0, -78, -200], F))
-            ar += A[sel].sum()
-        yield name, "XYZ"[ix], fix, f, ar
-
-
 if __name__ == "__main__":
-    for name in sys.argv[1:] or ARMSETS + ["D00_Spine"]:
-        fe.cases = back_cases if name == "D00_Spine" else face_cases
-        for h in [4.0, 2.7] if name == "D00_Spine" else [2.0, 1.3]:
+    fe.cases = face_cases
+    for name in sys.argv[1:] or ARMSETS:
+        for h in (2.0, 1.3):
             fe.solve(name, h)

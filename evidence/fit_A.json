@@ -1,0 +1,15 @@
+{
+ "solids": 132,
+ "candidate_pairs": 163,
+ "overlap": [],
+ "name": "RM75B_PiPER_2F",
+ "valid": true,
+ "bbox_mm": [
+  -56.0,
+  -43.5,
+  -48.25,
+  56.0,
+  43.122,
+  22.2
+ ]
+}

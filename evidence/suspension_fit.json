@@ -1,0 +1,27 @@
+{
+ "nominal": {
+  "solids": 61,
+  "candidate_pairs": 145,
+  "overlap": []
+ },
+ "topL": {
+  "solids": 51,
+  "candidate_pairs": 34,
+  "overlap": []
+ },
+ "topR": {
+  "solids": 51,
+  "candidate_pairs": 34,
+  "overlap": []
+ },
+ "bottomL": {
+  "solids": 51,
+  "candidate_pairs": 32,
+  "overlap": []
+ },
+ "bottomR": {
+  "solids": 51,
+  "candidate_pairs": 32,
+  "overlap": []
+ }
+}

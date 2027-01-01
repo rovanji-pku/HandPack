@@ -1,4 +1,4 @@
-"""C02-M coupler. Master above XY mate plane. Tool hub remains fixed; collar alone rotates.
+"""C04 coupler. Master above XY mate plane. Tool hub remains fixed; collar alone rotates.
 Geometry in millimetres. Nominal holes w/out thread helices. See interface register for fit requirements.
 """
 
@@ -11,14 +11,14 @@ pads = [
     ("P1", -3.05, 4.50, 1.02, "PWR+ A"),
     ("P2", 0, 4.50, 0.70, "ID_SENSE"),
     ("P3", 3.05, 4.50, 1.02, "PWR+ B"),
-    ("P4", -4.60, 1.48, 0.7, "PAIR1+"),
-    ("P5", -1.55, 1.48, 0.70, "PAIR1-"),
-    ("P6", 1.55, 1.48, 0.70, "PAIR2+"),
-    ("P7", 4.60, 1.48, 0.70, "PAIR2-"),
-    ("P8", -4.6, -1.48, 0.70, "PAIR3+"),
-    ("P9", -1.55, -1.48, 0.70, "PAIR3-"),
-    ("P10", 1.55, -1.48, 0.70, "PAIR4+"),
-    ("P11", 4.6, -1.48, 0.70, "PAIR4-"),
+    ("P4", -4.60, 1.48, 0.7, "GbE_DA+"),
+    ("P5", -1.55, 1.48, 0.70, "GbE_DA-"),
+    ("P6", 1.55, 1.48, 0.70, "GbE_DB+"),
+    ("P7", 4.60, 1.48, 0.70, "GbE_DB-"),
+    ("P8", -4.6, -1.48, 0.70, "GbE_DC+"),
+    ("P9", -1.55, -1.48, 0.70, "GbE_DC-"),
+    ("P10", 1.55, -1.48, 0.70, "GbE_DD+"),
+    ("P11", 4.6, -1.48, 0.70, "GbE_DD-"),
     ("P12", -3.05, -4.5, 1.02, "PWR- A"),
     ("P13", 0, -4.5, 0.7, "ID_RETURN"),
     ("P14", 3.05, -4.5, 1.02, "PWR- B"),
@@ -41,6 +41,62 @@ def insert_clearance(s, sign):
 def cs(s, positive=True):
     bore = rev([(0, -1), (4.36, -1), (4.36, 0), (2.18, 2.18), (2.18, 10), (0, 10)])
     return drill(s, R_BOLT, BOLT, bore if positive else flips(bore))
+
+
+def dog(alpha, slot=False):
+    # Radial positive-drive lands. Female relief never bottoms; the flat faces seat.
+    h = KEY_HALF + (KEY_CLEAR if slot else 0)
+    c = K_CHAMFER
+    z = K_TIP_LEAD - K_HEIGHT
+    floor = -K_HEIGHT - K_BOTTOM
+    if slot:
+        shape = [
+            (-h - c, 0.22),
+            (h + c, 0.22),
+            (h + c, 0),
+            (h, -c),
+            (h, floor),
+            (-h, floor),
+            (-h, -c),
+            (-h - c, 0),
+        ]
+    else:
+        shape = [
+            (-h, 0.45),
+            (h, 0.45),
+            (h, z),
+            (0.93, -K_HEIGHT),
+            (-0.93, -K_HEIGHT),
+            (-h, z),
+        ]
+    u = K_END_RELIEF if slot else 0.0
+    a = KEY_R0 - u
+    b = KEY_R1 + u
+    r = K_END_RAMP
+    sx = extrude([(a - 1, y, z) for y, z in shape], (b - a + 2, 0, 0))
+    if slot:
+        ends = [
+            (a - r, 0.3),
+            (b + r, 0.3),
+            (b + r, 0),
+            (b, -r),
+            (b, floor - 0.1),
+            (a, floor - 0.1),
+            (a, -r),
+            (a - r, 0),
+        ]
+    else:
+        ends = [
+            (a, 0.50),
+            (b, 0.50),
+            (b, z),
+            (b - K_END_TIP, -K_HEIGHT),
+            (a + K_END_TIP, -K_HEIGHT),
+            (a, z),
+        ]
+    return rot(
+        clean(common(sx, extrude([(x, -4, z) for x, z in ends], (0, 8, 0)))), alpha
+    )
 
 
 def wrist():
@@ -79,6 +135,10 @@ def wrist():
     w = insert_clearance(cs(w), 1)
     for x in [-PINS, PINS]:
         w = cut(w, cyl(2.5, -0.1, 7.25, x))
+    w = drill(w, DRIVE_R, DRIVE_ANGLES, cyl(1.508, 4.20, 9.2))
+    for a in KEYS:
+        w = fuse(w, dog(a))
+    w = cut(w, cyl(1.44, -0.2, 1.8, *xy(14.05, 27)))
     return w
 
 
@@ -123,6 +183,17 @@ def hub():
         rev([(0, -6.2), (1.40, -6.2), (1.40, -1.35), (2.75, 0), (2.75, 0.4), (0, 0.4)]),
     )
     h = drill(h, 26.68, TABS, cyl(3.12, -3.15, -1.52))
+    h = drill(h, DRIVE_R, DRIVE_ANGLES, cyl(1.508, -6.2, -2.15))
+    for a in KEYS:
+        h = cut(h, dog(a, True))
+    # C03 reverse-polarity key. Prevent the earlier flat wrist from engaging a new tool.
+    h = fuse(
+        h,
+        offset(
+            rev([(0, -0.25), (0.88, -0.25), (0.88, 0.90), (0.48, 1.35), (0, 1.35)]),
+            *xy(14.05, 27)
+        ),
+    )
     return h
 
 
@@ -148,6 +219,7 @@ def wing_plate():
         s, 1.35, lambda x, y, z: abs(abs(x) - 36.60) < 0.01 and abs(z + 5.88) < 0.02
     )
     s = drill(s, R_BOLT, BOLT, cyl(2.18, -10, -5))
+    s = drill(s, DRIVE_R, DRIVE_ANGLES, cyl(1.54, -10, -5))
     s = drill(s, 15.50, (90, 270), cyl(1.025, -10, -5))
     for x in [-PINS, PINS]:
         s = cut(s, cyl(3.10, -7.7, -5.6, x))
@@ -271,8 +343,22 @@ def common_parts():
         check(s, n)
         p.append(model_item(n, s, g, c, mat, 1, note))
 
-    add("W01_wrist", wrist(), "wrist", "graph", "17-4", "Three-lug wrist")
-    add("T01_hub", hub(), "hub", "teal", "17-4", "Tool hub, round and relieved bores")
+    add(
+        "W01_wrist",
+        wrist(),
+        "wrist",
+        "graph",
+        "17-4",
+        "Three-lug wrist with four torque keys",
+    )
+    add(
+        "T01_hub",
+        hub(),
+        "hub",
+        "teal",
+        "17-4",
+        "Tool hub with radial slots and two guide bores",
+    )
     add(
         "T02_shoe", wing_plate(), "shoe", "light", "17-4", "Tool shoe with pawl housing"
     )
@@ -413,8 +499,8 @@ def build():
         r = pair_check(d)
         (RES / ("core_" + st + ".json")).write_text(json.dumps(r, indent=1))
         print(st, r, flush=True)
-        write_step(CORE / ("C02_" + st + ".step"), list(d.values()))
-        rd = readstep(CORE / ("C02_" + st + ".step"))
+        write_step(CORE / ("C04_" + st + ".step"), list(d.values()))
+        rd = readstep(CORE / ("C04_" + st + ".step"))
         assert solids(rd) == len(d) and BRepCheck_Analyzer(rd).IsValid()
     write_parts(p, CORE / "parts")
     with (RES / "coupler_bom.csv").open("w", encoding="utf-8-sig", newline="") as f:

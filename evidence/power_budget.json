@@ -1,0 +1,20 @@
+{
+  "line_length_m": 3,
+  "power_mm2": 2.5,
+  "wire_loop_ohm": 0.05176059000000001,
+  "loop_before_local_ohm": 0.08176059000000001,
+  "hot_single_contact_mohm_max": 8,
+  "trip_branch_A": 7.5,
+  "pair_spread_ratio_max": 2,
+  "precharge_ohm": 33,
+  "example_bus_cap_F": 0.0022,
+  "max_inrush_A": 0.7957575757575758,
+  "time_to_0p6V_delta_ms": 274.34614296571056,
+  "discharge_ohm": 47,
+  "discharge_to_1V_ms": 337.9160462416388,
+  "stored_J": 0.7585463600000001,
+  "discharge_initial_W": 14.672076595744683,
+  "A_converter_loss_at_88pct_W": 6.81818181818182,
+  "B_storage_turns": 0,
+  "B_short_harness": "trim after measuring real connectors; retain the OEM isolator"
+}

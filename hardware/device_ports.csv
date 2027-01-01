@@ -1,0 +1,10 @@
+﻿type,datum,x_mm,y_mm,z_mm,direction,status
+M,M01 P cable jacket centre,-4.28,-38.5,14.0,-Y,preformed M08 termination
+M,M01 N cable jacket centre,4.43,-38.5,14.0,-Y,preformed M08 termination
+A,H01 stepped exit,-39.0,0,-24.9,-X,below rail and shroud
+A,AGX elbow reaches towards flange,-29.1,0,-42.75,+X,estimate from visual mesh. Adjustable plug needed
+B,H01 rear exit,0,35.05,-18.825,+Y,short harness in saddle
+B,palm cable window centre,0,0,-29,+Z,nominal route only. No OEM cable datum
+B,isolator clearance centre,0,41.65,-16.35,+Y,30 x 12 x 9 geometry budget including terminals. Measure first.
+C,H01 front exit,0,-39,-19.625,-Y,design
+C,W01 wrist plug nose,0,-18.94,-41.5,+Y,estimate from visual mesh. Verify OEM plug and insertion depth

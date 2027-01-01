@@ -1,0 +1,62 @@
+﻿id,group,material,qty,cm3,g,notes
+D00_LocalWeb,fixed,7075,3,83.884,235.71,
+S05_LocalSkin,fixed,PA,3,68.497,78.77,
+F01_WingCarriage,fixed,7075,3,77.685,218.29,
+F02_ZSlide,slideZ,7075,3,138.586,389.43,
+F03_Spacer00,fixed,7075,3,3.184,8.95,
+F04_Bolt00,fixed,steel,3,0.983,7.72,"M6 grip envelope, head excluded"
+F03_Spacer01,fixed,7075,3,3.184,8.95,
+F04_Bolt01,fixed,steel,3,0.983,7.72,"M6 grip envelope, head excluded"
+F05_XGuide0,slideZ,17-4,3,6.695,51.89,
+F06_XBearing00,fixed,Cu,3,0.912,8.12,
+F07_XSpring00,xm,SS,3,0.16,1.27,D11.8 d0.95 N4.1 free 24 seat 20
+F05_XGuide1,slideZ,17-4,3,6.695,51.89,
+F06_XBearing01,fixed,Cu,3,0.912,8.12,
+F07_XSpring01,xm,SS,3,0.16,1.27,D11.8 d0.95 N4.1 free 24 seat 20
+F08_Seat00,anchor,7075,3,4.124,11.59,
+F09_Stop00,anchor,7075,3,1.349,3.79,
+F10_Bump00,zbot,rubber,3,0.06,0.07,
+F11_ZBearing00,slideZ,Cu,3,1.115,9.92,
+F08_Seat01,anchor,7075,3,6.64,18.66,
+F09_Stop01,anchor,7075,3,1.349,3.79,
+F10_Bump01,ztop,rubber,3,0.06,0.07,
+F11_ZBearing01,slideZ,Cu,3,1.115,9.92,
+F12_Rod0,anchor,17-4,3,5.625,43.59,
+F13_Shim0,anchor,steel,3,0.189,1.49,Selective 1 mm reference preload shim
+F14_ZSpring0,zs,SS,3,0.941,7.44,D14 d2 N4.8 installed 28
+F15_XBumper0,bxm,rubber,3,0.05,0.06,
+F16_FixedBolt00,anchor,steel,3,0.257,2.02,
+F16_FixedBolt01,anchor,steel,3,0.257,2.02,
+F16_FixedBolt02,anchor,steel,3,0.127,0.99,
+F16_FixedBolt03,anchor,steel,3,0.127,0.99,
+F16_FixedBolt04,anchor,steel,3,0.127,0.99,
+F03_Spacer10,fixed,7075,3,3.184,8.95,
+F04_Bolt10,fixed,steel,3,0.983,7.72,"M6 grip envelope, head excluded"
+F03_Spacer11,fixed,7075,3,3.184,8.95,
+F04_Bolt11,fixed,steel,3,0.983,7.72,"M6 grip envelope, head excluded"
+F06_XBearing10,fixed,Cu,3,0.912,8.12,
+F07_XSpring10,xp,SS,3,0.16,1.27,D11.8 d0.95 N4.1 free 24 seat 20
+F06_XBearing11,fixed,Cu,3,0.912,8.12,
+F07_XSpring11,xp,SS,3,0.16,1.27,D11.8 d0.95 N4.1 free 24 seat 20
+F08_Seat10,anchor,7075,3,4.124,11.59,
+F09_Stop10,anchor,7075,3,1.349,3.79,
+F10_Bump10,zbot,rubber,3,0.06,0.07,
+F11_ZBearing10,slideZ,Cu,3,1.115,9.92,
+F08_Seat11,anchor,7075,3,6.64,18.66,
+F09_Stop11,anchor,7075,3,1.349,3.79,
+F10_Bump11,ztop,rubber,3,0.06,0.07,
+F11_ZBearing11,slideZ,Cu,3,1.115,9.92,
+F12_Rod1,anchor,17-4,3,5.625,43.59,
+F13_Shim1,anchor,steel,3,0.189,1.49,Selective 1 mm reference preload shim
+F14_ZSpring1,zs,SS,3,0.941,7.44,D14 d2 N4.8 installed 28
+F15_XBumper1,bxp,rubber,3,0.05,0.06,
+F16_FixedBolt10,anchor,steel,3,0.257,2.02,
+F16_FixedBolt11,anchor,steel,3,0.257,2.02,
+F16_FixedBolt12,anchor,steel,3,0.127,0.99,
+F16_FixedBolt13,anchor,steel,3,0.127,0.99,
+F16_FixedBolt14,anchor,steel,3,0.127,0.99,
+F17_XDashpot,slideZ,envelope,3,3.921,0.0,130 Ns/m viscous cartridge target
+F18_XPiston,fixed,steel,3,0.311,2.44,
+F19_ZDashpot,anchor,envelope,3,10.964,0.0,285 Ns/m viscous cartridge target
+F20_ZPiston,slideZ,steel,3,0.389,3.05,
+F00_FixedRail,back,7075,1,523.866,1472.06,

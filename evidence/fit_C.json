@@ -1,0 +1,15 @@
+{
+ "solids": 130,
+ "candidate_pairs": 162,
+ "overlap": [],
+ "name": "RM75B_Wave_W01_R",
+ "valid": true,
+ "bbox_mm": [
+  -56.0,
+  -52.0,
+  -50.5,
+  56.0,
+  43.122,
+  22.2
+ ]
+}

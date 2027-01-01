@@ -1,27 +1,27 @@
 # Build log
 
-[Home](../README.md) · [Mechanics](mechanics.md) · [Electrical integration](electrical.md)
+[Home](../README.md) · [Mechanical design](mechanics.md) · [Validation](validation.md)
 
-## C02-M · Initial configuration
+## C04 · Independent bays and a shorter wrist
 
-Three identical side-entry bays share a wrist interface. The arm and hand adapters carry the vendor-specific hole patterns. The current demo uses a fixed test stand. The rear mounting points are intended for a future robot-mounted rack.
+![Three tool interfaces on an RM75-B](media/station.jpg)
 
-| Area | Current result | Next test |
+The first rack held the three receivers on a shared rigid plate. C04 gives each one a spring stage. The entire cassette can yield during seating, so the two gate drives and the collar fork stay aligned with their own tool. The nominal parking pose has both hand backs facing outward. The two-finger gripper presents its fixed mounting side.
+
+| Area | C04 | Next physical check |
 | --- | --- | --- |
-| CAD | [299-solid STEP assembly](../hardware/HandPack-C02M.step) and [device plates](../hardware/adapters) | Gauge plate fit and the cable exits |
-| Mechanism | [429 sampled interference comparisons](../evidence/brep_sweep.csv) | Measure insertion force and tolerance under load |
-| Motion | [1,080 RM75-B inverse kinematics samples](../evidence/rm_ik.json) | Check the real wrist, cable loop and controller limits |
-| Contact simulation | Three tool masses exchanged through every bay | Run the same sequence on a single instrumented bay |
-| Electrical | ID, contact map and switching logic | Build and characterize separate physical transceiver paths |
+| Wrist | 48 mm for PiPER and Dex3, 50 mm for W01. Four torque keys and a 30° retaining collar. | Gauge the slot clearance and fastener seating on one metal pair. |
+| Dex3 | Short USB path, removable rim cover and the factory isolation unit retained. | Measure the module with both plugs fitted and confirm strain relief. |
+| Rack | Separate X/Z travel and damping per receiver. | Measure return error and friction over repeated light docking cycles. |
+| Cables | Two guided leads stay attached to the arm. | Check service-loop travel, pull force and fatigue with real cable. |
+| Software | Common read and preview interface, synthetic handover tests. | Confirm OEM firmware and native feedback, then test power under a dummy load. |
 
-## Changes that mattered
+[Bench checklist](../hardware/bench_checklist.csv) · [Film](media/handpack.mp4) · [Station model](../hardware/HandPack-C04.step)
 
-**The front keeper had to move.** The first rack held a tool at rest, but the pawl housing struck the front lip on the way out. The new gate lifts the lip with it. A separate relief in the shroud clears the cable boss on the wrist.
+## C03-E · Engineering iteration
 
-**The fork stroke alone could miss the lock.** Small pose changes left the collar just short of the pin. The controller now checks the angle and trims the fork position before it lets the pin seat.
+The intermediate design introduced four face keys, a fixed power and data pair, and individual gateways. The mounting stacks measured 66, 67 and 68 mm. The Dex3 carried a separate rear enclosure for spare cable. C04 shortens those stacks by 18, 19 and 18 mm respectively.
 
-**Storing a hand takes load too.** An unbraked gate backed out under a lateral load in simulation. The drive model now includes a holding brake. The next rig must demonstrate that behavior with power removed.
+## C02-M · First public preview
 
-## C01 · Packaging study
-
-A 12 mm pair established the concentric contact layout. The revised 18 mm pair leaves additional depth for the lugs, collar and carrier. C02-M is the geometry included here.
+The [original revision](https://github.com/rovanji-pku/HandPack/tree/83ec60c565405ef15fc2e44ebee875321fc08e51) includes the three-bay concept, contact-driven collar and the earlier generic adapter templates. Its electrical pin assignments differ from C04.

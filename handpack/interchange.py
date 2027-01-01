@@ -5,7 +5,7 @@ import itertools
 
 
 def permute(ids):
-    r = Rig(tuple(ids), Trial(2, 0, 1, 0, 2, axial=True))
+    r = Rig(tuple(ids), Trial(0.60, -0.25, 0.32, -0.12, 0.6, axial=True))
     r.demo()
     r.save("demo" if ids == "ABC" else "perm_" + ids)
     records = []
@@ -29,7 +29,7 @@ def permute(ids):
     return records
 
 
-def rack(load=4.0):
+def rack(load=4.2):
     r = Rig(("A",), Trial(mass=load, axial=True))
     r.phase_to("settle", 0.21)
     rows = []
@@ -38,9 +38,12 @@ def rack(load=4.0):
         r.m.opt.gravity[:] = 9.81 * v
         r.phase_to("rampstep", 0.25)
         r.phase_to("steady", 0.28)
-        x, y, z = r.bot["A"].xpos * 1e3
+        deck = r.deck("A")
+        x, y, z = r.bot["A"].xpos * 1e3 - deck
         ang = np.degrees(math.acos(np.clip(r.bot["A"].xmat[8], -1, 1)))
-        bound = max(np.linalg.norm(np.array(p[10:13])) for p in r.log[-26:])
+        bound = max(
+            np.linalg.norm(np.array(p[10:13]) - [p[-2], 0, p[-1]]) for p in r.log[-26:]
+        )
         rows.append(
             dict(
                 axis="XYZ"[i] + ("+" if s == 1 else "-"),
@@ -49,6 +52,8 @@ def rack(load=4.0):
                 x=x,
                 y=y,
                 z=z,
+                slide_x=deck[0],
+                slide_z=deck[2],
                 tilt=ang,
                 max_mm=bound,
                 kept=int(

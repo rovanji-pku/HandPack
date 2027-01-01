@@ -1,19 +1,89 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HandPack · A three-bay robotic hand changer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A contact-driven tool changer for three robot hands, with independently sprung bays and a common wrist.">
+<title>HandPack C04 · Automatic hand exchange</title>
 <style>
-*{box-sizing:border-box}body{background:#09151f;color:#f1f6fa;font:17px/1.65 system-ui,sans-serif;margin:0}main{max-width:1160px;margin:auto;padding:0 4vw}nav,footer,.links{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}nav,footer{padding:26px 0}nav{border-bottom:1px solid #314350}a{color:#75e1cd;text-decoration:none}a:hover{text-decoration:underline}header{padding:54px 0 30px}h1{font-size:clamp(38px,6.4vw,82px);line-height:1.05;font-weight:600;letter-spacing:-.05em;margin:8px 0 16px}h2{font-size:clamp(26px,4vw,40px);font-weight:550;line-height:1.15;letter-spacing:-.03em;margin:12px 0}p{color:#c2d0d9;max-width:760px}small{font:600 13px ui-monospace,monospace;letter-spacing:.08em;color:#8facc0}video,img{display:block;width:100%;background:#0e202d;border-radius:15px}.links{padding:12px 0;justify-content:flex-start;font-size:15px}.split{display:grid;grid-template-columns:1fr 1fr;gap:30px}section{padding:40px 0;border-bottom:1px solid #314350}b{color:#ffbb64}footer{font-size:14px}@media(max-width:640px){.split{grid-template-columns:1fr;gap:8px}section{padding:26px 0}}
+:root{color-scheme:dark;--paper:#0c151f;--type:#f4f6f5;--sub:#b0c0cb;--mint:#87dfce;--amber:#f6af5b;--rule:#263847}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--type);font:17px/1.62 system-ui,-apple-system,sans-serif}
+main{max-width:1230px;margin:auto;padding:0 clamp(18px,5vw,68px)}
+a{color:var(--mint);text-underline-offset:.25em;text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber)}
+nav,footer,.row,.links{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+nav,footer{padding:24px 0;font-size:14px}
+nav{border-bottom:1px solid var(--rule)}
+nav strong{font-size:21px;letter-spacing:-.6px}
+small,.eyebrow{color:var(--mint);font:600 12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.09em}
+.big{max-width:780px}
+header{padding:54px 0 24px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(38px,6.4vw,78px);line-height:1.04;letter-spacing:-.058em;font-weight:610;margin:12px 0 22px}
+h2{font-size:clamp(28px,3.1vw,44px);letter-spacing:-.037em;line-height:1.12;font-weight:580}
+h3{font-size:20px;font-weight:600;letter-spacing:-.02em}
+p{color:var(--sub);margin:12px 0 16px}
+.links{justify-content:flex-start;gap:18px;font-size:14px}
+.links a:first-child{padding:9px 14px;border-radius:8px;background:var(--mint);color:#112934;font-weight:650}
+video,img{width:100%;display:block;border-radius:12px;background:#050a10}
+video{height:auto;aspect-ratio:1920/816;object-fit:contain}
+.subtitle{font-size:13px;margin-top:12px;color:var(--sub)}
+section{margin-top:36px;border-top:1px solid var(--rule);padding-top:38px}
+.hands{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:20px}
+button{font:inherit;line-height:1.4;text-align:left;color:var(--type);background:transparent;cursor:pointer;border:1px solid var(--rule);border-radius:10px;padding:16px}
+button small{display:block;margin-bottom:8px}
+button:hover,button.sel{background:#152936;border-color:#5aa89e}
+button span{font-size:13px;color:var(--sub);display:block;margin-top:5px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:28px 0 36px}
+.split img{aspect-ratio:18/11;object-fit:cover;margin-bottom:16px}
+.split p,section a{font-size:15px}
+.metrics{padding:20px 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.metrics span{color:var(--amber);font-size:clamp(23px,3.6vw,43px);font-weight:560;letter-spacing:-.04em;display:block}
+.metrics div{font-size:14px;color:var(--sub)}
+footer{border-top:1px solid var(--rule);margin-top:44px;color:var(--sub)}
+@media(max-width:690px){body{font-size:16px}.hands,.split{grid-template-columns:1fr}h1{font-size:45px}.links{gap:12px}button{display:grid;grid-template-columns:46px 1fr;padding:13px}button small{margin:3px 5px 0 0}button span{grid-column:2}.metrics div{font-size:12px}.metrics span{font-size:24px}header{padding-top:36px}nav{font-size:13px}}
 </style>
+</head>
+<body>
 <main>
-<nav><strong>HandPack　<small>C02-M</small></strong><a href="https://github.com/rovanji-pku/HandPack">GitHub ↗</a></nav>
-<header><small>INITIAL DESIGN PREVIEW</small><h1>One wrist. Three hands.</h1>
-<p>The robot parks one hand, moves to the next bay and picks up a different one. A motor in the rack turns the collar. The hand and its electrical contacts stay aligned.</p></header>
-<video controls playsinline preload="metadata" poster="media/station.jpg" src="media/handpack.mp4" aria-label="A rendered exchange sequence with three hands on a RealMan RM75-B"></video>
-<div class="links"><small>SIMULATION　/　13 s</small><a href="media/handpack.mp4" download>Download film</a><a href="https://github.com/rovanji-pku/HandPack/tree/main/hardware">Get CAD →</a></div>
-<section><h2>The lock lives in the interface.</h2><p>The wrist has three lugs. Once seated, the dock drives a fork about 21 mm to turn the collar 30°. A spring pin holds the angle after the hand leaves the rack.</p><img src="media/lock.svg" alt="An open slot, the collar turning over a lug, and a locking pin entering the collar."></section>
-<section><h2>One bay design for every tool.</h2><p>The four adapter plates match different hardware to the same mechanical interface. The transceivers are still separate. CAN, USB 2.0 and Gigabit Ethernet each need a dedicated route through the contact layout.</p><img src="media/adapters.svg" alt="Bolt patterns for RM75-B, PiPER, Dex3-1 and Wave W01."></section>
-<section class="split"><div><small>IN SIMULATION</small><h2>9 tool and bay pairings</h2><p>The contact model completed every pairing. Removing the fork contact left the collar at <b>0.22°</b> even though the motor ran.</p><a href="https://github.com/rovanji-pku/HandPack/blob/main/docs/validation.md">Read the experiments →</a></div>
-<div><small>ON THE BENCH</small><h2>One bay comes first</h2><p>The next step is a restrained dummy tool. Measure insertion force, preload and unpowered retention before fitting the hands or energizing the harnesses.</p><a href="https://github.com/rovanji-pku/HandPack/blob/main/docs/progress.md">Open the build log →</a></div></section>
-<footer><strong>HandPack</strong><a href="https://github.com/rovanji-pku/HandPack/blob/main/docs/credits.md">Model credits</a></footer></main></html>
+<nav><strong>HandPack&nbsp; <small>C04</small></strong><a href="https://github.com/rovanji-pku/HandPack">View code on GitHub ↗</a></nav>
+<header>
+<div class="eyebrow">DESIGN PREVIEW &nbsp; / &nbsp; REALMAN RM75-B</div>
+<h1>One wrist.<br>Three ways to grasp.</h1>
+<p class="big">The robot parks a hand, moves to the next bay and picks up another tool. A fork in the rack turns the lock. The contacts stay aligned and both cables stay on the arm.</p>
+<div class="links"><a href="https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/hardware/HandPack-C04.step">Download STEP ↓</a><a href="https://github.com/rovanji-pku/HandPack#run-a-swap">Run a swap ↗</a><a href="media/handpack.mp4">Open the film</a></div>
+</header>
+<video id="movie" controls muted playsinline loop preload="metadata" poster="media/station.jpg" width="1920" height="816" aria-label="Rendered exchange and finger motion for three end effectors">
+<source src="media/handpack.mp4" type="video/mp4">
+</video>
+<div class="row subtitle"><span>13 seconds &nbsp; / &nbsp; Time-compressed simulation and illustrative finger motion</span><span>24 fps &nbsp; · &nbsp; 312 frames</span></div>
+<div class="hands" aria-label="Jump to a pickup">
+<button data-time="1.875"><small>01</small>PiPER 2F<span>48 mm stack · Classic CAN</span></button>
+<button data-time="6.125"><small>02</small>Dex3-1 right<span>48 mm stack · USB 2.0</span></button>
+<button data-time="10.375"><small>03</small>Wave W01 right<span>50 mm stack · Gigabit Ethernet</span></button>
+</div>
+<section>
+<h2>What travels with the hand?</h2>
+<p class="big">A tool plate, a short local harness and a tool-specific interface. The same 18 mm coupling serves all three. Four face keys transmit torque, and a spring pin prevents the collar from turning back.</p>
+<div class="split">
+<div><img loading="lazy" src="media/cables.jpg" alt="Separate leads pass through three padded guides on the arm"><h3>Two fixed leads</h3><p>The guide straps hold the saddles in place. Each lead can slide through its channel as the joints turn. The lower bow takes up the slack.</p><a href="https://github.com/rovanji-pku/HandPack/blob/main/docs/electrical.md">See the interface →</a></div>
+<div><img loading="lazy" src="media/isolator.jpg" alt="Rear cover removed from the Dex3 cartridge"><h3>A smaller Dex3 adapter</h3><p>A short USB lead replaces the storage coil. The removable rim cover reserves space for the factory isolation module and its terminations.</p><a href="https://github.com/rovanji-pku/HandPack/blob/main/docs/mechanics.md">Explore the plates →</a></div>
+</div>
+</section>
+<section>
+<h2>Each bay moves on its own.</h2>
+<p class="big">The rails, fork and gates stay together as a spring stage yields during contact. The design allows 2.2 mm to either side, 3 mm down and 0.75 mm up.</p>
+<div class="metrics"><div><span>9 / 9</span>Tool and bay pairings</div><div><span>27.3 → 21.1 N</span>Median peak axial force</div><div><span>1,307</span>Arm poses checked</div></div>
+<p class="subtitle">A matched simulation compared 15 small-offset approaches per fixture. Median peak lateral force rose slightly. Electronics, cable wear and load capacity still need bench testing.</p>
+<a href="https://github.com/rovanji-pku/HandPack/blob/main/docs/validation.md">Read the test conditions →</a>
+</section>
+<footer><span>HandPack &nbsp; / &nbsp; C04</span><a href="https://github.com/rovanji-pku/HandPack/blob/main/docs/credits.md">Models and references</a><a href="https://github.com/rovanji-pku/HandPack/blob/main/docs/progress.md">Build log ↗</a></footer>
+</main>
+<script>
+const film=document.querySelector('#movie'),buttons=[...document.querySelectorAll('button[data-time]')];
+for(const button of buttons)button.addEventListener('click',()=>{film.currentTime=Number(button.dataset.time);film.play().catch(()=>{});if(film.getBoundingClientRect().top<0)film.scrollIntoView({block:'center'})});
+film.addEventListener('timeupdate',()=>{const k=film.currentTime<6.125?0:film.currentTime<10.375?1:2;buttons.forEach((b,j)=>{b.classList.toggle('sel',k===j);b.setAttribute('aria-pressed',String(k===j))})});
+</script>
+</body></html>

@@ -240,51 +240,7 @@ def at(p, locked=False, opengate=False):
 
 
 def run():
-    DOCK.mkdir(exist_ok=True, parents=True)
-    p = cassette()
-    back = spine()
-    check(back, "spine")
-    parts = common_parts()
-    write_parts(p, DOCK / "parts")
-    save(DOCK / "parts" / "D00_Spine", back)
-    (VIEW / "rack.json").write_text(
-        json.dumps(
-            obj_parts(p + [model_item("D00_Spine", back, "back", "graph")]),
-            separators=(",", ":"),
-        )
-    )
-    reports = {}
-    for pos in ["parked", "coupled", "leaving"]:
-        lock = pos != "parked"
-        st = assemble(parts, "locked" if lock else "open")
-        if not lock:
-            st = {
-                k: v
-                for k, v in st.items()
-                if next(q["group"] for q in parts if q["name"] == k)
-                not in ["wrist", "iw", "probes", "pin"]
-            }
-        hardware = at(p, lock, pos == "leaving")
-        all = {"spine": back, **hardware, **st}
-        reports[pos] = pair_check(all)
-        print(pos, reports[pos], flush=True)
-        write_step(DOCK / (pos + ".step"), list(hardware.values()) + list(st.values()))
-        if not lock:
-            ensemble = [back] + [
-                offset(v, x) for x in BAYS for v in [*hardware.values(), *st.values()]
-            ]
-            write_step(DOCK / "HandPack_3Bay.step", ensemble)
-            check(readstep(DOCK / "HandPack_3Bay.step"), "step test", False)
-    with (RES / "dock_bom.csv").open("w", encoding="utf-8-sig", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["id", "group", "material", "qty", "cm3", "g", "notes"])
-        for q in p:
-            q["qty"] = 3
-            w.writerow(row(q))
-        w.writerow(
-            row(model_item("D00_Spine", back, "back", "graph", "7075", 1, "Backplane"))
-        )
-    (RES / "rack_fit.json").write_text(json.dumps(reports, indent=1))
+    write_parts(cassette(), DOCK / "parts")
 
 
 if __name__ == "__main__":

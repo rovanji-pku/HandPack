@@ -1,0 +1,10 @@
+{
+  "command_layouts": 2048,
+  "feedback_layouts": 2048,
+  "mismatches": 0,
+  "live_bus": false,
+  "seed": 3117,
+  "scope": "0x159 and 0x2A8 default width mode. Byte-layout and raw field comparison only.",
+  "method": "Reviewed unmodified Codec methods with original NumericCodec, isolated from driver imports",
+  "revision": "c92a2eab50e2323f9a4bcd29a580edb853f5ae85"
+}

@@ -1,7 +1,7 @@
 """Hierarchical coloured STEP. Part definitions of the three stations are instanced, not per-hand forks."""
 
-from .assemblies import *
-from .trim import *
+from .cartridge import *
+from .suspension import *
 from OCP.XCAFDoc import XCAFDoc_DocumentTool, XCAFDoc_ColorType
 from OCP.TDocStd import TDocStd_Document
 from OCP.TCollection import TCollection_ExtendedString as Str
@@ -69,87 +69,166 @@ class Assembly:
         assert wr.Write(str(path)) == IFSelect_RetDone
 
 
-def make():
-    a = Assembly()
-    root = a.group("HandPack C02-M / 3 port magazine")
-    commonhead = common_parts()
-    p = cassette()
-    skin = covers()
-    color = {q["name"]: q["color"] for q in commonhead + p + skin}
-    color["S05_AftPanel"] = "pearl"
+COLS.update(
+    dict(
+        adaptor="447895",
+        power="e5543b",
+        data="3b94e1",
+        processor="26404c",
+        board="0a765d",
+        rubber="1a2931",
+        native="52b7ad",
+        copper="c77743",
+    )
+)
 
-    def addgroup(n, d, default="steel"):
-        k = a.group(n)
-        for nm, shape in d.items():
-            nmcode = nm
-            if nm in (
-                "R01_collar",
-                "P01_plunger",
-                "P03_spring",
-                "D07_Fork",
-                "D08_Puller",
-                "D19_Eccentric",
-                "D21_Nut",
+
+def serial(tag, records):
+    return {tag + "_" + q["name"]: q["shape"] for q in records}
+
+
+def generate():
+    E_PL.mkdir(exist_ok=True)
+    commonhead = common_parts()
+    parts = {k: c04(k) for k in "MABC"}
+    col = {a["name"]: a["color"] for a in commonhead}
+    rows = []
+    vi = []
+    for k, v in parts.items():
+        for a, j in zip(v, obj_parts(v)):
+            n = j["n"]
+            j["n"] = k + "_" + n
+            j["link"] = "w" if k == "M" else "t" + str(TOOLS.index(k))
+            col[j["n"]] = j["c"]
+            vi.append(j)
+            rows.append([k] + row(a))
+            if n.startswith(
+                (
+                    "M01",
+                    "M02",
+                    "H01",
+                    "H03",
+                    "N0",
+                    "B06",
+                    "B04",
+                    "B07",
+                    "B09",
+                    "M06",
+                    "M07",
+                    "H04",
+                    "H05",
+                    "wave_index",
+                    "dex_dowel",
+                )
             ):
-                nmcode = n + "_" + nm
-            a.inst(k, a.part(nmcode, shape, color.get(nm, default)))
+                save(PLATES / n, a["shape"])
+        write_step(E_PL / (k + "_module.step"), list(shapes(v).values()))
+    (VIEW / "adapters.json").write_text(json.dumps(vi, separators=(",", ":")))
+    with (RES / "module_bom.csv").open("w", encoding="utf-8-sig", newline="") as h:
+        f = csv.writer(h)
+        f.writerow(["type", "id", "group", "material", "qty", "cm3", "g", "notes"])
+        f.writerows(rows)
+
+    def ins(a, root, l, d, xyz=(0, 0, 0)):
+        k = a.group(l)
+        a.inst(root, k, *xyz)
+        for n, s in d.items():
+            a.inst(k, a.part(n, s, col.get(n.split("/")[-1], "steel")))
         return k
 
-    host = spine()
-    aft = rear()
-    h = addgroup("00 / backplane", {"D00_Spine": host, "S05_AftPanel": aft}, "graph")
-    a.inst(root, h)
-    # 12 piloted base spacers through service holes. Counterside must be fixed to a rigid host.
-    spacer = cut(ycyl(6.10, 86, 125), ycyl(3.35, 85, 126))
-    save(CAD / "trim/parts/S06_HostSpacer", spacer)
-    sp = a.part("S06_HostSpacer", spacer, "steel")
-    for x in BAYS:
-        for dx in [-32, 32]:
-            for z in [-38, 22]:
-                a.inst(h, sp, x + dx, 0, z)
-    left = addgroup("D / cassette coupled", at(p, True, False))
-    both = addgroup("D / cassette parked", at(p, False, False))
-    trim = addgroup("S / skin", shapes(skin))
+    def checkfile(fn, n):
+        q = readstep(fn)
+        v = dict(
+            name=fn.stem,
+            solids=solids(q),
+            valid=BRepCheck_Analyzer(q).IsValid(),
+            bbox_mm=[round(i, 3) for i in bbox(q).Get()],
+        )
+        print(v, flush=True)
+        assert v["valid"] and v["solids"] == n
+        return v
 
-    def tool(with_arm):
-        d = assemble(commonhead, "locked" if with_arm else "open")
+    arm = serial("M", parts["M"])
+    D = assemble(commonhead)
+    toolnames = [
+        q["name"]
+        for q in commonhead
+        if q["group"] not in ("wrist", "iw", "probes", "pin")
+    ]
+    W = {k: s for k, s in D.items() if k not in toolnames}
+
+    def base(locked):
         return {
-            q["name"]: d[q["name"]]
-            for q in commonhead
-            if q["group"] not in ("probes", "wrist", "iw", "pin")
+            k: s
+            for k, s in assemble(commonhead, "locked" if locked else "open").items()
+            if k in toolnames
         }
 
-    fitted = addgroup("T / C02-M locked", tool(True))
-    spare = addgroup("T / C02-M stored", tool(False))
-    taken = tool(True)
-    wrist = addgroup(
-        "W / universal wrist",
-        {n: s for n, s in assemble(commonhead, "locked").items() if n not in taken},
-    )
-    addon = addgroup("RM75-B / dedicated arm adapter", stage(prof("RM75B")), "adapter")
-    for x, ID in zip(BAYS, ["PiPER_2F", "Dex3_1_R", "Wave_W01_R"]):
-        group = a.group("Port " + str(BAYS.index(x) + 1))
-        a.inst(root, group, x)
-        isA = x == BAYS[0]
-        if isA:
-            a.inst(group, wrist, z=-0.05)
-            a.inst(group, addon, z=-0.05)
-        a.inst(group, left if isA else both)
-        a.inst(group, trim)
-        a.inst(group, fitted if isA else spare, z=-0.05)
-        a.inst(
-            group, addgroup("Interface / " + ID, stage(prof(ID)), "adapter"), z=-0.05
+    for k in "ABC":
+        a = Assembly()
+        root = a.group("C04 / RM75-B x " + AIDS[TOOLS.index(k)])
+        detail = serial(k, parts[k])
+        full = arm | D | detail
+        ins(a, root, "01 fixed trunk and RM75-B", arm)
+        ins(a, root, "02 drive face + mating sockets", D)
+        ins(
+            a,
+            root,
+            "03 adapter metalwork",
+            {
+                n: s
+                for n, s in detail.items()
+                if next(q["mat"] for q in parts[k] if k + "_" + q["name"] == n)
+                != "envelope"
+            },
         )
-    f = CAD / "HandPack_C02M.step"
+        ins(
+            a,
+            root,
+            "04 space claims only",
+            {
+                n: s
+                for n, s in detail.items()
+                if next(q["mat"] for q in parts[k] if k + "_" + q["name"] == n)
+                == "envelope"
+            },
+        )
+        f = E_PL / ("RM75B_" + AIDS[TOOLS.index(k)] + ".step")
+        a.write(f)
+        r = pair_check(full, lambda p, q: p in D and q in D)
+        r.update(checkfile(f, len(full)))
+        print("fit", k, r["overlap"], flush=True)
+        (RES / "fits" / ("locked_" + k + ".json")).write_text(json.dumps(r, indent=1))
+    p = cassette()
+    skin = covers()
+    for q in p + skin:
+        col[q["name"]] = q["color"]
+    col["S05_AftPanel"] = "pearl"
+    col["D00_Spine"] = "graph"
+    a = Assembly()
+    root = a.group("HandPack C04 / Exchange Station")
+    flex = flex_parts()
+    mount = mount_row()
+    for item in flex + mount:
+        col[item["name"]] = item["color"]
+    aft = ins(a, root, "fixed station rail", shapes(mount))
+    n = len(mount)
+    for x, k in zip(BAYS, TOOLS):
+        u = a.group("Port " + k)
+        a.inst(root, u, x)
+        port = at(p, k == "A", False) | shapes(skin) | shapes(flex)
+        ins(a, u, "dock " + k, {k + "/" + m: h for m, h in port.items()})
+        work = base(k == "A") | serial(k, parts[k])
+        if k == "A":
+            work.update(W | arm)
+        ins(
+            a, u, "wrist " + k, {k + "/" + m: h for m, h in work.items()}, (0, 0, -0.05)
+        )
+        n += len(port) + len(work)
+    f = CAD / "HandPack_C04.step"
     a.write(f)
-    q = readstep(f)
-    r = dict(
-        parts=solids(q), bbox_mm=bbox(q).Get(), valid=BRepCheck_Analyzer(q).IsValid()
-    )
-    print(r)
-    assert r["parts"] > 250 and r["valid"]
-    (RES / "assembly.json").write_text(json.dumps(r, indent=2))
+    (RES / "assembly.json").write_text(json.dumps(checkfile(f, n), indent=2))
 
 
 if __name__ == "__main__":
-    make()
+    generate()

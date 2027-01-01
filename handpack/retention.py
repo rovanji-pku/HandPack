@@ -4,7 +4,7 @@ from .simulate import *
 
 
 def test(intact):
-    r = Rig(("A",), Trial(mass=4, axial=True))
+    r = Rig(("A",), Trial(mass=4.2, axial=True))
     r.insert("A")
     r.couple("A")
     r.leave("A")

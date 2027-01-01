@@ -1,0 +1,23 @@
+id,stage,method,acceptance_or_evidence,blocking_scope,status
+01,Configuration,Record hardware revision serial hand side and firmware,All four units identified,all,OPEN
+02,Mechanical,Inspect W and T on common functional gauges,All slot gaps within allocated 0.010 to 0.030 mm and flat seat,all,OPEN
+03,Mechanical,Inspect screw heads thread depth pilot clearance and grip by gauge,No bottoming or exposed screw interference,all,OPEN
+04,Mechanical,Cross-fit all A B C positions without live contacts and record insertion force,Complete seat and repeatable removal before power,all,OPEN
+05,Mechanical,Compare RM75-B load chart against measured full mass inertia and dressing forces,OEM pose and speed limits satisfied,all,OPEN
+06,Mechanical,Use restrained load fixture and independent anti-drop support,Qualified reviewer approves incremental six-axis and combined test plan,all,OPEN
+07,Mechanical,Measure contact backlash wear and repeatability before and after cycling,Engineering limits frozen from application and measurements,all,OPEN
+08,Mechanical,Check loss of power and stuck plunger using catch fixture,No unexpected movement or release,all,OPEN
+09,Tool A,Gauge OEM limit slot and keyed cable both ends,Polarity H L termination rate and configured stroke recorded,A,OPEN
+10,Tool A,Verify OEM current peak and grip field units,No 26 V on native port and force calibration recorded,A,OPEN
+11,Tool B,Dry-fit power bullets USB and OEM isolator including plugs,No unsupported connector loads or tight bend and no ground bypass,B,OPEN
+12,Tool C,Confirm official matched external connector and MDI pairs,External 12 pin only and one power source,C,OPEN
+13,Electrical,Use current-limited low-energy continuity and isolation tests,All nets agree with approved schematic and actual connector orientation,all,OPEN
+14,Electrical,Characterise all power branches with a dummy load at hot temperature,Per contact 8 mOhm target and current imbalance protection proven,all,OPEN
+15,Electrical,Verify independent fault shutoff at open leg short loss of link and ID change,No unsafe release and no cascade overload,all,OPEN
+16,Electrical,Scope native rails on inrush stall regenerative braking and shutdown,No hand voltage outside OEM envelope and no reverse feed,all,OPEN
+17,Electrical,Measure power and Ethernet off before moving the pin,Master and hand side below 1 V and feed below 50 mA sustained before release,all,OPEN
+18,Signal,Measure channel return loss NEXT and packet error under moving load,Compliant 1000BASE-T channel and acceptable latency throughout life,all,OPEN
+19,Signal,Read actual CAN DDS and W01 states with drives inhibited,Bound model side axis units firmware and age verified,all,OPEN
+20,Software,Validate supervision reboot and session invalidation each tool,No stale command after disconnect and no motion on bind,all,OPEN
+21,Thermal,Soak worst duty case including contacts regulator CPU and heat path,All approved derated thermal limits met,all,OPEN
+22,Routing,Test take-up force and bend limits in all permitted poses,Cables clear arm dock and operator and meet supplier bend spec,all,OPEN

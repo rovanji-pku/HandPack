@@ -1,23 +1,57 @@
-"""HandPack C02 common conventions. Dimensions in mm, degrees; Z toward arm, +Y into bay."""
+"""HandPack C04 common conventions. Dimensions in mm, degrees; Z toward arm, +Y into bay."""
 
 from math import sin, cos, radians, pi
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1] / "build"
+PACKAGE = Path(__file__).resolve().parents[1]
+ROOT = PACKAGE / "build"
 CAD = ROOT / "cad"
 RES = ROOT / "results"
 VIEW = ROOT / "viewer"
-for d in (CAD, RES, VIEW):
+for d in (CAD, RES, VIEW, RES / "fits", ROOT / "design"):
     d.mkdir(exist_ok=True, parents=True)
+# Each cassette rides on its own pair of guided stages. X is lateral; Z is insertion.
+# The slider spring constants are totals for parallel elements, SI for MuJoCo.
+KX_STAGE = 4800.0
+KZ_STAGE = 24000.0
+DX_STAGE = 130.0
+DZ_STAGE = 285.0
+X_TRAVEL = 2.20
+Z_TRAVEL_DN = 3.0
+Z_TRAVEL_UP = 0.75
+Z_BUMP_UP = 0.14
+Z_BUMP_DN = 2.4
+KZ_STOP = 136000.0
+Z_MASS = 0.69
+X_MASS = 2.00
+INTERNAL_MOVING_KG = 0.02 * 3 + 0.04 * 2 + 0.15 + 0.051 + 0.012
 PITCH = 156
 BAYS = (-PITCH, 0, PITCH)
 TOOLS = ("A", "B", "C")
 # A: parallel gripper, B: tripod gripper, C: dexterous hand envelope
 MASS = (
-    1.10,
-    1.25,
-    1.90,
-)  # rounded detachable masses incl. shoe, adapter, ring and hand
+    1.60,
+    1.85,
+    2.40,
+)  # conservative detachable masses including smart tool cartridges
+DRIVE_R = 19.2
+DRIVE_ANGLES = (21.0, 201.0)
+POD_ANGLES = (45.0, 225.0)
+KEYS = (69.0, 111.0, 249.0, 291.0)
+KEY_HALF = 1.75
+KEY_CLEAR = 0.020
+KEY_R0 = 11.1
+KEY_R1 = 19.9
+K_HEIGHT = 2.5
+K_TIP_LEAD = 0.70
+K_CHAMFER = 0.58
+K_BOTTOM = 0.25
+K_END_RAMP = 0.35
+K_END_RELIEF = 0.35
+K_END_TIP = 0.70
+ARM_H = 10.0
+POD_H = 14.5
+END_H = (5.5, 5.5, 7.5)
 LABELS = ("Parallel", "Tripod", "Dexterous")
 RING_MASS = 0.151
 STROKE = 30.0

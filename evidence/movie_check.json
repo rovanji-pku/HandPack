@@ -1,0 +1,14 @@
+{
+ "frames": 312,
+ "checked_axes": 5616,
+ "max_axis_drift_mm": 4.2780337774645346e-14,
+ "meshes": 4834,
+ "gear_meshes": 4680,
+ "finger_queries": 154,
+ "intersections": {},
+ "minimum_floor_AABB_mm": [
+  199.31426470264182,
+  167.0980557730314,
+  105.63810667646175
+ ]
+}

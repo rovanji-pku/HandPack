@@ -1,4 +1,4 @@
-"""C02 physical interference & hand exchange rig. Coordinates in mm for construction.
+"""C04 contact and hand exchange rig. Coordinates in mm for construction.
 MuJoCo 3.3.7 integration in SI. No weld, equality switch, teleport or commanded hold on payload.
 Use python -m handpack.simulate --demo and python -m handpack.qualify.
 """
@@ -34,6 +34,10 @@ PEG = 32768
 CAM = 65536
 SLOT = 131072
 PROBE = 262144
+KEYHEAD = 524288
+KEYWALL = 1048576
+CODEPIN = 2097152
+CODESEAT = 4194304
 
 
 def vec(v):
@@ -114,8 +118,18 @@ def rail(b, x, y, z, dx, dy, dz):
     box(b, [x, y, z], [dx, dy, dz], RAIL, WINGS, "b", 0.24)
 
 
-def build(ids=("A",), load=None, extra_offset=(0, 0), step=DT, friction=1, axial=False):
-    root = Element("mujoco", model="HANDPACK_C02_Contact")
+def build(
+    ids=("A",),
+    load=None,
+    extra_offset=(0, 0),
+    step=DT,
+    friction=1,
+    axial=False,
+    clearance=KEY_CLEAR,
+    compliant=True,
+    prebias=0.0,
+):
+    root = Element("mujoco", model="HANDPACK_C04_Contact")
     add(
         root,
         "compiler",
@@ -145,7 +159,7 @@ def build(ids=("A",), load=None, extra_offset=(0, 0), step=DT, friction=1, axial
     gears = add(root, "equality")
 
     def shaft(name, pos, axis, m):
-        b = body(world, "screw_" + name, *pos)
+        b = body(frame, "screw_" + name, *pos)
         q = joint(b, "spin_" + name, "hinge", axis, 1.0e-6, fr=0.00004)
         if name.startswith("gate"):
             q.set("solreffriction", ".00057 1")
@@ -184,7 +198,7 @@ def build(ids=("A",), load=None, extra_offset=(0, 0), step=DT, friction=1, axial
         geom(b, "mesh", p, None, bit, mask, c, mu, a, None, n)
 
     # Sloped walls and guide shafts are convex collision components, not hulls over a hole.
-    # Circumscribed 12-sided funnel, inradius 5.0 -> 2.62 over 2.38. Pin sphere envelope samples.
+    # Circumscribed 12-sided funnel, inradius 5.0 -> 2.57 over 2.43. Pin sphere envelope samples.
     shell("funnel", [(2.57, -7.2), (2.57, -2.43), (5, 0), (5.45, 0), (5.45, -7.2)], 15)
     # Blocking land around the detent bore. Outside its angular window the spring bolt
     # must ride against a steel wall, including during an aborted change.
@@ -202,6 +216,64 @@ def build(ids=("A",), load=None, extra_offset=(0, 0), step=DT, friction=1, axial
     cyl(arm, [0, 0, 8], 35.4, 2, 0, 0, "w")
     cyl(arm, [0, 0, 19], 23, 20, 0, 0, "b")
     cyl(arm, [0, 0, 3.46], 22.5, 6.92, 0, 0, "w")
+    if clearance >= 0:
+        # True convex radial dog and flared mating side walls. The axial seat is separate.
+        meshdef(
+            "drivekey",
+            [
+                (x, y, z)
+                for w, z in [
+                    (KEY_HALF, 0.0),
+                    (KEY_HALF, K_TIP_LEAD - K_HEIGHT),
+                    (0.93, -K_HEIGHT),
+                ]
+                for y in (-w, w)
+                for x in (
+                    (KEY_R0 + K_END_TIP, KEY_R1 - K_END_TIP)
+                    if z == -K_HEIGHT
+                    else (KEY_R0, KEY_R1)
+                )
+            ],
+        )
+        for k in KEYS:
+            mech(arm, "drivekey", (0, 0, 0), k, KEYHEAD, KEYWALL, "r", 0.14 * friction)
+        for sign in (-1, 1):
+            h = KEY_HALF + clearance
+            meshdef(
+                "wall" + str(sign),
+                [
+                    (x, y * sign, z)
+                    for y, z in [
+                        (h, -K_HEIGHT - K_BOTTOM),
+                        (h, -K_CHAMFER),
+                        (h + K_CHAMFER, 0),
+                        (2.58, 0),
+                        (2.58, -K_HEIGHT - K_BOTTOM),
+                    ]
+                    for x in [10.75, 20.25]
+                ],
+            )
+            centre = (KEY_R0 + KEY_R1) / 2
+            e = (KEY_R1 - KEY_R0) / 2 + K_END_RELIEF
+            r = K_END_RAMP
+            meshdef(
+                "end" + str(sign),
+                [
+                    (centre + sign * dx, y, z)
+                    for dx, z in [
+                        (e, -K_HEIGHT - K_BOTTOM),
+                        (e, -r),
+                        (e + r, 0),
+                        (e + r + 0.70, 0),
+                        (e + r + 0.70, -K_HEIGHT - K_BOTTOM),
+                    ]
+                    for y in (-2.57, 2.57)
+                ],
+            )
+    # Clearances around the additional revision pin. Nominal cylinder, small lead at the tip.
+    shell("pinbore", [(1.44, 0), (1.44, 1.80), (2.03, 1.80), (2.03, 0)], 15)
+    for a in range(0, 360, 30):
+        mech(arm, "pinbore", (*xy(14.05, 27), 0), a, CODESEAT, CODEPIN, "w", 0.15)
     # Combined normal compliance of the 14 probes, with first contact before full seating.
     pad = body(arm, "probe_carriage")
     joint(pad, "compress", "slide", [0, 0, 1], 4, 16000, (-0.00004, 0.00105))
@@ -242,31 +314,70 @@ def build(ids=("A",), load=None, extra_offset=(0, 0), step=DT, friction=1, axial
     for id in ids:
         ix = TOOLS.index(id)
         x = BAYS[ids.index(id)] if len(ids) > 1 else 0
+        frame = world
+        if compliant:
+            # These are relative translations of TWO separate physical stages, no direct position control.
+            carriage = body(world, "z_carriage" + id)
+            inert(carriage, Z_MASS, (x, 153, -8), (0.0018, 0.0020, 0.0018))
+            zslide = joint(
+                carriage,
+                "rack_z" + id,
+                "slide",
+                [0, 0, 1],
+                DZ_STAGE,
+                KZ_STAGE,
+                (-Z_TRAVEL_DN * 0.001, Z_TRAVEL_UP * 0.001),
+            )
+            zslide.set(
+                "springref",
+                str(
+                    (
+                        (load or MASS[ix])
+                        + Z_MASS
+                        + X_MASS
+                        + INTERNAL_MOVING_KG
+                        + prebias
+                    )
+                    * 9.81
+                    / KZ_STAGE
+                ),
+            )
+            frame = body(carriage, "floating_frame" + id)
+            inert(frame, X_MASS, (x, 66, -5), (0.007, 0.006, 0.008))
+            joint(
+                frame,
+                "rack_x" + id,
+                "slide",
+                [1, 0, 0],
+                DX_STAGE,
+                KX_STAGE,
+                (-X_TRAVEL * 0.001, X_TRAVEL * 0.001),
+            )
         for s in (-1, 1):
-            rail(world, x + s * 49.7, -6, -12.05, 13.4, 68, 6)
-            rail(world, x + s * 59.25, -6, -5.5, 5.9, 68, 17.6)
-            rail(world, x + s * 50, 16, 1.65, 14, 16, 5)
-            rail(world, x + s * 50, 30.25, -5.0, 16, 6, 8)
+            rail(frame, x + s * 49.7, -6, -12.05, 13.4, 68, 6)
+            rail(frame, x + s * 59.25, -6, -5.5, 5.9, 68, 17.6)
+            rail(frame, x + s * 50, 16, 1.65, 14, 16, 5)
+            rail(frame, x + s * 50, 30.25, -5.0, 16, 6, 8)
         # fixed body of rack behind the workpiece
-        box(world, [x, 82, -38], [144, 10, 119], HOUSE, HEAD, "b")
+        box(frame, [x, 82, -38], [144, 10, 119], HOUSE, HEAD, "b")
         # Paired gates close ahead of the shoe. They restrain slide-out and yaw.
         for s in (-1, 1):
             key = id + ("_L" if s < 0 else "_R")
-            gate = body(world, "gate" + key, x + 50 * s, -30.3, -5)
+            gate = body(frame, "gate" + key, x + 50 * s, -30.3, -5)
             joint(gate, "gate" + key, "slide", [0, 0, 1], 12, 0, (-0.0001, 0.01735))
             inert(gate, 0.04, (0, 0, 0), (4e-6, 4e-6, 4e-6))
             rail(gate, 0, 0, 0, 12, 6, 7.5)
             rail(gate, 0, 12.3, 6.90, 12, 18, 5.5)
             shaft("gate" + key, [x + 50 * s, -30.30, 35], [0, 0, 1], GATE)
         # tangential rack actuator pushes the drive stud. Slot opens toward front (-Y).
-        slide = body(world, "drive" + id, x, 0, 0)
+        slide = body(frame, "drive" + id, x, 0, 0)
         joint(slide, "drive" + id, "slide", [1, 0, 0], 60, 0, (-0.0113, 0.0113))
         inert(slide, 0.15, (0, 46, 1), (0.0001, 0.0001, 0.0001))
         for s in [-1, 1]:
             box(slide, [s * 5.42, 41, 1.15], [4.0, 8.8, 5.3], FORK, DOG, "r", 0.065)
         box(slide, [0, 48.5, 1.15], [15, 7, 5.3], FORK, DOG, "r")
         shaft("drive" + id, [x, 100, 1.15], [1, 0, 0], YOKE)
-        pull = body(world, "pull" + id, x, 0, 0)
+        pull = body(frame, "pull" + id, x, 0, 0)
         joint(pull, "pull" + id, "slide", [1, 0, 0], 18, 0, (-0.00045, 0.0044))
         inert(pull, 0.051, (49, 0, 5), (1e-5, 1e-5, 1e-5))
         # Single dog can only pull the plunger out, its spring returns it.
@@ -282,14 +393,14 @@ def build(ids=("A",), load=None, extra_offset=(0, 0), step=DT, friction=1, axial
                 "q",
                 0.08,
             )
-        cr = body(world, "eccentric" + id, x + 63.10, 0, 4.8)
+        cr = body(frame, "eccentric" + id, x + 63.10, 0, 4.8)
         joint(cr, "ecc" + id, "hinge", [0, 0, 1], 0.00013, 0, (-1.38, 1.38))
         inert(cr, 0.012, (0, 0, 0.6), (ECC.J, ECC.J, ECC.J))
         ball(cr, (0, -2.25, 0), 0.87, CAM, SLOT, "s", 0.08)
         tool = body(world, "tool" + id, x, 0, 0)
         add(tool, "freejoint", name="tool" + id)
         m = (load if load else MASS[ix]) - RING_MASS - 0.01
-        d = 0.2 * load / m if load else [0.053, 0.068, 0.09][ix]
+        d = 0.2 * load / m if load else [0.072, 0.084, 0.106][ix]
         ixz = m * ((0.07 if load else 0.032) ** 2 + 0.45 * d * d)
         inert(
             tool,
@@ -298,6 +409,31 @@ def build(ids=("A",), load=None, extra_offset=(0, 0), step=DT, friction=1, axial
             (ixz, ixz, m * 0.0024),
         )
         cyl(tool, (0, 0, -4.5), 22.5, 9, SEAT, W | PROBE, "t", 0.20)
+        if clearance >= 0:
+            for k in KEYS:
+                for sign in (-1, 1):
+                    mech(
+                        tool,
+                        "wall" + str(sign),
+                        (0, 0, 0),
+                        k,
+                        KEYWALL,
+                        KEYHEAD,
+                        "t",
+                        0.14 * friction,
+                    )
+                    mech(
+                        tool,
+                        "end" + str(sign),
+                        (0, 0, 0),
+                        k,
+                        KEYWALL,
+                        KEYHEAD,
+                        "t",
+                        0.14 * friction,
+                    )
+        cyl(tool, (*xy(14.05, 27), 0.45), 0.88, 0.9, CODEPIN, CODESEAT, "t", 0.15)
+        cyl(tool, (*xy(14.05, 27), 1.125), 0.48, 0.45, CODEPIN, CODESEAT, "t", 0.15)
         for s in [-1, 1]:
             for a in range(0, 360, 30):
                 mech(
@@ -321,9 +457,9 @@ def build(ids=("A",), load=None, extra_offset=(0, 0), step=DT, friction=1, axial
                     ball(tool, (s * rx, y, -5.1), 3.9, WINGS, RAIL, "t", 0.24)
         box(tool, [0, 0, -7.5], [88, 46, 3], 0, 0, "t")
         # Simplified rigid envelopes for generic tools; rack rear beam checked separately.
-        cyl(tool, [0, 0, -23], 29, 28, 0, 0, "t")
+        cyl(tool, [0, 0, -26], 40, 34, 0, 0, "t")
         dims = [[164.2, 85, 130], [88, 100, 160], [110, 96, 157]][ix]
-        z0 = [-37, -37, -100][ix]
+        z0 = [-56, -59, -122][ix]
         box(
             tool,
             [(0, 0, 8.25)[ix], (-4.5, -28, 16.0)[ix], z0 - dims[2] / 2],
@@ -333,7 +469,7 @@ def build(ids=("A",), load=None, extra_offset=(0, 0), step=DT, friction=1, axial
             "w",
         )
         if ix == 2:
-            box(tool, [12, 15, -68.5], [110, 97, 63], HEAD, HOUSE, "w")
+            box(tool, [12, 15, -90.5], [110, 97, 63], HEAD, HOUSE, "w")
         rotor = body(tool, "collar" + id)
         if axial:
             joint(
@@ -397,6 +533,10 @@ class Trial:
     friction: float = 1.0
     dt: float = DT
     axial: bool = True
+    clearance: float = KEY_CLEAR
+    floating: bool = True
+    compliant: bool = True
+    prebias: float = 0.0
 
 
 class Rig:
@@ -411,6 +551,9 @@ class Rig:
             step=self.cfg.dt,
             friction=self.cfg.friction,
             axial=self.cfg.axial,
+            clearance=self.cfg.clearance,
+            compliant=self.cfg.compliant,
+            prebias=self.cfg.prebias,
         )
         m = self.m = mj.MjModel.from_xml_string(self.xml)
         d = self.d = mj.MjData(m)
@@ -471,6 +614,14 @@ class Rig:
     def angle(self, k=None):
         return math.degrees(self.get("ring" + (k or self.current)))
 
+    def deck(self, k=None):
+        k = k or self.current
+        return (
+            np.array([self.get("rack_x" + k), 0.0, self.get("rack_z" + k)]) * 1000
+            if self.cfg.compliant
+            else np.zeros(3)
+        )
+
     def gaps(self, k=None):
         return (self.w.xpos - self.bot[k or self.current].xpos) * 1e3
 
@@ -524,6 +675,8 @@ class Rig:
                     ]
                 ]
             )
+        for k in self.ids:
+            row.extend(np.round(self.deck(k)[[0, 2]], 6).tolist())
         self.log.append(row)
 
     def verify(self, n, yes, detail):
@@ -653,7 +806,20 @@ class Rig:
                     )
                 if self.cfg.axial:
                     forces[v["spring" + a]] = -180
+                if self.cfg.compliant:
+                    # Elastomer travel buffers, separate from the return springs and hard shoulders.
+                    rz = qs[j["rack_z" + a]]
+                    forces[v["rack_z" + a]] = -KZ_STOP * (
+                        max(rz - Z_BUMP_UP * 0.001, 0.0)
+                        + min(rz + Z_BUMP_DN * 0.001, 0.0)
+                    )
+                    rxv = qs[j["rack_x" + a]]
+                    forces[v["rack_x" + a]] = -80000.0 * (
+                        max(0.0, rxv - 0.00180) + min(0.0, rxv + 0.00180)
+                    )
             mj.mj_step(m, d)
+            if getattr(self, "after_contact", None) is not None:
+                self.after_contact()
             if any(forces[v["ring" + a]] != 0 for a in self.ids):
                 raise RuntimeError("direct collar drive prohibited")
             self.ii += 1
@@ -769,8 +935,29 @@ class Rig:
                 [t.dx, t.dy, t.tilt, t.roll, t.yaw],
             )
         p("approach", 0.22, (x + t.dx, t.dy, 11.0), rx=(t.roll, t.tilt, t.yaw))
-        p("guide", 0.53, (x + t.dx, t.dy, -1.95), mode="soft", limit=35)
-        p("seat", 0.09, mode="soft", limit=35)
+        if t.floating:
+            # Once on the pilots, follow the *measured wrist*, never the known ideal tool pose.
+            p("pilots", 0.768, (x + t.dx, t.dy, 2.95), mode="soft", limit=35)
+            for h, dt in [
+                (2.05, 0.228),
+                (1.35, 0.228),
+                (0.7, 0.192),
+                (0.12, 0.204),
+                (-0.5, 0.192),
+                (-1.95, 0.192),
+            ]:
+                q = self.d.qpos[:6].copy()
+                p(
+                    "guide",
+                    dt,
+                    (q[0] * 1000, q[1] * 1000, h),
+                    mode="soft",
+                    rx=tuple(np.degrees(q[3:])),
+                    limit=35,
+                )
+        else:
+            p("guide", 0.53, (x + t.dx, t.dy, -1.95), mode="soft", limit=35)
+        p("seat", 0.13, mode="soft", limit=35)
         if stop:
             q = self.gaps()
             self.verify(
@@ -865,7 +1052,8 @@ class Rig:
         )
         self.verify(
             "supported",
-            abs(self.bot[k].xpos[2]) < 0.0003 and abs(self.bot[k].xpos[1]) < 0.00065,
+            abs(self.bot[k].xpos[2] - 0.001 * self.deck(k)[2]) < 0.0003
+            and abs(self.bot[k].xpos[1]) < 0.00065,
             self.inspect(),
         )
         p("pin_out", 0.24, (x, 0.0, -1.65), mode="soft", latch=True)
@@ -876,7 +1064,8 @@ class Rig:
         p("axial_exit", 0.43, (x, 0.0, 23), mode="firm")
         self.verify(
             "released",
-            self.gaps()[2] > 22 and abs(self.bot[k].xpos[2]) < 0.0003,
+            self.gaps()[2] > 22
+            and abs(self.bot[k].xpos[2] - 0.001 * self.deck(k)[2]) < 0.0003,
             self.inspect(),
         )
 
@@ -974,6 +1163,7 @@ class Rig:
                         "contact_count",
                         "probe_compression_mm",
                         "ecc_rad,gate_left_rad,gate_right_rad,lead_rad,gate_right_m per bay",
+                        "independent carriage X/Z mm per bay",
                     ],
                     frames=self.log,
                     events=self.events,

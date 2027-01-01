@@ -1,67 +1,66 @@
-# Mechanical interface
+# Mechanical interfaces
 
-[Home](../README.md) · [Full assembly](../hardware/HandPack-C02M.step) · [Adapter profiles](../hardware/profiles.json)
+[HandPack](../README.md) · [Station STEP](../hardware/HandPack-C04.step) · [Validation](validation.md) · [Wiring](electrical.md)
 
-![HandPack with the three tools stored on a bench fixture](media/station.jpg)
+Coordinates are in millimetres. Look from the arm towards the hand along −Z. The mating face is Z = 0. +Y points into the rack. Angles increase counterclockwise from +X in this view.
 
 ## What stays the same
 
-The wrist plate, three-lug collar, alignment pins, dock rails and contact locations stay the same across all three tools. A tool slides out through the front of the bay. This leaves room for fingers that extend beyond the collar diameter.
-
-| Feature | Nominal geometry |
-| --- | --- |
-| Mating datum | Z = 0 mm. Positive Z toward the arm. Positive Y into the rack |
-| Master and tool plate | 9 mm each, 18 mm together before device adapters |
-| Collar | 72 mm outside diameter, three entry windows spaced 120° apart |
-| Drive stud | 40.5 mm offset, 30° rotation, 20.96 mm transverse travel |
-| Alignment | Two 5 mm tapered pins on 31 mm centers. One 5.14 mm bore and one 5.14 × 5.60 mm slot |
-| Common bolt pattern | Four M4 holes on a 35.5 mm pitch circle, starting at 45° |
-| Tool shoe | 112 mm across the ears. The 72 mm collar does not define the full swept envelope |
-| Rack | 156 mm bay pitch. Outer envelope about 473 × 174 × 117 mm including rear spacers, before tools |
-
-## Device plates
-
-![The four mounting patterns in the common mating frame](media/adapters.svg)
-
-All XY coordinates use the same assembled view from the arm. Match the device datum before flipping a part for machining. The complete mounting-face separation is 45 mm for PiPER, 43 mm for Dex3-1 and 44 mm for Wave.
-
-| Device | Device pattern | Evidence |
+| Interface | Nominal geometry | Where the force goes |
 | --- | --- | --- |
-| RM75-B | Six M4 on Ø49, index at +45° in this view | Manufacturer drawing RM001001. The 4 mm thread depth makes screw reach important |
-| PiPER | Six positions on Ø27 with the original converter | Mesh shows 3.4 mm clearance holes. Check M3 on the actual converter |
-| Dex3-1 R | 30 × 10 mm rectangle | Manufacturer STEP shows four Ø2.50 bores. Confirm thread, depth and orientation |
-| Wave W01 R | Four positions on Ø50 with the original flange | Mesh shows Ø6.6 holes and a central boss. Check the 31.7 × 2.35 mm relief |
+| Guidance | Two Ø5 tapered pins at X = ±15.5, projecting 6.4 | One round bore establishes position. The other bore has an extra 0.46 of relief along X. |
+| Torque | Four 3.50-wide radial keys at 69°, 111°, 249° and 291°, spanning radii 11.1 to 19.9 | The 3.54-wide slots have 0.020 side clearance per flank and 1.22 of working straight wall. |
+| Seat | Key height 2.50, pocket depth 2.75 | The two flat faces seat with 0.25 of bottom clearance. |
+| Axial retention | Three lugs, a 30° collar and a spring pin | The fork applies torque to a stud. The pin prevents the collar winding back. |
+| Parking | Opposed support ears, 112 overall width, 156 bay pitch | The rack carries the tool while the release finger retracts the pin. |
+| Electrical | 14 contacts on a fixed D-keyed insert | The collar moves around the insert. The pins carry no design torque. |
 
-## Generate another adapter
+[Wrist plate](../hardware/coupler/W01_wrist.step) · [Tool hub](../hardware/coupler/T01_hub.step) · [Tool shoe](../hardware/coupler/T02_shoe.step) · [Collar](../hardware/coupler/R01_collar.step)
 
-Install the CAD dependencies in a clean Python 3.12 environment and run the generator from the repository root.
+## The C04 stack
 
-```bash
-python -m pip install -r requirements-cad.txt
-python -m handpack.adapters
-```
+The 18 mm coupling has two 9 mm halves. A 10 mm arm plate and a 14.5 mm electronics cavity sit on opposite sides. Each hand has a separate 5.5 or 7.5 mm distal plate. All three use the same Ø78 carrier envelope, eight M3 fastener positions on a Ø70 circle and two rear drive pins. The rear drive pins are at 45° and 225°, one round and one relieved. The side opening depends on the native connector.
 
-Copy one object from [profiles.json](../hardware/profiles.json) into a separate JSON file with a new ID. Use `pcd`, `count` and `angle` for a bolt circle or `xy` for a hole list. Set `side` to `arm` or `tool`. Select `clear` for recessed clearance holes or `tap` for the device-side tapped pattern. Enter the cable direction in degrees in `exit`.
+| Part | Attachment | Detail to gauge before machining |
+| --- | --- | --- |
+| M01 · RealMan RM75-B | 6 × M4 on Ø49, Ø4 index | Low-head M4 × 10, nominal 3.2 engagement in a 4-deep hole. Confirm clocking against the robot-side view. |
+| N01 · PiPER two-finger | 6 × M3 on Ø27, first at 105° | Keep the OEM converter and M3 × 8 countersunk fasteners. Verify the M3 × 4 stop at R24.875 and 120° against the original slot. The side outlet steps below the shelf. |
+| N02 · Dex3-1 right | 4 × M3 at (±15, ±5) | A low-head M3 × 6 with a 2.4 counterbore has 3.1 grip and 2.9 insertion. Two Ø4 locating pins project 1.85. |
+| N03 · W01 right | 4 × M6 on Ø50 and Ø6 locating pin | Keep the OEM flange. Allow Ø31.7 × 2.35 for the pilot. Gauge M6 × 10 screw head seating and the actual wrist plug. |
 
-```bash
-python -m handpack.adapters --spec my_plate.json
-```
+The pilot and bolt locations above use manufacturer drawings and model-derived clocking. The CAD uses smooth thread envelopes. Thread engagement, fastener class, tool access, surface finish and the small remaining web thickness need physical checks. Low-head screws are part of this arrangement.
 
-The generator checks minimum webs, neighboring holes and the cable groove. Verify the connector, the screw reach and the wrist envelope with a gauge. The additional pattern presets are starting points.
+## The Dex3 rim cover
 
-## Rebuild the assembly
+| Installed | Cover pulled back for inspection |
+| --- | --- |
+| ![Low profile rear cover on the hand-side cartridge](media/rim.jpg) | ![Cover displaced to expose the space reserved for an isolator](media/isolator.jpg) |
 
-```bash
-python -m handpack.coupler
-python -m handpack.dock
-python -m handpack.trim
-python -m handpack.adapters
-python -m handpack.assemblies
-python -m handpack.assembly_step
-```
+The original USB cable is specified as 1,150 mm including its internal length. C04 assumes a shorter re-terminated lead, keeps the isolation module and eliminates the coil. The 30 × 12 × 9 block is a **proposed allowance including connectors**. Unitree's connection drawing specifies the orientation but does not dimension this part. Measure it before finalising the cover. The cap ends at Y = 49.65, 10.65 beyond the 39 mm radius, and stays inside the axial stack. Its two screws can be removed without changing the contact face.
 
-Generated geometry goes into `build/cad/`. The published STEP contains the exchange mechanism, covers and device plates. The manufacturer arm and hands appear in the film. The screw threads, motor envelopes, springs and contact cartridges are at the design stage.
+## Each bay moves independently
 
-## What the next prototype needs to settle
+![Back of a single spring stage with the fixed support removed](media/springs.jpg)
 
-Measure the collar preload before fitting a hand. The model uses about 180 N of total axial spring force and approximately 0.04 mm before the metal shoulder carries additional load. A stationary gate needs effective holding torque at the spindle. The model uses 0.08 N·m per gate. Test it with the drive unpowered and the payload restrained.
+The fixed rail sits behind three separate cassettes. Each carries its own parking ears' receiver, front gates, collar drive, release cam and cover. The front assembly moves as one. The rack attaches to a rigid bench in the render.
+
+| Axis | Travel from seated datum | Model |
+| --- | --- | --- |
+| X, lateral | ±2.2 | Four opposing springs with a combined rate of 4.8 N/mm, 130 N·s/m equivalent damping and buffer engagement at ±1.8 |
+| Z, vertical | −3.0 to +0.75 | Two springs with a combined rate of 24 N/mm, 285 N·s/m damping and buffers at −2.4 and +0.14 |
+| Y, withdrawal | Fixed at the suspension | The arm slides the tool out along the rails after the gates clear. |
+
+For each bay the simulation sets vertical preload from the parked mass. The physical design uses selective shims under the two spring seats. A different tool mass requires checking the preload. The upper buffer limits rise as the arm picks up the weight. Damper dimensions and forces are design targets. The extra travel complements a slow, compliant approach.
+
+## Arm routing
+
+Three padded bands hold split guides at links 2, 4 and 6. The jackets slide independently through the bores. The lower bow takes up the length as the elbow moves. A moulded backshell changes direction at the wrist. The [dressing STEP](../hardware/Arm-dressing.step) is a single reference pose. The [motion trace](../evidence/cable_trace.csv) gives the accumulated run to each guide, measured from the wrist.
+
+The two terminal-to-terminal lengths in this working volume are approximately 820 and 785 mm. External cable lengths beyond the base entry are separate. Select dynamic cable stock to suit the measured bend limits and test pull, abrasion and surface clearance along the intended trajectory.
+
+## New hand checklist
+
+1. Keep the wrist, tool face and shoe. Measure the new mounting surface, connector body, mating direction and required service clearance.
+2. Change the distal plate and its opening. Check screw insertion against the usable thread depth and preserve the rear pin lands.
+3. Select the native interface and regulator for the tool. Allocate a unique ID and define the reported axis order.
+4. Check every intended bay, including the approach and withdrawal sweeps. Verify the cable and the complete wrist load at the arm face.

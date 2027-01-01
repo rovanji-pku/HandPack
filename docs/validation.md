@@ -1,48 +1,84 @@
-# What the simulation measures
+# C04 validation
 
-[Home](../README.md) · [Failure tests](../evidence/physics/faults.json) · [Load table](../evidence/physics/loads2.csv)
+[Home](../README.md) · [Mechanical design](mechanics.md) · [Electrical design](electrical.md)
 
-## Follow the force
+The figures below come from geometry checks, contact simulation and software tests. No prototype was energized or load-tested. All quantities in the motion logs are model outputs.
 
-The MuJoCo model drives the rack motors. Two screw joints convert motor angle to gate travel and a third drives the fork. A separate eccentric withdraws the pawl. The collar is a free hinge on the tool. It receives torque through contact with the drive stud. The tool has six free coordinates and stays attached by contact.
-
-The wrist follows a compliant Cartesian controller. The rack and holder use simplified collision geometry. A separate inverse kinematics pass maps the wrist track to a RealMan RM75-B. The arm motor torques and finger dynamics are outside the contact simulation.
-
-| Check | How to inspect it |
-| --- | --- |
-| Collar torque | [Contact trace](../evidence/physics/demo_force_A.csv) and [motor trace](../evidence/physics/demo_drive_A.csv) for bay A, sampled every 5 ms |
-| Tool release | [Omit the turn](../evidence/physics/negative.csv) and the wrist withdraws without carrying the tool |
-| Loss of drive | [Disable the motor or remove fork contact](../evidence/physics/faults.json). Both keep the gates shut |
-| Retention | [Cut drive torques and apply −1.5 N·m to the collar](../evidence/physics/pawl_AB.json). With the pin removed, the test stops when the collar turns back past 4° |
-| Gate backdrive | [Disable the gate motors](../evidence/physics/faults.json). Removing the holding brake raises gate travel from about 0.08 mm to 16.4 mm under the simulated side load |
-
-## Reproduce the runs
-
-Install [the simulation dependencies](../requirements.txt) and run these commands from the repository root.
+## A normal exchange
 
 ```bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python -m handpack.simulate --offset 0.6 -0.25 0.32 -0.12 0.6
 python -m handpack.interchange
-python -m handpack.qualify
-python -m handpack.faults
-python -m handpack.retention
+python -m handpack.everyday
 ```
 
-The logs go to `build/results/physics/`. In `simulate`, `--offset` takes X and Y in millimetres followed by pitch, roll and yaw in degrees. The command `python -m handpack.simulate --demo` runs a centered three-bay sequence. The checked-in permutation run starts with a 2 mm lateral offset, 1° tilt and 2° yaw.
+The five offsets are X and Y in mm, then tilt, roll and yaw in degrees. The carrier follows the measured wrist pose during the slow final approach. Each bay has its own two translation coordinates, return springs, damping, preload, buffers and travel limits. The motor drives a lead screw. Contact with the fork moves the collar. A free tool has no weld to the arm.
 
-The [51 cycles](../evidence/physics/sweep.csv) sample eight approach directions, several masses, friction multipliers and two integration steps. The [nine pairings](../evidence/physics/permutations.csv) come from three cyclic permutations of A, B and C. These are deterministic simulation cases.
+[Three cyclic placements](../evidence/physics/permutations.csv) cover all nine tool-to-bay pairings. The model uses detachable masses of 1.60, 1.85 and 2.40 kg. Each tool clears the bay, rises by about 60 mm and returns. These masses are design inputs.
 
-## Load envelope
+### What changed with the springs?
 
-The design target is **3 kg including the hand and workpiece at 200 mm from the mating plane**. The screening model adds 1 kg of margin for adapters and hardware. At 2g the 4 kg equivalent mass produces 78.48 N and up to 15.696 N·m of bending. The tests cover positive and negative X, Y and Z, selected oblique directions and ±16 N·m torsion with a 2g axial load.
+The [paired comparison](../evidence/physics/everyday.csv) uses five small X/Y errors for each of three masses, with the stage both fixed and compliant. All 30 simulations completed. Tilt, roll and yaw are held at +0.32°, −0.12° and +0.60°. The integrator step is 0.125 ms.
 
-- [0.25 ms integration](../evidence/physics/loads1.csv) and [0.125 ms integration](../evidence/physics/loads2.csv) contain the same 28 cases.
-- [Parked tests](../evidence/physics/parking.csv) apply six orientations of a 2g equivalent load to a single occupied bay.
-- The retention checks bound separation, tilt, relative rotation, collar angle and pawl travel. The thresholds are in [qualify.py](../handpack/qualify.py).
+| Metric over 15 approaches per fixture | Rigid | Independently sprung |
+| --- | ---: | ---: |
+| Median peak axial contact force | 27.29 N | 21.11 N |
+| Largest axial peak | 30.43 N | 22.01 N |
+| Median peak lateral force | 8.61 N | 8.93 N |
+| Largest lateral peak | 10.46 N | 10.89 N |
 
-## Structural checks
+The median axial peak fell by 22.7%. Lateral peaks rose slightly. The largest downward displacement during approach was 0.67 mm. The model includes passive springs and a compliant wrist. Changing the wrist gains, contact speed, installed mass or preload can change these results. The values do not establish a safe impact limit.
 
-[Part-level results](../evidence/fea_summary.csv) report the smallest computed yield-to-peak-stress ratio for each part across the meshes and fixtures tested. The smallest ratio was 2.045 on the tool shoe. The model applies 750 N to a single lug, 480 N at a support edge and 130 N at the fork in separate linear-elastic analyses. It assumes 900 MPa yield strength for steel load parts and 430 MPa for aluminum. Peaks at fixture edges depend on the mesh.
+### Evidence
 
-After [rebuilding the CAD](mechanics.md), run `python -m handpack.statics` followed by `python -m handpack.face_load`. The solver uses Gmsh tetrahedra and SciPy, with an optional PARDISO backend. Fine meshes need substantially more time and memory.
+- [Lead motor voltage, current and motion](../evidence/physics/demo_drive_A.csv) and [fork-to-collar contact](../evidence/physics/demo_force_A.csv) for the first bay. The direct collar drive column stays at zero.
+- [Hard-part travel sweep](../evidence/suspension_fit.json) at the centre and the four X/Z travel corners. Elastic pads and coils are excluded at the limit poses. The springs use target stiffness in the dynamic model.
+- [Nominal STEP checks](../evidence/assembly.json) and candidate stack checks for [A](../evidence/fit_A.json), [B](../evidence/fit_B.json) and [C](../evidence/fit_C.json).
+- [Gear mesh](../evidence/gear_mesh.csv) at 13 angular samples across one tooth pitch. Tooth outlines are illustrative and require a generated production profile.
+- [Single-component elastic screens](../evidence/fea_summary.csv) for the thinner plates. Linear tetrahedra, rigid support patches and 7075 properties are assumptions. The calculation uses 4.2 kg at a 200 mm offset in 1g, with an additional torsion case at 8.24 N·m. The 3 kg hand-plus-object design target includes no rating for a particular hand. Check the actual payload curve and joint limits.
 
-Hardware rating requires measurements of preload, thread engagement, wear, fatigue, impact and the arm's load curve. The first bench trials will use a restrained dummy mass.
+## Motion and cables
+
+[RM75-B inverse kinematics](../evidence/rm_ik.json) covers 1,307 poses, with a minimum joint-limit margin of about 20°. [Mesh screening](../evidence/mesh_checks.json) covers 3,921 poses across three tool orders. Only the main order includes the arm. The screen excludes deliberate mounting contacts and selected adjacent parts. It does not test the full continuous configuration space.
+
+The dress pack follows three guide frames. The path uses transported cross sections and a service loop near the base. Two independent length constraints set the bow of the leads. This is a kinematic model. It omits cable drag, frictional hysteresis and the force of the cable on the arm.
+
+| Lead | OD | Modeled free length | Minimum centreline radius |
+| --- | ---: | ---: | ---: |
+| Power | 7.92 mm | 820.49 mm | 41.83 mm |
+| Network | 6.72 mm | 785.23 mm | 34.60 mm |
+
+[Segment-to-mesh screening](../evidence/wire_check.json) found 2.76 mm minimum clearance to the arm and 1.26 mm between the two jacket surfaces. Clearance is smaller within the guide bores. Minimum bend ratios are approximately 5.28 and 5.15 times OD. Verify cable ratings, shielding, abrasion, connector retention and motion with real stock. [Per-surface results](../evidence/cable_surfaces.csv) · [Per-frame measurements](../evidence/cable_trace.csv).
+
+## Film checks
+
+The 312-frame film uses sampled motion and time remapping. The spring stages follow the recorded motion. Wrist-mounted tools close and reopen only after locking and leaving the receiver. The three gestures use vendor joint axes and limits and have no grasped object. They do not predict grip force.
+
+The transformation for each shaft is reconstructed from the unwrapped joint angle and its bearing centre. The rendered frame checks cover 18 axes per frame. The [record of evaluated transforms](../evidence/movie_rendered.csv) also compares decoded frames to the source above the caption band. [Housing and finger checks](../evidence/movie_check.json) include 4,680 housing queries and 154 candidate finger-pair queries. No tested intersections remained. The film compresses travel and extends the hand holds. It is not a timing benchmark.
+
+## Software and interlocks
+
+```bash
+python -m handpack.loopback
+python -m handpack.interlocks
+python -m handpack.system_cycle
+```
+
+The [six combined runs](../evidence/physics/co_simulation.json) use the simulated support, gate, contact and pin positions together with synthetic voltage, discharge and acknowledgement inputs. An incorrect ID or missing heartbeat blocks pickup. Residual voltage blocks pin release. The [isolated gripper codec comparison](../evidence/agx_interop.json) covers 4,096 width-mode test vectors. This is a software check. The full communication channel and interlocks still need hardware tests.
+
+## Rebuild the CAD and cable route
+
+```bash
+python -m pip install -r requirements-cad.txt
+python -m handpack.coupler
+python -m handpack.cartridge
+python -m handpack.suspension
+python -m handpack.assembly_step
+python -m handpack.make_wires
+python -m handpack.saddles
+python -m handpack.dress_step
+```
+
+Generated files go under `build/`. The cable builder reads [derived arm poses](../evidence/poses/arm.json) and a [sampled simulation trace](../evidence/poses/trace.json) so it can run without a vendor model. The public tree includes original CAD, checks, measured simulation data and rendered media. The original device meshes and the standalone local review are kept separate.

@@ -1,0 +1,15 @@
+﻿contact,x_mm,y_mm,barrel_OD_mm,jacket,controller,core,net,tool termination
+P1,-3.05,4.5,2.04,P,P+,red 2.50 mm2 split A,+26_A,branch sense -> protected input
+P2,0,4.5,1.4,P,pilot+,white 0.14 mm2,ID+,floating R-ID P2 to P13 only
+P3,3.05,4.5,2.04,P,P+,red 2.50 mm2 split B,+26_B,branch sense -> protected input
+P4,-4.6,1.48,1.4,N,8P8C.1,white/orange,BI_DA+,line -> M0 magnetics -> UCM P2-74
+P5,-1.55,1.48,1.4,N,8P8C.2,orange,BI_DA-,line -> M0 magnetics -> UCM P2-73
+P6,1.55,1.48,1.4,N,8P8C.3,white/green,BI_DB+,line -> M0 magnetics -> UCM P2-78
+P7,4.6,1.48,1.4,N,8P8C.6,green,BI_DB-,line -> M0 magnetics -> UCM P2-80
+P8,-4.6,-1.48,1.4,N,8P8C.4,blue,BI_DC+,line -> M0 magnetics -> UCM P2-79
+P9,-1.55,-1.48,1.4,N,8P8C.5,white/blue,BI_DC-,line -> M0 magnetics -> UCM P2-81
+P10,1.55,-1.48,1.4,N,8P8C.7,white/brown,BI_DD+,line -> M0 magnetics -> UCM P2-84
+P11,4.6,-1.48,1.4,N,8P8C.8,brown,BI_DD-,line -> M0 magnetics -> UCM P2-85
+P12,-3.05,-4.5,2.04,P,P-,black 2.50 mm2 split A,0_A,return sense -> power star
+P13,0,-4.5,1.4,P,pilot-,grey 0.14 mm2,ID-,floating R-ID P2 to P13 only
+P14,3.05,-4.5,2.04,P,P-,black 2.50 mm2 split B,0_B,return sense -> power star

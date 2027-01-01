@@ -1,1 +1,1 @@
-"""HandPack C02-M. Parametric tool changer and contact simulation."""
+"""HandPack C04. Offline simulation, CAD and device interfaces."""

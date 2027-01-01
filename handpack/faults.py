@@ -49,7 +49,7 @@ def loss(tag):
 
 
 def brake(on):
-    r = Rig(("A",), Trial(mass=4.0, axial=True))
+    r = Rig(("A",), Trial(mass=4.2, axial=True))
     r.phase_to("settle", 0.2)
     for a in ["L", "R"]:
         r.motor["spin_gateA_" + a].disabled = True
@@ -75,6 +75,8 @@ def misaligned():
 
 
 if __name__ == "__main__":
+    import math
+
     rows = (
         [loss(k) for k in ["no_motor", "no_dog", "withdrawal_drive_off", "stuck_gate"]]
         + [brake(b) for b in (True, False)]

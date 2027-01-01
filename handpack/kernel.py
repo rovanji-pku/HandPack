@@ -242,6 +242,20 @@ def stl(path, s):
     w = StlAPI_Writer()
     w.ASCIIMode = False
     assert w.Write(s, str(path)), path
+    # Binary STL uses float32. Coincident fillet vertices may produce collapsed triangles.
+    # Drop only zero-area faces and verify signed volume rather than patching real holes.
+    import trimesh
+
+    m = trimesh.load(path, force="mesh", process=True)
+    if not m.is_volume:
+        initial = m.volume
+        keep = m.area_faces > 0
+        assert (~keep).any(), str(path)
+        m.update_faces(keep)
+        m.remove_unreferenced_vertices()
+        assert m.is_volume and math.isclose(m.volume, initial, rel_tol=1.0e-9)
+        m.export(path)
+        assert trimesh.load(path, force="mesh", process=True).is_volume
 
 
 def save(path, s):

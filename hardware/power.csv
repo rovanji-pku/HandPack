@@ -1,0 +1,5 @@
+﻿model,condition,feed_ceiling_A,bounded_feed_A,min_bus_V,min_port_V_or_setpoint,native_A,cable_W_at_ceiling,4_contacts_W_at_ceiling,worst_leg_A_at_2to1,other_series_W_at_ceiling
+A,24V regulated peak,3.6,3.2329,25.4457,24.0,2.0833,0.6708,0.1037,2.4,0.5184
+B,10A maximum,11.0,11.0,24.8406,24.6426,10,6.263,0.968,7.3333,4.84
+C,average,8.6,5.019,25.0369,24.8821,4.019,3.8282,0.5917,5.7333,2.9584
+C,10ms peak,8.6,8.2341,25.0369,24.8821,7.2341,3.8282,0.5917,5.7333,2.9584

@@ -1,0 +1,33 @@
+﻿module,from,to,net,condition,reference
+M,RM wrist 1,NC,RS485_A yellow,Keep OEM cap. No external backfeed,RM-I/O
+M,RM wrist 2,NC,RS485_B white,Keep OEM cap. No external backfeed,RM-I/O
+M,RM wrist 3,NC,DIO1 red,Keep OEM cap. No external backfeed,RM-I/O
+M,RM wrist 4,NC,DIO2 black,Keep OEM cap. No external backfeed,RM-I/O
+M,RM wrist 5,NC,GND green,Keep OEM cap. No external backfeed,RM-I/O
+M,RM wrist 6,NC,0/12/24 V blue,Keep OEM cap. No external backfeed,RM-I/O
+A,A regulator OUT+,J6 equivalent large upper,+24_REG,replicate OEM J6 keyed face to stock cable. Check continuity first,AGX-M/AGX-F
+A,A regulator RTN,J6 equivalent large lower,0_GRIP,replicate OEM J6 keyed face to stock cable. Check continuity first,AGX-M/AGX-F
+A,ISO1042DWV.7,J6 equivalent small left,CANH,replicate OEM J6 keyed face to stock cable. Check continuity first,AGX-M/AGX-F
+A,ISO1042DWV.6,J6 equivalent small right,CANL,replicate OEM J6 keyed face to stock cable. Check continuity first,AGX-M/AGX-F
+B,B switched output PWR+,OEM power pigtail upper,PWR+,use OEM lead; labels per drawing,UT-P
+B,B switched output PWR-,OEM power pigtail lower,PWR-,use OEM lead; labels per drawing,UT-P
+B,OEM isolation DEVICE 5V,OEM USB harness row 1 from top,5V,short OEM USB lead with restored pair geometry and strain relief,UT-U
+B,OEM isolation DEVICE D-,OEM USB harness row 2 from top,D-,short OEM USB lead with restored pair geometry and strain relief,UT-U
+B,OEM isolation DEVICE D+,OEM USB harness row 3 from top,D+,short OEM USB lead with restored pair geometry and strain relief,UT-U
+B,OEM isolation DEVICE GND,OEM USB harness row 4 from top,GND,short OEM USB lead with restored pair geometry and strain relief,UT-U
+B,TPS2553DBV.6,OEM isolator HOST USB2 5V,5V,USB-A logical 1 if fitted; verify actual plug,UT-I
+B,UCM P1-5,OEM isolator HOST USB2 D-,D-,USB-A logical 2 if fitted; verify actual plug,UT-I
+B,UCM P1-3,OEM isolator HOST USB2 D+,D+,USB-A logical 3 if fitted; verify actual plug,UT-I
+B,USB_H_GND,OEM isolator HOST USB2 GND,GND,USB-A logical 4 if fitted; verify actual plug,UT-I
+C,C protected output W+,W01 external 1,W+,connect both same-polarity wires; one power source,SW61
+C,C protected output W+,W01 external 2,W+,connect both same-polarity wires; one power source,SW61
+C,C protected output W-,W01 external 8,W-,connect both same-polarity wires; one power source,SW61
+C,C protected output W-,W01 external 9,W-,connect both same-polarity wires; one power source,SW61
+C,DP83867IR VQFN48.1 -> M1 magnetics,W01 external 10,MDI0_P,OEM wrist lead only. Confirm continuity and magnetics on custom termination,SW61/TI-DP
+C,DP83867IR VQFN48.2 -> M1 magnetics,W01 external 12,MDI0_N,OEM wrist lead only. Confirm continuity and magnetics on custom termination,SW61/TI-DP
+C,DP83867IR VQFN48.4 -> M1 magnetics,W01 external 7,MDI1_P,OEM wrist lead only. Confirm continuity and magnetics on custom termination,SW61/TI-DP
+C,DP83867IR VQFN48.5 -> M1 magnetics,W01 external 6,MDI1_N,OEM wrist lead only. Confirm continuity and magnetics on custom termination,SW61/TI-DP
+C,DP83867IR VQFN48.7 -> M1 magnetics,W01 external 5,MDI2_P,OEM wrist lead only. Confirm continuity and magnetics on custom termination,SW61/TI-DP
+C,DP83867IR VQFN48.8 -> M1 magnetics,W01 external 4,MDI2_N,OEM wrist lead only. Confirm continuity and magnetics on custom termination,SW61/TI-DP
+C,DP83867IR VQFN48.10 -> M1 magnetics,W01 external 11,MDI3_P,OEM wrist lead only. Confirm continuity and magnetics on custom termination,SW61/TI-DP
+C,DP83867IR VQFN48.11 -> M1 magnetics,W01 external 3,MDI3_N,OEM wrist lead only. Confirm continuity and magnetics on custom termination,SW61/TI-DP

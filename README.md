@@ -1,14 +1,14 @@
 <div align="center">
   <h1>HandPack</h1>
-  <strong>One wrist. Three hands. The rack does the work.</strong>
+  <strong>Three hands share one wrist. The rack turns the lock.</strong>
   <br><br>
-  <a href="docs/media/handpack.mp4"><img src="docs/media/exchange.gif" width="100%" alt="A rendered RealMan arm docks a parallel gripper, takes a three-finger hand and picks up a five-finger hand from the same rack"></a>
+  <a href="https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/docs/media/handpack.mp4"><img width="100%" src="docs/media/exchange.gif" alt="A RealMan arm picks up a parallel gripper, a three-finger hand and a five-finger hand. Each tool moves after leaving its bay."></a>
   <br>
-  <sub>C02-M &nbsp;·&nbsp; Initial design preview &nbsp;·&nbsp; Rendered from a MuJoCo exchange sequence</sub>
+  <sub>C04 &nbsp;·&nbsp; Mechanical design preview &nbsp;·&nbsp; Rendered from a contact simulation</sub>
   <br><br>
   <a href="https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/docs/media/handpack.mp4"><b>Watch the 13-second film ↗</b></a>
   &nbsp; · &nbsp;
-  <a href="hardware/HandPack-C02M.step"><b>STEP assembly</b></a>
+  <a href="hardware/HandPack-C04.step"><b>Assembly STEP</b></a>
   &nbsp; · &nbsp;
   <a href="#run-a-swap"><b>Run a swap</b></a>
   &nbsp; · &nbsp;
@@ -17,63 +17,73 @@
 
 ## Why change hands?
 
-A parallel gripper is a good fit for a box. Three fingers can wrap around a bottle. A dexterous hand can reposition an object in the palm. HandPack explores how one robot could switch among those tools during a task.
+A parallel gripper can lift a box. Three fingers can wrap around a bottle. A five-finger hand can shift an object within its grasp. HandPack explores how a single arm could pick the appropriate hand for each part of a task.
 
-Every hand gets the same tool plate. Every bay accepts that plate. The motor that turns the lock stays in the rack, so the arm carries only the coupling and the selected tool. To add a hand, change its mounting adapter and short harness.
+The robot returns a hand to an empty bay. The bay supports it, releases a spring pin and turns the collar. The wrist withdraws and moves to the next hand. Every tool uses the same mating face and parking rails. Only the device plate, short harness and local electronics change.
 
-**C02-M is the first mechanical configuration.** The geometry and exchange sequence run in simulation. The next build is a single physical bay. The electrical transceivers are still device-specific. The common contact layout leaves room for CAN, USB 2.0 and Gigabit Ethernet, each with its own wiring and interface electronics.
+## What changed in C04
+
+<img src="docs/media/hands.jpg" alt="All three tools parked in the same orientation. The backs of both hands face out and the thumbs point into the rack." width="100%">
+
+**A shorter wrist.** The common coupling stays 18 mm thick. The complete stack measures 48–50 mm between the arm and hand mounting faces. A small removable cover on the Dex3 flange holds the proposed USB isolator envelope. The cable coil on the back of the hand is gone.
+
+| Tool | Mounting faces | Tool-side link | CAD |
+| --- | ---: | --- | --- |
+| AgileX PiPER two-finger gripper | 48 mm | Classic CAN | [Plate](hardware/adapters/N01_PiPER_2F.step) · [Stack](hardware/modules/RM75B_PiPER_2F.step) |
+| Unitree Dex3-1 right | 48 mm | USB 2.0 through the factory isolation module | [Plate](hardware/adapters/N02_Dex3_1_R.step) · [Stack](hardware/modules/RM75B_Dex3_1_R.step) |
+| Sharpa Wave W01 right with factory flange | 50 mm | Dedicated Gigabit Ethernet | [Plate](hardware/adapters/N03_Wave_W01_R.step) · [Stack](hardware/modules/RM75B_Wave_W01_R.step) |
+
+<table>
+  <tr>
+    <td width="50%"><img width="100%" src="docs/media/springs.jpg" alt="Rear spring carriage with its cover removed"></td>
+    <td width="50%"><img width="100%" src="docs/media/cables.jpg" alt="Two flexible leads routed through padded guides along three arm links"></td>
+  </tr>
+  <tr>
+    <td valign="top"><b>Independent bays</b><br>Each receiver can move 2.2 mm to either side, 3 mm down and 0.75 mm up. Its fork, gates and drive move together. <a href="hardware/Independent-stage.step">Stage STEP</a></td>
+    <td valign="top"><b>Two cables stay on the arm</b><br>Padded straps hold guides on links 2, 4 and 6. Power and Ethernet slide in separate channels as the arm bends. <a href="hardware/Arm-dressing.step">Cable route STEP</a></td>
+  </tr>
+</table>
 
 ## How the lock works
 
-![Three stages of the bayonet lock. The wrist seats, the fork pushes the stud, and a spring pin engages.](docs/media/lock.svg)
+![The wrist enters the tool plate, a fork moves the collar, and the spring pin seats](docs/media/lock.svg)
 
-1. **Seat.** Two tapered pins guide the wrist into a round bore and a relieved slot. Three lugs enter the collar windows.
-2. **Turn.** A lead screw moves a fork about 21 mm. The fork pushes an offset stud, turning the collar 30° while the contacts face each other.
-3. **Retain.** The lugs carry the axial load. A spring pin blocks reverse rotation. The bay opens its gates once the pin seats.
+1. Two tapered pins guide the wrist into a round bore and a relieved slot. Four radial keys engage the mating face and carry torque.
+2. A lead screw drives a fork about 21 mm. The fork pushes the collar stud through 30° while the hand and electrical contacts stay aligned.
+3. Three lugs retain the tool axially. A spring pin blocks reverse rotation. The gates open once the tool is secure.
 
-On return, the rack supports the tool, a small eccentric retracts the pin and the fork reverses. [Explore the mechanism and adapter drawings](docs/mechanics.md).
+[Mechanical drawings and fit assumptions](docs/mechanics.md) · [RM75-B wrist plate](hardware/adapters/M01_RM75B.step) · [Contact map](hardware/trunk.csv)
 
 ## Run a swap
 
-The contact model runs on a CPU with Python 3.12. Start with a 2 mm approach error, 1° of tilt and 2° of yaw.
+Use Python 3.12. The CPU model runs without a robot or vendor SDK.
 
 ```bash
 git clone https://github.com/rovanji-pku/HandPack.git
 cd HandPack
 python -m pip install -r requirements.txt
-python -m handpack.simulate --mass 4 --offset 2 0 1 0 2
+python -m handpack.simulate --offset 0.6 -0.25 0.32 -0.12 0.6
 ```
 
-The last phase is `axial_exit`. Open `build/results/physics/bench_force.csv` to see the fork load and the torque transferred to the collar. Try `python -m handpack.faults` to disconnect the drive and see what stops the exchange.
+The last phase is `axial_exit`. Inspect `build/results/physics/bench_force.csv` for the fork force and collar torque. To compare rigid and compliant bays, run `python -m handpack.everyday`.
 
-## What we tested
+## What the tests show
 
-| Question | C02-M simulation result |
+| Question | Result |
 | --- | --- |
-| Can each hand use every bay? | [9 of 9 pairings completed](evidence/physics/permutations.csv) |
-| How sensitive is docking to the initial pose? | [51 scripted cycles completed](evidence/physics/sweep.csv) across approach, mass, friction and timestep variations |
-| What turns the collar? | [Removing fork contact](evidence/physics/faults.json) left it at 0.22° with the motor running |
-| What holds the lock without power? | [Under a 1.5 N·m reverse disturbance](evidence/physics/pawl_AB.json), the collar held at 29.42° with the pin and returned to 3.53° without it |
+| Can every tool use each bay? | [All nine pairings](evidence/physics/permutations.csv) completed pickup, lift and return. |
+| Does the spring stage reduce seating force? | In [15 matched pairs](evidence/physics/everyday.csv), median peak axial force fell from 27.3 to 21.1 N. Median peak lateral force rose slightly, from 8.6 to 8.9 N. |
+| Does the cable route clear the arm? | Across [1,307 sampled poses](evidence/wire_check.json), the closest modeled jacket-to-arm clearance was 2.76 mm. |
+| What happens on a failed handover? | The [combined model](evidence/physics/co_simulation.json) blocked pickup on a wrong ID or lost heartbeat, and blocked release with voltage still present. |
 
-The tests use a compliant wrist and free rigid tools with simplified contact surfaces. The film adds offline inverse kinematics for the RealMan RM75-B and finger articulation for the three hands. [Read the test conditions and load cases](docs/validation.md).
+The exchange uses MuJoCo contact dynamics and offline RM75-B inverse kinematics. The film adds joint motion from each hand's model after the tool clears the bay. The hand gestures illustrate movement. The video is time-compressed and shows no live hardware.
 
-## Reference hardware
+**Current status.** HPLink/1 provides a common software interface for status and command previews. The transceivers remain device-specific. The CAD reserves their space. PCB layout, connector fit, thermal testing, loaded cycling and live end-to-end communication are still open.
 
-| Device | Device-side plate | Integration work |
-| --- | --- | --- |
-| RealMan RM75-B | [Arm adapter](hardware/adapters/RM75B.step) | Confirm mounting depth and wrist load curve |
-| AgileX PiPER two-finger gripper | [Parallel gripper adapter](hardware/adapters/PiPER_2F.step) | Retain the factory flange and check the gripper controller |
-| Unitree Dex3-1, right | [Three-finger adapter](hardware/adapters/Dex3_1_R.step) | Gauge the palm threads and test USB enumeration |
-| Sharpa Wave W01, right | [Five-finger adapter](hardware/adapters/Wave_W01_R.step) | Check flange seating and Ethernet signal integrity |
+[Validation and reproduction](docs/validation.md) · [Electrical design](docs/electrical.md) · [Bench checklist](hardware/bench_checklist.csv) · [Model sources](docs/credits.md)
 
-[Adapter profiles](hardware/profiles.json) · [Contact assignments](docs/electrical.md) · [Model sources](docs/credits.md)
+## Add a hand
 
-## Next on the bench
+Keep the common keys, contact insert and parking ears. Start with a dimensioned mounting face and a photo of the cable exit. Include the hand revision, side, voltage range and protocol in an [adapter proposal](https://github.com/rovanji-pku/HandPack/issues/new).
 
-- [x] Design the shared wrist, tool plate and three identical receivers.
-- [x] Simulate docking, withdrawal, reverse torque and power sequencing.
-- [ ] Machine one receiver and measure insertion force, backlash and gate retention.
-- [ ] Test one harness at a time under load and verify the selected transceiver.
-- [ ] Run repeated exchanges on a physical arm with a restrained dummy tool.
-
-If you have a different hand, a dimensioned flange drawing and a photo of the cable exit would help. [Suggest an adapter](https://github.com/rovanji-pku/HandPack/issues/new).
+[Previous public design · C02-M](https://github.com/rovanji-pku/HandPack/tree/83ec60c565405ef15fc2e44ebee875321fc08e51)

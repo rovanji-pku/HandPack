@@ -1,0 +1,122 @@
+[
+  {
+    "k": "A",
+    "injected": null,
+    "states": [
+      "COLD",
+      "PRE",
+      "BOOT",
+      "PROVE",
+      "READY",
+      "STOP",
+      "LOCAL_BLEED",
+      "DRAIN",
+      "RELEASE",
+      "REMOVED"
+    ],
+    "reason": "",
+    "elapsed_s": 11.029,
+    "messages": 175,
+    "released": true,
+    "gate_open": true,
+    "pass": true
+  },
+  {
+    "k": "B",
+    "injected": null,
+    "states": [
+      "COLD",
+      "PRE",
+      "BOOT",
+      "PROVE",
+      "READY",
+      "STOP",
+      "LOCAL_BLEED",
+      "DRAIN",
+      "RELEASE",
+      "REMOVED"
+    ],
+    "reason": "",
+    "elapsed_s": 11.029,
+    "messages": 175,
+    "released": true,
+    "gate_open": true,
+    "pass": true
+  },
+  {
+    "k": "C",
+    "injected": null,
+    "states": [
+      "COLD",
+      "PRE",
+      "BOOT",
+      "PROVE",
+      "READY",
+      "STOP",
+      "LOCAL_BLEED",
+      "DRAIN",
+      "RELEASE",
+      "REMOVED"
+    ],
+    "reason": "",
+    "elapsed_s": 11.029,
+    "messages": 175,
+    "released": true,
+    "gate_open": true,
+    "pass": true
+  },
+  {
+    "k": "A",
+    "injected": "wrong_id",
+    "states": [
+      "COLD",
+      "PRE",
+      "BOOT",
+      "FAULT"
+    ],
+    "reason": "electric veto / tool ID or mechanical lock",
+    "elapsed_s": 3.52,
+    "messages": 0,
+    "released": false,
+    "gate_open": false,
+    "pass": true
+  },
+  {
+    "k": "B",
+    "injected": "lost_heartbeat",
+    "states": [
+      "COLD",
+      "PRE",
+      "BOOT",
+      "PROVE",
+      "FAULT"
+    ],
+    "reason": "electric veto / gateway stale",
+    "elapsed_s": 5.08,
+    "messages": 0,
+    "released": false,
+    "gate_open": false,
+    "pass": true
+  },
+  {
+    "k": "C",
+    "injected": "no_voltage_decay",
+    "states": [
+      "COLD",
+      "PRE",
+      "BOOT",
+      "PROVE",
+      "READY",
+      "STOP",
+      "LOCAL_BLEED",
+      "DRAIN",
+      "FAULT"
+    ],
+    "reason": "electric veto / residual voltage",
+    "elapsed_s": 14.48,
+    "messages": 175,
+    "released": false,
+    "gate_open": true,
+    "pass": true
+  }
+]

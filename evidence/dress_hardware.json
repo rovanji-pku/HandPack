@@ -1,0 +1,17 @@
+{
+ "a2": {
+  "solids": 7,
+  "candidate_pairs": 10,
+  "overlap": []
+ },
+ "a4": {
+  "solids": 7,
+  "candidate_pairs": 10,
+  "overlap": []
+ },
+ "a6": {
+  "solids": 7,
+  "candidate_pairs": 14,
+  "overlap": []
+ }
+}

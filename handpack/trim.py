@@ -42,6 +42,8 @@ def cheek():
     s = cut(outer, extrude([(40.45, y, z) for y, z in inside], (32.6, 0, 0)))
     # Front cutout passes the carrier shoulder & plunger, even while the arm is carrying it.
     s = cut(s, box(30, -54, -10.65, 31, 83, 18.25))
+    # Continuous relief along -Y for the C04 78 mm cartridge and its insertion tolerance.
+    s = cut(s, box(29, -56, -23, 13.0, 91, 13.0))
     # RM75-B link 7 has a non-circular cable boss. Leave a service window above the shelf.
     s = cut(s, box(30, -47.2, 16.3, 11.82, 62, 47.0))
     s = cut(s, box(25, -55, 20, 16.85, 9, 44.0))
@@ -134,56 +136,7 @@ def covers():
 
 
 def run():
-    SHELL.mkdir(exist_ok=True, parents=True)
-    p = covers()
-    sd = rear()
-    check(sd, "S05")
-    write_parts(p, SHELL / "parts")
-    save(SHELL / "parts/S05_AftPanel", sd)
-    d = cassette()
-    b = spine()
-    result = {}
-    # Stage checks intentionally avoid recomputing existing inner contacts.
-    for label, ll, go in [
-        ("park", False, False),
-        ("travel", True, True),
-        ("lock", True, False),
-    ]:
-        test = at(d, ll, go) | shapes(p) | {"D00": b, "S05": sd}
-        checkme = set(shapes(p)) | {"S05"}
-        result[label] = pair_check(
-            test, lambda a, b: a not in checkme and b not in checkme
-        )
-        print(label, result[label], flush=True)
-    (RES / "trim.json").write_text(json.dumps(result, indent=2))
-    (VIEW / "trim.json").write_text(
-        json.dumps(
-            obj_parts(p + [model_item("S05_AftPanel", sd, "back", "pearl", "PA")]),
-            separators=(",", ":"),
-        )
-    )
-    with (RES / "trim_bom.csv").open("w", encoding="utf-8-sig", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["id", "group", "material", "qty", "cm3", "g", "notes"])
-        for q in p:
-            q["qty"] = 3
-            w.writerow(row(q))
-        w.writerow(
-            row(
-                model_item(
-                    "S05_AftPanel", sd, "back", "pearl", "PA", 1, "Rear service cover"
-                )
-            )
-        )
-    write_step(
-        SHELL / "Cabin.step",
-        [sd, b] + [offset(v, x) for x in BAYS for v in (at(d) | shapes(p)).values()],
-    )
-    write_step(
-        SHELL / "SkinOnly.step",
-        [sd] + [offset(v, x) for x in BAYS for v in shapes(p).values()],
-    )
-    assert not any(t["overlap"] for t in result.values())
+    write_parts(covers(), SHELL / "parts")
 
 
 if __name__ == "__main__":
