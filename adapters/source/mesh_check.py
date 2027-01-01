@@ -40,9 +40,7 @@ def gauge(p, dplus=0.0):
     return tm.creation.cylinder(radius=(d + dplus) / 2, segment=[a, b], sections=48)
 
 
-def test(folder, c, save_hash=False):
-    k = c["plate"]
-    s = F[k]
+def registered(folder, c, save_hash=False):
     file = folder / c["file"]
     h = hashlib.sha256(file.read_bytes()).hexdigest()
     if save_hash:
@@ -79,6 +77,12 @@ def test(folder, c, save_hash=False):
         face = m.triangles[idx].reshape(-1, 3)
         assert np.ptp(face[:, 2]) < 0.003
         m.apply_translation([0.0, 0.0, -np.median(face[:, 2])])
+    return m
+
+
+def test(folder, c, save_hash=False):
+    k = c["plate"]
+    m = registered(folder, c, save_hash)
     path = ROOT / "library" / ("arms" if k[0] == "A" else "tools") / k
     plate = mesh(path / "plate.stl")
     z = json.loads((path / "validation.json").read_text())["assembly_face_z_mm"]

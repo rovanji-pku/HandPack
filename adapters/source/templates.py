@@ -81,6 +81,9 @@ def spec(s):
             a.append(
                 f"Sleeve ID Ø{fmt(s['port'])}, OD Ø{fmt(s['outer'])}. Lip projects {fmt(s['skirt'])}."
             )
+        if "nose" in s:
+            d, h = s["nose"]
+            a.append(f"Inside support Ø{d} × {h} from pocket floor.")
         if "core" in s:
             d, b, h, _ = s["core"]
             a.append(f"Inside support Ø{d} × {h}, central opening Ø{b}.")
@@ -131,6 +134,10 @@ def spec(s):
         if k == "T27":
             a.append(
                 "M3 limit feature at R24.875 / 120°. Inspect the orientation slot."
+            )
+            g = s["tracks"]
+            a.append(
+                f"Two inner ribs R{g['radii'][0]}–{g['radii'][1]}, reach {g['depth']}."
             )
         if k == "T30x10":
             a.append(
@@ -212,6 +219,20 @@ def entities(s):
     if s.get("lip"):
         for d in s["lip"][:2]:
             C("RELIEF", 0, 0, d)
+    if "nose" in s:
+        C("GUIDE", 0, 0, s["nose"][0])
+    if "tracks" in s:
+        guide = s["tracks"]
+        for start, span in guide["spans"]:
+            r1, r2 = guide["radii"]
+            ticks = [
+                start + span * i / math.ceil(span / 2)
+                for i in range(math.ceil(span / 2) + 1)
+            ]
+            poly(
+                "GUIDE",
+                [xy(r1, t) for t in ticks] + [xy(r2, t) for t in reversed(ticks)],
+            )
     for tag in ("male", "pilot", "relief_center"):
         if tag in s:
             C("GUIDE", 0, 0, s[tag][0])

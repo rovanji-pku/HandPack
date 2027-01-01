@@ -1391,8 +1391,8 @@
         "refs": [
           "piper-converter"
         ],
-        "note": "Keep the PiPER converter and stop feature. Install six countersunk screws before the gripper cap.",
-        "note_zh": "保留转换法兰及限位，先装六个沉头螺钉，再装夹爪后盖。",
+        "note": "Retain the converter. Guide both arcuate ribs into its groove, with the stop between them. Fit the six countersunk screws before the gripper cap.",
+        "note_zh": "保留转换盘，限位螺钉在两段弧形肋之间。将两段肋插入内槽，先装好六个沉头螺钉，再装夹爪后盖。",
         "oem_mm": 10.5
       },
       {
@@ -1402,8 +1402,8 @@
         "refs": [
           "gripper_base"
         ],
-        "note": "Remove the PiPER converter only. Insert the keyed cap and use the four transverse holes.",
-        "note_zh": "只移除转换法兰，保留夹爪后盖，D 形面定向后用四个侧孔。"
+        "note": "Remove the converter. Align the D flat and seat the nose between the Ø23.6 core and the Ø40.38 socket. Check the four transverse screw tips.",
+        "note_zh": "拆下转换盘，D 形平边对齐。夹爪端盖插到 Ø23.6 内芯和 Ø40.38 套筒之间，核对四个侧向螺钉的进深。"
       }
     ],
     "id": "tool-agilex-piper-stock-two-finger"

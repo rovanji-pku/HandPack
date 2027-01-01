@@ -192,8 +192,8 @@
     "key": "T27",
     "side": "tool",
     "style": "original",
-    "name": "PiPER stock converter",
-    "zh": "PiPER 原配二指",
+    "name": "PiPER converter with twin ribs",
+    "zh": "PiPER 原配转换盘双内肋",
     "plate": 5.5,
     "od": 78,
     "n": 6,
@@ -211,7 +211,29 @@
         2.5,
         5.5
       ]
-    ]
+    ],
+    "lip": [
+      57.4,
+      62,
+      2.85
+    ],
+    "tracks": {
+      "radii": [
+        22.28,
+        27.47
+      ],
+      "depth": 2.85,
+      "spans": [
+        [
+          65,
+          46
+        ],
+        [
+          129,
+          166
+        ]
+      ]
+    }
   },
   {
     "key": "T30x10",
@@ -1016,8 +1038,8 @@
     "key": "T40G",
     "side": "tool",
     "style": "wrist",
-    "name": "PiPER gripper nose",
-    "zh": "PiPER 夹爪 D 形腕座",
+    "name": "PiPER nested D socket",
+    "zh": "PiPER 带内芯 D 形腕座",
     "plate": 5.5,
     "od": 78,
     "n": 4,
@@ -1042,6 +1064,10 @@
     "spot": [
       6.25,
       27.0
+    ],
+    "nose": [
+      23.6,
+      5.05
     ]
   },
   {

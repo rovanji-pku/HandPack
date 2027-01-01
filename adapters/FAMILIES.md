@@ -80,13 +80,13 @@ Clearance Ø9 for intended M8. Head pocket Ø14.2 × 6.5 deep. Confirm head type
 
 ## T27
 
-**PiPER stock converter** · 6 positions / Ø27 circle · sheet 8
+**PiPER converter with twin ribs** · 6 positions / Ø27 circle · sheet 8
 
 [Plate STEP](library/tools/T27/plate.step) · [STL](library/tools/T27/plate.stl) · [Module STEP](library/tools/T27/module.step) · [1:1 SVG](library/tools/T27/face.svg) · [DXF](library/tools/T27/face.dxf) · [Parts](library/tools/T27/parts.csv)
 
 AgileX PiPER stock two-finger
 
-Tap core Ø2.5 for intended M3. Start 105° from +X, pitch 60°. M3 limit feature at R24.875 / 120°. Inspect the orientation slot.
+Tap core Ø2.5 for intended M3. Start 105° from +X, pitch 60°. M3 limit feature at R24.875 / 120°. Inspect the orientation slot. Two inner ribs R22.28–27.47, reach 2.85. Guide ID Ø57.4, height 2.85.
 
 ## T30x10
 
@@ -212,7 +212,7 @@ Tap core Ø3.3 for intended M4. Start 0° from +X, pitch 60°. Use only the subs
 
 **RY nested five-hole seat** · 5 radial axes / Ø2.5 bores · sheet 21
 
-[Plate STEP](library/tools/T30R/plate.step) · [STL](library/tools/T30R/plate.stl) · [Module STEP](library/tools/T30R/module.step) · [1:1 SVG](library/tools/T30R/face.svg) · [DXF](library/tools/T30R/face.dxf) · [Parts](library/tools/T30R/parts.csv)
+[Plate STEP](library/tools/T30R/plate.step) · [STL](library/tools/T30R/plate.stl) · [Module STEP](library/tools/T30R/module.step) · [1:1 SVG](library/tools/T30R/face.svg) · [DXF](library/tools/T30R/face.dxf) · [Parts](library/tools/T30R/parts.csv) · [Driver gauges](library/access/T30R.step)
 
 Ruiyan RY-H1(16)-A2, Ruiyan RY-H2, Ruiyan RY-H5, Ruiyan RY-H7
 
@@ -310,13 +310,13 @@ Side bores Ø4.5, 3.5 from the device seat. Azimuths (°) 18, 72, 108, 252, 288,
 
 ## T40G
 
-**PiPER gripper nose** · 4 radial axes / Ø3.4 bores · sheet 31
+**PiPER nested D socket** · 4 radial axes / Ø3.4 bores · sheet 31
 
 [Plate STEP](library/tools/T40G/plate.step) · [STL](library/tools/T40G/plate.stl) · [Module STEP](library/tools/T40G/module.step) · [1:1 SVG](library/tools/T40G/face.svg) · [DXF](library/tools/T40G/face.dxf) · [Parts](library/tools/T40G/parts.csv) · [Driver gauges](library/access/T40G.step)
 
 AgileX PiPER stock two-finger
 
-Side bores Ø3.4, 3.5 from the device seat. Azimuths (°) 45, 135, 225, 315. Spot faces Ø6.25 at R27. Flat at -X 18.18 from centre. Socket Ø40.38. Check the cable side before tightening. Central opening Ø19.
+Side bores Ø3.4, 3.5 from the device seat. Azimuths (°) 45, 135, 225, 315. Spot faces Ø6.25 at R27. Flat at -X 18.18 from centre. Inside support Ø23.6 × 5.05 from pocket floor. Socket Ø40.38. Check the cable side before tightening. Central opening Ø19.
 
 ## A40G
 

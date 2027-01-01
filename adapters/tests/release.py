@@ -164,6 +164,19 @@ def records():
     for t in rows(res / "access.csv"):
         assert float(t["entry_mm"]) > 0 and float(t["interference_mm3"]) < 1e-4
         assert (ROOT / "library/access" / (t["plate"] + ".step")).exists()
+    piper = data(res / "piper_support.json")
+    assert len(piper["gaps_mm"]) == 10
+    pts = {p["system_plate"]: p for p in piper["results"]}
+    assert set(pts) == {"C05/T27", "C05/T40G", "S68/T01", "R66/T01"}
+    for line in pts.values():
+        assert line["approach_mm3"] < 1e-4 and line["overtravel_mm3"] > 0.02
+        assert (
+            line["material_fraction_min"] > 0.97
+            and len(line["witness_angles_deg"]) == 10
+        )
+    fasteners = pts["C05/T27"]["stock_vs_installed_fasteners_mm3"]
+    assert len(fasteners) == 7 and max(fasteners.values()) < 1e-4
+    assert pts["C05/T40G"]["tip_to_core_radial_mm"] >= 1
     arr = rows(res / "static_demand.csv")
     for a, b in zip(arr[::2], arr[1::2]):
         assert a["gravity"][0] == b["gravity"][0]

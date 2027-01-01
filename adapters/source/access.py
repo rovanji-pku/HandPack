@@ -61,6 +61,59 @@ def gauge(s, dims):
             ), length - (f - z)
 
 
+def audit_paths(export=True):
+    # These are passages from the exterior up to the original seating surface.
+    # No tool screw length is inferred from a transverse counterbore.
+    rows = []
+    for k in ["T30R", "T32R"]:
+        q = plate_for(k)
+        s = family(k)
+        z = plane_z(s)
+        tab = {"Seat": [item(k, q, "master", "tool")], "Access gauges": []}
+        if k == "T30R":
+            for i, a in enumerate(s["angles"]):
+                axis = z - s["station"]
+                tab["Access gauges"].append(
+                    item(
+                        "Driver" + str(i),
+                        rot(xcyl(3.50, 17.0, 45.0, 0.0, axis), a),
+                        "driver",
+                        "amber",
+                        "envelope",
+                    )
+                )
+            tab["Access gauges"].append(
+                item(
+                    "Cable exit",
+                    box(-5.9, -32, z - 8.25, 11.8, 30.0, 8.0),
+                    "exit",
+                    "placeholder",
+                    "envelope",
+                )
+            )
+        else:
+            for i, (sh, bit, _, _) in enumerate(gauge(s, RADIAL[k])):
+                tab["Access gauges"] += [
+                    item("Driver" + str(i), bit, "driver", "placeholder", "envelope"),
+                    item("Fastener" + str(i), sh, "gauge", "amber", "envelope"),
+                ]
+            tab["Access gauges"].append(
+                item(
+                    "Cable passage",
+                    cyl(9.4, z - 0.1, CH + 0.1),
+                    "exit",
+                    "placeholder",
+                    "envelope",
+                )
+            )
+        check0 = pair_check({p["name"]: p["shape"] for v in tab.values() for p in v})
+        assert not check0["overlap"], check0
+        if export:
+            write_groups(tab, LIB / "access" / (k + ".step"))
+        rows.append(dict(plate=k, axes=len(s["angles"]), **check0))
+    return rows
+
+
 def run():
     cases = []
     d = LIB / "access"
@@ -103,12 +156,15 @@ def run():
             interference_mm3=round(blocked, 6),
         )
         cases.append(row)
-        write_groups(tab, d / (k + ".step"))
+        # T32R shares the fastener and central cable check below.
+        if k != "T32R":
+            write_groups(tab, d / (k + ".step"))
         print("Checked access", k, flush=True)
     with (RES / "access.csv").open("w", newline="", encoding="utf8") as f:
         w = csv.DictWriter(f, fieldnames=list(cases[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(cases)
+    audit_paths()
 
 
 if __name__ == "__main__":

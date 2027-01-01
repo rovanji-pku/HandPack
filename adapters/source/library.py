@@ -160,10 +160,36 @@ def arm_plate(s):
     return make_reducer(s)
 
 
+def sector(inner, outer, seat, depth, degrees):
+    """Continuous contact flank and a free-end chamfer on a negative Z seat."""
+    tip = seat - depth
+    return rev(
+        [
+            (inner, seat + 0.2),
+            (inner, tip + 0.28),
+            (inner + 0.28, tip),
+            (outer - 0.28, tip),
+            (outer, tip + 0.28),
+            (outer, seat + 0.2),
+        ],
+        degrees,
+    )
+
+
 def tool_plate(s):
     k = s["key"]
     if k == "T27":
-        return backplate("A")
+        # Back the slotted rim on its inside and outside. Leave the stock
+        # M3 stop at 120° accessible between the two ribs.
+        a = backplate("A")
+        z = CH - s["plate"]
+        ri, ro, reach = s["lip"]
+        a = fuse(a, sector(ri / 2, ro / 2, z, reach, 360))
+        guide = s["tracks"]
+        for start, span in guide["spans"]:
+            rib = sector(*guide["radii"], z, guide["depth"], span)
+            a = fuse(a, rot(rib, start))
+        return clean(a)
     if k == "T30x10":
         return backplate("B")
     if k == "T50":
@@ -235,6 +261,11 @@ def tool_plate(s):
             # Seat the keyed cap against the lip.
         a = cut(a, c)
         a = cut(a, cyl(s["port"] / 2, lip - 0.1, CH + 0.2))
+        if "nose" in s:
+            # The original D-shaped cap carries a concentric Ø24 recess.
+            # Keep its shoulder as the only depth stop and leave a Ø19 wire port.
+            diameter, reach = s["nose"]
+            a = fuse(a, sector(s["port"] / 2, diameter / 2, z + 0.03, reach, 360))
         if k != "T40G":
             a = cut(a, box(-32, -11, lip - 0.1, 21.0, 22.0, s["skirt"] + 0.2))
         for theta in s["angles"]:
