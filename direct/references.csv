@@ -73,3 +73,6 @@ T03,wrist_B.STL,mesh,0.0,0.0,0.0,clearance only
 T10,franka_49.dae,visual,,,,surface only
 T18,brainco_1278.stl,visual,,,,surface only
 T18,brainco_1279.stl,visual,,,,surface only
+T29,wrist_A.STL,mesh,0.0,28.52455,0.0,clear
+T30,wrist_B.STL,mesh,0.0,24.43953,0.0,clear
+T31,gripper_base.stl,mesh,0.0,54.78926,0.0,clear

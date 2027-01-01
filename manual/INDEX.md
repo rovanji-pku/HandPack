@@ -57,7 +57,8 @@ Manufacturer and model | Print | CAD | Plate and fit notes | Native pattern | Ch
 **[AGIBOT OmniHand O12 (adapter 230100169901)](https://rovanji-pku.github.io/HandPack/?system=s68&hand=agibot-omnihand-o12-adapter-230100169901&handMount=keep&view=device)** · [3D](https://rovanji-pku.github.io/HandPack/?system=s68&hand=agibot-omnihand-o12-adapter-230100169901&handMount=keep&view=plate) | [STL](print/Tool_AGIBOT_OmniHand_O12_adapter_230100169901_T09.stl) | [STEP](cad/Tool_AGIBOT_OmniHand_O12_adapter_230100169901_T09.step) | [T09](#t09) | Ø50 PCD · 45° | [Device STEP](references.csv)
 **[AGIBOT OmniHand Pro 2025 L · bare wrist](https://rovanji-pku.github.io/HandPack/?system=s68&hand=agibot-omnihand-pro-2025-l&handMount=direct&view=device)** · [3D](https://rovanji-pku.github.io/HandPack/?system=s68&hand=agibot-omnihand-pro-2025-l&handMount=direct&view=plate) | [STL](print/Tool_AGIBOT_OmniHand_Pro_2025_bare_wrist_T23.stl) | [STEP](cad/Tool_AGIBOT_OmniHand_Pro_2025_bare_wrist_T23.step) | [T23](#t23) | Ø38.2 · 4 radial | [Bare wrist STEP](bare-wrists.csv)
 **[AGIBOT OmniHand Pro 2025 R · bare wrist](https://rovanji-pku.github.io/HandPack/?system=s68&hand=agibot-omnihand-pro-2025-r&handMount=direct&view=device)** · [3D](https://rovanji-pku.github.io/HandPack/?system=s68&hand=agibot-omnihand-pro-2025-r&handMount=direct&view=plate) | [STL](print/Tool_AGIBOT_OmniHand_Pro_2025_bare_wrist_T23.stl) | [STEP](cad/Tool_AGIBOT_OmniHand_Pro_2025_bare_wrist_T23.step) | [T23](#t23) | Ø38.2 · 4 radial | [Bare wrist STEP](bare-wrists.csv)
-**[AgileX PiPER two-finger gripper](https://rovanji-pku.github.io/HandPack/?system=s68&hand=agilex-piper-two-finger-gripper&handMount=keep&view=device)** · [3D](https://rovanji-pku.github.io/HandPack/?system=s68&hand=agilex-piper-two-finger-gripper&handMount=keep&view=plate) | [STL](print/Tool_AgileX_PiPER_two-finger_gripper_T01.stl) | [STEP](cad/Tool_AgileX_PiPER_two-finger_gripper_T01.step) | [T01](#t01) | Ø27 PCD · 105° | [Flange mesh](surface-checks.csv)
+**[AgileX PiPER two-finger gripper · bare nose](https://rovanji-pku.github.io/HandPack/?system=s68&hand=agilex-piper-two-finger-gripper&handMount=direct&view=device)** · [3D](https://rovanji-pku.github.io/HandPack/?system=s68&hand=agilex-piper-two-finger-gripper&handMount=direct&view=plate) | [STL](print/Tool_AgileX_PiPER_two-finger_bare_T31.stl) | [STEP](cad/Tool_AgileX_PiPER_two-finger_bare_T31.step) | [T31](#t31) | Ø40 · 4 radial | [Wrist mesh](../adapters/results/socket_checks.csv)
+**[AgileX PiPER two-finger gripper · factory converter](https://rovanji-pku.github.io/HandPack/?system=s68&hand=agilex-piper-two-finger-gripper&handMount=keep&view=device)** · [3D](https://rovanji-pku.github.io/HandPack/?system=s68&hand=agilex-piper-two-finger-gripper&handMount=keep&view=plate) | [STL](print/Tool_AgileX_PiPER_two-finger_gripper_T01.stl) | [STEP](cad/Tool_AgileX_PiPER_two-finger_gripper_T01.step) | [T01](#t01) | Ø27 PCD · 105° | [Flange mesh](surface-checks.csv)
 **[BrainCo Revo2 Basic](https://rovanji-pku.github.io/HandPack/?system=s68&hand=brainco-revo2-basic&handMount=native&view=device)** · [3D](https://rovanji-pku.github.io/HandPack/?system=s68&hand=brainco-revo2-basic&handMount=native&view=plate) | [STL](print/Tool_BrainCo_Revo2_Basic_T05.stl) | [STEP](cad/Tool_BrainCo_Revo2_Basic_T05.step) | [T05](#t05) | Ø38 radial | [Device STEP](references.csv)
 **[BrainCo Revo2 Pro](https://rovanji-pku.github.io/HandPack/?system=s68&hand=brainco-revo2-pro&handMount=native&view=device)** · [3D](https://rovanji-pku.github.io/HandPack/?system=s68&hand=brainco-revo2-pro&handMount=native&view=plate) | [STL](print/Tool_BrainCo_Revo2_Pro_Touch_T06.stl) | [STEP](cad/Tool_BrainCo_Revo2_Pro_Touch_T06.step) | [T06](#t06) | Ø38 radial | [Device STEP](references.csv)
 **[BrainCo Revo2 Touch](https://rovanji-pku.github.io/HandPack/?system=s68&hand=brainco-revo2-touch&handMount=native&view=device)** · [3D](https://rovanji-pku.github.io/HandPack/?system=s68&hand=brainco-revo2-touch&handMount=native&view=plate) | [STL](print/Tool_BrainCo_Revo2_Pro_Touch_T06.stl) | [STEP](cad/Tool_BrainCo_Revo2_Pro_Touch_T06.step) | [T06](#t06) | Ø38 radial | [Device STEP](references.csv)
@@ -85,7 +86,9 @@ Manufacturer and model | Print | CAD | Plate and fit notes | Native pattern | Ch
 **[Ruiyan RY-J1-0102-110](https://rovanji-pku.github.io/HandPack/?system=s68&hand=ruiyan-ry-j1-0102-110&handMount=native&view=device)** · [3D](https://rovanji-pku.github.io/HandPack/?system=s68&hand=ruiyan-ry-j1-0102-110&handMount=native&view=plate) | [STL](print/Tool_Ruiyan_RY-J1-0102-110_T15.stl) | [STEP](cad/Tool_Ruiyan_RY-J1-0102-110_T15.step) | [T15](#t15) | Gauge · Ø41 irregular | [Base only](references.csv)
 **[Ruiyan RY-J1-0102-120](https://rovanji-pku.github.io/HandPack/?system=s68&hand=ruiyan-ry-j1-0102-120&handMount=native&view=device)** · [3D](https://rovanji-pku.github.io/HandPack/?system=s68&hand=ruiyan-ry-j1-0102-120&handMount=native&view=plate) | [STL](print/Tool_Ruiyan_RY-J1-0102-120_T19.stl) | [STEP](cad/Tool_Ruiyan_RY-J1-0102-120_T19.step) | [T19](#t19) | Gauge · 20 × 38 rectangle | [Base only](references.csv)
 **[Ruiyan RY-J1-0102-90](https://rovanji-pku.github.io/HandPack/?system=s68&hand=ruiyan-ry-j1-0102-90&handMount=native&view=device)** · [3D](https://rovanji-pku.github.io/HandPack/?system=s68&hand=ruiyan-ry-j1-0102-90&handMount=native&view=plate) | [STL](print/Tool_Ruiyan_RY-J1-0102-90_housing_gauge_T16.stl) | [STEP](cad/Tool_Ruiyan_RY-J1-0102-90_housing_gauge_T16.step) | [T16](#t16) | Gauge · Ø49.4 housing | [Housing only](references.csv)
-**[Sharpa Wave W01 R](https://rovanji-pku.github.io/HandPack/?system=s68&hand=sharpa-wave-w01-r&handMount=keep&view=device)** · [3D](https://rovanji-pku.github.io/HandPack/?system=s68&hand=sharpa-wave-w01-r&handMount=keep&view=plate) | [STL](print/Tool_Sharpa_Wave_W01_Right_T03.stl) | [STEP](cad/Tool_Sharpa_Wave_W01_Right_T03.step) | [T03](#t03) | Ø50 PCD · 45° | [Flange mesh](surface-checks.csv)
+**[Sharpa Wave W01 R (wrist A) · bare wrist A](https://rovanji-pku.github.io/HandPack/?system=s68&hand=sharpa-wave-w01-r-wrist-a&handMount=direct&view=device)** · [3D](https://rovanji-pku.github.io/HandPack/?system=s68&hand=sharpa-wave-w01-r-wrist-a&handMount=direct&view=plate) | [STL](print/Tool_Sharpa_Wave_W01_Right_bare_A_T29.stl) | [STEP](cad/Tool_Sharpa_Wave_W01_Right_bare_A_T29.step) | [T29](#t29) | Ø40 · 5 radial | [Wrist mesh](../adapters/results/socket_checks.csv)
+**[Sharpa Wave W01 R (wrist B) · bare wrist B](https://rovanji-pku.github.io/HandPack/?system=s68&hand=sharpa-wave-w01-r&handMount=direct&view=device)** · [3D](https://rovanji-pku.github.io/HandPack/?system=s68&hand=sharpa-wave-w01-r&handMount=direct&view=plate) | [STL](print/Tool_Sharpa_Wave_W01_Right_bare_B_T30.stl) | [STEP](cad/Tool_Sharpa_Wave_W01_Right_bare_B_T30.step) | [T30](#t30) | Ø40 · 6 radial | [Wrist mesh](../adapters/results/socket_checks.csv)
+**[Sharpa Wave W01 R (wrist B) · factory flange B](https://rovanji-pku.github.io/HandPack/?system=s68&hand=sharpa-wave-w01-r&handMount=keep&view=device)** · [3D](https://rovanji-pku.github.io/HandPack/?system=s68&hand=sharpa-wave-w01-r&handMount=keep&view=plate) | [STL](print/Tool_Sharpa_Wave_W01_Right_T03.stl) | [STEP](cad/Tool_Sharpa_Wave_W01_Right_T03.step) | [T03](#t03) | Ø50 PCD · 45° | [Flange mesh](surface-checks.csv)
 **[TESOLLO Delto (A50 frame)](https://rovanji-pku.github.io/HandPack/?system=s68&hand=tesollo-delto-a50-frame&handMount=keep&view=device)** · [3D](https://rovanji-pku.github.io/HandPack/?system=s68&hand=tesollo-delto-a50-frame&handMount=keep&view=plate) | [STL](print/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.stl) | [STEP](cad/Tool_Robotiq_2F-85_2F-140_Hand-E_TESOLLO_Delto_A50_gauge_T17.step) | [T17](#t17) | Gauge · Ø50 PCD · 45° | [A50 family only](https://en.tesollo.com/faq)
 **[Unitree Dex3-1 R](https://rovanji-pku.github.io/HandPack/?system=s68&hand=unitree-dex3-1-r&handMount=native&view=device)** · [3D](https://rovanji-pku.github.io/HandPack/?system=s68&hand=unitree-dex3-1-r&handMount=native&view=plate) | [STL](print/Tool_Unitree_Dex3-1_Right_T02.stl) | [STEP](cad/Tool_Unitree_Dex3-1_Right_T02.step) | [T02](#t02) | 30 × 10 rectangle | [Device STEP](references.csv)
 **[Unitree Dex5-1 (Ø37 drawing)](https://rovanji-pku.github.io/HandPack/?system=s68&hand=unitree-dex5-1-37-drawing&handMount=native&view=device)** · [3D](https://rovanji-pku.github.io/HandPack/?system=s68&hand=unitree-dex5-1-37-drawing&handMount=native&view=plate) | [STL](print/Tool_Unitree_Dex5-1_37mm_T04.stl) | [STEP](cad/Tool_Unitree_Dex5-1_37mm_T04.step) | [T04](#t04) | Gauge · Ø37 PCD · 0° | [Drawing only](https://oss-global-cdn.unitree.com/static/b302a7a0190a49c99544c5c5edd7d9ef_1745x1190.png)
@@ -195,7 +198,7 @@ The GEN72-B STEP has a Ø62 rim, unlike the shared Ø57 drawing. Six M4 position
 
 ### T01
 
-**AgileX PiPER two-finger gripper**
+**AgileX PiPER two-finger gripper · factory converter**
 
 6 × M3 through OEM + nuts · 5.5 AF × 2.4 mm · 2.1 mm setback · Ø14 bore · Print joint face down.
 
@@ -215,7 +218,7 @@ Right palm datum. Check inferred M3 in Ø2.50 bores and the two Ø4 locating poi
 
 ### T03
 
-**Sharpa Wave W01 R**
+**Sharpa Wave W01 R (wrist B) · factory flange B**
 
 4 × M6 through OEM + nuts · 10 AF × 5 mm · 2.5 mm setback · Ø26 bore · Print joint face down.
 
@@ -472,3 +475,33 @@ After removing the outer flange, keep the 2.3 right inner adapter. Three M3 cand
 After removing the outer flange, keep the 2.3 left inner adapter. Three M3 candidates on Ø23.5. The single upper hole is at negative X. Verify the cable and factory fasteners.
 
 [STL](print/Tool_Wuji_Hand_2.3_L_three_hole_T28.stl) · [STEP](cad/Tool_Wuji_Hand_2.3_L_three_hole_T28.step) · Sources [1](https://raw.githubusercontent.com/wuji-technology/wuji-description/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand2/hand2_3/attachment/wuji-hand2-description-left-adapter_hand2_3_step.STEP) [2](https://raw.githubusercontent.com/wuji-technology/wuji-description/21af8a041ede95e8e8c9993db85a2dd7c4646e72/hand2/hand2_3/attachment/wuji-hand2-description-right-adapter_hand2_3_step.STEP) · [Back to models](#find-your-model)
+
+### T29
+
+**Sharpa Wave W01 R (wrist A) · bare wrist A**
+
+5 × M4 radial · axis 3.5 mm from the floor · Ø21.6 bore · Print joint face down.
+
+Right Wave W01 wrist A. Remove flange A. Align the lead with the opening at −X. Back the Ø26 inside surface with the segmented pilot. Verify 5 M4 side threads and 5.3 mm nominal entry before trying M4 × 12 screws.
+
+[STL](print/Tool_Sharpa_Wave_W01_Right_bare_A_T29.stl) · [STEP](cad/Tool_Sharpa_Wave_W01_Right_bare_A_T29.step) · Sources [1](https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36) · [Back to models](#find-your-model)
+
+### T30
+
+**Sharpa Wave W01 R (wrist B) · bare wrist B**
+
+6 × M4 radial · axis 3.5 mm from the floor · Ø21.6 bore · Print joint face down.
+
+Right Wave W01 wrist B. Remove flange B. Align the lead with the opening at −X. Back the Ø26 inside surface with the segmented pilot. Verify 6 M4 side threads and 5.3 mm nominal entry before trying M4 × 12 screws.
+
+[STL](print/Tool_Sharpa_Wave_W01_Right_bare_B_T30.stl) · [STEP](cad/Tool_Sharpa_Wave_W01_Right_bare_B_T30.step) · Sources [1](https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36) · [Back to models](#find-your-model)
+
+### T31
+
+**AgileX PiPER two-finger gripper · bare nose**
+
+4 × M3 radial · axis 3.5 mm from the lip · Ø19 bore · Print joint face down.
+
+Remove the converter only. Match the flat at −X. The original shoulder seats at the cup lip, 6.5 mm above the base. Check the four radial holes and 7 mm nominal entry before trying M3 × 14 screws.
+
+[STL](print/Tool_AgileX_PiPER_two-finger_bare_T31.stl) · [STEP](cad/Tool_AgileX_PiPER_two-finger_bare_T31.step) · Sources [1](https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/agx_gripper/meshes/gripper_base.stl) · [Back to models](#find-your-model)

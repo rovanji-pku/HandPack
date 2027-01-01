@@ -14,7 +14,7 @@ Use **Explode** to back out the four screws and separate the plates. Select **Se
 
 The left pair uses S68. The right pair uses R66. Both take RM75-B and Dex3-1 R. The maximum centred envelope changes from Ø115.37 to Ø66 mm. The flat mounting planes are still 21 mm apart. The R66 screws finish inside the cylindrical skin.
 
-31 of 37 plate types fit the Ø66 envelope. Wider native features set the remaining diameters. A07 uses Ø102 for a six-hole Ø80 wrist, A08 uses Ø79 for the outer xArm holes, and A09 uses Ø71 for the Ø62 wrist cup. T03 uses Ø72 for the Wave ears, T07 uses Ø68 and T09 uses Ø78 for the retained O12 skirt. Each profile keeps a circular perimeter. An original device itself can be wider.
+34 of 40 plate types fit the Ø66 envelope. Wider native features set the remaining diameters. A07 uses Ø102 for a six-hole Ø80 wrist, A08 uses Ø79 for the outer xArm holes, and A09 uses Ø71 for the Ø62 wrist cup. T03 uses Ø72 for the Wave ears, T07 uses Ø68 and T09 uses Ø78 for the retained O12 skirt. Each profile keeps a circular perimeter. An original device itself can be wider.
 
 **Choose R66 on both sides.** The A and T suffixes refer to the original device families. The connection is independent of the [S68 corner joint](../manual/) and the [C05 rack](../adapters/). Existing S68 users can still obtain their original matching halves.
 
@@ -37,6 +37,16 @@ The side screws do not replace the original fasteners at the arm and tool. R66 c
 
 The two halves of the joint need the same R66 interface. Device-side lips vary by wrist. On T12 and T13, the exposed ring sits between an outer cup, two straight rails and a short tapered pad. Leave the original axial screws installed. Check the [opening direction and cable gauges](../adapters/RINGS.md#ruiyan-h2-and-h6-with-the-original-ring) before trying the radial fasteners. T01 supports the PiPER converter on both sides of its grooved rim. For T21 and T22, fit the bare wrist between the concentric pilots and the outer cuff.
 
+### Bare A and B wrists
+
+| Device | Plate | Side screw axes | Matching part |
+| --- | --- | ---: | --- |
+| [Sharpa Wave W01 R, wrist A](https://rovanji-pku.github.io/HandPack/?system=r66&hand=sharpa-wave-w01-r-wrist-a&handMount=direct&view=plate&mate=1&gap=56) | T29 | 5 | Remove flange A. Point the lead toward −X. |
+| [Sharpa Wave W01 R, wrist B](https://rovanji-pku.github.io/HandPack/?system=r66&hand=sharpa-wave-w01-r&handMount=direct&view=plate&mate=1&gap=56) | T30 | 6 | Remove flange B. Keep the two splits at ±Y clear. |
+| [PiPER gripper without its converter](https://rovanji-pku.github.io/HandPack/?system=r66&hand=agilex-piper-two-finger-gripper&handMount=direct&view=plate&mate=1&gap=56) | T31 | 4 | The D flat faces −X. Seat the shoulder against the lip. |
+
+The [socket report](../adapters/results/socket_checks.csv) compares all three mounts with the original wrist or end cap at 12 axial positions. See [sizes and screw checks](../adapters/RINGS.md#sharpa-wave-w01). Switch to **Keep adapter** for the T03 factory flange B or T01 converter. The plate view can overlay the installed part on these five routes.
+
 ### Key geometry
 
 The mounting plane is Z = 0, with the arm on +Z. Viewed from +Z, the four sites lie at 30°, 150°, 210° and 330°. The nominal keys span R21.85–27.55, width 8.2 mm. One reaches 8.44 mm and the others 7.63 mm. The nominal side allowance is 0.20 mm per wall and the axial end gap is 0.25 mm. The head and square nut seat on planes normal to the same screw axis.
@@ -45,8 +55,8 @@ Use the [STEP assembly](examples/R66_A01_T02.step) to check the stack. Threads a
 
 ## Verify
 
-- [37 part checks](checks.json) cover STEP and mesh geometry, nut loading, smooth shank and head paths, bearing seats, straight bit approach and the retained native features.
-- [252 assembled pairs](pairs.csv) compare all nine arm sides and 28 tool sides. The nominal intersection threshold is 0.0001 mm³.
+- [40 part checks](checks.json) cover STEP and mesh geometry, nut loading, smooth shank and head paths, bearing seats, straight bit approach and the retained native features.
+- [279 assembled pairs](pairs.csv) compare all nine arm sides and 31 tool sides. The nominal intersection threshold is 0.0001 mm³.
 - [Insertion checks](paths.csv) cover all families paired with reference A01 or T02. They sample six gaps, check the seating stop and deliberately turn the opposite plate by 90°, 180° and 270°.
 - [Registered part checks](references.csv) match the accessible reference solids and the side driver clearance. A surface-only entry has no solid intersection result. A clearance-only mesh can be part of a larger assembly and may not touch the plate itself.
 
@@ -59,4 +69,4 @@ python -m direct.pack
 blender -b --factory-startup -P direct/render.py
 ```
 
-Optional outside references use the same filenames and registrations as the S68 tests. Run `python -m direct.references PARTS HANDS MESHES` with the isolated accessory and arm STEP directory, the full hand STEP directory and the visual mesh directory. Original equipment files stay outside the repository.
+Optional outside references use the same filenames and registrations as the S68 tests. Run `python -m direct.references PARTS HANDS MESHES` with the isolated accessory and arm STEP directory, the full hand STEP directory and the visual mesh directory. The three new bare cap comparisons also read the Wave wrist A, Wave wrist B and PiPER gripper meshes from the first directory using the [C05 names and digests](../adapters/catalog/mesh_registrations.json). Original equipment files stay outside the repository.

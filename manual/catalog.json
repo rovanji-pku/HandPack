@@ -404,7 +404,7 @@
     "side": "tool",
     "file": "Tool_AgileX_PiPER_two-finger_gripper_T01",
     "models": [
-      "AgileX PiPER two-finger gripper"
+      "AgileX PiPER two-finger gripper · factory converter"
     ],
     "basis": "geometry",
     "pattern": [
@@ -442,7 +442,11 @@
         226
       ]
     },
-    "nut_setback": 2.1
+    "nut_setback": 2.1,
+    "mating": {
+      "key": "piper-converter",
+      "roll": 60
+    }
   },
   {
     "id": "T02",
@@ -510,8 +514,9 @@
     "side": "tool",
     "file": "Tool_Sharpa_Wave_W01_Right_T03",
     "models": [
-      "Sharpa Wave W01 R"
+      "Sharpa Wave W01 R (wrist B) · factory flange B"
     ],
+    "url_slug": "sharpa-wave-w01-r",
     "basis": "geometry",
     "pattern": [
       50,
@@ -565,7 +570,12 @@
         ]
       ]
     },
-    "nut_setback": 2.5
+    "nut_setback": 2.5,
+    "mating": {
+      "key": "flange_B",
+      "roll": 0
+    },
+    "variant": "B"
   },
   {
     "id": "T04",
@@ -1577,5 +1587,191 @@
       4.4
     ],
     "note": "After removing the outer flange, keep the 2.3 left inner adapter. Three M3 candidates on Ø23.5. The single upper hole is at negative X. Verify the cable and factory fasteners."
+  },
+  {
+    "id": "T29",
+    "side": "tool",
+    "file": "Tool_Sharpa_Wave_W01_Right_bare_A_T29",
+    "models": [
+      "Sharpa Wave W01 R (wrist A) · bare wrist A"
+    ],
+    "basis": "geometry",
+    "pattern": [
+      40,
+      5,
+      0
+    ],
+    "mode": "cross",
+    "m": 4,
+    "bore": 21.6,
+    "waist": 32,
+    "mount": "Bare wrist",
+    "sources": [
+      "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36"
+    ],
+    "note": "Right Wave W01 wrist A. Remove flange A. Align the lead with the opening at −X. Back the Ø26 inside surface with the segmented pilot. Verify 5 M4 side threads and 5.3 mm nominal entry before trying M4 × 12 screws.",
+    "drive": {
+      "angles": [
+        0,
+        60,
+        120,
+        240,
+        300
+      ],
+      "z": 3.5,
+      "begin": 19.6,
+      "seat": [
+        26.7,
+        8
+      ]
+    },
+    "post": {
+      "od": 25.26,
+      "depth": 5.4,
+      "arcs": [
+        [
+          -118,
+          236
+        ]
+      ],
+      "split": 0
+    },
+    "mating": {
+      "key": "wrist_A",
+      "roll": 0
+    },
+    "variant": "A",
+    "register": {
+      "outside": [
+        40,
+        7.2,
+        8
+      ]
+    }
+  },
+  {
+    "id": "T30",
+    "side": "tool",
+    "file": "Tool_Sharpa_Wave_W01_Right_bare_B_T30",
+    "models": [
+      "Sharpa Wave W01 R (wrist B) · bare wrist B"
+    ],
+    "url_slug": "sharpa-wave-w01-r",
+    "basis": "geometry",
+    "pattern": [
+      40,
+      6,
+      18
+    ],
+    "mode": "cross",
+    "m": 4,
+    "bore": 21.6,
+    "waist": 32,
+    "mount": "Bare wrist",
+    "sources": [
+      "https://github.com/sharpa-robotics/sharpa-urdf-usd-xml/tree/8007f8aba499373bf6cae0e5c2d8fd10148cae36"
+    ],
+    "note": "Right Wave W01 wrist B. Remove flange B. Align the lead with the opening at −X. Back the Ø26 inside surface with the segmented pilot. Verify 6 M4 side threads and 5.3 mm nominal entry before trying M4 × 12 screws.",
+    "drive": {
+      "angles": [
+        18,
+        72,
+        108,
+        252,
+        288,
+        342
+      ],
+      "z": 3.5,
+      "begin": 19.6,
+      "seat": [
+        26.7,
+        8
+      ]
+    },
+    "post": {
+      "od": 25.26,
+      "depth": 5.4,
+      "arcs": [
+        [
+          -78,
+          156
+        ],
+        [
+          102,
+          16
+        ],
+        [
+          -118,
+          16
+        ]
+      ],
+      "split": 5.4
+    },
+    "mating": {
+      "key": "wrist_B",
+      "roll": 0
+    },
+    "variant": "B",
+    "register": {
+      "outside": [
+        40,
+        7.2,
+        8
+      ]
+    }
+  },
+  {
+    "id": "T31",
+    "side": "tool",
+    "file": "Tool_AgileX_PiPER_two-finger_bare_T31",
+    "models": [
+      "AgileX PiPER two-finger gripper · bare nose"
+    ],
+    "basis": "geometry",
+    "pattern": [
+      40,
+      4,
+      45
+    ],
+    "mode": "cross",
+    "m": 3,
+    "bore": 19,
+    "waist": 32,
+    "mount": "Bare wrist",
+    "sources": [
+      "https://raw.githubusercontent.com/agilexrobotics/agx_arm_urdf/680fa925cd00db7e2628563d2edc5540963045de/agx_gripper/meshes/gripper_base.stl"
+    ],
+    "note": "Remove the converter only. Match the flat at −X. The original shoulder seats at the cup lip, 6.5 mm above the base. Check the four radial holes and 7 mm nominal entry before trying M3 × 14 screws.",
+    "drive": {
+      "angles": [
+        45,
+        135,
+        225,
+        315
+      ],
+      "z": 3,
+      "begin": 19.6,
+      "seat": [
+        27.0,
+        6.35
+      ]
+    },
+    "post": {
+      "od": 23.3,
+      "depth": 5.05,
+      "arcs": [
+        [
+          0,
+          360
+        ]
+      ],
+      "split": 0
+    },
+    "mating": {
+      "key": "gripper_base",
+      "roll": 0
+    },
+    "sleeve": 6.5,
+    "flat": 18.35
   }
 ]

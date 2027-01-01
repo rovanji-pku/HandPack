@@ -48,6 +48,7 @@ python adapters/source/wrist_check.py /path/to/reference-files
 python adapters/source/profile_checks.py /path/to/reference-files
 python adapters/source/ring_check.py /path/to/reference-files
 python adapters/source/piper_check.py /path/to/reference-files
+python adapters/source/socket_check.py /path/to/reference-files
 python adapters/source/retained_check.py /path/to/reference-files
 ```
 

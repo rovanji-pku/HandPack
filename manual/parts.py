@@ -10,7 +10,7 @@ from OCP.BRepBuilderAPI import (
     BRepBuilderAPI_Transform,
 )
 from OCP.BRepOffsetAPI import BRepOffsetAPI_ThruSections
-from handpack.ring_support import reinforce
+from handpack.ring_support import reinforce, bare_socket
 from handpack.kernel import (
     P,
     offset,
@@ -244,7 +244,7 @@ def cross_drive(s, p, t):
             s = cut(s, rot(clean(channel), angle))
         if "seat" in d:
             r, w = d["seat"]
-            s = cut(s, rot(xcyl(w / 2, r, 32, 0, z), angle))
+            s = cut(s, rot(xcyl(w / 2, r, 60 if "post" in p else 32, 0, z), angle))
     return s
 
 
@@ -303,6 +303,25 @@ def native(s, p, t):
             ]
         ),
     )
+    if "post" in p:
+        if "flat" in p:
+            # The PiPER gripper seats at the lip of this D-shaped socket.
+            tip = t + p["sleeve"]
+            cup = rev(
+                [
+                    (0, t - 0.30),
+                    (28.6, t - 0.30),
+                    (28.6, tip - 0.46),
+                    (28.14, tip),
+                    (0, tip),
+                ]
+            )
+            void = cyl(20.35, t - 0.4, tip + 0.2)
+            void = cut(void, box(-28, -26, t - 1, 28 - p["flat"], 52, 10))
+            s = fuse(s, cut(cup, void))
+        else:
+            s = cut(s, box(-34, -11, t - 0.04, 23.8, 22, 8.4))
+        s = bare_socket(s, p["post"], p["bore"], t, mirror_z)
     if "liners" in p:
         s = reinforce(s, p["liners"], end, 0, mirror_z)
     if p["mode"] == "radial":

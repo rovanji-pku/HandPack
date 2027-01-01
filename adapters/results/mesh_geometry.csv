@@ -1,7 +1,7 @@
 id,plate,reference,overlap_mm3,overtravel_mm3,probes,blocked_mm3,minimum_witness_mm3,result
-wrist_A,T40A,wrist_A.STL,0.0,28.1534,5,0.0,61.28566,clear
+wrist_A,T40A,wrist_A.STL,0.0,27.9934,5,0.0,61.28566,clear
 flange_A,T49,flange_A.STL,0.0,38.5988,6,0.0,31.74958,clear
-wrist_B,T40B,wrist_B.STL,0.0,24.852,6,0.0,61.26067,clear
+wrist_B,T40B,wrist_B.STL,0.0,23.8817,6,0.0,61.26067,clear
 flange_B,T50,flange_B.STL,0.0,63.7259,4,0.0,47.10049,clear
 gripper_base,T40G,gripper_base.stl,0.0,55.7833,4,0.0,57.34693,clear
 piper-retain,A40G,piper_43.stl,0.0,62.765,4,0.0,62.29945,clear

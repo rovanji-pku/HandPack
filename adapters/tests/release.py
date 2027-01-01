@@ -164,6 +164,25 @@ def records():
     for t in rows(res / "access.csv"):
         assert float(t["entry_mm"]) > 0 and float(t["interference_mm3"]) < 1e-4
         assert (ROOT / "library/access" / (t["plate"] + ".step")).exists()
+    sockets = rows(res / "socket_checks.csv")
+    expected = {("C05", k) for k in ["T40A", "T40B", "T40G", "A40G"]}
+    expected.update(itertools.product(("R66", "S68"), ("T29", "T30", "T31")))
+    assert len(sockets) == len(expected)
+    assert {(r["system"], r["plate"]) for r in sockets} == expected
+    for r in sockets:
+        assert int(r["positions"]) == 12 and r["status"] == "clear"
+        assert (
+            int(r["side_axes"])
+            == {"wrist_A": 5, "wrist_B": 6, "piper-retain": 4, "gripper_base": 4}[
+                r["model"]
+            ]
+        )
+        assert (
+            max(float(r[k] or "0") for k in ["max_mm3", "driver_mm3", "plate_exit_mm3"])
+            < 1e-4
+        )
+        assert float(r["stop_mm3"]) > 0.02 and float(r["screw_witness_mm3"]) > 0.002
+        assert int(r["supports"]) >= 8 and float(r["material_fraction_min"]) > 0.97
     retained = data(res / "retained_rings.json")
     assert retained["wrong_clock_deg"] == [60, 120, 180, 240, 300]
     assert len(retained["gaps_mm"]) == 9 and len(retained["results"]) == 9

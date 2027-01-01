@@ -82,7 +82,7 @@ def test_part(p):
                 assert overlap(s, rot(offset(nut, x=0.2, z=z), a)) > 0.5, k
             if "seat" in spec:
                 seat = spec["seat"][0]
-                head_radius = {2.5: 2.25, 3: 2.75}[d]
+                head_radius = {2.5: 2.25, 3: 2.75, 4: 3.5}[d]
                 assert overlap(s, rot(xcyl(head_radius, seat, 35, 0, z), a)) < EPS, k
                 assert (
                     overlap(s, rot(xcyl(head_radius, seat - 0.2, seat, 0, z), a)) > 1

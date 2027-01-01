@@ -114,6 +114,42 @@ def audit_paths(export=True):
     return rows
 
 
+def converter_trial(angle, backoff=0.0):
+    """14 mm trial envelope. Stock radial seats have a 90° countersink."""
+    # Coordinates along the radial axis. The thread representation steps
+    # down inside the Ø2.5 tap core. The major shaft is Ø3 in the converter.
+    trial = rev(
+        [
+            (0, 14.44),
+            (1.2, 14.44),
+            (1.2, 19.93),
+            (1.5, 19.95),
+            (1.5, 26.74),
+            (3.0, 28.24),
+            (3.0, 28.44),
+            (0, 28.44),
+        ]
+    )
+    return rot(offset(turn(trial, (0, 1, 0), 90), x=backoff, z=3.5), angle)
+
+
+def converter_gauge():
+    k = "A40G"
+    s = family(k)
+    face = plane_z(s)
+    tab = {k: [item(k, plate_for(k), "master", "arm")], "Trial gauge": []}
+    for i, a in enumerate(s["angles"]):
+        trial = offset(converter_trial(a), z=face)
+        bit = rot(xcyl(1.75, 28.44, 58, 0, face + 3.5), a)
+        tab["Trial gauge"] += [
+            item(f"CSK_{i+1}", trial, "gauge", "amber", "envelope"),
+            item(f"Bit_{i+1}", bit, "driver", "placeholder", "envelope"),
+        ]
+    stats = pair_check({t["name"]: t["shape"] for row in tab.values() for t in row})
+    assert not stats["overlap"], stats
+    write_groups(tab, LIB / "access" / "A40G.step")
+
+
 def run():
     cases = []
     d = LIB / "access"
@@ -165,6 +201,7 @@ def run():
         w.writeheader()
         w.writerows(cases)
     audit_paths()
+    converter_gauge()
 
 
 if __name__ == "__main__":

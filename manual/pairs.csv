@@ -1,7 +1,7 @@
 arm,tool,nominal_plate_overlap_mm3,arm_models,tool_models
-A01,T01,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan RML63 / RealMan RX75 / RealMan RX75S,AgileX PiPER two-finger gripper
+A01,T01,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan RML63 / RealMan RX75 / RealMan RX75S,AgileX PiPER two-finger gripper · factory converter
 A01,T02,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan RML63 / RealMan RX75 / RealMan RX75S,Unitree Dex3-1 R
-A01,T03,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan RML63 / RealMan RX75 / RealMan RX75S,Sharpa Wave W01 R
+A01,T03,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan RML63 / RealMan RX75 / RealMan RX75S,Sharpa Wave W01 R (wrist B) · factory flange B
 A01,T04,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan RML63 / RealMan RX75 / RealMan RX75S,Unitree Dex5-1 (Ø37 drawing)
 A01,T05,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan RML63 / RealMan RX75 / RealMan RX75S,BrainCo Revo2 Basic
 A01,T06,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan RML63 / RealMan RX75 / RealMan RX75S,BrainCo Revo2 Pro / BrainCo Revo2 Touch
@@ -27,9 +27,12 @@ A01,T25,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / Real
 A01,T26,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan RML63 / RealMan RX75 / RealMan RX75S,Wuji Hand 2.1 · bare wrist / Wuji Hand 2.2 · bare wrist
 A01,T27,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan RML63 / RealMan RX75 / RealMan RX75S,Wuji Hand 2.3 R · bare wrist
 A01,T28,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan RML63 / RealMan RX75 / RealMan RX75S,Wuji Hand 2.3 L · bare wrist
-A02,T01,0.0,RealMan GEN62 / RealMan ECO62-B (Ø41 wrist),AgileX PiPER two-finger gripper
+A01,T29,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan RML63 / RealMan RX75 / RealMan RX75S,Sharpa Wave W01 R (wrist A) · bare wrist A
+A01,T30,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan RML63 / RealMan RX75 / RealMan RX75S,Sharpa Wave W01 R (wrist B) · bare wrist B
+A01,T31,0.0,RealMan RM75-B / RealMan RM65 / RealMan ECO63 / RealMan ECO65 / RealMan RML63 / RealMan RX75 / RealMan RX75S,AgileX PiPER two-finger gripper · bare nose
+A02,T01,0.0,RealMan GEN62 / RealMan ECO62-B (Ø41 wrist),AgileX PiPER two-finger gripper · factory converter
 A02,T02,0.0,RealMan GEN62 / RealMan ECO62-B (Ø41 wrist),Unitree Dex3-1 R
-A02,T03,0.0,RealMan GEN62 / RealMan ECO62-B (Ø41 wrist),Sharpa Wave W01 R
+A02,T03,0.0,RealMan GEN62 / RealMan ECO62-B (Ø41 wrist),Sharpa Wave W01 R (wrist B) · factory flange B
 A02,T04,0.0,RealMan GEN62 / RealMan ECO62-B (Ø41 wrist),Unitree Dex5-1 (Ø37 drawing)
 A02,T05,0.0,RealMan GEN62 / RealMan ECO62-B (Ø41 wrist),BrainCo Revo2 Basic
 A02,T06,0.0,RealMan GEN62 / RealMan ECO62-B (Ø41 wrist),BrainCo Revo2 Pro / BrainCo Revo2 Touch
@@ -55,9 +58,12 @@ A02,T25,0.0,RealMan GEN62 / RealMan ECO62-B (Ø41 wrist),Ruiyan RY-H6 S611 · ba
 A02,T26,0.0,RealMan GEN62 / RealMan ECO62-B (Ø41 wrist),Wuji Hand 2.1 · bare wrist / Wuji Hand 2.2 · bare wrist
 A02,T27,0.0,RealMan GEN62 / RealMan ECO62-B (Ø41 wrist),Wuji Hand 2.3 R · bare wrist
 A02,T28,0.0,RealMan GEN62 / RealMan ECO62-B (Ø41 wrist),Wuji Hand 2.3 L · bare wrist
-A03,T01,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),AgileX PiPER two-finger gripper
+A02,T29,0.0,RealMan GEN62 / RealMan ECO62-B (Ø41 wrist),Sharpa Wave W01 R (wrist A) · bare wrist A
+A02,T30,0.0,RealMan GEN62 / RealMan ECO62-B (Ø41 wrist),Sharpa Wave W01 R (wrist B) · bare wrist B
+A02,T31,0.0,RealMan GEN62 / RealMan ECO62-B (Ø41 wrist),AgileX PiPER two-finger gripper · bare nose
+A03,T01,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),AgileX PiPER two-finger gripper · factory converter
 A03,T02,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),Unitree Dex3-1 R
-A03,T03,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),Sharpa Wave W01 R
+A03,T03,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),Sharpa Wave W01 R (wrist B) · factory flange B
 A03,T04,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),Unitree Dex5-1 (Ø37 drawing)
 A03,T05,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),BrainCo Revo2 Basic
 A03,T06,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),BrainCo Revo2 Pro / BrainCo Revo2 Touch
@@ -83,9 +89,12 @@ A03,T25,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check ta
 A03,T26,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),Wuji Hand 2.1 · bare wrist / Wuji Hand 2.2 · bare wrist
 A03,T27,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),Wuji Hand 2.3 R · bare wrist
 A03,T28,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),Wuji Hand 2.3 L · bare wrist
-A04,T01,0.0,AgileX NERO,AgileX PiPER two-finger gripper
+A03,T29,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),Sharpa Wave W01 R (wrist A) · bare wrist A
+A03,T30,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),Sharpa Wave W01 R (wrist B) · bare wrist B
+A03,T31,0.0,AgileX PiPER / AgileX PiPER H (check tap) / AgileX PiPER L (check tap) / AgileX PiPER X (check tap),AgileX PiPER two-finger gripper · bare nose
+A04,T01,0.0,AgileX NERO,AgileX PiPER two-finger gripper · factory converter
 A04,T02,0.0,AgileX NERO,Unitree Dex3-1 R
-A04,T03,0.0,AgileX NERO,Sharpa Wave W01 R
+A04,T03,0.0,AgileX NERO,Sharpa Wave W01 R (wrist B) · factory flange B
 A04,T04,0.0,AgileX NERO,Unitree Dex5-1 (Ø37 drawing)
 A04,T05,0.0,AgileX NERO,BrainCo Revo2 Basic
 A04,T06,0.0,AgileX NERO,BrainCo Revo2 Pro / BrainCo Revo2 Touch
@@ -111,9 +120,12 @@ A04,T25,0.0,AgileX NERO,Ruiyan RY-H6 S611 · bare wrist
 A04,T26,0.0,AgileX NERO,Wuji Hand 2.1 · bare wrist / Wuji Hand 2.2 · bare wrist
 A04,T27,0.0,AgileX NERO,Wuji Hand 2.3 R · bare wrist
 A04,T28,0.0,AgileX NERO,Wuji Hand 2.3 L · bare wrist
-A05,T01,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18 / ROKAE xMate SR5-5 0.9C / ROKAE xMate SR3-3 0.7C / ROKAE xMate ZR6-6 0.98C / JAKA K1 CAN,AgileX PiPER two-finger gripper
+A04,T29,0.0,AgileX NERO,Sharpa Wave W01 R (wrist A) · bare wrist A
+A04,T30,0.0,AgileX NERO,Sharpa Wave W01 R (wrist B) · bare wrist B
+A04,T31,0.0,AgileX NERO,AgileX PiPER two-finger gripper · bare nose
+A05,T01,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18 / ROKAE xMate SR5-5 0.9C / ROKAE xMate SR3-3 0.7C / ROKAE xMate ZR6-6 0.98C / JAKA K1 CAN,AgileX PiPER two-finger gripper · factory converter
 A05,T02,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18 / ROKAE xMate SR5-5 0.9C / ROKAE xMate SR3-3 0.7C / ROKAE xMate ZR6-6 0.98C / JAKA K1 CAN,Unitree Dex3-1 R
-A05,T03,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18 / ROKAE xMate SR5-5 0.9C / ROKAE xMate SR3-3 0.7C / ROKAE xMate ZR6-6 0.98C / JAKA K1 CAN,Sharpa Wave W01 R
+A05,T03,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18 / ROKAE xMate SR5-5 0.9C / ROKAE xMate SR3-3 0.7C / ROKAE xMate ZR6-6 0.98C / JAKA K1 CAN,Sharpa Wave W01 R (wrist B) · factory flange B
 A05,T04,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18 / ROKAE xMate SR5-5 0.9C / ROKAE xMate SR3-3 0.7C / ROKAE xMate ZR6-6 0.98C / JAKA K1 CAN,Unitree Dex5-1 (Ø37 drawing)
 A05,T05,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18 / ROKAE xMate SR5-5 0.9C / ROKAE xMate SR3-3 0.7C / ROKAE xMate ZR6-6 0.98C / JAKA K1 CAN,BrainCo Revo2 Basic
 A05,T06,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18 / ROKAE xMate SR5-5 0.9C / ROKAE xMate SR3-3 0.7C / ROKAE xMate ZR6-6 0.98C / JAKA K1 CAN,BrainCo Revo2 Pro / BrainCo Revo2 Touch
@@ -139,9 +151,12 @@ A05,T25,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Unive
 A05,T26,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18 / ROKAE xMate SR5-5 0.9C / ROKAE xMate SR3-3 0.7C / ROKAE xMate ZR6-6 0.98C / JAKA K1 CAN,Wuji Hand 2.1 · bare wrist / Wuji Hand 2.2 · bare wrist
 A05,T27,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18 / ROKAE xMate SR5-5 0.9C / ROKAE xMate SR3-3 0.7C / ROKAE xMate ZR6-6 0.98C / JAKA K1 CAN,Wuji Hand 2.3 R · bare wrist
 A05,T28,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18 / ROKAE xMate SR5-5 0.9C / ROKAE xMate SR3-3 0.7C / ROKAE xMate ZR6-6 0.98C / JAKA K1 CAN,Wuji Hand 2.3 L · bare wrist
-A06,T01,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,AgileX PiPER two-finger gripper
+A05,T29,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18 / ROKAE xMate SR5-5 0.9C / ROKAE xMate SR3-3 0.7C / ROKAE xMate ZR6-6 0.98C / JAKA K1 CAN,Sharpa Wave W01 R (wrist A) · bare wrist A
+A05,T30,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18 / ROKAE xMate SR5-5 0.9C / ROKAE xMate SR3-3 0.7C / ROKAE xMate ZR6-6 0.98C / JAKA K1 CAN,Sharpa Wave W01 R (wrist B) · bare wrist B
+A05,T31,0.0,Franka Research 3 / Franka Production 3 / Franka Panda (FER) / Universal Robots UR3e / Universal Robots UR5e / Universal Robots UR10e / Universal Robots UR16e / ROKAE xMate CR7 / ROKAE xMate CR12 / ROKAE xMate CR18 / ROKAE xMate SR5-5 0.9C / ROKAE xMate SR3-3 0.7C / ROKAE xMate ZR6-6 0.98C / JAKA K1 CAN,AgileX PiPER two-finger gripper · bare nose
+A06,T01,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,AgileX PiPER two-finger gripper · factory converter
 A06,T02,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Unitree Dex3-1 R
-A06,T03,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Sharpa Wave W01 R
+A06,T03,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Sharpa Wave W01 R (wrist B) · factory flange B
 A06,T04,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Unitree Dex5-1 (Ø37 drawing)
 A06,T05,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,BrainCo Revo2 Basic
 A06,T06,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,BrainCo Revo2 Pro / BrainCo Revo2 Touch
@@ -167,9 +182,12 @@ A06,T25,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Ruiyan RY-H6 S611 · bar
 A06,T26,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Wuji Hand 2.1 · bare wrist / Wuji Hand 2.2 · bare wrist
 A06,T27,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Wuji Hand 2.3 R · bare wrist
 A06,T28,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Wuji Hand 2.3 L · bare wrist
-A07,T01,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5 / ROKAE xMate CR35-35 2.2C,AgileX PiPER two-finger gripper
+A06,T29,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Sharpa Wave W01 R (wrist A) · bare wrist A
+A06,T30,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,Sharpa Wave W01 R (wrist B) · bare wrist B
+A06,T31,0.0,AGIBOT G2 / Franka FR3 v2 / Franka FR3 v2.1,AgileX PiPER two-finger gripper · bare nose
+A07,T01,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5 / ROKAE xMate CR35-35 2.2C,AgileX PiPER two-finger gripper · factory converter
 A07,T02,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5 / ROKAE xMate CR35-35 2.2C,Unitree Dex3-1 R
-A07,T03,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5 / ROKAE xMate CR35-35 2.2C,Sharpa Wave W01 R
+A07,T03,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5 / ROKAE xMate CR35-35 2.2C,Sharpa Wave W01 R (wrist B) · factory flange B
 A07,T04,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5 / ROKAE xMate CR35-35 2.2C,Unitree Dex5-1 (Ø37 drawing)
 A07,T05,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5 / ROKAE xMate CR35-35 2.2C,BrainCo Revo2 Basic
 A07,T06,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5 / ROKAE xMate CR35-35 2.2C,BrainCo Revo2 Pro / BrainCo Revo2 Touch
@@ -195,9 +213,12 @@ A07,T25,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 
 A07,T26,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5 / ROKAE xMate CR35-35 2.2C,Wuji Hand 2.1 · bare wrist / Wuji Hand 2.2 · bare wrist
 A07,T27,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5 / ROKAE xMate CR35-35 2.2C,Wuji Hand 2.3 R · bare wrist
 A07,T28,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5 / ROKAE xMate CR35-35 2.2C,Wuji Hand 2.3 L · bare wrist
-A08,T01,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,AgileX PiPER two-finger gripper
+A07,T29,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5 / ROKAE xMate CR35-35 2.2C,Sharpa Wave W01 R (wrist A) · bare wrist A
+A07,T30,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5 / ROKAE xMate CR35-35 2.2C,Sharpa Wave W01 R (wrist B) · bare wrist B
+A07,T31,0.0,Universal Robots UR20 / Universal Robots UR30 / ROKAE xMate CR35-45 1.9C / ROKAE xMate CR20-25 1.8C-5 / ROKAE xMate CR20-17 2.0C-5 / ROKAE xMate CR35-35 2.2C,AgileX PiPER two-finger gripper · bare nose
+A08,T01,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,AgileX PiPER two-finger gripper · factory converter
 A08,T02,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Unitree Dex3-1 R
-A08,T03,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Sharpa Wave W01 R
+A08,T03,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Sharpa Wave W01 R (wrist B) · factory flange B
 A08,T04,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Unitree Dex5-1 (Ø37 drawing)
 A08,T05,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,BrainCo Revo2 Basic
 A08,T06,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,BrainCo Revo2 Pro / BrainCo Revo2 Touch
@@ -223,9 +244,12 @@ A08,T25,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Ruiyan RY-H6 S61
 A08,T26,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Wuji Hand 2.1 · bare wrist / Wuji Hand 2.2 · bare wrist
 A08,T27,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Wuji Hand 2.3 R · bare wrist
 A08,T28,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Wuji Hand 2.3 L · bare wrist
-A09,T01,0.0,RealMan GEN72 (Ø62 wrist),AgileX PiPER two-finger gripper
+A08,T29,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Sharpa Wave W01 R (wrist A) · bare wrist A
+A08,T30,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,Sharpa Wave W01 R (wrist B) · bare wrist B
+A08,T31,0.0,UFACTORY xArm 5 / UFACTORY xArm 6 / UFACTORY xArm 7,AgileX PiPER two-finger gripper · bare nose
+A09,T01,0.0,RealMan GEN72 (Ø62 wrist),AgileX PiPER two-finger gripper · factory converter
 A09,T02,0.0,RealMan GEN72 (Ø62 wrist),Unitree Dex3-1 R
-A09,T03,0.0,RealMan GEN72 (Ø62 wrist),Sharpa Wave W01 R
+A09,T03,0.0,RealMan GEN72 (Ø62 wrist),Sharpa Wave W01 R (wrist B) · factory flange B
 A09,T04,0.0,RealMan GEN72 (Ø62 wrist),Unitree Dex5-1 (Ø37 drawing)
 A09,T05,0.0,RealMan GEN72 (Ø62 wrist),BrainCo Revo2 Basic
 A09,T06,0.0,RealMan GEN72 (Ø62 wrist),BrainCo Revo2 Pro / BrainCo Revo2 Touch
@@ -251,3 +275,6 @@ A09,T25,0.0,RealMan GEN72 (Ø62 wrist),Ruiyan RY-H6 S611 · bare wrist
 A09,T26,0.0,RealMan GEN72 (Ø62 wrist),Wuji Hand 2.1 · bare wrist / Wuji Hand 2.2 · bare wrist
 A09,T27,0.0,RealMan GEN72 (Ø62 wrist),Wuji Hand 2.3 R · bare wrist
 A09,T28,0.0,RealMan GEN72 (Ø62 wrist),Wuji Hand 2.3 L · bare wrist
+A09,T29,0.0,RealMan GEN72 (Ø62 wrist),Sharpa Wave W01 R (wrist A) · bare wrist A
+A09,T30,0.0,RealMan GEN72 (Ø62 wrist),Sharpa Wave W01 R (wrist B) · bare wrist B
+A09,T31,0.0,RealMan GEN72 (Ø62 wrist),AgileX PiPER two-finger gripper · bare nose

@@ -259,6 +259,27 @@
     "height": 10
   },
   {
+    "id": "T29",
+    "cc": 57.54,
+    "triangles": 14998,
+    "bed": "joint",
+    "height": 10
+  },
+  {
+    "id": "T30",
+    "cc": 56.66,
+    "triangles": 15834,
+    "bed": "joint",
+    "height": 10
+  },
+  {
+    "id": "T31",
+    "cc": 60.04,
+    "triangles": 14584,
+    "bed": "joint",
+    "height": 10
+  },
+  {
     "id": "fit-arm",
     "cc": 9.93,
     "triangles": 4106,

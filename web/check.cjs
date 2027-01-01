@@ -238,6 +238,31 @@ for (const m of r.db.models) {
     assert(!/undefined|NaN|Infinity|Corner holes|68 × 68/.test(svg));
   }
 }
+for (const mode of ["r66", "s68"]) {
+  for (const [hand, mount, code, id, span, roll] of [
+    ["sharpa-wave-w01-r-wrist-a", "direct", "T29", "wrist_A", 10, 0],
+    ["sharpa-wave-w01-r", "direct", "T30", "wrist_B", 10, 0],
+    ["sharpa-wave-w01-r", "keep", "T03", "flange_B", 10, mode === "r66" ? -40.4 : 0],
+    ["agilex-piper-two-finger-gripper", "keep", "T01", "piper-converter", 10, 60],
+    ["agilex-piper-two-finger-gripper", "direct", "T31", "gripper_base", 16.5, 0],
+  ]) {
+    const s = HP.initial(
+      data,
+      "?system=" + mode + "&hand=" + hand + "&handMount=" + mount + "&mate=1",
+    );
+    assert(!s.unknown.length);
+    assert.equal(HP.plate(s).key, code);
+    assert.equal(HP.contact(s, "tool").key, id);
+    assert.equal(HP.span(s, "tool"), span);
+    for (let gap = 0; gap <= 100; gap++) {
+      s.gap = gap;
+      const q = HP.referencePose(s, "tool");
+      const offset = mode === "s68" ? (46.5 * gap) / 100 : (45 * Math.max(0, gap - 45)) / 55;
+      assert(Math.abs(q.dz + span + 0.005 + offset) < 1e-6);
+      assert(Math.abs(q.radians - (roll * Math.PI) / 180) < 1e-6);
+    }
+  }
+}
 assert(HP.initial(data, "?system=unknown").unknown.length);
 assert(HP.initial(data, "?arm=not-a-model").unknown.length);
 assert(HP.initial(data, "?hand=unitree-dex3-1-standalone-right&view=device&pose=500").pose === 100);

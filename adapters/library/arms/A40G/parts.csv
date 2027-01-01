@@ -1,5 +1,5 @@
 ﻿id,group,material,qty,cm3,g,note
-A40G,master,7075,1,24.09,67.69,
+A40G,master,7075,1,24.687,69.37,
 C04_M01,carrier,7075,1,25.69,72.19,
 M02_SplitCover,arm,7075,1,0.731,2.05,
 m0,arm,steel,1,0.042,0.33,M2.5 x 7 low profile

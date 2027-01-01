@@ -27,6 +27,10 @@ def describe(p):
     n = p["pattern"][1]
     if p["mode"] == "gauge":
         return "Profile gauge only · no retention hardware"
+    if "post" in p:
+        if p["id"] == "T31":
+            return "4 × M3 radial · axis 3.5 mm from the lip"
+        return f"{n} × M4 radial · axis 3.5 mm from the floor"
     if "drive" in p:
         mnt = "metal nuts in post" if "pocket" in p["drive"] else "into factory taps"
         axis = p["drive"]["z"] - p.get("spigot", [0, 0])[1]
@@ -126,6 +130,7 @@ def pattern_label(p):
 def model_link(name, side, p):
     param = "arm" if side == "arm" else "hand"
     slug = re.sub("[^a-z0-9]+", "-", name.split(" · ")[0].lower()).strip("-")
+    slug = p.get("url_slug", slug)
     route = {"Factory adapter": "keep", "Bare wrist": "direct"}.get(
         p.get("mount"), "native"
     )

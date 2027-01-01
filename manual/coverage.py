@@ -24,6 +24,8 @@ def evidence(p, name):
         return "Bare wrist STEP", "bare-wrists.csv"
     if k in {"T24", "T25", "T26", "T27", "T28"}:
         return "Inner face STEP", "palm-step.csv"
+    if "post" in p:
+        return "Wrist mesh", "../adapters/results/socket_checks.csv"
     if k in {"T01", "T03"}:
         return "Flange mesh", "surface-checks.csv"
     if k in {"T10", "T18"}:

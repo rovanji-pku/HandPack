@@ -84,6 +84,8 @@ Look at the hardware on the hand before choosing a plate. The selector can switc
 
 The [bare wrist checks](bare-wrists.csv) use the wrist component extracted from each full hand STEP. The [registration table](wrist_fit.py) records the component index, origin and clocking. Run `python -m manual.wrist_fit /path/to/assemblies` with the STEP files named after the first CSV column plus `.step`. The test checks six axial positions, radial bore paths and a positive seating stop. Loose wiring, thread strength and the rest of the moving hand require separate checks.
 
+**T29 through T31.** T29 uses the five side holes on the exposed Wave W01 right wrist A. T30 uses the six on wrist B, with two additional reliefs at ±Y. Both leave the cable side at −X. T31 receives the D-shaped PiPER nose after removing the original converter. Check the [native interfaces](../adapters/RINGS.md#sharpa-wave-w01) and [socket measurements](../adapters/results/socket_checks.csv). Retained flange B still uses T03. The PiPER converter still uses T01.
+
 ## Seats for thin rims
 
 Each ring seats axially against a flat shoulder. A pilot on the inside and a cup on the outside limit sideways movement. Nominal radial clearance is 0.35 mm per side. Screws supply retention. The lips have lead-in bevels and do not squeeze the factory ring during assembly.

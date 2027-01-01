@@ -213,7 +213,7 @@ function makeViewport(host, notify, inspect) {
     const f = s.gap / 100;
     for (const { obj, role, p } of items) {
       let dz = 0;
-      if (s.view === "pair") {
+      if (s.view === "pair" && !role.startsWith("mate-")) {
         if (s.system === "r66") {
           const m = HP.roundPose(s.db, role, f);
           obj.position.fromArray(m.xyz);
@@ -233,16 +233,9 @@ function makeViewport(host, notify, inspect) {
         else if (role === "S63") dz = -69 * f;
       }
       if (role.startsWith("mate-")) {
-        const isArm = role === "mate-arm",
-          k = isArm ? "arm" : "tool";
-        const delta = HP.option(s, k) === "R50" ? 52 : HP.option(s, k) === "S63" ? -7 : 0;
-        const raise = s.view === "pair" ? delta : 0;
-        dz =
-          HP.plate(s, k).check.assembly_face_z_mm +
-          raise +
-          (isArm ? 1 : -1) *
-            (0.005 + f * (s.view === "plate" ? 25 : isArm ? (raise ? 62 : 46) : raise ? 94 : 74));
-        obj.rotation.z = isArm && raise ? Math.PI / 8 : 0;
+        const placement = HP.referencePose(s, role === "mate-arm" ? "arm" : "tool");
+        dz = placement.dz;
+        obj.rotation.z = placement.radians;
       }
       obj.position.z = dz;
     }

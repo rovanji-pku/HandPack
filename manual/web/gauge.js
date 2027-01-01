@@ -25,11 +25,24 @@ function gaugeSVG(a,t) {
     text(158,cy-11,"68 × 68");
     text(158,cy+1,radial?"Spokes show":"Dashed rings");
     text(158,cy+8,radial?"radial axes":"PCD / pilot");
-    if(radial)text(158,cy+15,p.drive?+(p.drive.z-(p.spigot?.[1]||0)).toFixed(2)+" from seat":"4.1 below lip");
+    if(radial)text(158,cy+15,p.drive?+Math.abs(p.drive.z-(p.spigot?.[1]||p.sleeve||0)).toFixed(2)+" from seat":"4.1 below lip");
     line(cx-46,cy,cx+46,cy,.1);line(cx,cy-46,cx,cy+46,.1);
     circle(cx,cy,p.bore/2);
     const dash='stroke-dasharray="1.4 1"';
     if(d)circle(cx,cy,d/2,dash);
+    if(p.post){
+      text(14,cy+21,"Guide Ø"+p.post.od);
+      text(14,cy+28,p.post.depth+" projection");
+      for(const [start,span] of p.post.arcs) {
+        let last;
+        for(let a=0;a<=72;a++) {
+          const ang=(start+a*span/72)*Math.PI/180;
+          const pt=[cx+flip*p.post.od/2*Math.cos(ang),cy-p.post.od/2*Math.sin(ang)];
+          if(last)line(...last,...pt,.38);
+          last=pt;
+        }
+      }
+    }
     if(p.sections){
       text(14,cy+21,p.liners.angle===0?"Round end +X":"Round end +Y");
       text(14,cy+28,p.liners.reach+" rail depth");

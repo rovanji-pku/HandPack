@@ -75,6 +75,8 @@ def load_c05():
 def manual_alias(name, side, auto):
     v = re.sub(r"\s*[·(].*", "", name)
     a = slug(v)
+    if name.startswith("Sharpa Wave W01 R (wrist A)"):
+        return "sharpa-wave-w01-right-wrist-a"
     if name == "Franka Panda (FER)":
         return "franka-panda-fer"
     # Explicit matches only. A broad family name cannot silently select one revision.
@@ -151,7 +153,7 @@ def load_manual(c):
         for name, basis in zip(s["models"], s["checks"]):
             row = rows[name, k]
             short = name.split(" · ")[0]
-            modelID = slug(short)
+            modelID = s.get("url_slug") or slug(short)
             if modelID not in models:
                 match = manual_alias(name, side, equivalent)
                 brand = next(

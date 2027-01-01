@@ -25,7 +25,12 @@ const HP = (() => {
   const device = (s, k = s.side) =>
     deviceList(s, k).find((d) => d.hand === s.hand) || deviceList(s, k)[0];
   function contact(s, k) {
-    if (s.system !== "c05") return null;
+    if (s.system !== "c05") {
+      const f = plate(s, k),
+        r = f?.mating;
+      if (!r || !s.fit[r.key]) return null;
+      return { ...s.fit[r.key], key: r.key, roll: r.roll + (f.clock || 0) };
+    }
     const refs = route(s, k)?.refs?.filter((key) => s.fit[key]) || [];
     if (!refs.length) return null;
     const l = ["wuji_235", "wuji_379", "wuji_571", "wuji_632"];
@@ -43,6 +48,27 @@ const HP = (() => {
       Math.abs(f.check.assembly_face_z_mm) +
       (option(s, k) === "S63" ? 7 : option(s, k) === "R50" ? 52 : 0)
     );
+  }
+  function referencePose(s, k) {
+    const sign = k === "arm" ? 1 : -1;
+    const f = s.gap / 100,
+      stack = s.view === "pair";
+    if (s.system !== "c05") {
+      const m = contact(s, k);
+      const lift = !stack
+        ? 25 * f
+        : s.system === "r66"
+          ? 45 * clamp((f - 0.45) / 0.55, 0, 1)
+          : 46.5 * f;
+      return { dz: sign * (span(s, k) + 0.005 + lift), radians: ((m?.roll || 0) * Math.PI) / 180 };
+    }
+    const op = option(s, k);
+    const raise = stack ? (op === "R50" ? 52 : op === "S63" ? -7 : 0) : 0;
+    const lift = f * (!stack ? 25 : sign > 0 ? (raise ? 62 : 46) : raise ? 94 : 74);
+    return {
+      dz: plate(s, k).check.assembly_face_z_mm + raise + sign * (0.005 + lift),
+      radians: sign > 0 && raise ? Math.PI / 8 : 0,
+    };
   }
   function delta(s, k) {
     if (s.system !== "c05") return null;
@@ -219,6 +245,7 @@ const HP = (() => {
     deviceList,
     device,
     contact,
+    referencePose,
     span,
     delta,
     normalize,

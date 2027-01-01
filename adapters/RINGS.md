@@ -49,6 +49,25 @@ Seat the parts without force. The six radial holes sit 2.2 mm from the face. Ver
 
 The four paths use ten axial samples each. At ten azimuths per path, three small blocks verify that the inner guide, original part and outer guide have material in the intended order. The visual mesh checks include the six modelled countersunk screws and stop on T27. The assembly faces of T27 and T40G stay at Z = −29 and −35.5 mm.
 
+The matching arm-side [A40G](library/arms/A40G/plate.step) retains the original 10.5 mm converter. Four 64° arcs surround the outside of that converter. The D pilot enters its centre. Leave the four intervening windows clear for the original countersinks. The [trial envelope](library/access/A40G.step) has a 90° head with Ø6 maximum diameter and 14 mm overall length. The smaller cylinder inside the tap represents thread engagement. Verify the head, actual thread and seat depth before choosing a fastener.
+
+For [R66 T31](https://rovanji-pku.github.io/HandPack/?system=r66&hand=agilex-piper-two-finger-gripper&handMount=direct&view=plate&mate=1) or [S68 T31](../manual/INDEX.md#t31), remove the original converter. A Ø23.30 core enters the nose. The cup opens to Ø40.70 and has a flat at X = −18.35. Its shoulder is 6.50 mm above the plate. Check the four M3 × 14 positions with the cap fully seated.
+
+## Sharpa Wave W01
+
+[Wrist A](https://rovanji-pku.github.io/HandPack/?hand=sharpa-wave-w01-right-wrist-a&handMount=direct&view=plate&mate=1&gap=45) · [Wrist B](https://rovanji-pku.github.io/HandPack/?hand=sharpa-wave-w01-right-wrist-b&handMount=direct&view=plate&mate=1&gap=45) · [Socket checks](results/socket_checks.csv)
+
+| Right wrist | Automatic | R66 and S68 | Radial axes, degrees from +X |
+| --- | --- | --- | --- |
+| A, remove flange A | [T40A](library/tools/T40A/plate.step) | [T29](../manual/INDEX.md#t29) | 0, 60, 120, 240, 300 |
+| B, remove flange B | [T40B](library/tools/T40B/plate.step) | [T30](../manual/INDEX.md#t30) | 18, 72, 108, 252, 288, 342 |
+
+The exposed socket has a Ø26 opening inside a nominal Ø40 rim. Both pilots reach 5.40 mm. C05 uses Ø25.56 inside a Ø40.36 cup, with a Ø22 through bore in the plate. R66 and S68 use Ø25.26 inside Ø40.70 with a Ø21.60 bore. Wrist B leaves two 5.40 mm reliefs at ±Y aligned with the factory slots. Point the side opening toward −X.
+
+The radial axes sit 3.50 mm below the seating face. The nominal M4 × 12 envelope enters the original hole by 5.30 mm and clears the C05 pilot by 1.92 mm radially. Confirm the original threads, tip clearance and cable position. The plate alone clears a 16.8 × 4.6 straight exit gauge. The solid boss on retained flange B uses a pocket instead of an internal pilot. Keep [T03](../manual/INDEX.md#t03) with that version.
+
+The [socket report](results/socket_checks.csv) covers ten C05, R66 and S68 configurations at 12 insertion positions each. Nominal mesh checks use a 0.0001 mm³ interference threshold. Separate probes sample the material on both sides of each wall, the original bores, screw-head seats and straight driver paths. This test uses the registered end parts. The loaded hand, connector and wire bend need bench measurements.
+
 ## Fit evidence
 
 The [seven-position sweep](results/ring_checks.json) uses 12, 8, 5, 3, 1, 0.25 and 0.005 mm of extra axial separation. The stop check advances the original part 0.05 mm past its datum. The comparison uses the mounted solids listed in [the source registrations](catalog/registrations.json). Probe tests check the pilot and the screw access geometry. The cable gauge is a reserved path. Real connector shells, deformation, tolerance extremes and tightening loads still require an actual supported fit trial.

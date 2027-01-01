@@ -1,0 +1,11 @@
+plate,system,model,positions,max_mm3,stop_mm3,side_axes,driver_mm3,screw_witness_mm3,supports,material_fraction_min,plate_exit_mm3,status
+T40A,C05,wrist_A,12,0.0,27.99349,5,2e-06,1.12395,13,0.99999,0.0,clear
+T29,R66,wrist_A,12,0.0,28.52443,5,1.4e-05,1.124334,13,0.99999,0.0,clear
+T29,S68,wrist_A,12,0.0,28.52443,5,1.4e-05,1.124336,13,0.99999,0.0,clear
+T40B,C05,wrist_B,12,0.0,23.88172,6,4e-06,1.123951,13,0.99999,0.0,clear
+T30,R66,wrist_B,12,0.0,24.43943,6,1.4e-05,1.124334,13,0.99999,0.0,clear
+T30,S68,wrist_B,12,0.0,24.43943,6,1.4e-05,1.124334,13,0.99999,0.0,clear
+T40G,C05,gripper_base,12,0.0,55.78374,4,2e-06,0.730803,10,0.99999,,clear
+T31,R66,gripper_base,12,0.0,54.78913,4,1.7e-05,0.703962,10,0.99999,,clear
+T31,S68,gripper_base,12,0.0,54.78913,4,1.7e-05,0.703962,10,0.99999,,clear
+A40G,C05,piper-retain,12,0.0,62.76451,4,0.0,1.548117,8,0.99999,,clear

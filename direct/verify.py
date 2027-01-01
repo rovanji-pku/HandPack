@@ -100,7 +100,7 @@ def plate_test(k):
                 )
             if "seat" in dr:
                 seat = dr["seat"][0]
-                r = {2.5: 2.25, 3: 2.75}[d]
+                r = {2.5: 2.25, 3: 2.75, 4: 3.5}[d]
                 limit(
                     "native_driver/" + str(j),
                     overlap(b, rot(xcyl(r, seat, 54, 0, z), theta)),

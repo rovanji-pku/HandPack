@@ -368,5 +368,35 @@
     "clock_deg": 0.0,
     "volume_cc": 31.973,
     "triangles": 9932
+  },
+  {
+    "id": "T29",
+    "file": "R66_Tool_Sharpa_Wave_W01_Right_bare_A_T29",
+    "side": "tool",
+    "outside_mm": 66.0,
+    "height_mm": 10,
+    "clock_deg": 0.0,
+    "volume_cc": 35.309,
+    "triangles": 13352
+  },
+  {
+    "id": "T30",
+    "file": "R66_Tool_Sharpa_Wave_W01_Right_bare_B_T30",
+    "side": "tool",
+    "outside_mm": 66.0,
+    "height_mm": 10,
+    "clock_deg": 0.0,
+    "volume_cc": 34.397,
+    "triangles": 14166
+  },
+  {
+    "id": "T31",
+    "file": "R66_Tool_AgileX_PiPER_two-finger_bare_T31",
+    "side": "tool",
+    "outside_mm": 66.0,
+    "height_mm": 10,
+    "clock_deg": 0.0,
+    "volume_cc": 37.786,
+    "triangles": 13012
   }
 ]

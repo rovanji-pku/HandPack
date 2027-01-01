@@ -5,9 +5,9 @@
  "key": "T40B",
  "side": "tool",
  "step_ok": true,
- "plate_g_7075": 87.882,
+ "plate_g_7075": 88.283,
  "assembly_face_z_mm": -29.47,
- "z_min": -36.7109,
+ "z_min": -36.712,
  "z_max": -23.4877,
  "signal_only": true
 }

@@ -296,7 +296,7 @@ Side bores Ø3.3, 6 from the device seat. Azimuths (°) 60, 120, 180, 240, 300. 
 
 Sharpa Wave W01 right · wrist A
 
-Side bores Ø4.5, 3.5 from the device seat. Azimuths (°) 0, 60, 120, 240, 300. Spot faces Ø7.9 at R26.7. Socket Ø40.36. Check the cable side before tightening. Central opening Ø24.
+Side bores Ø4.5, 3.5 from the device seat. Azimuths (°) 0, 60, 120, 240, 300. Spot faces Ø7.9 at R26.7. Inner guide Ø25.56 × 5.4. Lead at −X. Socket Ø40.36. Check the cable side before tightening. Central opening Ø22.
 
 ## T40B
 
@@ -306,7 +306,7 @@ Side bores Ø4.5, 3.5 from the device seat. Azimuths (°) 0, 60, 120, 240, 300. 
 
 Sharpa Wave W01 right · wrist B
 
-Side bores Ø4.5, 3.5 from the device seat. Azimuths (°) 18, 72, 108, 252, 288, 342. Spot faces Ø7.9 at R26.7. Socket Ø40.36. Check the cable side before tightening. Central opening Ø24.
+Side bores Ø4.5, 3.5 from the device seat. Azimuths (°) 18, 72, 108, 252, 288, 342. Spot faces Ø7.9 at R26.7. Inner guide Ø25.56 × 5.4. Lead at −X. Keep the two 5.4 gaps at ±Y free. Socket Ø40.36. Check the cable side before tightening. Central opening Ø22.
 
 ## T40G
 
@@ -322,11 +322,11 @@ Side bores Ø3.4, 3.5 from the device seat. Azimuths (°) 45, 135, 225, 315. Spo
 
 **PiPER retained converter** · 4 radial axes / Ø2.5 bores · sheet 32
 
-[Plate STEP](library/arms/A40G/plate.step) · [STL](library/arms/A40G/plate.stl) · [Module STEP](library/arms/A40G/module.step) · [1:1 SVG](library/arms/A40G/face.svg) · [DXF](library/arms/A40G/face.dxf) · [Parts](library/arms/A40G/parts.csv)
+[Plate STEP](library/arms/A40G/plate.step) · [STL](library/arms/A40G/plate.stl) · [Module STEP](library/arms/A40G/module.step) · [1:1 SVG](library/arms/A40G/face.svg) · [DXF](library/arms/A40G/face.dxf) · [Parts](library/arms/A40G/parts.csv) · [Driver gauges](library/access/A40G.step)
 
 AgileX PiPER, AgileX PiPER-H, AgileX PiPER-L, AgileX PiPER-X
 
-Side bores Ø2.5, 3.5 from the device seat. Azimuths (°) 45, 135, 225, 315. Insert Ø39.68 × 6. Confirm usable thread depth. Flat at -X 17.82 from centre. Central opening Ø13.
+Side bores Ø2.5, 3.5 from the device seat. Azimuths (°) 45, 135, 225, 315. Insert Ø39.68 × 6. Confirm usable thread depth. Flat at -X 17.82 from centre. Four 64° arcs, ID Ø57.4 × 2.6 reach. Check the 90° stock countersinks. Central opening Ø13.
 
 ## T38I
 

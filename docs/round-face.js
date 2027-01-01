@@ -48,6 +48,22 @@ function roundSheet(arm, tool, names, db) {
     text(12, cy + 7, flip === 1 ? "View from +Z" : "View from −Z");
     text(12, cy + 14, flip === 1 ? "+X right" : "+X left");
     text(12, cy + 21, "+Y up");
+    if (p.post) {
+      text(12, cy + 30, "Guide Ø" + p.post.od, 3.3, 700);
+      text(12, cy + 37, p.post.depth + " projection");
+      for (const [start, span] of p.post.arcs) {
+        let last;
+        for (let i = 0; i <= 72; i++) {
+          const angle = ((start + (span * i) / 72) * Math.PI) / 180;
+          const pt = [
+            cx + ((flip * p.post.od) / 2) * Math.cos(angle),
+            cy - (p.post.od / 2) * Math.sin(angle),
+          ];
+          if (last) line(...last, ...pt, 0.36, teal);
+          last = pt;
+        }
+      }
+    }
     if (p.sections) {
       text(12, cy + 30, p.liners.angle === 0 ? "Round end +X" : "Round end +Y", 3.3, 700);
       text(12, cy + 37, p.liners.reach + " rail depth");
@@ -66,7 +82,13 @@ function roundSheet(arm, tool, names, db) {
         p.id === "A08" ? "Ø50 + Ø63" : (radial ? "Seat Ø" : count ? "PCD Ø" : "Gauge Ø") + d,
       );
     if (radial)
-      text(161, cy, p.drive ? n(p.drive.z - (p.spigot?.[1] || 0)) + " from seat" : "4.1 below lip");
+      text(
+        161,
+        cy,
+        p.drive
+          ? n(Math.abs(p.drive.z - (p.spigot?.[1] || p.sleeve || 0))) + " from seat"
+          : "4.1 below lip",
+      );
     text(161, cy + 10, "Side screws", 3.3, 700);
     text(161, cy + 17, "4 × M3 at " + db.slope + "°");
     text(161, cy + 24, "Orange ticks");

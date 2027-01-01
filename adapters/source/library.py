@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from handpack.cartridge import *
-from handpack.ring_support import reinforce
+from handpack.ring_support import reinforce, bare_socket
 from handpack.assembly_step import Assembly, COLS
 from handpack.coupler import assemble, common_parts
 
@@ -121,6 +121,10 @@ def make_reducer(s):
         boss = keyedring(s["outer"] / 2, z - 0.3, z + s["skirt"], 0.22)
         boss = cut(boss, box(-24.0, -24.0, z - 0.4, 24 - s["flat"], 48.0, 7.0))
         a = fuse(a, boss)
+        inside, outside, reach, span = s["wrap"]
+        for angle in (0, 90, 180, 270):
+            lip = lip_sector(inside / 2, outside / 2, 0, reach, span)
+            a = fuse(a, offset(rot(turn(lip, (1, 0, 0), 180), angle + span / 2), z=z))
         a = cut(a, cyl(s["port"] / 2, b - 0.15, z + 7.0))
         for theta in s["angles"]:
             a = cut(
@@ -264,15 +268,19 @@ def tool_plate(s):
             # Seat the keyed cap against the lip.
         a = cut(a, c)
         a = cut(a, cyl(s["port"] / 2, lip - 0.1, CH + 0.2))
+        if "post" in s:
+            # Step the ID by 0.12 per side at the heel. Keep the open
+            # sector separate from the through-bore seam in the STEP.
+            a = bare_socket(a, s["post"], s["port"] + 0.24, z + 0.03)
         if "nose" in s:
             # The original D-shaped cap carries a concentric Ø24 recess.
             # Keep its shoulder as the only depth stop and leave a Ø19 wire port.
             diameter, reach = s["nose"]
             a = fuse(a, lip_sector(s["port"] / 2, diameter / 2, z + 0.03, reach, 360))
         if k != "T40G":
-            a = cut(a, box(-32, -11, lip - 0.1, 21.0, 22.0, s["skirt"] + 0.2))
+            a = cut(a, box(-32, -11, lip - 0.1, 21.8, 22.0, s["skirt"] + 0.2))
         for theta in s["angles"]:
-            radial_z = lip + s["station"] if k == "T40G" else z - 0.03 - s["station"]
+            radial_z = lip + s["station"] if k == "T40G" else z + 0.03 - s["station"]
             a = cut(a, rot(xcyl(s["bore"] / 2, 19.3, 30.0, 0.0, radial_z), theta))
             a = cut(
                 a, rot(xcyl(s["spot"][0] / 2, s["spot"][1], 42.0, 0.0, radial_z), theta)

@@ -82,6 +82,16 @@ def spec(s):
             a.append(
                 f"Sleeve ID Ø{fmt(s['port'])}, OD Ø{fmt(s['outer'])}. Lip projects {fmt(s['skirt'])}."
             )
+        if "wrap" in s:
+            i, o, h, span = s["wrap"]
+            a.append(
+                f"Four {span}° arcs, ID Ø{i} × {h} reach. Check the 90° stock countersinks."
+            )
+        if "post" in s:
+            p = s["post"]
+            a.append(f"Inner guide Ø{p['od']} × {p['depth']}. Lead at −X.")
+            if p["split"]:
+                a.append("Keep the two 5.4 gaps at ±Y free.")
         if "nose" in s:
             d, h = s["nose"]
             a.append(f"Inside support Ø{d} × {h} from pocket floor.")
@@ -233,6 +243,28 @@ def entities(s):
         for pad in tabs["pads"]:
             poly("GUIDE", pad)
         poly("OPENING", tabs["window"])
+    if "wrap" in s:
+        ri, ro, h, span = s["wrap"]
+        for a in range(0, 360, 90):
+            ticks = [a + span * (i / 32 - 0.5) for i in range(33)]
+            poly(
+                "GUIDE",
+                [xy(ri / 2, t) for t in ticks]
+                + [xy(ro / 2, t) for t in reversed(ticks)],
+            )
+    if "post" in s:
+        for a, span in s["post"]["arcs"]:
+            n = math.ceil(span / 2)
+            ticks = [a + span * i / n for i in range(n + 1)]
+            poly(
+                "GUIDE",
+                [xy(s["post"]["od"] / 2, t) for t in ticks]
+                + [xy(s["port"] / 2 + 0.12, t) for t in reversed(ticks)],
+            )
+        if s["post"]["split"]:
+            for x in [-s["post"]["split"] / 2, s["post"]["split"] / 2]:
+                for v in [-1, 1]:
+                    L("GUIDE", x, v * 20.2, x, v * 28)
     if "nose" in s:
         C("GUIDE", 0, 0, s["nose"][0])
     if "tracks" in s:

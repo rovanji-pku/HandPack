@@ -118,11 +118,22 @@ def triangulated(s):
 def meshcase(task):
     folder, c = task
     k, name, basis, dz = c
-    s = surface_fit.read(folder / name)
     p = BY_ID[k]
-    s.vertices = s.vertices @ np.array(basis).T + np.array([0.0, 0.0, dz])
+    if isinstance(basis, dict):
+        from adapters.source.mesh_check import registered
+
+        s = registered(folder, basis)
+    else:
+        s = surface_fit.read(folder / name)
+        s.vertices = s.vertices @ np.array(basis).T + np.array([0.0, 0.0, dz])
     sign = 1 if p["side"] == "arm" else -1
-    s.apply_translation([0.0, 0.0, sign * (p["height"] + p.get("spigot", [0, 0])[1])])
+    s.apply_translation(
+        [
+            0.0,
+            0.0,
+            sign * (p["height"] + p.get("spigot", [0, 0])[1] + p.get("sleeve", 0)),
+        ]
+    )
     s.apply_transform(
         tm.transformations.rotation_matrix(math.radians(p["clock"]), [0.0, 0.0, 1.0])
     )
@@ -181,6 +192,19 @@ def main():
                 if not a.only or (r["plate"] if isinstance(r, dict) else r[1]) in a.only
             ]
         )
+    rules = json.loads(
+        (ROOT.parent / "adapters/catalog/mesh_registrations.json").read_text(
+            encoding="utf8"
+        )
+    )
+    by_ref = {c["id"]: c for c in rules}
+    meshes = [
+        (a.surfaces, c) for c in surface_fit.CASES if not a.only or c[0] in a.only
+    ]
+    for k, p in BY_ID.items():
+        if "post" in p and (not a.only or k in a.only):
+            c = by_ref[p["mating"]["key"]]
+            meshes.append((a.parts, (k, c["file"], c, 0)))
     with ProcessPoolExecutor(3) as pool, (a.out or ROOT / "references.csv").open(
         "w", encoding="utf8", newline=""
     ) as f:
@@ -199,14 +223,7 @@ def main():
         checks = []
         for it in [
             pool.map(one, rows),
-            pool.map(
-                meshcase,
-                [
-                    (a.surfaces, c)
-                    for c in surface_fit.CASES
-                    if not a.only or c[0] in a.only
-                ],
-            ),
+            pool.map(meshcase, meshes),
         ]:
             for r in it:
                 w.writerow(r)

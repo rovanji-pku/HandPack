@@ -4,9 +4,9 @@
 
 ## R66 · Round direct joint
 
-[Inspect the pair](https://rovanji-pku.github.io/HandPack/?system=r66&gap=65) or [compare the envelopes](../direct/comparison.jpg). The new joint uses four recessed M3 screws, captured square nuts and a longer key at 30°. A01 and T02 keep a 21 mm stack. The centred diameter falls from 115.37 to 66 mm. Six of the 37 plates need a larger circular rim for the original device.
+[Inspect the pair](https://rovanji-pku.github.io/HandPack/?system=r66&gap=65) or [compare the envelopes](../direct/comparison.jpg). The new joint uses four recessed M3 screws, captured square nuts and a longer key at 30°. A01 and T02 keep a 21 mm stack. The centred diameter falls from 115.37 to 66 mm. Six of the 40 plates need a larger circular rim for the original device.
 
-The [pair sweep](../direct/pairs.csv) covers all 252 nominal combinations. [Device comparisons](../direct/references.csv) record which tests used solids, meshes or surfaces. The next step is a supported print and fastener test. Check thread engagement, nut capture and the load response before powered use.
+The [pair sweep](../direct/pairs.csv) covers all 279 nominal combinations. [Device comparisons](../direct/references.csv) record which tests used solids, meshes or surfaces. The next step is a supported print and fastener test. Check thread engagement, nut capture and the load response before powered use.
 
 ## Online 3D library
 
@@ -27,7 +27,7 @@ The next bench work is to measure the available thread depth, seat the first met
 
 ## S68 · Manual plates
 
-The [printed adapter library](../manual/) labels downloads by model and includes full-scale hole templates. Nine arm plates and 28 tool plates share a four-screw joint. The [252-pair test](../manual/pairs.csv) checks that joint independently of the device interface.
+The [printed adapter library](../manual/) labels downloads by model and includes full-scale hole templates. Nine arm plates and 31 tool plates share a four-screw joint. The [279-pair test](../manual/pairs.csv) checks that joint independently of the device interface.
 
 The [device index](../manual/INDEX.md) links each mounting option to its evidence. New variants include a separate Ø62 cup for GEN72-B, a direct thin-wall cuff for Ruiyan and handed three-hole mounts for Wuji Hand 2.3. A check against the complete J1-90 model exposed an internal four-hole plate behind the motor. T16 now gauges the housing only. Next, print the keyed strips and measure the clearances with actual hardware.
 

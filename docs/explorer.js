@@ -534,7 +534,6 @@ function stageUI() {
   const opts = [];
   const possible =
     !p &&
-    isC() &&
     (st.view === "pair"
       ? sides.some((s) => HP.contact(st, s))
       : HP.contact(st, k) && HP.option(st, k) !== "S63");
@@ -804,6 +803,7 @@ function changeSystem(system) {
   next.cut = prev.cut;
   next.gap = prev.gap;
   next.signal = prev.signal;
+  next.overlays = prev.overlays;
   const miss = [];
   for (const k of sides) {
     const eq = HP.equivalent(prev, next.db, k);
@@ -822,6 +822,7 @@ function changeSystem(system) {
     )
       miss.push(k);
   }
+  if (!sides.some((k) => HP.contact(next, k))) next.overlays = false;
   if (miss.length) {
     const before = miss
       .map(

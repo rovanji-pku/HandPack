@@ -89,7 +89,7 @@ For a fixed setup, choose one arm plate and one tool plate. Four M4 screws join 
 
 The [device index](manual/INDEX.md) lists each wrist, hand and gripper by model. Choose a [bare wrist or a retained factory adapter](manual/#bare-wrist-or-factory-adapter). An inner pilot and an outer cuff support thin wrist walls.
 
-**9 arm plates × 28 tool plates** passed the [252-pair check](manual/pairs.csv) at the shared joint. See the evidence for [arms](manual/arm-step.csv), [bare wrists](manual/bare-wrists.csv), [inner mounts](manual/palm-step.csv) and [factory interfaces](manual/references.csv). The index marks measurement-only gauges. Physical fit and load capacity remain open.
+**9 arm plates × 31 tool plates** passed the [279-pair check](manual/pairs.csv) at the shared joint. See the evidence for [arms](manual/arm-step.csv), [bare wrists](manual/bare-wrists.csv), [inner mounts](manual/palm-step.csv) and [factory interfaces](manual/references.csv). The index marks measurement-only gauges. Physical fit and load capacity remain open.
 
 [Find your arm](manual/INDEX.md#arms) · [Find your hand or gripper](manual/INDEX.md#hands-and-grippers) · [RM75-B + Dex3-1 STEP](manual/RealMan_RM75-B__Unitree_Dex3-1_Right__S68.step) · [Save the offline 3D selector](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/manual/index.html)
 
@@ -156,7 +156,7 @@ The exchange uses MuJoCo contact dynamics and offline RM75-B inverse kinematics.
 
 ## Add a hand
 
-For a manual adapter, [add the device pattern](manual/#add-a-device) and keep the S68 corner holes fixed.
+For a direct adapter, [add the device pattern](manual/#add-a-device) and verify the matching [R66 keys and side screws](direct/#key-geometry). The S68 corner pattern remains available separately.
 
 For an automatic tool, [add a C05 plate or reuse a family](adapters/BUILD.md#add-a-device).
 

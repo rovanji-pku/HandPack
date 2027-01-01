@@ -1,6 +1,6 @@
-"""Local backing for the retained Ruiyan five-millimetre wrist rings.
+"""Inner guides on retained rings and exposed wrist sockets.
 
-The exposed face is Z=0 and the hand extends along -Z. The round end of the
+For Ruiyan's 5 mm rings, the exposed face is Z=0 and the hand extends along -Z. The round end of the
 opening faces +X on the H2 and +Y on the H6. The straight rails and the
 tapered end pad bear on three distinct parts of the inner edge. Keeping the
 other side open leaves the original cable path clear.
@@ -9,6 +9,7 @@ other side open leaves the original cable path clear.
 from math import radians, cos, sin
 from .kernel import (
     check,
+    box,
     rot,
     rev,
     offset,
@@ -114,3 +115,33 @@ def outlines(p):
         for a in seq
     ]
     return dict(pads=sides + [rotate(arc)], window=octagon(0, 0, *p["opening"], 0.38))
+
+
+def post_segments(post, bore):
+    """Pilot arcs with a 0.30 mm tip lead. Profile starts at a small embedded heel."""
+    r = bore / 2
+    out = post["od"] / 2
+    h = post["depth"]
+    assert out - r > 1.6 and h > 1
+    section = [
+        (r, 0.30),
+        (r, -h + 0.24),
+        (r + 0.24, -h),
+        (out - 0.30, -h),
+        (out, -h + 0.30),
+        (out, 0.30),
+    ]
+    return [rot(rev(section, span), start) for start, span in post["arcs"]]
+
+
+def bare_socket(s, post, bore, z, mirror=None):
+    """Add a supported nose. Two reliefs follow the split at ±Y on Wave B."""
+    for part in post_segments(post, bore):
+        s = fuse(s, offset(mirror(part) if mirror else part, z=z))
+    if post["split"]:
+        w = post["split"]
+        for sign in (-1, 1):
+            relief = box(-w / 2, 16, -8, w, 18, 8.05)
+            q = rot(relief, 90 * (1 - sign))
+            s = cut(s, offset(mirror(q) if mirror else q, z=z))
+    return clean(s)
