@@ -1,0 +1,21 @@
+{
+ "checks": [
+  {
+   "order": "ABC",
+   "frames": 1080,
+   "pairs": 13311
+  },
+  {
+   "order": "BCA",
+   "frames": 1080,
+   "pairs": 10771
+  },
+  {
+   "order": "CAB",
+   "frames": 1080,
+   "pairs": 10771
+  }
+ ],
+ "triangle_queries": 63865,
+ "intersections": {}
+}

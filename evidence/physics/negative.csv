@@ -1,0 +1,4 @@
+case,value,unit,passed
+no_rotation,20.0626,mm,1
+partial_lock,14.124,deg,1
+anti_reverse,29.416,deg @1.5Nm,1

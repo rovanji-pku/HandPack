@@ -1,0 +1,23 @@
+{
+  "PiPER_2F": {
+    "solids": 78,
+    "candidate_pairs": 316,
+    "overlap": [],
+    "readback_solids": 78,
+    "face_gap_mm": 45
+  },
+  "Dex3_1_R": {
+    "solids": 84,
+    "candidate_pairs": 322,
+    "overlap": [],
+    "readback_solids": 84,
+    "face_gap_mm": 43
+  },
+  "Wave_W01_R": {
+    "solids": 79,
+    "candidate_pairs": 317,
+    "overlap": [],
+    "readback_solids": 79,
+    "face_gap_mm": 44
+  }
+}

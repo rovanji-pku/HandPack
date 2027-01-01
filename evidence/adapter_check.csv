@@ -1,0 +1,14 @@
+﻿ID,side,H_mm,screened_web_mm,nominal_mass_g,device_mode,metric,count,PCD_mm,notes
+RM75B,arm,12,1.89,90.58,clear,4,6,49,"RealMan RM75-B | OEM RM001001 + URDF | tools along -Z, pin at +45 on plate"
+PiPER_2F,tool,15,1.25,97.08,tap,3,6,27,AGX PiPER + retained flange.stl | 6 x 3.4 openings on stock converter. M3 inferred. Confirm on metal.
+Dex3_1_R,tool,13,1.35,81.67,clear,3,4,0,Unitree right Dex3-1 | OEM STEP palm four D2.50 cylinders. M3 hypothesis. Verify handed clock and thread before use.
+Wave_W01_R,tool,14,2.25,115.48,tap,6,4,50,"Sharpa Wave W01 right | supplied flange_B retained, D6.6 and D6.1 openings, D31.5x2 boss. Verify assembly order."
+A50_arm,arm,14,2.4,110.56,clear,6,4,50,"A50 four-hole family incl UR5e and FR3. Verify dowel clock, screw depths and hand connector."
+A50_hand,tool,14,2.25,115.47,tap,6,4,50,"A50 hand-side patterns including OEM Robotiq or TESOLLO frames, verify step and hole order."
+PCD31p5_4M5,arm,14,1.92,80.85,clear,5,4,31.5,31.5 mm pattern only
+PCD40_4M6,arm,13,5.25,87.96,clear,6,4,40,40 mm pattern only
+PCD56_8M4,arm,12,1.501,117.72,clear,4,8,56,56 mm pattern only
+PCD63_6M6,arm,13,2.9,155.53,clear,6,6,63,63 mm pattern only
+PCD80_6M8,arm,54.0,2.9,504.67,clear,8,6,80,80 mm raised pattern only
+PCD100_6M8,arm,54.0,2.9,659.07,clear,8,6,100,100 mm raised pattern only
+Rect40x30,tool,13,3.841,126.91,tap,4,4,0,Rectangular grid example

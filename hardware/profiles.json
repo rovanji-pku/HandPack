@@ -1,0 +1,293 @@
+[
+  {
+    "id": "RM75B",
+    "side": "arm",
+    "diameter": 64,
+    "thickness": 12,
+    "pcd": 49,
+    "count": 6,
+    "M": 4,
+    "angle": 0,
+    "mode": "clear",
+    "exit": 90,
+    "boss": null,
+    "pins": [
+      [
+        17.32412,
+        17.32412,
+        4,
+        5
+      ]
+    ],
+    "note": "RealMan RM75-B | OEM RM001001 + URDF | tools along -Z, pin at +45 on plate",
+    "src": "RM75"
+  },
+  {
+    "id": "PiPER_2F",
+    "side": "tool",
+    "diameter": 58,
+    "thickness": 15,
+    "pcd": 27,
+    "count": 6,
+    "M": 3,
+    "angle": 105,
+    "mode": "tap",
+    "exit": 15,
+    "boss": null,
+    "pins": [],
+    "note": "AGX PiPER + retained flange.stl | 6 x 3.4 openings on stock converter. M3 inferred. Confirm on metal.",
+    "src": "PiPER"
+  },
+  {
+    "id": "Dex3_1_R",
+    "side": "tool",
+    "diameter": 58,
+    "thickness": 13,
+    "pcd": 0,
+    "count": 4,
+    "M": 3,
+    "angle": 0,
+    "mode": "clear",
+    "exit": -90,
+    "boss": null,
+    "pins": [
+      [
+        7.5,
+        10,
+        4,
+        4.5
+      ],
+      [
+        -7.5,
+        -10,
+        4,
+        4.5
+      ]
+    ],
+    "note": "Unitree right Dex3-1 | OEM STEP palm four D2.50 cylinders. M3 hypothesis. Verify handed clock and thread before use.",
+    "src": "Dex3",
+    "xy": [
+      [
+        -15,
+        -5
+      ],
+      [
+        -15,
+        5
+      ],
+      [
+        15,
+        -5
+      ],
+      [
+        15,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "Wave_W01_R",
+    "side": "tool",
+    "diameter": 66,
+    "thickness": 14,
+    "pcd": 50,
+    "count": 4,
+    "M": 6,
+    "angle": 45,
+    "mode": "tap",
+    "exit": 90,
+    "boss": [
+      31.7,
+      2.35
+    ],
+    "pins": [
+      [
+        0,
+        -25,
+        6,
+        5
+      ]
+    ],
+    "note": "Sharpa Wave W01 right | supplied flange_B retained, D6.6 and D6.1 openings, D31.5x2 boss. Verify assembly order.",
+    "src": "Wave"
+  },
+  {
+    "id": "A50_arm",
+    "side": "arm",
+    "diameter": 66,
+    "thickness": 14,
+    "pcd": 50,
+    "count": 4,
+    "M": 6,
+    "angle": 0,
+    "mode": "clear",
+    "exit": 135,
+    "boss": null,
+    "pins": [
+      [
+        17.67767,
+        17.67767,
+        6,
+        4.8
+      ]
+    ],
+    "note": "A50 four-hole family incl UR5e and FR3. Verify dowel clock, screw depths and hand connector.",
+    "src": "A50"
+  },
+  {
+    "id": "A50_hand",
+    "side": "tool",
+    "diameter": 66,
+    "thickness": 14,
+    "pcd": 50,
+    "count": 4,
+    "M": 6,
+    "angle": 45,
+    "mode": "tap",
+    "exit": 0,
+    "boss": [
+      31.75,
+      2.35
+    ],
+    "pins": [
+      [
+        0,
+        25,
+        6,
+        5
+      ]
+    ],
+    "note": "A50 hand-side patterns including OEM Robotiq or TESOLLO frames, verify step and hole order.",
+    "src": "A50"
+  },
+  {
+    "id": "PCD31p5_4M5",
+    "side": "arm",
+    "diameter": 57,
+    "thickness": 14,
+    "pcd": 31.5,
+    "count": 4,
+    "M": 5,
+    "angle": 0,
+    "mode": "clear",
+    "exit": 45,
+    "boss": null,
+    "pins": [],
+    "note": "31.5 mm pattern only",
+    "src": "family"
+  },
+  {
+    "id": "PCD40_4M6",
+    "side": "arm",
+    "diameter": 62,
+    "thickness": 13,
+    "pcd": 40,
+    "count": 4,
+    "M": 6,
+    "angle": 0,
+    "mode": "clear",
+    "exit": 45,
+    "boss": null,
+    "pins": [],
+    "note": "40 mm pattern only",
+    "src": "family"
+  },
+  {
+    "id": "PCD56_8M4",
+    "side": "arm",
+    "diameter": 72,
+    "thickness": 12,
+    "pcd": 56,
+    "count": 8,
+    "M": 4,
+    "angle": 0,
+    "mode": "clear",
+    "exit": 20,
+    "boss": null,
+    "pins": [],
+    "note": "56 mm pattern only",
+    "src": "family"
+  },
+  {
+    "id": "PCD63_6M6",
+    "side": "arm",
+    "diameter": 80,
+    "thickness": 13,
+    "pcd": 63,
+    "count": 6,
+    "M": 6,
+    "angle": 0,
+    "mode": "clear",
+    "exit": 90,
+    "boss": null,
+    "pins": [],
+    "note": "63 mm pattern only",
+    "src": "family"
+  },
+  {
+    "id": "PCD80_6M8",
+    "side": "arm",
+    "diameter": 100,
+    "thickness": 16,
+    "pcd": 80,
+    "count": 6,
+    "M": 8,
+    "angle": 0,
+    "mode": "clear",
+    "exit": 90,
+    "boss": null,
+    "pins": [],
+    "note": "80 mm raised pattern only",
+    "src": "family"
+  },
+  {
+    "id": "PCD100_6M8",
+    "side": "arm",
+    "diameter": 120,
+    "thickness": 16,
+    "pcd": 100,
+    "count": 6,
+    "M": 8,
+    "angle": 0,
+    "mode": "clear",
+    "exit": 90,
+    "boss": null,
+    "pins": [],
+    "note": "100 mm raised pattern only",
+    "src": "family"
+  },
+  {
+    "id": "Rect40x30",
+    "side": "tool",
+    "diameter": 70,
+    "thickness": 13,
+    "pcd": 0,
+    "count": 4,
+    "M": 4,
+    "angle": 0,
+    "mode": "tap",
+    "exit": 90,
+    "boss": null,
+    "pins": [],
+    "note": "Rectangular grid example",
+    "src": "custom",
+    "xy": [
+      [
+        -20,
+        -15
+      ],
+      [
+        -20,
+        15
+      ],
+      [
+        20,
+        -15
+      ],
+      [
+        20,
+        15
+      ]
+    ]
+  }
+]

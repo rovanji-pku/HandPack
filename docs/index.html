@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HandPack · A three-bay robotic hand changer</title>
+<style>
+*{box-sizing:border-box}body{background:#09151f;color:#f1f6fa;font:17px/1.65 system-ui,sans-serif;margin:0}main{max-width:1160px;margin:auto;padding:0 4vw}nav,footer,.links{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}nav,footer{padding:26px 0}nav{border-bottom:1px solid #314350}a{color:#75e1cd;text-decoration:none}a:hover{text-decoration:underline}header{padding:54px 0 30px}h1{font-size:clamp(38px,6.4vw,82px);line-height:1.05;font-weight:600;letter-spacing:-.05em;margin:8px 0 16px}h2{font-size:clamp(26px,4vw,40px);font-weight:550;line-height:1.15;letter-spacing:-.03em;margin:12px 0}p{color:#c2d0d9;max-width:760px}small{font:600 13px ui-monospace,monospace;letter-spacing:.08em;color:#8facc0}video,img{display:block;width:100%;background:#0e202d;border-radius:15px}.links{padding:12px 0;justify-content:flex-start;font-size:15px}.split{display:grid;grid-template-columns:1fr 1fr;gap:30px}section{padding:40px 0;border-bottom:1px solid #314350}b{color:#ffbb64}footer{font-size:14px}@media(max-width:640px){.split{grid-template-columns:1fr;gap:8px}section{padding:26px 0}}
+</style>
+<main>
+<nav><strong>HandPack　<small>C02-M</small></strong><a href="https://github.com/rovanji-pku/HandPack">GitHub ↗</a></nav>
+<header><small>INITIAL DESIGN PREVIEW</small><h1>One wrist. Three hands.</h1>
+<p>The robot parks one hand, moves to the next bay and picks up a different one. A motor in the rack turns the collar. The hand and its electrical contacts stay aligned.</p></header>
+<video controls playsinline preload="metadata" poster="media/station.jpg" src="media/handpack.mp4" aria-label="A rendered exchange sequence with three hands on a RealMan RM75-B"></video>
+<div class="links"><small>SIMULATION　/　13 s</small><a href="media/handpack.mp4" download>Download film</a><a href="https://github.com/rovanji-pku/HandPack/tree/main/hardware">Get CAD →</a></div>
+<section><h2>The lock lives in the interface.</h2><p>The wrist has three lugs. Once seated, the dock drives a fork about 21 mm to turn the collar 30°. A spring pin holds the angle after the hand leaves the rack.</p><img src="media/lock.svg" alt="An open slot, the collar turning over a lug, and a locking pin entering the collar."></section>
+<section><h2>One bay design for every tool.</h2><p>The four adapter plates match different hardware to the same mechanical interface. The transceivers are still separate. CAN, USB 2.0 and Gigabit Ethernet each need a dedicated route through the contact layout.</p><img src="media/adapters.svg" alt="Bolt patterns for RM75-B, PiPER, Dex3-1 and Wave W01."></section>
+<section class="split"><div><small>IN SIMULATION</small><h2>9 tool and bay pairings</h2><p>The contact model completed every pairing. Removing the fork contact left the collar at <b>0.22°</b> even though the motor ran.</p><a href="https://github.com/rovanji-pku/HandPack/blob/main/docs/validation.md">Read the experiments →</a></div>
+<div><small>ON THE BENCH</small><h2>One bay comes first</h2><p>The next step is a restrained dummy tool. Measure insertion force, preload and unpowered retention before fitting the hands or energizing the harnesses.</p><a href="https://github.com/rovanji-pku/HandPack/blob/main/docs/progress.md">Open the build log →</a></div></section>
+<footer><strong>HandPack</strong><a href="https://github.com/rovanji-pku/HandPack/blob/main/docs/credits.md">Model credits</a></footer></main></html>
