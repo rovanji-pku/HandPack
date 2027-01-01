@@ -20,8 +20,8 @@ def destination(m, system, device, route):
         k + "Mount": route["slug"],
         "view": "device" if device else "plate",
     }
-    if system == "s68":
-        args["system"] = "s68"
+    if system != "c05":
+        args["system"] = system
     return html.escape(BASE + "?" + urlencode(args), quote=True)
 
 
@@ -34,18 +34,18 @@ def public():
         + BASE
         + "library.html) · [Pair an arm and a hand]("
         + BASE
-        + ") · [C05](adapters/INDEX.md) · [S68](manual/INDEX.md)",
+        + ") · [C05](adapters/INDEX.md) · [R66](direct/INDEX.md) · [S68](manual/INDEX.md)",
         "",
         "Select a thumbnail to rotate its reference model or plate. The links below each model open the corresponding mounting option. A series reference illustrates the product family. Read the fit label before using a part.",
         "",
-        "[Automatic arms](#automatic-arms) · [Automatic tools](#automatic-tools) · [Manual arms](#manual-arms) · [Manual tools](#manual-tools)",
+        "[Automatic arms](#automatic-arms) · [Automatic tools](#automatic-tools) · [Round arms](#round-arms) · [Round tools](#round-tools) · [Manual arms](#manual-arms) · [Manual tools](#manual-tools)",
         "",
     ]
-    for system in ["c05", "s68"]:
+    for system in ["c05", "r66", "s68"]:
         db = read(system)
         for role in ["arm", "tool"]:
             heading = (
-                ("Automatic" if system == "c05" else "Manual")
+                {"c05": "Automatic", "r66": "Round", "s68": "Manual"}[system]
                 + " "
                 + ("arms" if role == "arm" else "tools")
             )
@@ -56,7 +56,7 @@ def public():
                 for m in records[j : j + 4]:
                     key = m["slug"] if system == "c05" else m.get("equivalent")
                     possible = [d for d in devices if role + "-" + str(key) in d["ids"]]
-                    if system == "s68" and m["slug"].endswith("2-3-l"):
+                    if system != "c05" and m["slug"].endswith("2-3-l"):
                         possible = [v for v in possible if v.get("hand") == "L"]
                     dev = next(
                         (d for d in possible if d.get("hand") != "L"),

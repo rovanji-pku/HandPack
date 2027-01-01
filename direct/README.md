@@ -4,7 +4,9 @@ The matching arm and tool plates meet on a flat circular face. Four keyed tongue
 
 ![Closed joint on the left, separated R66 joint in the centre, nested cuff on the right](studio.jpg)
 
-[Find a model](INDEX.md) · [STEP plates](cad/) · [Fit meshes](print/) · [Assembly](examples/R66_A01_T02.step) · [Exploded STEP](examples/R66_A01_T02_exploded.step) · [Checks](checks.json)
+[Open the interactive pair](https://rovanji-pku.github.io/HandPack/?system=r66&gap=72) · [Find a model](INDEX.md) · [STEP plates](cad/) · [Fit meshes](print/) · [Assembly](examples/R66_A01_T02.step) · [Exploded STEP](examples/R66_A01_T02_exploded.step) · [Checks](checks.json)
+
+Use **Explode** to back out the four screws and separate the plates. Select **Section** to look into the sockets. **Face view** produces a full-size comparison sheet for the selected native hole patterns.
 
 ## How much smaller?
 

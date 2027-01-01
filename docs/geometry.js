@@ -1,6 +1,7 @@
 /* HandPack · Shared URL, projection and catalogue rules. */
 "use strict";
 const HP = (() => {
+  const systems = ["c05", "r66", "s68"];
   const roles = ["arm", "tool"];
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const percent = (s, missing = 0) =>
@@ -15,9 +16,9 @@ const HP = (() => {
       : "";
   function deviceList(s, k = s.side) {
     const m = s[k],
-      slug = s.system === "s68" ? m.equivalent : m.slug;
+      slug = s.system !== "c05" ? m.equivalent : m.slug;
     const source = s.devices.filter((d) => d.ids.includes(k + "-" + slug));
-    if (s.system === "s68" && m.slug.startsWith("wuji-hand-2-3-"))
+    if (s.system !== "c05" && m.slug.startsWith("wuji-hand-2-3-"))
       return source.filter((d) => m.slug.endsWith("-" + d.hand?.toLowerCase()));
     return source;
   }
@@ -34,7 +35,7 @@ const HP = (() => {
   function span(s, k) {
     const f = plate(s, k);
     if (!f) return null;
-    if (s.system === "s68") {
+    if (s.system !== "c05") {
       if (f.drive?.z != null && f.mount === "Factory adapter") return f.height + (f.spigot?.[1] || 0);
       return f.height + (f.spigot?.[1] || 0) + (f.sleeve || 0);
     }
@@ -67,7 +68,7 @@ const HP = (() => {
   }
   function initial(data, query) {
     const u = new URLSearchParams(query);
-    const system = u.get("system") === "s68" ? "s68" : "c05",
+    const system = systems.includes(u.get("system")) ? u.get("system") : "c05",
       db = data[system];
     const side = roles.includes(u.get("side"))
       ? u.get("side")
@@ -93,6 +94,7 @@ const HP = (() => {
       signal: u.get("signal") !== "0",
       cut: u.get("cut") === "1",
     };
+    if (u.has("system") && system !== u.get("system")) s.unknown.push(u.get("system"));
     for (const k of roles) {
       const key = k === "arm" ? "arm" : "hand";
       const wanted = u.get(key);
@@ -106,7 +108,7 @@ const HP = (() => {
             m.slug ===
             (k === "arm"
               ? "realman-rm75-b"
-              : system === "s68"
+              : system !== "c05"
                 ? "unitree-dex3-1-r"
                 : "unitree-dex3-1-standalone-right"),
         ) ||
@@ -143,7 +145,27 @@ const HP = (() => {
     if (embed) p.set("embed", "1");
     return u.href;
   }
+  // Threaded withdrawal first. The square nuts stay with the keyed arm plate.
+  // Axis points out of the tool plate, downwards from the radial plane.
+  function roundPose(db, name, amount) {
+    const phase = clamp(amount / 0.45, 0, 1);
+    const lift = 20 * clamp((amount - 0.45) / 0.55, 0, 1);
+    if (name === "arm" || name.startsWith("Square_")) return { xyz: [0, 0, lift], spin: 0 };
+    if (name === "tool") return { xyz: [0, 0, -lift], spin: 0 };
+    const idx = db.axes[Number(name.match(/^M3x8_(\d+)$/)?.[1]) - 1];
+    if (!Number.isFinite(idx)) throw Error("Unknown R66 hardware " + name);
+    const a = (idx * Math.PI) / 180,
+      slope = (db.slope * Math.PI) / 180;
+    const axis = [Math.cos(a) * Math.cos(slope), Math.sin(a) * Math.cos(slope), -Math.sin(slope)];
+    const travel = db.withdraw * phase;
+    const xyz = axis.map((n, i) => n * travel - (i === 2 ? lift : 0));
+    const at = [db.nutR * Math.cos(a), db.nutR * Math.sin(a), db.axisZ];
+    const spin = (2 * Math.PI * Math.min(db.threadTravel, travel)) / db.pitch;
+    return { xyz, axis, at, spin };
+  }
   function equivalent(s, next, k) {
+    if (s.system !== "c05" && ("axes" in next || "ears" in next))
+      return next.models.find((m) => m.side === k && m.slug === s[k].slug) || null;
     const v = s[k],
       id = s.system === "c05" ? v.slug : v.equivalent;
     const matches = next.models.filter(
@@ -188,6 +210,8 @@ const HP = (() => {
   }
   return {
     roles,
+    systems,
+    roundPose,
     clamp,
     route,
     plate,

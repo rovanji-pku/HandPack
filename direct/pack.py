@@ -46,7 +46,14 @@ def main():
     gallery["assets"] = encode_plates(stat)
     gallery.pop("ears", None)
     gallery["axes"] = list(ANGLES)
-    gallery["slope"] = SLOPE
+    gallery.update(
+        slope=SLOPE,
+        nutR=NUT_R,
+        axisZ=Z_AXIS,
+        pitch=0.5,
+        threadTravel=round(LENGTH - GRIP, 3),
+        withdraw=22,
+    )
     families = gallery["families"]
     for k, f in families.items():
         p = BY_ID[k]
@@ -75,10 +82,10 @@ def main():
             f[key] = q
         if f.get("coords"):
             f["coords"] = f["points"]
-        f["pattern"][2] += p["clock"]
+        f["pattern"][2] = round(f["pattern"][2] + p["clock"], 5)
         if p["clock"]:
             f["layout"] = (
-                f["layout"].split(" · ")[0] + " · " + str(f["pattern"][2] % 360) + "°"
+                f["layout"].split(" · ")[0] + " · " + f"{f['pattern'][2] % 360:g}°"
             )
     rows = []
     for m in gallery["models"]:
@@ -122,7 +129,7 @@ def main():
     out = [
         "# R66 circular interface index",
         "",
-        "[Assembly and hardware](README.md) · [Arms](#arms) · [Hands and grippers](#hands-and-grippers) · [CSV](models.csv)",
+        "[Pair devices](https://rovanji-pku.github.io/HandPack/?system=r66) · [Assembly and hardware](README.md) · [Arms](#arms) · [Hands and grippers](#hands-and-grippers) · [CSV](models.csv)",
         "",
         "The rotation is applied to the device features about +Z relative to the S68 datum. Both parts in a pair must use R66. Do not reuse the square plates.",
         "",
@@ -138,9 +145,10 @@ def main():
             if row["side"] != side:
                 continue
             q = row["family"]
-            note = " · gauge" if row["scope"] else ""
+            note = " · gauge" if row["scope"] or families[q]["mode"] == "gauge" else ""
+            device = row["view"].replace("&view=plate", "&view=device")
             out.append(
-                f"| **{row['device']}** | {q}{note} | {row['od_mm']:g} | {row['native_rotation_deg']:g}° | [STEP]({row['step'][7:]}) · [STL]({row['stl'][7:]}) |"
+                f"| **[{row['device']}]({device})** · [3D]({row['view']}) | {q}{note} | {row['od_mm']:g} | {row['native_rotation_deg']:g}° | [STEP]({row['step'][7:]}) · [STL]({row['stl'][7:]}) |"
             )
         out.append("")
     (ROOT / "INDEX.md").write_text("\n".join(out), encoding="utf8", newline="\n")

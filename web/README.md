@@ -1,6 +1,6 @@
 # HandPack online viewer
 
-[Pair devices](https://rovanji-pku.github.io/HandPack/) · [Browse a library](https://rovanji-pku.github.io/HandPack/library.html) · [Embed examples](https://rovanji-pku.github.io/HandPack/embed.html) · [Model credits](../docs/models.html)
+[Pair devices](https://rovanji-pku.github.io/HandPack/) · [R66 example](https://rovanji-pku.github.io/HandPack/?system=r66&gap=68) · [Browse a library](https://rovanji-pku.github.io/HandPack/library.html) · [Embed examples](https://rovanji-pku.github.io/HandPack/embed.html) · [Model credits](../docs/models.html)
 
 GitHub Pages serves [docs](../docs/) from the main branch. A link in a GitHub README opens the interactive view. Websites that allow frames can embed the same component.
 
@@ -33,11 +33,12 @@ Open [localhost](http://127.0.0.1:8000/). The display uses local files. Original
 
 ## Refresh the online library
 
-After rebuilding either offline selector, run these commands. The committed assets already contain the device and reference layers.
+After rebuilding the automatic, round or classic geometry, run these commands. The committed assets already contain the device and reference layers.
 
 ```bash
 python -m pip install -r web/requirements.txt
 python web/build.py
+python -m direct.pack
 python web/gallery.py
 node web/check.cjs
 ```

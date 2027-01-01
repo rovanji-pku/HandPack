@@ -214,6 +214,16 @@ function makeViewport(host, notify, inspect) {
     for (const { obj, role, p } of items) {
       let dz = 0;
       if (s.view === "pair") {
+        if (s.system === "r66") {
+          const m = HP.roundPose(s.db, role, f);
+          obj.position.fromArray(m.xyz);
+          if (m.axis) {
+            obj.quaternion.setFromAxisAngle(new T.Vector3(...m.axis), m.spin);
+            const origin = new T.Vector3(...m.at);
+            obj.position.add(origin).sub(origin.clone().applyQuaternion(obj.quaternion));
+          }
+          continue;
+        }
         if (s.system === "s68")
           dz = 43 * f * ({ arm: 0.5, tool: -0.5, nut: 0.84, washer: -0.66, bolt: -0.96 }[role] || 0);
         else if (role === "arm") dz = 24 * f;
@@ -311,7 +321,7 @@ function makeViewport(host, notify, inspect) {
     if (!roles.every((k) => HP.plate(s, k))) return [];
     const out = roles.map((k) => [s.db.assets[HP.plate(s, k).key], k]);
     if (stack) {
-      out.push(s.system === "s68" ? [s.db.assets.bolts, "hardware"] : [s.db.assets.core, "core"]);
+      out.push(s.system !== "c05" ? [s.db.assets.bolts, "hardware"] : [s.db.assets.core, "core"]);
       for (const k of roles)
         if (HP.option(s, k)) out.push([s.db.assets[HP.option(s, k)], HP.option(s, k)]);
     }

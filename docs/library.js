@@ -3,7 +3,7 @@ const el = (id) => document.getElementById(id),
   data = {};
 const params = new URL(location.href).searchParams;
 const config = {
-  system: params.get("system") === "s68" ? "s68" : "c05",
+  system: HP.systems.includes(params.get("system")) ? params.get("system") : "c05",
   side: ["arm", "tool"].includes(params.get("side")) ? params.get("side") : "",
   zh: params.get("lang") === "zh",
 };
@@ -33,7 +33,8 @@ function drawHeader() {
   el("libTitle").textContent = tr("Device library", "设备目录");
   el("switch").innerHTML =
     button("c05", "<b>C05</b> " + tr("Automatic", "自动换手"), system === "c05") +
-    button("s68", "<b>S68</b> " + tr("Manual", "手动换手"), system === "s68");
+    button("r66", "<b>R66</b> " + tr("Round", "圆盘直连"), system === "r66") +
+    button("s68", "<b>S68</b> " + tr("Classic", "四角旧版"), system === "s68");
   el("sideBar").innerHTML =
     button("", tr("All", "全部"), !side) +
     button("arm", tr("Arms", "机械臂"), side === "arm") +
@@ -127,7 +128,7 @@ function drawCards() {
     '<div class="empty">' + tr("Nothing matches these filters.", "没有匹配的型号。") + "</div>";
   const u = new URL(location.href);
   u.search = "";
-  if (system === "s68") u.searchParams.set("system", system);
+  if (system !== "c05") u.searchParams.set("system", system);
   if (side) u.searchParams.set("side", side);
   if (zh) u.searchParams.set("lang", "zh");
   if (b) u.searchParams.set("brand", b);
@@ -177,6 +178,7 @@ async function main() {
   await Promise.all(
     [
       ["c05", "c05"],
+      ["r66", "r66"],
       ["s68", "s68"],
       ["devices", "devices"],
       ["fit", "mating"],

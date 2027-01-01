@@ -2,6 +2,12 @@
 
 [Home](../README.md) · [Mechanical design](mechanics.md) · [Validation](validation.md)
 
+## R66 · Round direct joint
+
+[Inspect the pair](https://rovanji-pku.github.io/HandPack/?system=r66&gap=65) or [compare the envelopes](../direct/comparison.jpg). The new joint uses four recessed M3 screws, captured square nuts and a longer key at 30°. A01 and T02 keep a 21 mm stack. The centred diameter falls from 115.37 to 66 mm. Six of the 37 plates need a larger circular rim for the original device.
+
+The [pair sweep](../direct/pairs.csv) covers all 252 nominal combinations. [Device comparisons](../direct/references.csv) record which tests used solids, meshes or surfaces. The next step is a supported print and fastener test. Check thread engagement, nut capture and the load response before powered use.
+
 ## Online 3D library
 
 The [selector](https://rovanji-pku.github.io/HandPack/) reads the automatic and manual catalogues separately. Each device and mount now has a direct link. The page loads its display meshes on demand. The [gallery](../GALLERY.md) shows the available body, series and plate previews.

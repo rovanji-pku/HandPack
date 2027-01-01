@@ -27,7 +27,7 @@ const svgPaths = {
   play: "M7 4v16l12-8z",
   pause: "M8 5v14M16 5v14",
   arm: "M3 21h9M5 21v-4l8-8m3 2-7 7v3M16 11l4-2V5L9 3 6 6l1 3 5 1 M6 6H3v5",
-  hand: "M6 13V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-6a1.5 1.5 0 0 1 3 0v6-4a1.5 1.5 0 0 1 3 0v8c0 9-9 9-12 4l-3-5c-1-2 1-3 3-1z",
+  tool: "M6 13V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-6a1.5 1.5 0 0 1 3 0v6-4a1.5 1.5 0 0 1 3 0v8c0 9-9 9-12 4l-3-5c-1-2 1-3 3-1z",
 };
 const ico = (k, n = 17) =>
   '<svg aria-hidden="true" width="' +
@@ -39,7 +39,7 @@ const ico = (k, n = 17) =>
   '"/></svg>';
 const data = {},
   sides = HP.roles,
-  kinds = ["c05", "s68"];
+  kinds = HP.systems;
 let S68,
   st,
   viz,
@@ -56,6 +56,7 @@ const ref = (k = st.side) => HP.route(st, k);
 const part = (k = st.side) => HP.plate(st, k);
 const device = (k = st.side) => HP.device(st, k);
 const isC = () => st.system === "c05";
+const isR = () => st.system === "r66";
 const isGauge = (r) => r?.level === "GAUGE";
 const evidence = (r) =>
   ({
@@ -225,6 +226,20 @@ function dimensions() {
     '<div class="lengthKeys">' +
     sections.map(([n, v, c]) => "<span>" + dot(c) + n + " " + fmt(v) + "</span>").join("") +
     "</div>";
+  if (isR()) {
+    const od = Math.max(part("arm").od, part("tool").od);
+    h +=
+      '<div class="between roundSize"><span>' +
+      tr("Outer diameter", "组合外径") +
+      "</span><strong>Ø" +
+      num(od) +
+      '</strong></div><p class="dim">' +
+      tr(
+        "Four side screws · M3 × 8. Remove the screws before separating the halves.",
+        "四颗侧向 M3 × 8 螺钉。拆开两片法兰前，先退出全部螺钉。",
+      ) +
+      "</p>";
+  }
   if (isC() && part("arm").key === "A50")
     h +=
       '<label class="rise"><input type="checkbox" id="rise" ' +
@@ -397,6 +412,12 @@ function readout() {
         ]
       : [
           [tr("Pattern", "孔型"), f.layout],
+          ...(isR()
+            ? [
+                [tr("Outer diameter", "外径"), "Ø" + num(f.od)],
+                [tr("Rotation vs. S68", "相对 S68 转角"), fmt(f.clock) + "°"],
+              ]
+            : []),
           [tr("Base thickness", "底板厚度"), num(f.height)],
           [tr("CAD volume", "模型体积"), f.cc + " cm³"],
         ];
@@ -425,8 +446,19 @@ function readout() {
   h.push('<p class="note">' + esc(note) + "</p>");
   if (!isC() && st.zh)
     h.push(
-      '<p class="dim">上方列出 S68 原始英文孔位说明。' +
+      '<p class="dim">上方列出原始英文孔位说明。' +
         (isGauge(r) ? "仅供试配，不能作为承载依据。" : "核对定位台阶、螺钉进深和装配方向。") +
+        "</p>",
+    );
+  if (isR() && f?.clock)
+    h.push(
+      '<p class="note">' +
+        tr(
+          "The native mounting features rotate by " +
+            fmt(f.clock) +
+            "° about +Z to clear the cross bolts. Check connector orientation and the tool frame.",
+          "为避开侧向螺钉，设备孔位已绕 +Z 旋转 " + fmt(f.clock) + "°。请核对出线方向和工具坐标系。",
+        ) +
         "</p>",
     );
   const urls = [m.source, r.source, ...(r.evidence || [])].filter(Boolean);
@@ -489,7 +521,7 @@ function stageUI() {
   if (st.view === "pair") {
     const ids = isC()
       ? [HP.option(st, "arm"), part("arm")?.key, "C04", part("tool")?.key, HP.option(st, "tool")]
-      : [part("arm")?.key, "S68", part("tool")?.key];
+      : [part("arm")?.key, st.system.toUpperCase(), part("tool")?.key];
     heading = ids.filter(Boolean).join("  /  ");
   } else heading = st.view === "plate" ? (f?.key || "—") + "  /  " + typeName(k) : body?.label;
   $("topTitle").innerHTML =
@@ -568,7 +600,11 @@ function textUI() {
   $("switch").innerHTML = kinds
     .map((x) =>
       toggle(
-        x === "c05" ? tr("Automatic", "自动换手") : tr("Manual", "手动换手"),
+        x === "c05"
+          ? tr("Automatic", "自动换手")
+          : x === "r66"
+            ? tr("Round", "圆盘直连")
+            : tr("Classic", "四角旧版"),
         x === st.system,
         "system",
         x,
@@ -587,13 +623,15 @@ function textUI() {
         "Mechanical preview · Signal components reserve space only",
         "机械设计预览 · 信号模块仅用于空间占位",
       )
-    : tr(
-        "Printable fit study · S68 has a separate four-screw interface",
-        "打印试配 · S68 为独立四螺钉接口",
-      );
+    : isR()
+      ? tr("Fit study · Use a matching pair of R66 plates", "试配设计 · 两侧均使用 R66 圆盘法兰")
+      : tr(
+          "Printable fit study · S68 has a separate four-screw interface",
+          "打印试配 · S68 为独立四螺钉接口",
+        );
   $("credits").textContent = tr("Model credits", "模型与许可");
   $("guide").textContent = tr("Documentation", "工程文档") + " ↗";
-  $("guide").href = repo + "/tree/main/" + (isC() ? "adapters" : "manual");
+  $("guide").href = repo + "/tree/main/" + (isC() ? "adapters" : isR() ? "direct" : "manual");
   $("gallery").textContent = tr("Browse", "目录");
   $("gallery").href = "library.html?system=" + st.system + (st.zh ? "&lang=zh" : "");
   $("embedSelect").innerHTML = sides.map((k) => btn(attr("select", k), userSide(k), k)).join("");
@@ -763,6 +801,9 @@ function changeSystem(system) {
   next.hand = prev.hand;
   next.view = prev.view;
   next.pose = prev.pose;
+  next.cut = prev.cut;
+  next.gap = prev.gap;
+  next.signal = prev.signal;
   const miss = [];
   for (const k of sides) {
     const eq = HP.equivalent(prev, next.db, k);
@@ -799,7 +840,7 @@ function changeSystem(system) {
       "<p>" +
         tr(
           "This system has a different set of devices and mounts. Suggested replacement selection",
-          "两套系统收录的设备或安装面有差异。切换后建议使用以下配置。",
+          "目标系统收录的设备或安装面有差异。切换后建议使用以下配置。",
         ) +
         "</p>" +
         before +
@@ -833,6 +874,10 @@ function help() {
         "Drag to orbit, pinch or scroll to zoom, and double-click a plate to isolate it. Explode shows part order. Section clips at the centre plane. Mating part adds an available registered reference surface in bronze.",
       ],
       [
+        "Explore R66",
+        "The first 45% of the slider retracts the four side screws along the 10° axes. The rest separates the plates. The square nuts travel with the arm. R66 and S68 share device families, each uses its own joint.",
+      ],
+      [
         "View the device",
         "Device shows an independent manufacturer visual or series reference. Poses are illustrative and are not robot commands. The adapter preview and the device model use separate coordinate frames.",
       ],
@@ -849,6 +894,10 @@ function help() {
       [
         "看清配合面",
         "拖动旋转，滚动或双指缩放，双击装配中的法兰可单独查看。分解展示层次，剖切展示中心截面。“原厂接口”用铜色表示有对位数据的参考件。",
+      ],
+      [
+        "圆盘直连",
+        "分解滑块的前 45% 展示四颗侧螺钉沿 10° 斜孔退出，随后两端分开，方螺母保留在臂端。R66 与 S68 的公共端不互配。",
       ],
       [
         "查看独立设备",
@@ -913,6 +962,7 @@ async function copy(k) {
 }
 function manualSheet() {
   const names = Object.fromEntries(sides.map((k) => [k, ref(k).label || st[k].model]));
+  if (isR()) return roundSheet(part("arm"), part("tool"), names, st.db);
   return gaugeSVG(part("arm"), part("tool"), names);
 }
 function drawing() {
@@ -922,7 +972,8 @@ function drawing() {
   drawURL = isC()
     ? "faces/" + f.key + ".svg"
     : URL.createObjectURL(new Blob([manualSheet()], { type: "image/svg+xml;charset=utf-8" }));
-  $("drawTitle").textContent = (isC() ? f.key : "S68") + " · " + tr("1:1 face sheet", "原尺寸孔位图");
+  $("drawTitle").textContent =
+    (isC() ? f.key : st.system.toUpperCase()) + " · " + tr("1:1 face sheet", "原尺寸孔位图");
   $("sheet").innerHTML =
     '<img alt="A4" src="' +
     drawURL +
@@ -957,7 +1008,7 @@ async function download(button) {
   if (which === "drawing" && !isC()) {
     saveFile(
       new Blob([manualSheet()], { type: "image/svg+xml;charset=utf-8" }),
-      "S68-" + part("arm").key + "-" + part("tool").key + ".svg",
+      st.system.toUpperCase() + "-" + part("arm").key + "-" + part("tool").key + ".svg",
     );
     return;
   }
@@ -1212,6 +1263,7 @@ async function boot() {
     await Promise.all(
       [
         ["c05", "c05"],
+        ["r66", "r66"],
         ["s68", "s68"],
         ["devices", "devices"],
         ["fit", "mating"],

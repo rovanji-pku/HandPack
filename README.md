@@ -18,12 +18,12 @@
   &nbsp; · &nbsp;
   <a href="docs/progress.md"><b>Build log</b></a>
   &nbsp; · &nbsp;
-  <a href="manual/"><b>Printable adapters</b></a>
+  <a href="direct/"><b>Round adapters</b></a>
 </div>
 
 ## Explore a device
 
-[**Browse the 3D library ↗**](https://rovanji-pku.github.io/HandPack/library.html) · [Automatic pairs](https://rovanji-pku.github.io/HandPack/) · [Manual pairs](https://rovanji-pku.github.io/HandPack/?system=s68) · [中文选型](https://rovanji-pku.github.io/HandPack/?lang=zh)
+[**Browse the 3D library ↗**](https://rovanji-pku.github.io/HandPack/library.html) · [Automatic pairs](https://rovanji-pku.github.io/HandPack/) · [Round direct pairs](https://rovanji-pku.github.io/HandPack/?system=r66&gap=68) · [Classic pairs](https://rovanji-pku.github.io/HandPack/?system=s68) · [中文选型](https://rovanji-pku.github.io/HandPack/?lang=zh)
 
 Pick an arm and a hand. Rotate a reference model, open the wrist, or compare a direct mount with the original adapter. **Share** gives you a link to that combination and an [embed code for your own site](https://rovanji-pku.github.io/HandPack/embed.html).
 
@@ -36,7 +36,7 @@ Pick an arm and a hand. Rotate a reference model, open the wrist, or compare a d
 </tr>
 </table>
 
-Every [C05](adapters/INDEX.md) and [S68](manual/INDEX.md) index entry has its own online view. **Device** shows an independent visual reference where available. **Plate** and **Assembly** use the HandPack geometry. The fit label identifies what was checked. [Model sources and licences](https://rovanji-pku.github.io/HandPack/models.html)
+Every [C05](adapters/INDEX.md), [R66](direct/INDEX.md) and [S68](manual/INDEX.md) index entry has its own online view. **Device** shows an independent visual reference where available. **Plate** and **Assembly** use the HandPack geometry. The fit label identifies what was checked. [Model sources and licences](https://rovanji-pku.github.io/HandPack/models.html)
 
 ## Choose a starting point
 
@@ -44,7 +44,8 @@ Every [C05](adapters/INDEX.md) and [S68](manual/INDEX.md) index entry has its ow
 | --- | --- | --- |
 | Fit a hand to the automatic changer | [C05 adapter library](adapters/) · [Model index](adapters/INDEX.md) | [Offline selector](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/adapters/index.html) · [A4 fit sheets](adapters/faces.pdf) |
 | See a robot pick up and return a hand | [C04 rack and coupling](#how-the-lock-works) · [Simulation](#run-a-swap) | [Rack STEP](hardware/HandPack-C04.step) · [Film](docs/media/handpack.mp4) |
-| Assemble a fixed pair with a hex key | [S68 manual plates](manual/) · [Model index](manual/INDEX.md) | [Manual selector](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/manual/index.html) · [Print files](manual/print/) |
+| Assemble a round pair with a hex key | [R66 direct plates](direct/) · [Model index](direct/INDEX.md) | [CAD](direct/cad/) · [Print files](direct/print/) |
+| Match existing S68 hardware | [S68 manual plates](manual/) · [Model index](manual/INDEX.md) | [Manual selector](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/manual/index.html) · [Print files](manual/print/) |
 
 ## Why change hands?
 
@@ -70,9 +71,9 @@ Try [RM75-B with a Revo 2 cuff](adapters/library/examples/A49-T38.step) or [PiPE
 
 Move the four fasteners to the edge and the RM75-B / Dex3-1 pair fits a **66 mm circle** at the same 21 mm face spacing. Four keyed tongues locate the halves. Recessed M3 button-head screws approach at 10° and seat against captive square nuts. Choose R66 on both sides. Keep existing S68 plates together as a separate system.
 
-[Round plate index](direct/INDEX.md) · [Hardware and assembly](direct/) · [Assembled STEP](direct/examples/R66_A01_T02.step) · [Exploded STEP](direct/examples/R66_A01_T02_exploded.step) · [Pair checks](direct/pairs.csv)
+[Explore the assembly in 3D](https://rovanji-pku.github.io/HandPack/?system=r66&gap=72) · [Round plate index](direct/INDEX.md) · [Hardware and assembly](direct/) · [Assembled STEP](direct/examples/R66_A01_T02.step) · [Exploded STEP](direct/examples/R66_A01_T02_exploded.step) · [Pair checks](direct/pairs.csv)
 
-## Print a manual adapter
+## S68 · Original manual adapters
 
 [![RM75-B and Dex3-1 joined, PiPER and Wave W01 exploded, and the nested Ruiyan wrist cuff](manual/studio.jpg)](manual/)
 

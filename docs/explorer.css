@@ -1486,3 +1486,47 @@ body.embed #mobileHelp {
     display: none;
   }
 }
+
+/* Keep three full family labels visible on pocket-size displays. */
+.roundSize {
+  font-size: 13px;
+  margin-top: 14px;
+}
+@media (min-width: 721px) and (max-width: 1150px) {
+  header {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .switch {
+    justify-self: center;
+  }
+  .switch button {
+    gap: 5px;
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+}
+@media (min-width: 721px) and (max-width: 845px) {
+  #share span {
+    display: none;
+  }
+  #share {
+    padding: 8px;
+  }
+}
+@media (max-width: 405px) {
+  .switch button {
+    gap: 4px;
+    padding-inline: 2px;
+    font-size: 11.5px;
+  }
+  .switch b {
+    font-size: 10px;
+    padding: 2px 3px;
+  }
+}
+@media (max-width: 345px) {
+  .switch button {
+    flex-direction: column;
+    gap: 3px;
+  }
+}

@@ -9,6 +9,7 @@ const root = path.resolve(__dirname, ".."),
 const read = (k) => fs.readFileSync(path.join(docs, k), "utf8");
 const data = Object.fromEntries(
   [
+    ["r66", "r66"],
     ["s68", "s68"],
     ["c05", "c05"],
     ["devices", "devices"],
@@ -94,12 +95,13 @@ for (const [id, v] of Object.entries(data.fit)) {
 }
 for (const [mode, dir] of [
   ["c05", "adapters"],
+  ["r66", "direct"],
   ["s68", "manual"],
 ]) {
   const db = data[mode],
     n = db.models.reduce((s, m) => s + m.routes.length, 0);
   const list = fs.readFileSync(path.join(root, dir, "INDEX.md"), "utf8");
-  const rows = list.split("\n").filter((l) => l.includes(base));
+  const rows = list.split("\n").filter((l) => l.includes("|") && l.includes(base));
   assert.equal(rows.length, n, mode);
   const exact = new Set();
   for (const row of rows) {
@@ -167,6 +169,76 @@ for (const [mode, dir] of [
     "round-trip pairs",
   );
 }
+// Validate the round joint independently of WebGL or a network.
+const sheet = require("../docs/round-face.js");
+const r = HP.initial(data, "?system=r66");
+assert.equal(HP.span(r, "arm") + HP.span(r, "tool"), 21);
+assert.equal(HP.plate(r, "arm").id, "A01");
+assert.equal(HP.plate(r, "tool").id, "T02");
+const hw = asset(r.db.assets.bolts);
+assert.equal(hw.length, 8);
+for (const p of hw) {
+  const z = HP.roundPose(r.db, p.n, 0);
+  assert(Math.hypot(...z.xyz) < 1e-8 && z.spin === 0);
+  for (let i = 0; i <= 100; i++) {
+    const g = i / 100,
+      m = HP.roundPose(r.db, p.n, g);
+    const arm = HP.roundPose(r.db, "arm", g).xyz[2],
+      tool = HP.roundPose(r.db, "tool", g).xyz[2];
+    assert.equal(arm + tool, 0);
+    if (p.g === "nut") {
+      assert.equal(m.xyz[2], arm);
+      continue;
+    }
+    assert.equal(p.g, "bolt");
+    const t = Math.min(g / 0.45, 1) * r.db.withdraw;
+    assert(Math.abs(Math.hypot(...m.axis) - 1) < 1e-7);
+    assert(Math.abs((m.spin * r.db.pitch) / (Math.PI * 2) - Math.min(t, r.db.threadTravel)) < 1e-6);
+    assert(Math.abs(m.xyz[2] - tool + t * Math.sin((r.db.slope * Math.PI) / 180)) < 1e-6);
+    assert(arm === 0 || t === r.db.withdraw);
+    if (i === 45) {
+      // The complete shank has to clear even the widest receiver before the plates move.
+      const rad =
+        Math.max(
+          ...Object.values(r.db.families)
+            .filter((x) => x.side === "tool")
+            .map((x) => x.od),
+        ) / 2;
+      for (let j = 0; j < p.position.length; j += 3) {
+        assert(Math.hypot(m.xyz[0] + p.position[j], m.xyz[1] + p.position[j + 1]) > rad + 0.5);
+      }
+    }
+  }
+}
+for (const m of r.db.models) {
+  const s = { ...r, [m.side]: m };
+  const old = HP.equivalent(s, data.s68, m.side);
+  assert.equal(old.id, m.id);
+  for (const [i, route] of m.routes.entries()) {
+    s.pick[m.side] = i;
+    const f = r.db.families[route.family],
+      legacy = data.s68.families[route.family],
+      ang = (f.clock * Math.PI) / 180;
+    assert.equal(f.side, m.side);
+    assert(f.files.plate.startsWith("direct/cad/R66_"));
+    assert(f.files.stl.startsWith("direct/print/R66_"));
+    for (const key of ["points", "pins"]) {
+      for (const [j, [x, y]] of (legacy[key] || []).entries()) {
+        const [a, b] = f[key][j];
+        assert(
+          Math.hypot(
+            a - x * Math.cos(ang) + y * Math.sin(ang),
+            b - x * Math.sin(ang) - y * Math.cos(ang),
+          ) < 1e-4,
+        );
+      }
+    }
+    const svg = sheet(HP.plate(s, "arm"), HP.plate(s, "tool"), { arm: "A&B", tool: "<hand>" }, r.db);
+    assert(svg.includes("R66") && svg.includes("A&amp;B") && svg.includes("&lt;hand>"));
+    assert(!/undefined|NaN|Infinity|Corner holes|68 × 68/.test(svg));
+  }
+}
+assert(HP.initial(data, "?system=unknown").unknown.length);
 assert(HP.initial(data, "?arm=not-a-model").unknown.length);
 assert(HP.initial(data, "?hand=unitree-dex3-1-standalone-right&view=device&pose=500").pose === 100);
 const left = HP.initial(data, "?hand=wuji-wuji-hand-2-3&handMount=direct&lr=l");
