@@ -20,6 +20,25 @@ T32R retains its 8.15 mm outer projection. The new internal land projects 7.25 m
 
 T26 and T26L use the same Ø26 six-hole circle. The different pilots protect the ring wall on the smaller and larger original adapters. Preserve the 14.2 mm and 14.8 mm central openings respectively. The T34 gauge retains its measurement-only status.
 
+## Ruiyan H2 and H6 with the original ring
+
+[H2 automatic](https://rovanji-pku.github.io/HandPack/?hand=ruiyan-ry-h2-a1&handMount=keep&view=plate) · [H2 round](https://rovanji-pku.github.io/HandPack/?system=r66&hand=ruiyan-ry-h2-a1&handMount=keep&view=plate) · [Nine installation checks](results/retained_rings.json)
+
+![Section through the three inner supports and the outer cup at 0.60 mm depth](retained.svg)
+
+Keep the 5 mm factory ring on the palm. Keep its axial fasteners installed. The outer cup surrounds the ring while two straight rails and a short curved pad enter the irregular opening. The rails back the two flats. The curved pad stops a wrong orientation that would still align the six side holes.
+
+| Retained wrist | C05 | R66 and S68 | Inner faces | Rail depth | Clear lead gauge |
+| --- | --- | --- | --- | ---: | --- |
+| H2 A1 and W0611 | [T24](library/tools/T24/plate.step) | [T12](../manual/INDEX.md#t12) | Y = ±9 | 3.60 | 6.70 × 12.70 |
+| H6 S611 | [T20](library/tools/T20/plate.step) | [T13](../manual/INDEX.md#t13) | X = ±7 | 2.35 | 10.80 × 7.80 |
+
+**Orient the opening first.** Looking along −Z, the round end points toward +X on H2 and +Y on H6. All three interfaces use this convention. The H6 terminal starts about 1.7 mm below the exposed face. The short rails pass on either side. The 1.85 mm curved pad follows the relief in the end of the opening. If a cap blocks a pad, stop and check the ring revision.
+
+The straight rails leave 0.18 mm per side on C05 and 0.35 mm on the printed plates. The cups leave 0.175 and 0.35 mm respectively. The new Ø14 and Ø11.2 bores include a chamfered rectangular lead window. The gauges check a straight corridor to 4.25 mm into H2 and 1.50 mm into H6. Measure the plug, wire bend and strain relief separately.
+
+Seat the parts without force. The six radial holes sit 2.2 mm from the face. Verify that the original Ø2.05 features accept M2.5 threads. The 6 mm trial screw has 1.85 mm of nominal entry. Check thread depth before choosing the production screw.
+
 ## PiPER two-finger gripper
 
 [Retain the converter in 3D](https://rovanji-pku.github.io/HandPack/?hand=agilex-piper-stock-two-finger&handMount=keep&view=plate&mate=1&cut=1) · [Remove it in 3D](https://rovanji-pku.github.io/HandPack/?hand=agilex-piper-stock-two-finger&handMount=direct&view=plate&mate=1&cut=1) · [Four mounting paths](results/piper_support.json)

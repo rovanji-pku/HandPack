@@ -1,0 +1,247 @@
+{
+  "gaps_mm": [
+    8.0,
+    5.0,
+    3.8,
+    2.4,
+    1.6,
+    0.8,
+    0.2,
+    0.05,
+    0.005
+  ],
+  "wrong_clock_deg": [
+    60,
+    120,
+    180,
+    240,
+    300
+  ],
+  "results": [
+    {
+      "system": "C05",
+      "plate": "T24",
+      "reference": "full_ry-h2-a1-ring",
+      "isolated": "ry-h2-a1_2",
+      "worst_approach_mm3": 0.0,
+      "stop_mm3": 16.4327,
+      "wrong_clock_mm3": [
+        24.1293,
+        24.9358,
+        8.6349,
+        24.9391,
+        24.1253
+      ],
+      "axes": 6,
+      "screw_path_mm3": 0.0,
+      "screw_seat_mm3": 0.48734,
+      "lead_gauge_mm": [
+        6.7,
+        12.7,
+        4.25
+      ],
+      "lead_intersection_mm3": 0.0,
+      "material_fraction_min": 1.0
+    },
+    {
+      "system": "R66",
+      "plate": "T12",
+      "reference": "full_ry-h2-a1-ring",
+      "isolated": "ry-h2-a1_2",
+      "worst_approach_mm3": 0.0,
+      "stop_mm3": 16.0783,
+      "wrong_clock_mm3": [
+        20.5484,
+        21.6394,
+        7.8326,
+        21.6378,
+        20.5523
+      ],
+      "axes": 6,
+      "screw_path_mm3": 0.0,
+      "screw_seat_mm3": 0.44179,
+      "lead_gauge_mm": [
+        6.7,
+        12.7,
+        4.25
+      ],
+      "lead_intersection_mm3": 0.0,
+      "material_fraction_min": 1.0
+    },
+    {
+      "system": "S68",
+      "plate": "T12",
+      "reference": "full_ry-h2-a1-ring",
+      "isolated": "ry-h2-a1_2",
+      "worst_approach_mm3": 0.0,
+      "stop_mm3": 16.0783,
+      "wrong_clock_mm3": [
+        20.5484,
+        21.6394,
+        7.8326,
+        21.6378,
+        20.5523
+      ],
+      "axes": 6,
+      "screw_path_mm3": 0.0,
+      "screw_seat_mm3": 0.44179,
+      "lead_gauge_mm": [
+        6.7,
+        12.7,
+        4.25
+      ],
+      "lead_intersection_mm3": 0.0,
+      "material_fraction_min": 1.0
+    },
+    {
+      "system": "C05",
+      "plate": "T24",
+      "reference": "full_ry-h2-w0611-ring",
+      "isolated": "ry-h2-w0611_2",
+      "worst_approach_mm3": 0.0,
+      "stop_mm3": 16.4231,
+      "wrong_clock_mm3": [
+        24.1293,
+        24.9358,
+        8.6349,
+        24.9391,
+        24.1253
+      ],
+      "axes": 6,
+      "screw_path_mm3": 0.0,
+      "screw_seat_mm3": 0.48734,
+      "lead_gauge_mm": [
+        6.7,
+        12.7,
+        4.25
+      ],
+      "lead_intersection_mm3": 0.0,
+      "material_fraction_min": 1.0
+    },
+    {
+      "system": "R66",
+      "plate": "T12",
+      "reference": "full_ry-h2-w0611-ring",
+      "isolated": "ry-h2-w0611_2",
+      "worst_approach_mm3": 0.0,
+      "stop_mm3": 16.069,
+      "wrong_clock_mm3": [
+        20.5484,
+        21.6394,
+        7.8326,
+        21.6378,
+        20.5523
+      ],
+      "axes": 6,
+      "screw_path_mm3": 0.0,
+      "screw_seat_mm3": 0.44179,
+      "lead_gauge_mm": [
+        6.7,
+        12.7,
+        4.25
+      ],
+      "lead_intersection_mm3": 0.0,
+      "material_fraction_min": 1.0
+    },
+    {
+      "system": "S68",
+      "plate": "T12",
+      "reference": "full_ry-h2-w0611-ring",
+      "isolated": "ry-h2-w0611_2",
+      "worst_approach_mm3": 0.0,
+      "stop_mm3": 16.069,
+      "wrong_clock_mm3": [
+        20.5484,
+        21.6394,
+        7.8326,
+        21.6378,
+        20.5523
+      ],
+      "axes": 6,
+      "screw_path_mm3": 0.0,
+      "screw_seat_mm3": 0.44179,
+      "lead_gauge_mm": [
+        6.7,
+        12.7,
+        4.25
+      ],
+      "lead_intersection_mm3": 0.0,
+      "material_fraction_min": 1.0
+    },
+    {
+      "system": "C05",
+      "plate": "T20",
+      "reference": "full_ry-h6-ring",
+      "isolated": "ry-h6_2",
+      "worst_approach_mm3": 0.0,
+      "stop_mm3": 12.179,
+      "wrong_clock_mm3": [
+        26.7694,
+        29.2861,
+        16.2765,
+        29.2861,
+        26.7697
+      ],
+      "axes": 6,
+      "screw_path_mm3": 0.0,
+      "screw_seat_mm3": 0.48734,
+      "lead_gauge_mm": [
+        10.8,
+        7.8,
+        1.5
+      ],
+      "lead_intersection_mm3": 0.0,
+      "material_fraction_min": 1.0
+    },
+    {
+      "system": "R66",
+      "plate": "T13",
+      "reference": "full_ry-h6-ring",
+      "isolated": "ry-h6_2",
+      "worst_approach_mm3": 0.0,
+      "stop_mm3": 11.9353,
+      "wrong_clock_mm3": [
+        22.9863,
+        25.5032,
+        14.6362,
+        25.5032,
+        22.9865
+      ],
+      "axes": 6,
+      "screw_path_mm3": 0.0,
+      "screw_seat_mm3": 0.44179,
+      "lead_gauge_mm": [
+        10.8,
+        7.8,
+        1.5
+      ],
+      "lead_intersection_mm3": 0.0,
+      "material_fraction_min": 1.0
+    },
+    {
+      "system": "S68",
+      "plate": "T13",
+      "reference": "full_ry-h6-ring",
+      "isolated": "ry-h6_2",
+      "worst_approach_mm3": 0.0,
+      "stop_mm3": 11.9353,
+      "wrong_clock_mm3": [
+        22.9863,
+        25.5032,
+        14.6362,
+        25.5032,
+        22.9865
+      ],
+      "axes": 6,
+      "screw_path_mm3": 0.0,
+      "screw_seat_mm3": 0.44179,
+      "lead_gauge_mm": [
+        10.8,
+        7.8,
+        1.5
+      ],
+      "lead_intersection_mm3": 0.0,
+      "material_fraction_min": 1.0
+    }
+  ]
+}

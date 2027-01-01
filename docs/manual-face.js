@@ -30,6 +30,14 @@ function gaugeSVG(a,t,labels) {
     circle(cx,cy,p.bore/2);
     const dash='stroke-dasharray="1.4 1"';
     if(d)circle(cx,cy,d/2,dash);
+    if(p.sections){
+      text(14,cy+21,p.liners.angle===0?"Round end +X":"Round end +Y");
+      text(14,cy+28,p.liners.reach+" rail depth");
+      for(const loop of [...p.sections.pads,p.sections.window]){
+        const pts=loop.map(([x,y])=>[cx+flip*x,cy-y].join(",")).join(" ");
+        parts.push('<polygon points="'+pts+'" fill="none" stroke="#087569" stroke-width=".17"/>');
+      }
+    }
     if(p.scope)text(14,cy+22,"GAUGE ONLY",3.3);
     if(p.id==="A08")circle(cx,cy,31.5,dash);
     for(const key of ["boss","spigot"])if(p[key])circle(cx,cy,p[key][0]/2,dash);

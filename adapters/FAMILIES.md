@@ -156,7 +156,7 @@ Tap core Ø2.5 for intended M3. Start 0° from +X, pitch 60°. Centring land Ø1
 
 Ruiyan RY-H2-A1, Ruiyan RY-H2-W0611
 
-Side bores Ø2.8, 2.2 from the device seat. Azimuths (°) 0, 60, 120, 180, 240, 300. Spot faces Ø5.28 at R19.15. Socket Ø30.35. Check the cable side before tightening. Leave the six original axial screws in the ring. Use the radial axes. Central opening Ø17.5.
+Side bores Ø2.8, 2.2 from the device seat. Azimuths (°) 0, 60, 120, 180, 240, 300. Spot faces Ø5.28 at R19.15. Socket Ø30.35. Check the cable side before tightening. Round end at +X. Twin inner rails 3.6 deep. Lead window 7.1 × 13.1 plus central bore. Leave the six original axial screws in the ring. Use the radial axes. Central opening Ø14.
 
 ## T20
 
@@ -166,7 +166,7 @@ Side bores Ø2.8, 2.2 from the device seat. Azimuths (°) 0, 60, 120, 180, 240, 
 
 Ruiyan RY-H6
 
-Side bores Ø2.8, 2.2 from the device seat. Azimuths (°) 30, 90, 150, 210, 270, 330. Spot faces Ø5.28 at R16.65. Socket Ø25.35. Check the cable side before tightening. Leave the six original axial screws in the ring. Use the radial axes. Central opening Ø13.6.
+Side bores Ø2.8, 2.2 from the device seat. Azimuths (°) 30, 90, 150, 210, 270, 330. Spot faces Ø5.28 at R16.65. Socket Ø25.35. Check the cable side before tightening. Round end at +Y. Twin inner rails 2.35 deep. Lead window 11.2 × 8.2 plus central bore. Leave the six original axial screws in the ring. Use the radial axes. Central opening Ø11.2.
 
 ## T34
 

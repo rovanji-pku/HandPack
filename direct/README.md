@@ -33,6 +33,10 @@ The left pair uses S68. The right pair uses R66. Both take RM75-B and Dex3-1 R. 
 
 The side screws do not replace the original fasteners at the arm and tool. R66 changes the common joint only. Use the device-specific attachment method and observe the [mounting restrictions](../manual/INDEX.md). The gauge rows provide no retention. Check the original screws against the actual device and the seating plane.
 
+### Thin-walled wrists
+
+The two halves of the joint need the same R66 interface. Device-side lips vary by wrist. On T12 and T13, the exposed ring sits between an outer cup, two straight rails and a short tapered pad. Leave the original axial screws installed. Check the [opening direction and cable gauges](../adapters/RINGS.md#ruiyan-h2-and-h6-with-the-original-ring) before trying the radial fasteners. T01 supports the PiPER converter on both sides of its grooved rim. For T21 and T22, fit the bare wrist between the concentric pilots and the outer cuff.
+
 ### Key geometry
 
 The mounting plane is Z = 0, with the arm on +Z. Viewed from +Z, the four sites lie at 30°, 150°, 210° and 330°. The nominal keys span R21.85–27.55, width 8.2 mm. One reaches 8.44 mm and the others 7.63 mm. The nominal side allowance is 0.20 mm per wall and the axial end gap is 0.25 mm. The head and square nut seat on planes normal to the same screw axis.

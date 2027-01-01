@@ -78,7 +78,7 @@ Look at the hardware on the hand before choosing a plate. The selector can switc
 
 **T23.** Load four M4 nuts into the D-shaped post, align the two pin pockets and insert the hand. Follow the positions of the four factory radial holes. Check screw and plug reach with the hand supported.
 
-**T12 and T13.** Leave the axial screws that retain the original 5 mm ring in place. The printed cuff uses a second set of six radial holes. Their axes sit 2.2 mm from the exposed face. Confirm M2.5 threads in the Ø2.05 features and check actual depth before inserting a screw. The 4.15 mm radial grip gives 1.85 mm nominal entry with a 6 mm screw.
+**T12 and T13.** Leave the axial screws that retain the original 5 mm ring in place. The printed cuff uses a second set of six radial holes. Their axes sit 2.2 mm from the exposed face. Confirm M2.5 threads in the Ø2.05 features and check actual depth before inserting a screw. The 4.15 mm radial grip gives 1.85 mm nominal entry with a 6 mm screw. Align the rounded end of the keyed port with +X on T12 or +Y on T13 before lowering the cuff. Two straight rails and a tapered pad fit inside the port. See the [terminal and seating checks](../adapters/RINGS.md#ruiyan-h2-and-h6-with-the-original-ring).
 
 **T24 through T28.** Remove the external flange and keep the factory inner mount where fitted. T24 uses six M2.5 positions on Ø24. T25 clears the central projection. T26 uses four holes at the corners of an 18.032 mm square. On T27 and T28, the single upper hole changes sides. The [inner face tests](palm-step.csv) check the axial bores and the material around each bore. Reproduce with `python -m manual.palm_fit /path/to/step` and the source files in [face-datums.json](face-datums.json).
 
@@ -92,8 +92,8 @@ Each ring seats axially against a flat shoulder. A pilot on the inside and a cup
 | --- | --- | ---: | ---: | --- |
 | Ruiyan RY-H1 (16) | [T20](INDEX.md#t20) | 18.3 | 36.7 | Original Ø36 ring |
 | Ruiyan RY-H1 (16) A2, H2, H5 | [T11](INDEX.md#t11) | 17.3 | 34.7 | Smaller shoulder, same six screws |
-| Ruiyan RY-H2 A1 / W0611 | [T12](INDEX.md#t12) | open | 30.7 | Clear the keyed connector |
-| Ruiyan RY-H6 S611 | [T13](INDEX.md#t13) | open | 25.7 | Cuff with radial screw seats |
+| Ruiyan RY-H2 A1 / W0611 | [T12](INDEX.md#t12) | 17.3 across rails | 30.7 | 3.6 mm engagement, rounded end +X |
+| Ruiyan RY-H6 S611 | [T13](INDEX.md#t13) | 13.3 across rails | 25.7 | 2.35 mm engagement, rounded end +Y |
 | Ruiyan RY-H7 TT | [T14](INDEX.md#t14) | 17.3 | 48.7 | Eight axial paths |
 | AGIBOT 230100169901 | [T09](INDEX.md#t09) | 62.7 | 69.7 | Shoulder seats inside the recess, with 0.4 mm under the lip |
 

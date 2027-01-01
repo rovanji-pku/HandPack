@@ -2462,8 +2462,8 @@
           "ry-h2-a1_2",
           "full_ry-h2-a1-ring"
         ],
-        "note": "Leave the six axial screws in the 5 mm factory ring. Use the six radial Ø2.05 cores at 2.2 from the exposed face. Check M2.5 thread and available entry.",
-        "note_zh": "保留原厂 5 mm 圈及轴向螺钉。用距外端面 2.2 mm 的六个侧孔，复核 M2.5 螺纹和进深。",
+        "note": "Align the rounded end of the opening with +X. Two 3.6 mm rails and a tapered pad back the retained ring. Keep the axial screws in place. Check all six radial M2.5 entries at 2.2 mm from the seat.",
+        "note_zh": "异形开口圆弧朝 +X，两条 3.6 mm 内肋和弧形垫支承保留圈。保留轴向螺钉，核对距座面 2.2 mm 的六个 M2.5 侧孔。",
         "oem_mm": 5
       },
       {
@@ -2495,8 +2495,8 @@
           "ry-h2-w0611_2",
           "full_ry-h2-w0611-ring"
         ],
-        "note": "Leave the six axial screws in the 5 mm factory ring. Use the six radial Ø2.05 cores at 2.2 from the exposed face. Check M2.5 thread and available entry.",
-        "note_zh": "保留原厂 5 mm 圈及轴向螺钉。用距外端面 2.2 mm 的六个侧孔，复核 M2.5 螺纹和进深。",
+        "note": "Align the rounded end of the opening with +X. Two 3.6 mm rails and a tapered pad back the retained ring. Keep the axial screws in place. Check all six radial M2.5 entries at 2.2 mm from the seat.",
+        "note_zh": "异形开口圆弧朝 +X，两条 3.6 mm 内肋和弧形垫支承保留圈。保留轴向螺钉，核对距座面 2.2 mm 的六个 M2.5 侧孔。",
         "oem_mm": 5
       },
       {
@@ -2560,8 +2560,8 @@
           "ry-h6_2",
           "full_ry-h6-ring"
         ],
-        "note": "Leave the six axial screws in the 5 mm factory ring. Use the six radial Ø2.05 cores at 2.2 from the exposed face. Check M2.5 thread and available entry.",
-        "note_zh": "保留原厂 5 mm 圈及轴向螺钉。用距外端面 2.2 mm 的六个侧孔，复核 M2.5 螺纹和进深。",
+        "note": "Align the rounded end with +Y. Two 2.35 mm side rails straddle the terminal. Keep the axial screws in place and check all six M2.5 radial entries at 2.2 mm from the seat.",
+        "note_zh": "异形开口圆弧朝 +Y，两条 2.35 mm 内肋位于端子两侧。保留轴向螺钉，核对距座面 2.2 mm 的六个 M2.5 侧孔。",
         "oem_mm": 5
       },
       {

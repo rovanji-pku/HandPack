@@ -10,6 +10,7 @@ from OCP.BRepBuilderAPI import (
     BRepBuilderAPI_Transform,
 )
 from OCP.BRepOffsetAPI import BRepOffsetAPI_ThruSections
+from handpack.ring_support import reinforce
 from handpack.kernel import (
     P,
     offset,
@@ -302,6 +303,8 @@ def native(s, p, t):
             ]
         ),
     )
+    if "liners" in p:
+        s = reinforce(s, p["liners"], end, 0, mirror_z)
     if p["mode"] == "radial":
         return radial(s, p, t)
     if "drive" in p:

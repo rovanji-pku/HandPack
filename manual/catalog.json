@@ -850,7 +850,7 @@
       "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h2-a1/mechanical-cb7d24d5ef495098.zip",
       "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h2-w0611/mechanical.zip"
     ],
-    "note": "Retain the Ø30 factory ring and leave its axial screws installed. Use the six Ø2.05 radial features 2.2 mm from the exposed face. Verify M2.5 threads and effective depth before using a 6 mm trial screw. Keep leads clear of the centre.",
+    "note": "Align the rounded end of the opening with +X. Two 3.6 mm rails and a tapered pad back the retained ring. Keep the axial screws in place. Check all six radial M2.5 entries at 2.2 mm from the seat. Confirm the thread and depth of the Ø2.05 cores before using 6 mm trial screws.",
     "register": {
       "outside": [
         30,
@@ -878,6 +878,18 @@
         19.15,
         5.2
       ]
+    },
+    "liners": {
+      "angle": 0,
+      "inside": 7.15,
+      "outside": 8.65,
+      "width": 6.6,
+      "reach": 3.6,
+      "crown_relief": 0.35,
+      "opening": [
+        7.1,
+        13.1
+      ]
     }
   },
   {
@@ -895,12 +907,12 @@
     ],
     "mode": "cross",
     "m": 2.5,
-    "bore": 12,
+    "bore": 11.2,
     "waist": 25,
     "sources": [
       "https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h6/mechanical.zip"
     ],
-    "note": "Retain the Ø25 factory ring and leave its axial screws installed. Use the six Ø2.05 radial features 2.2 mm from the exposed face. Verify M2.5 threads and effective depth before using a 6 mm trial screw. Keep leads clear of the centre.",
+    "note": "Align the rounded end with +Y. Two 2.35 mm side rails straddle the terminal. Keep the axial screws in place and check all six M2.5 radial entries at 2.2 mm from the seat. Confirm the thread and depth of the Ø2.05 cores before using 6 mm trial screws.",
     "register": {
       "outside": [
         25,
@@ -927,6 +939,18 @@
       "seat": [
         16.65,
         5.2
+      ]
+    },
+    "liners": {
+      "angle": 90,
+      "inside": 5.65,
+      "outside": 6.65,
+      "width": 5.4,
+      "reach": 2.35,
+      "crown_relief": 0.35,
+      "opening": [
+        11.2,
+        8.2
       ]
     }
   },

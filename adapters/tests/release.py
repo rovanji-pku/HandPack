@@ -164,6 +164,30 @@ def records():
     for t in rows(res / "access.csv"):
         assert float(t["entry_mm"]) > 0 and float(t["interference_mm3"]) < 1e-4
         assert (ROOT / "library/access" / (t["plate"] + ".step")).exists()
+    retained = data(res / "retained_rings.json")
+    assert retained["wrong_clock_deg"] == [60, 120, 180, 240, 300]
+    assert len(retained["gaps_mm"]) == 9 and len(retained["results"]) == 9
+    for r in retained["results"]:
+        assert r["axes"] == 6 and r["stop_mm3"] > 0.02 and r["screw_seat_mm3"] > 0.04
+        assert (
+            max(
+                r[n]
+                for n in (
+                    "lead_intersection_mm3",
+                    "screw_path_mm3",
+                    "worst_approach_mm3",
+                )
+            )
+            < 1e-4
+        )
+        assert r["material_fraction_min"] > 0.985
+        assert len(r["wrong_clock_mm3"]) == 5 and min(r["wrong_clock_mm3"]) > 0.5
+    assert {(r["reference"], r["system"]) for r in retained["results"]} == set(
+        itertools.product(
+            ("full_ry-h2-a1-ring", "full_ry-h2-w0611-ring", "full_ry-h6-ring"),
+            ("C05", "R66", "S68"),
+        )
+    )
     piper = data(res / "piper_support.json")
     assert len(piper["gaps_mm"]) == 10
     pts = {p["system_plate"]: p for p in piper["results"]}

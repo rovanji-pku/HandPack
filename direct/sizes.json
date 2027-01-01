@@ -206,8 +206,8 @@
     "outside_mm": 66.0,
     "height_mm": 10,
     "clock_deg": 0.0,
-    "volume_cc": 33.822,
-    "triangles": 13298
+    "volume_cc": 33.901,
+    "triangles": 13798
   },
   {
     "id": "T13",
@@ -216,8 +216,8 @@
     "outside_mm": 66.0,
     "height_mm": 10,
     "clock_deg": 0.0,
-    "volume_cc": 33.584,
-    "triangles": 13418
+    "volume_cc": 33.696,
+    "triangles": 13610
   },
   {
     "id": "T14",

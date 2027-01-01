@@ -1,0 +1,116 @@
+"""Local backing for the retained Ruiyan five-millimetre wrist rings.
+
+The exposed face is Z=0 and the hand extends along -Z. The round end of the
+opening faces +X on the H2 and +Y on the H6. The straight rails and the
+tapered end pad bear on three distinct parts of the inner edge. Keeping the
+other side open leaves the original cable path clear.
+"""
+
+from math import radians, cos, sin
+from .kernel import (
+    check,
+    rot,
+    rev,
+    offset,
+    clean,
+    cut,
+    zone,
+    fuse,
+    common,
+    extrude,
+)
+
+
+def flat_rail(p):
+    """A lead-in on the free edge, with full width at the datum."""
+    a, b = p["inside"], p["outside"]
+    h = p["reach"]
+    w = p["width"] / 2
+    assert b - a >= 1 and w >= 2.5
+    # Bridge the small mouth chamfer on the printed seat.
+    profile = [
+        (a, 0.42),
+        (a, -h + 0.20),
+        (a + 0.20, -h),
+        (b - 0.24, -h),
+        (b, -h + 0.24),
+        (b, 0.42),
+    ]
+    guide = extrude([(-w, y, z) for y, z in profile], (2 * w, 0, 0))
+    plan = zone(0, (a + b) / 2, 2 * w, b - a, -h - 0.2, 0.7, 0.18)
+    return check(clean(common(guide, plan)), "straight backing")
+
+
+def end_pad(p):
+    """Three sloping sections follow the narrowing round end of the port."""
+    inset = p["crown_relief"]
+    # The outer arc is centred 2.6 mm off the wrist axis. The shoulder faired
+    # into the bottom of the original slot narrows with increasing depth.
+    seat = rev(
+        [
+            (4.85, 0.42),
+            (7.2 - inset, 0.42),
+            (7.2 - inset, -0.35),
+            (7.06 - inset, -0.84),
+            (6.77 - inset, -1.55),
+            (6.45 - inset, -1.85),
+            (5.08, -1.85),
+            (4.85, -1.62),
+        ],
+        49,
+    )
+    return check(offset(rot(seat, -24.5), x=2.6), "tapered backing")
+
+
+def rails(p):
+    rail = flat_rail(p)
+    return [rot(s, p["angle"]) for s in (rail, rot(rail, 180), end_pad(p))]
+
+
+def reinforce(s, p, z, back, reflect=None):
+    """Leave the specified plug window through the full plate thickness."""
+    for item in rails(p):
+        pad = reflect(item) if reflect else item
+        s = fuse(s, offset(pad, z=z))
+    w, h = p["opening"]
+    z0, z1 = sorted((z, back))
+    s = cut(s, zone(0, 0, w, h, z0 - 0.6, z1 + 0.6, 0.38))
+    return clean(s)
+
+
+def outlines(p):
+    """Plan at the original datum, in the right-handed assembly frame."""
+
+    def octagon(x, y, w, h, c):
+        a, b = w / 2, h / 2
+        return [
+            (x + u, y + v)
+            for u, v in [
+                (-a + c, -b),
+                (a - c, -b),
+                (a, -b + c),
+                (a, b - c),
+                (a - c, b),
+                (-a + c, b),
+                (-a, b - c),
+                (-a, -b + c),
+            ]
+        ]
+
+    def rotate(pts):
+        a = radians(p["angle"])
+        return [
+            (round(x * cos(a) - y * sin(a), 5), round(x * sin(a) + y * cos(a), 5))
+            for x, y in pts
+        ]
+
+    h = p["outside"] - p["inside"]
+    y = p["inside"] + h / 2
+    sides = [rotate(octagon(0, v, p["width"], h, 0.18)) for v in [y, -y]]
+    theta = [radians(-24.5 + i * 49 / 24) for i in range(25)]
+    arc = [
+        (2.6 + r * cos(a), r * sin(a))
+        for r, seq in [(4.85, theta), (7.2 - p["crown_relief"], reversed(theta))]
+        for a in seq
+    ]
+    return dict(pads=sides + [rotate(arc)], window=octagon(0, 0, *p["opening"], 0.38))

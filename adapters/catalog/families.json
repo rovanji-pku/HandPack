@@ -452,7 +452,7 @@
     "phase": 0,
     "bore": 2.8,
     "layout": "radial",
-    "port": 17.5,
+    "port": 14,
     "pins": [],
     "outer": 39.5,
     "throat": 30.35,
@@ -470,7 +470,19 @@
     "spot": [
       5.28,
       19.15
-    ]
+    ],
+    "liners": {
+      "angle": 0,
+      "inside": 7.15,
+      "outside": 8.82,
+      "width": 6.6,
+      "reach": 3.6,
+      "crown_relief": 0.18,
+      "opening": [
+        7.1,
+        13.1
+      ]
+    }
   },
   {
     "key": "T20",
@@ -486,7 +498,7 @@
     "phase": 30,
     "bore": 2.8,
     "layout": "radial",
-    "port": 13.6,
+    "port": 11.2,
     "pins": [],
     "outer": 34.5,
     "throat": 25.35,
@@ -504,7 +516,19 @@
     "spot": [
       5.28,
       16.65
-    ]
+    ],
+    "liners": {
+      "angle": 90,
+      "inside": 5.65,
+      "outside": 6.82,
+      "width": 5.4,
+      "reach": 2.35,
+      "crown_relief": 0.18,
+      "opening": [
+        11.2,
+        8.2
+      ]
+    }
   },
   {
     "key": "T34",

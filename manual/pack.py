@@ -7,6 +7,7 @@ import gzip
 import json
 import numpy as np
 from handpack.kernel import mesh, readstep
+from handpack.ring_support import outlines
 from .parts import ROOT, PROFILES, EARS, hardware, positions, height, NUT
 from .coverage import evidence, LIMITS
 
@@ -56,6 +57,7 @@ def main():
                 scope=LIMITS.get(p["id"], ""),
                 checks=[evidence(p, name)[0] for name in p["models"]],
                 layout=pattern_label(p),
+                **({"sections": outlines(p["liners"])} if "liners" in p else {}),
             )
         )
     parts = {

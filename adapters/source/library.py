@@ -9,6 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from handpack.cartridge import *
+from handpack.ring_support import reinforce
 from handpack.assembly_step import Assembly, COLS
 from handpack.coupler import assemble, common_parts
 
@@ -160,7 +161,7 @@ def arm_plate(s):
     return make_reducer(s)
 
 
-def sector(inner, outer, seat, depth, degrees):
+def lip_sector(inner, outer, seat, depth, degrees):
     """Continuous contact flank and a free-end chamfer on a negative Z seat."""
     tip = seat - depth
     return rev(
@@ -184,10 +185,10 @@ def tool_plate(s):
         a = backplate("A")
         z = CH - s["plate"]
         ri, ro, reach = s["lip"]
-        a = fuse(a, sector(ri / 2, ro / 2, z, reach, 360))
+        a = fuse(a, lip_sector(ri / 2, ro / 2, z, reach, 360))
         guide = s["tracks"]
         for start, span in guide["spans"]:
-            rib = sector(*guide["radii"], z, guide["depth"], span)
+            rib = lip_sector(*guide["radii"], z, guide["depth"], span)
             a = fuse(a, rot(rib, start))
         return clean(a)
     if k == "T30x10":
@@ -249,6 +250,8 @@ def tool_plate(s):
                 a = cut(
                     a, rot(xcyl(dia / 2, r0, ro + 0.4, 0.0, seat - s["station"]), ang)
                 )
+        if "liners" in s:
+            a = reinforce(a, s["liners"], seat, CH)
     elif s["style"] == "wrist":
         # Counterbored radial cuff. For a Wave wrist the end face seats on the floor.
         # The PiPER cap seats on the lip, so the bottom has extra axial clearance.
@@ -265,7 +268,7 @@ def tool_plate(s):
             # The original D-shaped cap carries a concentric Ø24 recess.
             # Keep its shoulder as the only depth stop and leave a Ø19 wire port.
             diameter, reach = s["nose"]
-            a = fuse(a, sector(s["port"] / 2, diameter / 2, z + 0.03, reach, 360))
+            a = fuse(a, lip_sector(s["port"] / 2, diameter / 2, z + 0.03, reach, 360))
         if k != "T40G":
             a = cut(a, box(-32, -11, lip - 0.1, 21.0, 22.0, s["skirt"] + 0.2))
         for theta in s["angles"]:

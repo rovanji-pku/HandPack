@@ -26,9 +26,11 @@ CASES = [
     ("ry-h1-16-a2_2.step", "T11", (0, 0, 0), "X", 0, 3, 3),
     ("ry-h2_2.step", "T11", (0, 0, 0), "X", 0, 3, 3),
     ("ry-h5_2.step", "T11", (0, 0, 0), "X", 0, 3, 3),
-    ("ry-h2-a1_2.step", "T12", (0, 0, 5), "-Z", 30, 1.95, 2),
-    ("ry-h2-w0611_2.step", "T12", (0, 0, 5), "-Z", 30, 1.95, 2),
-    ("ry-h6_2.step", "T13", (0, 0, 5), "-Z", 0, 1.95, 2),
+    # The six radial bores are periodic. Clock the non-round opening as on the
+    # mounted ring. The local X rotation in align() reverses the sign of Y.
+    ("ry-h2-a1_2.step", "T12", (0, 0, 5), "-Z", 90, 1.95, 2),
+    ("ry-h2-w0611_2.step", "T12", (0, 0, 5), "-Z", 90, 1.95, 2),
+    ("ry-h6_2.step", "T13", (0, 0, 5), "-Z", 180, 1.95, 2),
     ("ry-h7_1.step", "T14", (-2, 0, 0), "X", 0, 2, 14),
     ("omni1_0.step", "T09", (2.5, 0, 0), "X", 0, 6, 10.7),
     ("revo0_1.stp", "T05", (0, -5, 0), "Y", -90, 2.38, 2.25),

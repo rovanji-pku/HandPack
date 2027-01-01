@@ -1,9 +1,10 @@
 """Device datum sheets in mm. DXF layers describe features, never a tool path."""
 
-import math, json, html, textwrap
+import math, json, html, textwrap, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT.parent))
 REG = {
     a["key"]: a
     for a in json.loads((ROOT / "catalog/families.json").read_text(encoding="utf8"))
@@ -96,6 +97,12 @@ def spec(s):
                 + fmt(s["throat"])
                 + ". Check the cable side before tightening."
             )
+        if "liners" in s:
+            p = s["liners"]
+            w, h = p["opening"]
+            axis = "+X" if p["angle"] == 0 else "+Y"
+            a.append(f"Round end at {axis}. Twin inner rails {p['reach']} deep.")
+            a.append(f"Lead window {w} × {h} plus central bore.")
         if s["style"] == "ring":
             a.append(
                 "Leave the six original axial screws in the ring. Use the radial axes."
@@ -219,6 +226,13 @@ def entities(s):
     if s.get("lip"):
         for d in s["lip"][:2]:
             C("RELIEF", 0, 0, d)
+    if "liners" in s:
+        from handpack.ring_support import outlines
+
+        tabs = outlines(s["liners"])
+        for pad in tabs["pads"]:
+            poly("GUIDE", pad)
+        poly("OPENING", tabs["window"])
     if "nose" in s:
         C("GUIDE", 0, 0, s["nose"][0])
     if "tracks" in s:

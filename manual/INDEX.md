@@ -309,7 +309,7 @@ Retain the Ø34 × Ø18 male adapter. The Ø17.3 pilot and Ø34.7 cup clear the 
 
 6 × M2.5 radial · into factory taps · axis 2.2 mm from seat · Ø14 bore · Print joint face down.
 
-Retain the Ø30 factory ring and leave its axial screws installed. Use the six Ø2.05 radial features 2.2 mm from the exposed face. Verify M2.5 threads and effective depth before using a 6 mm trial screw. Keep leads clear of the centre.
+Align the rounded end of the opening with +X. Two 3.6 mm rails and a tapered pad back the retained ring. Keep the axial screws in place. Check all six radial M2.5 entries at 2.2 mm from the seat. Confirm the thread and depth of the Ø2.05 cores before using 6 mm trial screws.
 
 [STL](print/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.stl) · [STEP](cad/Tool_Ruiyan_RY-H2-A1_H2-W0611_T12.step) · Sources [1](https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h2-a1/mechanical-cb7d24d5ef495098.zip) [2](https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h2-w0611/mechanical.zip) · [Back to models](#find-your-model)
 
@@ -317,9 +317,9 @@ Retain the Ø30 factory ring and leave its axial screws installed. Use the six �
 
 **Ruiyan RY-H6 S611 · factory adapter**
 
-6 × M2.5 radial · into factory taps · axis 2.2 mm from seat · Ø12 bore · Print joint face down.
+6 × M2.5 radial · into factory taps · axis 2.2 mm from seat · Ø11.2 bore · Print joint face down.
 
-Retain the Ø25 factory ring and leave its axial screws installed. Use the six Ø2.05 radial features 2.2 mm from the exposed face. Verify M2.5 threads and effective depth before using a 6 mm trial screw. Keep leads clear of the centre.
+Align the rounded end with +Y. Two 2.35 mm side rails straddle the terminal. Keep the axial screws in place and check all six M2.5 radial entries at 2.2 mm from the seat. Confirm the thread and depth of the Ø2.05 cores before using 6 mm trial screws.
 
 [STL](print/Tool_Ruiyan_RY-H6_S611_T13.stl) · [STEP](cad/Tool_Ruiyan_RY-H6_S611_T13.step) · Sources [1](https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h6/mechanical.zip) · [Back to models](#find-your-model)
 

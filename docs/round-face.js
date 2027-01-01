@@ -48,6 +48,14 @@ function roundSheet(arm, tool, names, db) {
     text(12, cy + 7, flip === 1 ? "View from +Z" : "View from −Z");
     text(12, cy + 14, flip === 1 ? "+X right" : "+X left");
     text(12, cy + 21, "+Y up");
+    if (p.sections) {
+      text(12, cy + 30, p.liners.angle === 0 ? "Round end +X" : "Round end +Y", 3.3, 700);
+      text(12, cy + 37, p.liners.reach + " rail depth");
+      for (const loop of [...p.sections.pads, p.sections.window]) {
+        const pts = loop.map(([x, y]) => [n(cx + flip * x), n(cy - y)].join(",")).join(" ");
+        out.push('<polygon points="' + pts + '" fill="none" stroke="#087569" stroke-width=".17"/>');
+      }
+    }
     if (p.scope || p.mode === "gauge") text(12, cy + 31, "GAUGE ONLY", 3.3, 700);
     text(161, cy - 23, "Clock " + p.clock + "°", 3.3, 700);
     text(161, cy - 16, "from S68, +Z");

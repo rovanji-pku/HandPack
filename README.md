@@ -73,6 +73,14 @@ Move the four fasteners to the edge and the RM75-B / Dex3-1 pair fits a **66 mm 
 
 [Explore the assembly in 3D](https://rovanji-pku.github.io/HandPack/?system=r66&gap=72) · [Round plate index](direct/INDEX.md) · [Hardware and assembly](direct/) · [Assembled STEP](direct/examples/R66_A01_T02.step) · [Exploded STEP](direct/examples/R66_A01_T02_exploded.step) · [Pair checks](direct/pairs.csv)
 
+## How the thin wrist fits
+
+[![Ruiyan H2 and H6 inner rails, clocking pads and outer cups](adapters/retained.svg)](adapters/RINGS.md)
+
+The factory ring sits between the blue cup and the green supports. The fasteners hold it against a flat shoulder. The shape follows the original port, leaving room for the lead. Turn the H2 by one screw pitch and the side holes still align, but the inner supports prevent the joint from seating.
+
+[See the wrist sections and fits](adapters/RINGS.md) · [Compare PiPER options](https://rovanji-pku.github.io/HandPack/?hand=agilex-piper-stock-two-finger&handMount=keep&view=plate&mate=1&gap=45)
+
 ## S68 · Original manual adapters
 
 [![RM75-B and Dex3-1 joined, PiPER and Wave W01 exploded, and the nested Ruiyan wrist cuff](manual/studio.jpg)](manual/)
