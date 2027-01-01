@@ -106,6 +106,14 @@ For [R66 or S68 T09](../manual/INDEX.md#t09), keep the Ø62.70 pilot and Ø69.70
 
 The [T38O](library/tools/T38O/plate.step) option replaces the original adapter. Its evidence comes from the removed male part. A matching female wrist model is still needed to confirm the fit.
 
+## OmniHand Pro 2025 and enclosed wrists
+
+The Pro wrist has a Ø38.2 opening with a flat toward +Y. [T38P](library/tools/T38P/plate.step) and [T23](../manual/INDEX.md#t23) locate it internally. Two pin pockets 45 mm apart and four M4 side paths set the orientation. Follow the pin positions on the specific hand.
+
+The apparent Ø52 outside land sits behind a noncircular 1 mm lip and inside the stock shells. The [six installed checks](results/pro_wrist.json) use the left and right references and five adjacent parts on each hand. Seven insertion positions per system cleared the selected parts. A trial sleeve from Ø52.30 to Ø58 intersects the front lip. Starting the same sleeve 1.2 mm inside the wrist still hits the outer shells. The design leaves the outside clear. The checks include the Ø7 head approach, a positive head stop and access for the direct joint fasteners.
+
+Revo 2 presents an enclosed terminal face. Its stepped outside cuff and lead pocket leave the connector available. The retained Wave flange B has a solid centre boss, so its socket receives that boss. For the exposed Wave A and B wrists, use the segmented guides above. The OEM mating state determines which surfaces can actually take a guide.
+
 ## Fit evidence
 
 The [seven-position sweep](results/ring_checks.json) uses 12, 8, 5, 3, 1, 0.25 and 0.005 mm of extra axial separation. The stop check advances the original part 0.05 mm past its datum. The comparison uses the mounted solids listed in [the source registrations](catalog/registrations.json). Probe tests check the pilot and the screw access geometry. The cable gauge is a reserved path. Real connector shells, deformation, tolerance extremes and tightening loads still require an actual supported fit trial.

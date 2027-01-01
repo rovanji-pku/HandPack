@@ -36,6 +36,7 @@ The [profile checks](results/profile_checks.json) compare T38O and T38I against 
 | [Retained H2 and H6](results/retained_rings.json) | Three original wrist assemblies across C05, R66 and S68. Nine insertion steps each, a positive stop, five wrong rotations, side screw access and a cable window. |
 | [PiPER groove](results/piper_support.json) | Converted and bare gripper faces, rib and cup material probes, the stop and six mounting screws. |
 | [Wave and PiPER sockets](results/socket_checks.csv) | Ten mounting paths, 120 insertion positions and material tests on both sides of the original wall. Includes the arm-side [A40G countersink gauges](library/access/A40G.step). |
+| [OmniHand Pro](results/pro_wrist.json) | Six native solids per hand at seven positions on C05, R66 and S68. A separate sleeve test detects interference at the front lip and behind it. |
 | [O12 skirt](results/o12_skirt.json) | The same retained 230100169901 reference fits C05 T50O and both T09 plates at ten insertion positions. Hardware gauges verify the four axial head paths and the rear access windows. The T50 with S63 and the T50O entries count as two registration cases for one file. |
 | [Module geometry](results/library.json) | Single-solid plates, STEP round trip and within-module material intersections. |
 | [Driver access](results/access.csv) | Thirteen plates with separate [inspection solids](library/access/). Smooth shanks and straight drivers check seats and approach within the plate. T23W shows the right-hand subset. |

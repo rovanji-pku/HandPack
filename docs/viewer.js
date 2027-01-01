@@ -129,13 +129,46 @@ function makeViewport(host, notify, inspect) {
         new T.MeshStandardMaterial({
           color: new T.Color("#" + hex).convertSRGBToLinear(),
           metalness: isDevice ? 0.29 : sig ? 0.12 : 0.52,
-          roughness: isDevice ? 0.4 : 0.325,
+          roughness: p.g === "mating" ? 0.43 : isDevice ? 0.4 : 0.325,
           envMapIntensity: 0.69,
           side: T.DoubleSide,
         }),
       );
     }
     return matCache.get(id);
+  }
+  // Retain machined corners on the indexed wrist meshes. Weight adjacent
+  // normals by angle at the vertex so thin triangles do not leave fan marks.
+  function wristGeometry(indexed) {
+    const g = indexed.toNonIndexed(),
+      idx = indexed.index.array,
+      p = g.getAttribute("position");
+    const corners = Array.from({ length: indexed.getAttribute("position").count }, () => []);
+    const normals = new Float32Array(3 * p.count);
+    const v = [new T.Vector3(), new T.Vector3(), new T.Vector3()];
+    const u = new T.Vector3(),
+      w = new T.Vector3(),
+      n = new T.Vector3(),
+      sum = new T.Vector3();
+    for (let i = 0; i < p.count; i += 3) {
+      for (let j = 0; j < 3; j++) v[j].fromBufferAttribute(p, i + j);
+      n.crossVectors(u.subVectors(v[1], v[0]), w.subVectors(v[2], v[0])).normalize();
+      for (let j = 0; j < 3; j++) {
+        u.subVectors(v[(j + 1) % 3], v[j]);
+        w.subVectors(v[(j + 2) % 3], v[j]);
+        corners[idx[i + j]].push({ index: i + j, normal: n.clone(), angle: u.angleTo(w) });
+      }
+    }
+    for (const row of corners)
+      for (const c of row) {
+        sum.set(0, 0, 0);
+        for (const q of row)
+          if (c.normal.dot(q.normal) > 0.68) sum.addScaledVector(q.normal, q.angle);
+        sum.normalize().toArray(normals, 3 * c.index);
+      }
+    g.setAttribute("normal", new T.BufferAttribute(normals, 3));
+    indexed.dispose();
+    return g;
   }
   function fetchAsset(entry) {
     const url = "meshes/" + entry[0] + "?v=" + entry[1];
@@ -156,10 +189,11 @@ function makeViewport(host, notify, inspect) {
       }
       const parts = HP.decode(data);
       const meshes = parts.map((p) => {
-        const g = new T.BufferGeometry();
+        let g = new T.BufferGeometry();
         g.setAttribute("position", new T.BufferAttribute(p.position, 3));
         g.setIndex(new T.BufferAttribute(p.indices, 1));
-        g.computeVertexNormals();
+        if (p.g === "mating") g = wristGeometry(g);
+        else g.computeVertexNormals();
         g.computeBoundingBox();
         return { n: p.n, g: p.g, c: p.c, bone: p.bone ?? -1, geometry: g };
       });

@@ -68,7 +68,21 @@ const evidence = (r) =>
     PATTERN: tr("Pattern candidate", "候选孔型"),
     GAUGE: tr("Gauge only", "仅供比对"),
     HOLD: tr("Missing dimensions", "待补尺寸"),
-    MANUAL: r?.basis || tr("Manual", "手动版"),
+    MANUAL: st.zh
+      ? {
+          "Device STEP": "设备实体对位",
+          "Wrist STEP": "腕部实体对位",
+          "Wrist mesh": "腕部网格对位",
+          "Flange mesh": "法兰网格对位",
+          "Inner face STEP": "内安装面实体对位",
+          "Bare wrist STEP": "裸腕实体对位",
+          "Hole centers": "孔心测量",
+          "Drawing gauge": "图纸比对",
+          "Base only": "底座比对",
+        }[r?.basis] ||
+        r?.basis ||
+        "手动版"
+      : r?.basis || "Manual",
   })[r?.level];
 const typeName = (k) => (k === "arm" ? tr("Arm plate", "臂端板") : tr("Tool plate", "手端板"));
 const routeLabel = (r) =>

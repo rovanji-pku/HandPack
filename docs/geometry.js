@@ -27,9 +27,11 @@ const HP = (() => {
   function contact(s, k) {
     if (s.system !== "c05") {
       const f = plate(s, k),
-        r = f?.mating;
-      if (!r || !s.fit[r.key]) return null;
-      return { ...s.fit[r.key], key: r.key, roll: r.roll + (f.clock || 0) };
+        r = route(s, k)?.mating || f?.mating;
+      if (!r) return null;
+      const key = s.hand === "L" && r.left ? r.left : r.key;
+      if (!s.fit[key]) return null;
+      return { ...s.fit[key], key, roll: r.roll + (f.clock || 0) };
     }
     const refs = route(s, k)?.refs?.filter((key) => s.fit[key]) || [];
     if (!refs.length) return null;

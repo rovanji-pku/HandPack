@@ -164,6 +164,16 @@ def records():
     for t in rows(res / "access.csv"):
         assert float(t["entry_mm"]) > 0 and float(t["interference_mm3"]) < 1e-4
         assert (ROOT / "library/access" / (t["plate"] + ".step")).exists()
+    pro = data(res / "pro_wrist.json")
+    assert len(pro["gaps_mm"]) == 7 and len(pro["results"]) == 6
+    assert {(r["hand"], r["system"]) for r in pro["results"]} == set(
+        itertools.product(("Pro_Right", "Pro_Left"), ("C05", "R66", "S68"))
+    )
+    for row in pro["results"]:
+        assert len(row["solid_indices"]) == 6
+        assert row["overtravel_mm3"] > 0.05 and row["head_stop_min_mm3"] > 0.1
+        assert max(row["approach_max_mm3"], row["tool_path_mm3"]) < 1e-4
+        assert min(row["lip_control_mm3"], row["shell_control_sum_mm3"]) > 1
     bare = data(res / "palm_guides.json")
     assert len(bare["gaps_mm"]) == 10 and len(bare["results"]) == 9
     assert bare["lateral_test_mm"] == [0.08, 0.95]

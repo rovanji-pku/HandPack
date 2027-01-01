@@ -86,6 +86,12 @@ The [bare wrist checks](bare-wrists.csv) use the wrist component extracted from 
 
 **T29 through T31.** T29 uses the five side holes on the exposed Wave W01 right wrist A. T30 uses the six on wrist B, with two additional reliefs at ±Y. Both leave the cable side at −X. T31 receives the D-shaped PiPER nose after removing the original converter. Check the [native interfaces](../adapters/RINGS.md#sharpa-wave-w01) and [socket measurements](../adapters/results/socket_checks.csv). Retained flange B still uses T03. The PiPER converter still uses T01.
 
+## Orientation and reference frames
+
+The [mount checks](reference.py) and [bare-wrist checks](wrist_fit.py) place each original component with rotations and translation. Both objects can then be expressed in a positive-depth inspection frame. [Tripod tests](test_frames.py) verify that the installed source transforms preserve handedness and put the depth axis along −Z. The Wave and PiPER comparisons use separately registered right-handed mesh frames.
+
+The exposed [PiPER and NERO wrist tests](wrist-mesh.csv) compare five original arm meshes with both S68 and R66. Each check uses seven approach positions, a 0.05 mm seating test and six shaft probes. The R66 rows include the inclined bit approach. Run `python -m manual.wrist_mesh /path/to/parts` with the [C05 filenames](../adapters/catalog/mesh_registrations.json).
+
 ## Seats for thin rims
 
 Each ring seats axially against a flat shoulder. A pilot on the inside and a cup on the outside limit sideways movement. Nominal radial clearance is 0.35 mm per side. Screws supply retention. The lips have lead-in bevels and do not squeeze the factory ring during assembly.

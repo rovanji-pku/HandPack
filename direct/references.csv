@@ -36,11 +36,11 @@ T11,ry-h2_2.step,mount,0.0,27.53999,0,clear
 T11,ry-h5_2.step,mount,0.0,27.53999,0,clear
 T12,ry-h2-a1_2.step,mount,0.0,16.06896,0,clear
 T12,ry-h2-w0611_2.step,mount,0.0,16.06896,0,clear
-T13,ry-h6_2.step,mount,0.0,11.93578,0,clear
-T14,ry-h7_1.step,mount,0.0,69.92773,0,clear
+T13,ry-h6_2.step,mount,0.0,11.93579,0,clear
+T14,ry-h7_1.step,mount,0.0,69.85112,0,clear
 T09,omni1_0.step,mount,0.0,96.72303,0.0,clear
 T05,revo0_1.stp,mount,0.0,1.85513,0,clear
-T06,revo1_1.stp,mount,0.0,1.85511,0,clear
+T06,revo1_1.stp,mount,0.0,1.85514,0,clear
 T07,wuji_55.step,mount,0.0,97.67486,0.0,clear
 T08,wuji_254.step,mount,0.0,59.23015,0.0,clear
 T08,wuji_437.step,mount,0.0,59.23015,0.0,clear
@@ -53,8 +53,8 @@ T21,ry-h1-16-a2,wrist,0.0,8.61502,0,clear
 T21,ry-h2,wrist,0.0,8.97447,0,clear
 T21,ry-h5,wrist,0.0,8.95218,0,clear
 T21,ry-h7,wrist,0.0,9.70361,0,clear
-T23,Pro_Right,wrist,0.0,64.47845,0.0,clear
-T23,Pro_Left,wrist,0.0,64.43702,0.0,clear
+T23,Pro_Right,wrist,0.0,64.47026,0.0,clear
+T23,Pro_Left,wrist,0.0,64.43799,0.0,clear
 T26,wuji_379.step,inner,0.0,4.56991,0.0,clear
 T26,wuji_380.step,inner,0.0,4.563,0.0,clear
 T26,wuji_571.step,inner,0.0,4.56991,0.0,clear

@@ -8,6 +8,8 @@ The matching arm and tool plates meet on a flat circular face. Four keyed tongue
 
 Use **Explode** to back out the four screws and separate the plates. Select **Section** to look into the sockets. **Face view** produces a full-size comparison sheet for the selected native hole patterns.
 
+[Try RM75-B with a left WUJI Hand 2.3](https://rovanji-pku.github.io/HandPack/?system=r66&arm=realman-rm75-b&hand=wuji-hand-2-3-l&handMount=direct&view=pair&mate=1&gap=55). **Mating part** shows original interface surfaces in bronze where a matching registered visual is available. The device bodies remain independent previews. The [orientation tests](../manual/test_frames.py) preserve the original handedness.
+
 ## How much smaller?
 
 ![Same-scale view of the S68 four corners and R66 circular pair on a RealMan wrist and Dex3 palm](comparison.jpg)
@@ -64,6 +66,7 @@ Use the [STEP assembly](examples/R66_A01_T02.step) to check the stack. Threads a
 - [40 part checks](checks.json) cover STEP and mesh geometry, nut loading, smooth shank and head paths, bearing seats, straight bit approach and the retained native features.
 - [279 assembled pairs](pairs.csv) compare all nine arm sides and 31 tool sides. The nominal intersection threshold is 0.0001 mm³.
 - [Insertion checks](paths.csv) cover all families paired with reference A01 or T02. They sample six gaps, check the seating stop and deliberately turn the opposite plate by 90°, 180° and 270°.
+- [Arm mesh checks](../manual/wrist-mesh.csv) include PiPER, its H, L and X variants and NERO. [OmniHand Pro checks](../adapters/results/pro_wrist.json) include the surrounding wrist shells.
 - [Registered part checks](references.csv) match the accessible reference solids and the side driver clearance. A surface-only entry has no solid intersection result. A clearance-only mesh can be part of a larger assembly and may not touch the plate itself.
 
 Run from the repository root with Python 3.12 and the [CAD dependencies](requirements.txt).

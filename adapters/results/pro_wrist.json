@@ -1,0 +1,127 @@
+{
+  "gaps_mm": [
+    10,
+    7,
+    4,
+    2,
+    1,
+    0.2,
+    0.005
+  ],
+  "results": [
+    {
+      "hand": "Pro_Right",
+      "system": "C05",
+      "plate": "T38P",
+      "solid_indices": [
+        0,
+        31,
+        35,
+        36,
+        37,
+        38
+      ],
+      "approach_max_mm3": 0.0,
+      "overtravel_mm3": 63.8653,
+      "tool_path_mm3": 0.0,
+      "head_stop_min_mm3": 0.67628,
+      "lip_control_mm3": 261.3817,
+      "shell_control_sum_mm3": 212.278
+    },
+    {
+      "hand": "Pro_Right",
+      "system": "R66",
+      "plate": "T23",
+      "solid_indices": [
+        0,
+        31,
+        35,
+        36,
+        37,
+        38
+      ],
+      "approach_max_mm3": 0.0,
+      "overtravel_mm3": 63.7946,
+      "tool_path_mm3": 0.0,
+      "head_stop_min_mm3": 0.67628,
+      "lip_control_mm3": 261.3817,
+      "shell_control_sum_mm3": 212.278
+    },
+    {
+      "hand": "Pro_Right",
+      "system": "S68",
+      "plate": "T23",
+      "solid_indices": [
+        0,
+        31,
+        35,
+        36,
+        37,
+        38
+      ],
+      "approach_max_mm3": 0.0,
+      "overtravel_mm3": 63.7924,
+      "tool_path_mm3": 0.0,
+      "head_stop_min_mm3": 0.67628,
+      "lip_control_mm3": 261.3817,
+      "shell_control_sum_mm3": 212.278
+    },
+    {
+      "hand": "Pro_Left",
+      "system": "C05",
+      "plate": "T38P",
+      "solid_indices": [
+        34,
+        35,
+        39,
+        30,
+        31,
+        32
+      ],
+      "approach_max_mm3": 0.0,
+      "overtravel_mm3": 63.8056,
+      "tool_path_mm3": 0.0,
+      "head_stop_min_mm3": 0.67628,
+      "lip_control_mm3": 261.3918,
+      "shell_control_sum_mm3": 540.654
+    },
+    {
+      "hand": "Pro_Left",
+      "system": "R66",
+      "plate": "T23",
+      "solid_indices": [
+        34,
+        35,
+        39,
+        30,
+        31,
+        32
+      ],
+      "approach_max_mm3": 0.0,
+      "overtravel_mm3": 63.7367,
+      "tool_path_mm3": 0.0,
+      "head_stop_min_mm3": 0.67628,
+      "lip_control_mm3": 261.3918,
+      "shell_control_sum_mm3": 540.654
+    },
+    {
+      "hand": "Pro_Left",
+      "system": "S68",
+      "plate": "T23",
+      "solid_indices": [
+        34,
+        35,
+        39,
+        30,
+        31,
+        32
+      ],
+      "approach_max_mm3": 0.0,
+      "overtravel_mm3": 63.7364,
+      "tool_path_mm3": 0.0,
+      "head_stop_min_mm3": 0.67628,
+      "lip_control_mm3": 261.3918,
+      "shell_control_sum_mm3": 540.654
+    }
+  ]
+}

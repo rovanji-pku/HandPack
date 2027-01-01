@@ -1,0 +1,11 @@
+system,plate,reference,positions,approach_max_mm3,overtravel_mm3,shafts_mm3,side_driver_mm3,result
+R66,A04,piper_28,7,0.0,16.686989,0.0,0.0,clear
+S68,A04,piper_28,7,0.0,16.686989,0.0,,clear
+R66,A03,piper_49,7,0.0,18.167905,0.0,0.0,clear
+S68,A03,piper_49,7,0.0,18.167905,0.0,,clear
+R66,A03,piper_69,7,0.0,29.449206,0.0,0.0,clear
+S68,A03,piper_69,7,0.0,29.449206,0.0,,clear
+R66,A03,piper_89,7,0.0,29.44659,0.0,0.0,clear
+S68,A03,piper_89,7,0.0,29.44659,0.0,,clear
+R66,A03,piper_109,7,0.0,29.444176,0.0,0.0,clear
+S68,A03,piper_109,7,0.0,29.444176,0.0,,clear

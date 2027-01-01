@@ -34,7 +34,7 @@ def kitcase(folder, row):
         s = check(ShapeFix_Solid().SolidFromShell(sh))
     if k == "T19":
         s = TopExp_Explorer(s, TopAbs_SOLID).Current()
-    return native.mirror_z(reference.align(s, origin, axis, clock))
+    return reference.align(s, origin, axis, clock)
 
 
 def body(job):
@@ -53,13 +53,8 @@ def body(job):
         s = kitcase(args.parts, case)
     elif kind == "wrist":
         name, k, *_ = case
-        s = native.mirror_z(
-            rot(
-                wrist_fit.get_wrist(
-                    args.tool_cache or args.hands, case, bool(args.tool_cache)
-                ),
-                case[-1],
-            )
+        s = wrist_fit.mounted_wrist(
+            args.tool_cache or args.hands, case, bool(args.tool_cache)
         )
     elif kind == "inner":
         name, k = case["file"], case["plate"]

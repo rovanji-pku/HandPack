@@ -47,10 +47,24 @@ def get_wrist(folder, case, cached):
     return s
 
 
+def mounted_wrist(folder, case, cached):
+    """Convert the cached positive-depth datum to the physical wrist frame.
+
+    The cable window on T21 faces +Y. T23 follows the manufacturer's
+    D flat and T22 keeps its physical +X direction. All moves are rigid.
+    """
+    return orient_wrist(get_wrist(folder, case, cached), case)
+
+
+def orient_wrist(part, case):
+    v = rot(part, case[-1])
+    return turn(v, (1, 0, 0) if case[1] == "T22" else (0, 1, 0), 180)
+
+
 def check_wrist(folder, case, cached):
     name, k, i, origin, angle, clock = case
     p = BY_ID[k]
-    body = rot(get_wrist(folder, case, cached), clock)
+    body = mirror_z(mounted_wrist(folder, case, cached))
     part = mirror_z(load(k))
     t = height(p)
     distances = (8, 5, 3, 1, 0.25, 0.005)

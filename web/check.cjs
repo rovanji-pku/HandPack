@@ -175,6 +175,55 @@ const r = HP.initial(data, "?system=r66");
 assert.equal(HP.span(r, "arm") + HP.span(r, "tool"), 21);
 assert.equal(HP.plate(r, "arm").id, "A01");
 assert.equal(HP.plate(r, "tool").id, "T02");
+for (const system of ["s68", "r66"]) {
+  let linked = 0;
+  for (const m of data[system].models)
+    for (const route of m.routes) {
+      const key = m.side === "arm" ? "arm" : "hand";
+      const state = HP.initial(
+        data,
+        "system=" +
+          system +
+          "&" +
+          key +
+          "=" +
+          m.slug +
+          "&" +
+          key +
+          "Mount=" +
+          route.slug +
+          "&view=plate&mate=1",
+      );
+      const fit = HP.contact(state, m.side);
+      if (!fit) continue;
+      linked++;
+      const meta = route.mating || HP.plate(state).mating;
+      assert(fit.key === meta.key || fit.key === meta.left);
+      assert.equal(fit.roll, (HP.plate(state).clock || 0) + (meta.roll || 0));
+      assert(
+        Math.abs(Math.abs(HP.referencePose(state, m.side).dz) - HP.span(state, m.side) - 0.005) <
+          1e-6,
+      );
+      const ref = data.c05.models.find((c) => c.slug === m.equivalent);
+      assert(
+        ref?.routes.some((r) => r.refs.includes(fit.key)),
+        m.slug,
+      );
+    }
+  assert.equal(linked, 23);
+  for (const [slug, side, id] of [
+    ["wuji-hand-2-1", "l", "wuji_379"],
+    ["wuji-hand-2-2", "r", "wuji_572"],
+    ["wuji-hand-2-3-l", "l", "wuji_632"],
+    ["wuji-hand-2-3-r", "r", "wuji_636"],
+  ]) {
+    const state = HP.initial(
+      data,
+      "system=" + system + "&hand=" + slug + "&handMount=direct&lr=" + side,
+    );
+    assert.equal(HP.contact(state, "tool").key, id);
+  }
+}
 const keyframes = require("./station.cjs");
 assert.equal(keyframes.length, 101);
 for (const name of ["station", "section"]) {

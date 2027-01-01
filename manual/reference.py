@@ -26,38 +26,36 @@ CASES = [
     ("ry-h1-16-a2_2.step", "T11", (0, 0, 0), "X", 0, 3, 3),
     ("ry-h2_2.step", "T11", (0, 0, 0), "X", 0, 3, 3),
     ("ry-h5_2.step", "T11", (0, 0, 0), "X", 0, 3, 3),
-    # The six radial bores are periodic. Clock the non-round opening as on the
-    # mounted ring. The local X rotation in align() reverses the sign of Y.
-    ("ry-h2-a1_2.step", "T12", (0, 0, 5), "-Z", 90, 1.95, 2),
-    ("ry-h2-w0611_2.step", "T12", (0, 0, 5), "-Z", 90, 1.95, 2),
-    ("ry-h6_2.step", "T13", (0, 0, 5), "-Z", 180, 1.95, 2),
-    ("ry-h7_1.step", "T14", (-2, 0, 0), "X", 0, 2, 14),
+    # The six radial bores repeat. Locate the non-round opening as installed.
+    ("ry-h2-a1_2.step", "T12", (0, 0, 5), "-Z", -90, 1.95, 2),
+    ("ry-h2-w0611_2.step", "T12", (0, 0, 5), "-Z", -90, 1.95, 2),
+    ("ry-h6_2.step", "T13", (0, 0, 5), "-Z", 0, 1.95, 2),
+    ("ry-h7_1.step", "T14", (-2, 0, 0), "X", -14.833, 2, 14),
     ("omni1_0.step", "T09", (2.5, 0, 0), "X", 0, 6, 10.7),
-    ("revo0_1.stp", "T05", (0, -5, 0), "Y", -90, 2.38, 2.25),
+    ("revo0_1.stp", "T05", (0, -5, 0), "Y", 90, 2.38, 2.25),
     ("revo1_1.stp", "T06", (0.0147, -3, -0.0147), "Y", 0, 2.38, 2.25),
     ("wuji_55.step", "T07", (0, 0, 0), "Z", 0, 6, 3.2),
     ("wuji_254.step", "T08", (52.408, -2.1322, -54.478), "Z", 0, 6, 1.8),
     ("wuji_437.step", "T08", (52.408, -2.1322, -54.478), "Z", 0, 6, 1.8),
     ("wuji_630.step", "T08", (52.408, -2.1322, -54.478), "Z", 0, 6, 1.8),
-    ("ry-j1-0102-110_1.step", "T15", (0, 0, 0), "Y", 90, 2.3, 3.5),
+    ("ry-j1-0102-110_1.step", "T15", (0, 0, 0), "Y", 0, 2.3, 3.5),
     ("ry-j1-0102-90_0.step", "T16", (-66.0882, 3.6786, 953.0716), "Z", 0, 0, 0),
     ("ry-j1-0102-120_0.step", "T19", (-80.4254, -39.8387, 1000), "-Y", 0, 4, 10),
 ]
 
 
 def align(s, origin, axis, clock):
+    """Place unmodified vendor geometry in the assembled frame, hand at -Z."""
     s = offset(s, *[-v for v in origin])
     if axis == "X":
-        s = turn(s, (1, 1, 1), -120)
-    elif axis == "-Z":
-        s = turn(s, (1, 0, 0), 180)
-    elif axis == "Y":
-        s = turn(s, (1, 0, 0), 90)
-    elif axis == "-Y":
+        s = turn(turn(s, (1, 1, 1), -120), (1, 0, 0), 180)
+    elif axis in ("Y", "Y-face"):
         s = turn(s, (1, 0, 0), -90)
-    elif axis == "Y-face":
-        s = mirror_z(turn(s, (1, 0, 0), -90))
-    elif axis != "Z":
+    elif axis == "-Y":
+        s = turn(s, (1, 0, 0), 90)
+    elif axis == "Z":
+        s = turn(s, (1, 0, 0), 180)
+    elif axis != "-Z":
         raise ValueError(axis)
     return rot(s, clock)
 
@@ -84,7 +82,9 @@ def examine(job):
     if k == "T19":
         # Only the rear mounting plate is present at this station in the source.
         src = TopExp_Explorer(src, TopAbs_SOLID).Current()
-    body = align(src, origin, axis, clock)
+    # Apply the same depth convention to both the plate and its reference
+    # when testing with the positive-depth probes below.
+    body = mirror_z(align(src, origin, axis, clock))
     # A 5 micron offset separates coincident faces. A deliberate overtravel
     # tests that material really seats on the datum.
     v = overlap(part, offset(body, z=seat + 0.005))

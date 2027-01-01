@@ -115,6 +115,31 @@ def manual_alias(name, side, auto):
     return ""
 
 
+# Explicit native reference mappings. Sharing a bolt circle by itself is
+# insufficient. The C05 assets use the source frame checked by the direct
+# registrations, before R66 clocking. Left and right are separate records.
+DIRECT_REFS = {
+    ("realman-rm75-b", "A01"): ["rm_263"],
+    ("realman-gen62", "A02"): ["rm_131"],
+    ("realman-eco62-b-41-wrist", "A02"): ["rm_3"],
+    ("realman-gen72-62-wrist", "A09"): ["rm_150"],
+    ("agilex-nero", "A04"): ["piper_28"],
+    ("agilex-piper", "A03"): ["piper_49"],
+    ("agilex-piper-h-check-tap", "A03"): ["piper_69"],
+    ("agilex-piper-l-check-tap", "A03"): ["piper_89"],
+    ("agilex-piper-x-check-tap", "A03"): ["piper_109"],
+    ("wuji-hand-direct-adapter-mount", "T07"): ["wuji_55"],
+    ("wuji-hand-2-1", "T08"): ["wuji_254"],
+    ("wuji-hand-2-2", "T08"): ["wuji_437"],
+    ("wuji-hand-2-3-l", "T08"): ["wuji_630"],
+    ("wuji-hand-2-3-r", "T08"): ["wuji_630"],
+    ("wuji-hand-2-1", "T26"): ["wuji_380", "wuji_379"],
+    ("wuji-hand-2-2", "T26"): ["wuji_572", "wuji_571"],
+    ("wuji-hand-2-3-r", "T27"): ["wuji_636"],
+    ("wuji-hand-2-3-l", "T28"): ["wuji_632"],
+}
+
+
 def load_manual(c):
     html = text(M / "index.html")
     ds = json.loads(html.split('id="geometry">', 1)[1].split("</script>", 1)[0])
@@ -195,6 +220,11 @@ def load_manual(c):
                 report="manual/" + row["report"] if row["report"] else "",
                 label=name,
             )
+            if (modelID, k) in DIRECT_REFS:
+                ids = DIRECT_REFS[modelID, k]
+                r["mating"] = dict(key=ids[0], roll=0)
+                if len(ids) > 1:
+                    r["mating"]["left"] = ids[1]
             assert all(v["slug"] != mode for v in models[modelID]["routes"]), (name, k)
             models[modelID]["routes"].append(r)
     return dict(

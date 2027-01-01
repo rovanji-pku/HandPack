@@ -17,6 +17,8 @@ def evidence(p, name):
             )
         ):
             return "Wrist STEP", "arm-step.csv"
+        if k in {"A03", "A04"}:
+            return "Wrist mesh", "wrist-mesh.csv"
         if name.startswith(("AgileX", "Franka")):
             return "Hole centers", "mesh-axes.csv"
         return "Drawing gauge", "arm-gauges.csv"
