@@ -236,7 +236,7 @@ Side bores Ø3.4, 4.5 from the device seat. Azimuths (°) 15, 105, 135, 225, 255
 
 Ruiyan RY-H2-A1, Ruiyan RY-H2-W0611
 
-Clearance Ø2.8 for intended M2.5. Head pocket Ø5.1 × 2.5 deep. Confirm head type. Start 30° from +X, pitch 60°. Central opening Ø17.5.
+Clearance Ø2.8 for intended M2.5. Head pocket Ø5.1 × 2.5 deep. Confirm head type. Start 30° from +X, pitch 60°. 6 inner guides, reach 3.65. Six tapered guards, reach 2.05. Guide outlines 0.5 into the wrist. Central opening Ø17.5.
 
 ## T20D
 
@@ -246,7 +246,7 @@ Clearance Ø2.8 for intended M2.5. Head pocket Ø5.1 × 2.5 deep. Confirm head t
 
 Ruiyan RY-H6
 
-Clearance Ø2.25 for intended M2. Head pocket Ø4 × 2 deep. Confirm head type. Start 0° from +X, pitch 60°. Central opening Ø14.
+Clearance Ø2.25 for intended M2. Head pocket Ø4 × 2 deep. Confirm head type. Start 0° from +X, pitch 60°. 4 inner guides, reach 1.08. Six tapered guards, reach 1.35. Guide outlines 0.5 into the wrist. Terminal relief Ø16.4 × 3.65. Central opening Ø12.
 
 ## T18W
 

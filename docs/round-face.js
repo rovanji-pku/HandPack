@@ -64,6 +64,14 @@ function roundSheet(arm, tool, names, db) {
         }
       }
     }
+    if (p.pads) {
+      text(12, cy + 30, p.cage.inner_angles.length + " inner arcs", 3.3, 700);
+      text(12, cy + 37, "at 0.5 depth");
+      for (const loop of p.pads) {
+        const pts = loop.map(([x, y]) => [n(cx + flip * x), n(cy - y)].join(",")).join(" ");
+        out.push('<polygon points="' + pts + '" fill="none" stroke="#087569" stroke-width=".17"/>');
+      }
+    }
     if (p.sections) {
       text(12, cy + 30, p.liners.angle === 0 ? "Round end +X" : "Round end +Y", 3.3, 700);
       text(12, cy + 37, p.liners.reach + " rail depth");

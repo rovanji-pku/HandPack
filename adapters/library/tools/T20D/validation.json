@@ -5,9 +5,9 @@
  "key": "T20D",
  "side": "tool",
  "step_ok": true,
- "plate_g_7075": 68.053,
+ "plate_g_7075": 68.912,
  "assembly_face_z_mm": -29.0,
- "z_min": -29.0123,
+ "z_min": -30.3582,
  "z_max": -23.4877,
  "signal_only": true
 }

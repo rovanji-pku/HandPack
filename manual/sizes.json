@@ -225,15 +225,15 @@
   },
   {
     "id": "T24",
-    "cc": 44.18,
-    "triangles": 14702,
+    "cc": 46.11,
+    "triangles": 16046,
     "bed": "joint",
     "height": 10
   },
   {
     "id": "T25",
-    "cc": 43.12,
-    "triangles": 15134,
+    "cc": 44.24,
+    "triangles": 16106,
     "bed": "joint",
     "height": 10
   },

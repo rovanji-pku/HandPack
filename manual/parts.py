@@ -10,7 +10,7 @@ from OCP.BRepBuilderAPI import (
     BRepBuilderAPI_Transform,
 )
 from OCP.BRepOffsetAPI import BRepOffsetAPI_ThruSections
-from handpack.ring_support import reinforce, bare_socket
+from handpack.ring_support import reinforce, bare_socket, guide_palm
 from handpack.kernel import (
     P,
     offset,
@@ -347,6 +347,8 @@ def native(s, p, t):
     if "boss" in p:
         d, h = p["boss"]
         s = cut(s, cyl(d / 2, end - h, end + 1))
+    if "cage" in p:
+        s = guide_palm(s, p["cage"], end, mirror_z)
     if "slot" in p:
         a, w, h = p["slot"]
         s = cut(s, rot(box(0, -w / 2, t - h, 60, w, h + 1), a))

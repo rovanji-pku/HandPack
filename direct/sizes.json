@@ -326,8 +326,8 @@
     "outside_mm": 66.0,
     "height_mm": 10,
     "clock_deg": 0.0,
-    "volume_cc": 29.92,
-    "triangles": 12504
+    "volume_cc": 31.843,
+    "triangles": 13848
   },
   {
     "id": "T25",
@@ -336,8 +336,8 @@
     "outside_mm": 66.0,
     "height_mm": 10,
     "clock_deg": 0.0,
-    "volume_cc": 30.47,
-    "triangles": 12834
+    "volume_cc": 31.586,
+    "triangles": 13806
   },
   {
     "id": "T26",

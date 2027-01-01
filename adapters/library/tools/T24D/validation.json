@@ -5,9 +5,9 @@
  "key": "T24D",
  "side": "tool",
  "step_ok": true,
- "plate_g_7075": 66.788,
+ "plate_g_7075": 68.757,
  "assembly_face_z_mm": -29.0,
- "z_min": -29.0123,
+ "z_min": -32.6566,
  "z_max": -23.4877,
  "signal_only": true
 }

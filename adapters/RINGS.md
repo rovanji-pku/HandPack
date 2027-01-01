@@ -39,6 +39,25 @@ The straight rails leave 0.18 mm per side on C05 and 0.35 mm on the printed plat
 
 Seat the parts without force. The six radial holes sit 2.2 mm from the face. Verify that the original Ø2.05 features accept M2.5 threads. The 6 mm trial screw has 1.85 mm of nominal entry. Check thread depth before choosing the production screw.
 
+## Ruiyan H2 and H6 after ring removal
+
+[H2 A1](https://rovanji-pku.github.io/HandPack/?system=r66&hand=ruiyan-ry-h2-a1&handMount=direct&view=plate) · [H2 W0611](https://rovanji-pku.github.io/HandPack/?hand=ruiyan-ry-h2-w0611&handMount=direct&view=plate) · [H6 S611](https://rovanji-pku.github.io/HandPack/?system=r66&hand=ruiyan-ry-h6-s611&handMount=direct&view=plate) · [Seating and offset checks](results/palm_guides.json)
+
+![R66 for H2, with the original ring on the left and after removal on the right](h2-seats.jpg)
+
+**H2 A1 and W0611.** On the left, R66 T12 fits the original ring. On the right, R66 T24 reaches the palm directly. Six inner arcs enter the spaces between the screw bosses. The outside widens toward the palm, so each guard opens gradually toward its tip. The printed seat spreads over the exposed rim while keeping the original 1.4 mm step height.
+
+![Automatic H6 plates, T20 on the left and T20D on the right](h6-seats.jpg)
+
+**H6 S611.** T20 retains the ring. T20D receives the exposed connector. Four short arcs fit inside the wrist at 58°, 122°, 238° and 302°. Each has a corresponding support outside. Two more outer pads limit lateral movement. The inner arcs continue through the recess to a solid root. The terminal is 3.30 mm proud of the seat. The recess is 3.65 mm deep on C05 and 3.90 mm on the printed parts.
+
+| Bare face | Automatic | R66 and S68 | Inner depth | Radial clearance at the inner arc, metal / print | Axial holes |
+| --- | --- | --- | ---: | ---: | --- |
+| H2 A1 or W0611 | [T24D](library/tools/T24D/plate.step) | [T24](../manual/INDEX.md#t24) | 3.65 | 0.20 / 0.35 | 6 × M2.5 on Ø24, first at 30° |
+| H6 S611 | [T20D](library/tools/T20D/plate.step) | [T25](../manual/INDEX.md#t25) | 1.08 | 0.20 / 0.35 | 6 × M2 on Ø20, first at 0° |
+
+All nine installations use the exposed original STEP components, including the H6 terminal. The [check](source/palm_check.py) samples ten axial positions, checks the screw-core paths and tests lateral offsets in ±X and ±Y before inserting the screws. Offsets of 0.08 mm cleared the guides. A 0.95 mm offset produced an interference in every direction. These two samples describe the bare wrist at nominal dimensions. Measure clearance, thread engagement and the connector on a physical unit.
+
 ## PiPER two-finger gripper
 
 [Retain the converter in 3D](https://rovanji-pku.github.io/HandPack/?hand=agilex-piper-stock-two-finger&handMount=keep&view=plate&mate=1&cut=1) · [Remove it in 3D](https://rovanji-pku.github.io/HandPack/?hand=agilex-piper-stock-two-finger&handMount=direct&view=plate&mate=1&cut=1) · [Four mounting paths](results/piper_support.json)

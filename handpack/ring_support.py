@@ -145,3 +145,67 @@ def bare_socket(s, post, bore, z, mirror=None):
             q = rot(relief, 90 * (1 - sign))
             s = cut(s, offset(mirror(q) if mirror else q, z=z))
     return clean(s)
+
+
+def palm_guides(profile):
+    """Inner segments avoid screw bosses. Tapered guards clear the widening palm."""
+    a, b = profile["radii"]
+    h = profile["inner_depth"]
+    span = profile["inner_span"]
+    heel = profile["root"]
+    inner = rev(
+        [
+            (a, heel),
+            (a, -h + 0.18),
+            (a + 0.18, -h),
+            (b - 0.20, -h),
+            (b, -h + 0.20),
+            (b, heel),
+        ],
+        span,
+    )
+    for t in profile["inner_angles"]:
+        yield rot(inner, t - span / 2)
+    h = profile["outer_depth"]
+    r = profile["outer_radius"]
+    span = profile["outer_span"]
+    for t, start, slope in profile["outer"]:
+        end = start + slope * h
+        assert r - end > 1.5
+        guard = rev(
+            [
+                (start, 0.28),
+                (start, 0),
+                (end - 0.18 * slope, -h + 0.18),
+                (end + 0.18, -h),
+                (r - 0.32, -h),
+                (r, -h + 0.32),
+                (r, 0.28),
+            ],
+            span,
+        )
+        yield rot(guard, t - span / 2)
+
+
+def guide_palm(s, cage, z, reflect=None):
+    for item in palm_guides(cage):
+        q = reflect(item) if reflect else item
+        s = fuse(s, offset(q, z=z))
+    return clean(s)
+
+
+def palm_outlines(p):
+    """Plan at 0.50 mm into the wrist. Guide axes remain in the assembly frame."""
+
+    def arc(t, span, r1, r2):
+        ticks = [radians(t + span * (i / 12 - 0.5)) for i in range(13)]
+        return [
+            (round(r * cos(a), 5), round(r * sin(a), 5))
+            for r, angles in [(r1, ticks), (r2, reversed(ticks))]
+            for a in angles
+        ]
+
+    return [arc(t, p["inner_span"], *p["radii"]) for t in p["inner_angles"]] + [
+        arc(t, p["outer_span"], base + 0.5 * slope, p["outer_radius"])
+        for t, base, slope in p["outer"]
+    ]

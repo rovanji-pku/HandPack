@@ -74,6 +74,7 @@ def add(name, mat, v, f):
     bm = bmesh.new()
     bm.from_mesh(me)
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0000001)
+    bm.normal_update()
     for a in bm.faces:
         a.smooth = True
     for e in bm.edges:
@@ -83,6 +84,10 @@ def add(name, mat, v, f):
     q = bpy.data.objects.new(name, me)
     s.collection.objects.link(q)
     q.data.materials.append(mat)
+    if "--wrists" in sys.argv:
+        # Keep the supplier-side pockets on their actual tessellation. A
+        # geometry bevel can distort very narrow coplanar triangles.
+        return
     bevel = q.modifiers.new("Light edge roll", "BEVEL")
     bevel.width = 0.000083
     bevel.segments = 3
@@ -210,7 +215,63 @@ def fit_photo():
     render("fit/stations.jpg", 1728, 768, 0.110, (0.018, -0.192, 0.167), (0, 0, 0.009))
 
 
-if "--fit" in sys.argv:
+def wrist_photos():
+    s.view_settings.exposure = -0.92
+    marine = mat("C05 green", (0.020, 0.172, 0.182), 0.52, 0.33)
+    porcelain = mat("Pearl silver", (0.53, 0.565, 0.57), 0.57, 0.31)
+    for m in [marine, porcelain]:
+        nodes = m.node_tree.nodes
+        edge = nodes.new("ShaderNodeBevel")
+        edge.inputs["Radius"].default_value = 0.000063
+        edge.samples = 5
+        m.node_tree.links.new(
+            edge.outputs["Normal"], nodes.get("Principled BSDF").inputs["Normal"]
+        )
+    # Same camera and scale across both mounting choices.
+    for name, rows in [
+        ("h2", [("r66", "T12"), ("r66", "T24")]),
+        ("h6", [("c05", "T20"), ("c05", "T20D")]),
+    ]:
+        for i, (tag, k) in enumerate(rows):
+            if tag == "r66":
+                f0 = next((out / "print").glob("*_" + k + ".stl"))
+            else:
+                f0 = out.parent / "adapters" / "library" / "tools" / k / "plate.stl"
+            t = np.fromfile(
+                f0, dtype=[("n", "<3f4"), ("v", "<9f4"), ("extra", "<u2")], offset=84
+            )
+            v = t["v"].reshape(-1, 3).astype(float)
+            f = np.arange(len(v)).reshape(-1, 3)
+            if tag == "c05":
+                v = v @ np.diag([1.0, -1.0, -1.0])
+            v[:, 2] -= v[:, 2].min()
+            a = 38.1 if tag == "r66" else 44.2
+            add(
+                k,
+                porcelain if tag == "r66" else marine,
+                v + [a * (2 * i - 1), 0, 0.006],
+                f,
+            )
+        render(
+            "../adapters/" + name + "-seats.jpg",
+            1728,
+            812,
+            0.178,
+            (0, -0.164, 0.256),
+            (0, 0, 0.008),
+        )
+        for item in list(s.objects):
+            if (
+                item.type == "MESH"
+                and item.data.materials
+                and item.data.materials[0] != ground
+            ):
+                bpy.data.objects.remove(item, do_unlink=True)
+
+
+if "--wrists" in sys.argv:
+    wrist_photos()
+elif "--fit" in sys.argv:
     fit_photo()
 else:
     stack("r66", "A01", "T02", -88, -10, 9)

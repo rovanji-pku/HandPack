@@ -51,6 +51,7 @@ python adapters/source/piper_check.py /path/to/reference-files
 python adapters/source/socket_check.py /path/to/reference-files
 python adapters/source/o12_check.py /path/to/reference-files
 python adapters/source/retained_check.py /path/to/reference-files
+python adapters/source/palm_check.py /path/to/reference-files
 ```
 
 For a smaller check, supply the named reference parts only. Use a separate output so that the full report stays intact.
@@ -68,6 +69,7 @@ python -m pip install playwright
 python -m playwright install chromium
 python adapters/tests/web.py
 blender --background --factory-startup --python adapters/source/studio.py
+blender --background --factory-startup --python direct/render.py -- --wrists
 ```
 
 The web test uses Edge on Windows and bundled Chromium elsewhere. It opens the file offline, switches language, checks fit options and compares downloaded files byte for byte. Set `BROWSER_CHANNEL` to another installed Playwright channel if needed. The still uses Blender 4.5 and the meshes from the CAD build.

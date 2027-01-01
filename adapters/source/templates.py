@@ -173,6 +173,14 @@ def spec(s):
             a.append("Use only the subset of M4 holes exposed by the retained ring.")
         if k == "A80":
             a.append("Crown includes the offset neck. Check the wrist moment.")
+    if "cage" in s:
+        cage = s["cage"]
+        a.append(
+            f"{len(cage['inner_angles'])} inner guides, reach {cage['inner_depth']}. Six tapered guards, reach {cage['outer_depth']}."
+        )
+        a.append("Guide outlines 0.5 into the wrist.")
+        if k == "T20D":
+            a.append("Terminal relief Ø16.4 × 3.65.")
     if "male" in s:
         a.append(
             "Register Ø" + fmt(s["male"][0]) + " × " + fmt(s["male"][1]) + " high."
@@ -241,6 +249,13 @@ def entities(s):
     if s.get("lip"):
         for d in s["lip"][:2]:
             C("RELIEF", 0, 0, d)
+    if "cage" in s:
+        from handpack.ring_support import palm_outlines
+
+        for contour in palm_outlines(s["cage"]):
+            poly("GUIDE", contour)
+        if k == "T20D":
+            C("RELIEF", 0, 0, s["window"][0])
     if "liners" in s:
         from handpack.ring_support import outlines
 

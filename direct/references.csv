@@ -61,9 +61,9 @@ T26,wuji_571.step,inner,0.0,4.56991,0.0,clear
 T26,wuji_572.step,inner,0.0,4.563,0.0,clear
 T28,wuji_632.step,inner,0.0,7.9359,0,clear
 T27,wuji_636.step,inner,0.0,7.93591,0,clear
-T24,full_ry-h2-a1.step,inner,0.0,3.49896,0,clear
-T24,full_ry-h2-w0611.step,inner,0.0,3.49695,0,clear
-T25,full_ry-h6.step,inner,0.0,7.80391,0.0,clear
+T24,full_ry-h2-a1.step,inner,0.0,14.7204,0,clear
+T24,full_ry-h2-w0611.step,inner,0.0,14.71189,0,clear
+T25,full_ry-h6.step,inner,0.0,14.95644,0.0,clear
 A01,link_7.STL,mesh,0.0,99.39882,0.0,clear
 T01,flange.stl,mesh,0.0,82.36984,0.0,clear
 T01,gripper_base.stl,mesh,0.0,0.0,0.0,clearance only

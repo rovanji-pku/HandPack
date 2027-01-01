@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from handpack.cartridge import *
-from handpack.ring_support import reinforce, bare_socket
+from handpack.ring_support import reinforce, bare_socket, guide_palm
 from handpack.assembly_step import Assembly, COLS
 from handpack.coupler import assemble, common_parts
 
@@ -457,7 +457,9 @@ def tool_plate(s):
             ),
         )
     if k == "T20D":
-        a = cut(a, cyl(8.2, z - 0.1, z + 3.65))
+        a = cut(a, cyl(s["window"][0] / 2, z - 0.1, z + s["window"][1]))
+    if "cage" in s:
+        a = guide_palm(a, s["cage"], z)
     return clean(a)
 
 

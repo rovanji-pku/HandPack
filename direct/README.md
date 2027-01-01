@@ -41,6 +41,8 @@ The side screws do not replace the original fasteners at the arm and tool. R66 c
 
 The two halves of the joint need the same R66 interface. Device-side lips vary by wrist. On T12 and T13, the exposed ring sits between an outer cup, two straight rails and a short tapered pad. Leave the original axial screws installed. Check the [opening direction and cable gauges](../adapters/RINGS.md#ruiyan-h2-and-h6-with-the-original-ring) before trying the radial fasteners. T01 supports the PiPER converter on both sides of its grooved rim. For T21 and T22, fit the bare wrist between the concentric pilots and the outer cuff.
 
+Removing the H2 or H6 ring exposes a different mounting face. [See the side-by-side comparison](../adapters/RINGS.md#ruiyan-h2-and-h6-after-ring-removal). On T24, six separate arcs pass between the screw bosses. On T25, four shorter guides leave the H6 connector free.
+
 ### Bare A and B wrists
 
 | Device | Plate | Side screw axes | Matching part |

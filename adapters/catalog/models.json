@@ -2486,8 +2486,8 @@
         "refs": [
           "full_ry-h2-a1"
         ],
-        "note": "The exposed six holes are rotated 30° from the ring. Use clearance bores toward the hand.",
-        "note_zh": "拆圈后六孔转过 30°，从板侧向手内拧入。"
+        "note": "The exposed six holes are rotated 30° from the ring. Use clearance bores toward the hand. Match the six inner supports to the spaces between the screw bosses.",
+        "note_zh": "拆圈后六孔转过 30°，从板侧向手内拧入。六段内弧对应螺钉座之间的空腔。"
       }
     ],
     "id": "tool-ruiyan-ry-h2-a1"
@@ -2519,8 +2519,8 @@
         "refs": [
           "full_ry-h2-w0611"
         ],
-        "note": "The six-hole pattern clocks by 30°. Check the shallower 4.5 mm core depth on this version.",
-        "note_zh": "拆圈后转 30°，本款底孔深度仅约 4.5 mm。"
+        "note": "The six-hole pattern clocks by 30°. Check the shallower 4.5 mm core depth on this version. Match the six inner supports to the spaces between the screw bosses.",
+        "note_zh": "拆圈后转 30°，本款底孔深度仅约 4.5 mm。六段内弧对应螺钉座之间的空腔。"
       }
     ],
     "id": "tool-ruiyan-ry-h2-w0611"
@@ -2584,8 +2584,8 @@
         "refs": [
           "full_ry-h6"
         ],
-        "note": "Seat on the hand with the projecting connector in its relief. Limit entry to the verified thread.",
-        "note_zh": "凸出的接头落入避让腔后贴面，复核短螺纹。"
+        "note": "Seat on the hand with the projecting connector in its relief. Limit entry to the verified thread. Four pads straddle the terminal. Check the Ø12 passage.",
+        "note_zh": "凸出的接头落入避让腔后贴面，复核短螺纹。四片短弧避开端子，走线孔 Ø12。"
       }
     ],
     "id": "tool-ruiyan-ry-h6"

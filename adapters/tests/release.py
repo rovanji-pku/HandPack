@@ -164,6 +164,34 @@ def records():
     for t in rows(res / "access.csv"):
         assert float(t["entry_mm"]) > 0 and float(t["interference_mm3"]) < 1e-4
         assert (ROOT / "library/access" / (t["plate"] + ".step")).exists()
+    bare = data(res / "palm_guides.json")
+    assert len(bare["gaps_mm"]) == 10 and len(bare["results"]) == 9
+    assert bare["lateral_test_mm"] == [0.08, 0.95]
+    assert {(r["reference"], r["system"]) for r in bare["results"]} == set(
+        itertools.product(
+            ["full_ry-h2-a1", "full_ry-h2-w0611", "full_ry-h6"], ["C05", "R66", "S68"]
+        )
+    )
+    for r in bare["results"]:
+        assert (
+            r["axes"] == 6 and r["stop_mm3"] > 0.1 and r["material_fraction_min"] > 0.98
+        )
+        assert (
+            r["lateral_block_min_mm3"] > 0.005 and r["lateral_small_worst_mm3"] < 1e-4
+        )
+        assert (
+            max(
+                r[q]
+                for q in [
+                    "axial_worst_mm3",
+                    "lead_interference_mm3",
+                    "screw_interference_mm3",
+                ]
+            )
+            < 1e-4
+        )
+        if r["reference"] == "full_ry-h2-w0611":
+            assert r["adjacent_solid_mm3"] < 1e-4
     skirt = data(res / "o12_skirt.json")
     assert len(skirt["gaps_mm"]) == 10
     assert {(r["system"], r["plate"]) for r in skirt["results"]} == {

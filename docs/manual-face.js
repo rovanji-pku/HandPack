@@ -43,6 +43,14 @@ function gaugeSVG(a,t,labels) {
         }
       }
     }
+    if(p.pads){
+      text(14,cy+21,p.cage.inner_angles.length+" inner arcs");
+      text(14,cy+28,"at 0.5 depth");
+      for(const loop of p.pads) {
+        const pts=loop.map(([x,y])=>[cx+flip*x,cy-y].join(",")).join(" ");
+        parts.push('<polygon points="'+pts+'" fill="none" stroke="#087569" stroke-width=".17"/>');
+      }
+    }
     if(p.sections){
       text(14,cy+21,p.liners.angle===0?"Round end +X":"Round end +Y");
       text(14,cy+28,p.liners.reach+" rail depth");

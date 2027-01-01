@@ -432,7 +432,7 @@ Remove the rear cover, then align the two dowels with the plate. The D-cut post 
 
 6 × M2.5 socket head · 8.4 mm grip to device plane · Ø16 bore · Print joint face down.
 
-Remove the 0611B factory ring. Use the newly exposed 30° phase on Ø24. The Ø16 passage leaves the central connector open. Verify the Ø2.05 tap and usable depth on the revision.
+Remove the 0611B factory ring. Use the newly exposed 30° phase on Ø24. The Ø16 passage leaves the central connector open. Verify the Ø2.05 tap and usable depth on the revision. Six inner arcs fit between the axial bosses. The outer ramps follow the flared wrist.
 
 [STL](print/Tool_Ruiyan_RY-H2-A1_W0611_bare_wrist_T24.stl) · [STEP](cad/Tool_Ruiyan_RY-H2-A1_W0611_bare_wrist_T24.step) · Sources [1](https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h2-a1/mechanical-cb7d24d5ef495098.zip) [2](https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h2-w0611/mechanical.zip) · [Back to models](#find-your-model)
 
@@ -442,7 +442,7 @@ Remove the 0611B factory ring. Use the newly exposed 30° phase on Ø24. The Ø1
 
 6 × M2 socket head · 8.9 mm grip to device plane · Ø12 bore · Print joint face down.
 
-S611 after removing the Ø25 ring. The boss relief extends 3.9 mm from the raised seat. Confirm six M2 threads, pilot and cable exit.
+S611 after removing the Ø25 ring. The boss relief extends 3.9 mm from the raised seat. Confirm six M2 threads, pilot and cable exit. Four short inner arcs surround the terminal. The outer ramps clear the housing. Check the central lead.
 
 [STL](print/Tool_Ruiyan_RY-H6_S611_bare_wrist_T25.stl) · [STEP](cad/Tool_Ruiyan_RY-H6_S611_bare_wrist_T25.step) · Sources [1](https://img.ruiyanrobot.com/ProductsCenter/bundles/hands/ry-h6/mechanical.zip) · [Back to models](#find-your-model)
 

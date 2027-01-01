@@ -32,6 +32,7 @@ The [profile checks](results/profile_checks.json) compare T38O and T38I against 
 | Check | Scope |
 | --- | --- |
 | [Inside and outside supports](results/ring_checks.json) | Ten original wrist or ring references at seven insertions and a positive stop. Driver and cable passages on T30R and T32R. [Seat dimensions](RINGS.md) |
+| [H2 and H6 after ring removal](results/palm_guides.json) | Six or four internal sectors, a flared outside, a positive stop, ten approach positions and eight lateral offset cases for each of nine installations. |
 | [Retained H2 and H6](results/retained_rings.json) | Three original wrist assemblies across C05, R66 and S68. Nine insertion steps each, a positive stop, five wrong rotations, side screw access and a cable window. |
 | [PiPER groove](results/piper_support.json) | Converted and bare gripper faces, rib and cup material probes, the stop and six mounting screws. |
 | [Wave and PiPER sockets](results/socket_checks.csv) | Ten mounting paths, 120 insertion positions and material tests on both sides of the original wall. Includes the arm-side [A40G countersink gauges](library/access/A40G.step). |
