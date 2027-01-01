@@ -1,7 +1,8 @@
 /* Single-station bench sequence, radial X axis points to the screw head. */
 "use strict";
 const $ = (id) => document.getElementById(id);
-const params = new URLSearchParams(location.search);
+const workshop = globalThis.HPBundle;
+const params = new URLSearchParams(workshop ? location.hash.slice(1) : location.search);
 let zh = params.get("lang") === "zh",
   playing = 0,
   renderer = null,
@@ -58,6 +59,7 @@ const chapters = () => [
   ],
 ];
 function sync() {
+  if (workshop) return;
   const u = new URL(location.href);
   u.search = "";
   if (zh) u.searchParams.set("lang", "zh");
@@ -121,6 +123,13 @@ function setText() {
   $("report").textContent = say("Load study ↗", "受力估算 ↗");
   $("pair").textContent = say("Pair devices ↗", "返回选型 ↗");
   $("pair").href = "./?system=r66" + (zh ? "&lang=zh" : "");
+  if (workshop) {
+    $("pair").href = workshop.site + "?system=r66" + (zh ? "&lang=zh" : "");
+    $("pair").textContent = say("Online selector ↗", "在线选型 ↗");
+    $("sample").href = workshop.sample;
+    $("sample").textContent = say("Sample ZIP ↓", "下载试样 ZIP ↓");
+    $("sample").download = "HandPack-R66-fit.zip";
+  }
   $("time").setAttribute("aria-label", say("Assembly progress", "装配进度"));
   const labels = say(["Key", "Socket", "Square nut", "Screw"], ["长键", "深槽", "方螺母", "侧螺钉"]);
   $("legend").innerHTML = labels
@@ -216,9 +225,12 @@ async function boot() {
   setText();
   status("loading");
   try {
-    const r = await fetch("r66.json");
-    if (!r.ok) throw Error("R66 data");
-    state.db = await r.json();
+    if (workshop) state.db = workshop.catalog;
+    else {
+      const r = await fetch("r66.json");
+      if (!r.ok) throw Error("R66 data");
+      state.db = await r.json();
+    }
     renderer = makeViewport($("viewport"), status, () => {});
     await renderer.load(state);
   } catch (err) {

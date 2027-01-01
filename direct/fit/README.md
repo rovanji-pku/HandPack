@@ -2,7 +2,7 @@
 
 ![One key with its square nut, the matching pocket, and the fastened pair](stations.jpg)
 
-[**Play the cutaway ↗**](https://rovanji-pku.github.io/HandPack/joint.html) · [Long key STL](R66_long_key.stl) · [Matching pocket STL](R66_long_pocket.stl) · [Assembly STEP](R66_sample.step) · [Nut path STEP](R66_nut_loading.step) · [Geometric checks](checks.json)
+[**Play the cutaway ↗**](https://rovanji-pku.github.io/HandPack/joint.html) · [Save offline HTML and sample ZIP](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/direct/fit/index.html) · [Long key STL](R66_long_key.stl) · [Matching pocket STL](R66_long_pocket.stl) · [Assembly STEP](R66_sample.step) · [Nut path STEP](R66_nut_loading.step) · [Geometric checks](checks.json)
 
 Print the first two files at actual size in millimetres. They take 6.96 cm³ of solid material together before infill and supports. The pieces reproduce one station of the Ø66 joint. Use one [M3 × 8 button head and one thin M3 square nut](../README.md#assemble-a-supported-fit-sample). Keep the sample on the bench.
 

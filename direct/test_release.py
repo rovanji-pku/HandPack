@@ -1,6 +1,7 @@
 """Audit exported R66 records without reading manufacturer files."""
 
 from pathlib import Path
+import base64, io, zipfile, gzip
 import csv, json, itertools, math, unittest, re
 
 ROOT = Path(__file__).parent
@@ -129,6 +130,58 @@ class Release(unittest.TestCase):
             last = float(values[-1]["work_conjugate_travel_um"])
             prev = float(values[-2]["work_conjugate_travel_um"])
             self.assertLess(abs(last / prev - 1), 0.05)
+
+    def test_portable_files(self):
+        def archive(html):
+            self.assertNotRegex(html, r"<script[^>]* src=")
+            content = html.split('id="r66-files">', 1)[1].split("</script>", 1)[0]
+            return json.loads(content)
+
+        docs = ROOT.parent / "docs"
+        app = archive((ROOT / "index.html").read_text(encoding="utf8"))
+        self.assertEqual(app["catalog"], read("../docs/r66.json"))
+        self.assertEqual(len(app["files"]), 2 * len(self.parts))
+        self.assertEqual(
+            set(app["files"]),
+            {
+                path
+                for f in app["catalog"]["families"].values()
+                for path in f["files"].values()
+            },
+        )
+        for path, packed in app["files"].items():
+            self.assertTrue(path.startswith(("direct/cad/", "direct/print/")))
+            self.assertEqual(
+                gzip.decompress(base64.b64decode(packed, validate=True)),
+                (ROOT.parent / path).read_bytes(),
+            )
+        for k in self.parts:
+            thumb = base64.b64decode(app["thumbs"]["r66-" + k], validate=True)
+            self.assertEqual(
+                thumb, (docs / "thumbs" / ("r66-" + k + ".webp")).read_bytes()
+            )
+        cut = base64.b64decode(app["cutaway"], validate=True)
+        self.assertEqual(cut, (ROOT / "fit/index.html").read_bytes())
+        example = archive(cut.decode("utf8"))
+        packets = {**app["meshes"], **example["meshes"]}
+        self.assertEqual(
+            set(packets), {a[0] for a in app["catalog"]["assets"].values()}
+        )
+        for name, raw in packets.items():
+            self.assertTrue(name.startswith("r66-"))
+            self.assertEqual(
+                base64.b64decode(raw, validate=True),
+                (docs / "meshes" / name).read_bytes(),
+            )
+        with zipfile.ZipFile(
+            io.BytesIO(base64.b64decode(example["sample"], validate=True))
+        ) as z:
+            self.assertIsNone(z.testzip())
+            for path in (ROOT / "fit").iterdir():
+                if path.suffix in (".stl", ".step", ".json", ".csv"):
+                    self.assertEqual(
+                        z.read("HandPack-R66-fit/" + path.name), path.read_bytes()
+                    )
 
     def test_links(self):
         for p in ROOT.rglob("*.md"):

@@ -37,9 +37,11 @@ const ico = (k, n = 17) =>
   '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' +
   svgPaths[k] +
   '"/></svg>';
+const workshop = globalThis.HPBundle;
+const publicBase = workshop?.site || location.href;
 const data = {},
   sides = HP.roles,
-  kinds = HP.systems;
+  kinds = workshop ? ["r66"] : HP.systems;
 let S68,
   st,
   viz,
@@ -150,9 +152,9 @@ function thumb(s, k, kind = "either", lazy = false) {
   return key
     ? "<img " +
         (lazy ? 'loading="lazy"' : "") +
-        ' decoding="async" alt="" src="thumbs/' +
-        key +
-        '.webp">'
+        ' decoding="async" alt="" src="' +
+        (workshop ? workshop.thumb(key) : "thumbs/" + key + ".webp") +
+        '">'
     : ico(k, 41);
 }
 function selectCards() {
@@ -257,8 +259,8 @@ function dimensions() {
         "四颗侧向 M3 × 8 螺钉。拆开两片法兰前，先退出全部螺钉。",
       ) +
       "</p>" +
-      '<a class="jointDemo" href="joint.html?t=36' +
-      (st.zh ? "&amp;lang=zh" : "") +
+      '<a class="jointDemo" href="' +
+      (workshop ? workshop.cutaway(st.zh) : "joint.html?t=36" + (st.zh ? "&amp;lang=zh" : "")) +
       '" target="_blank" rel="noopener">' +
       ico("play", 15) +
       tr("See inside one screw", "查看侧锁装配剖面") +
@@ -435,7 +437,19 @@ function readout() {
           [tr("Plate in 7075", "7075 估重"), fmt(+f.check.plate_g_7075.toFixed(1)) + " g"],
         ]
       : [
-          [tr("Pattern", "孔型"), f.layout],
+          [
+            tr("Pattern", "孔型"),
+            st.zh
+              ? f.layout
+                  .replace("PCD", "孔距圆")
+                  .replace("radial", "径向")
+                  .replace("rectangle", "矩形")
+                  .replace("asymmetric", "非对称")
+                  .replace("irregular", "不等分")
+                  .replace("housing", "外壳")
+                  .replace("4 on Ø50 + 2 on Ø63", "Ø50 四孔 + Ø63 两孔")
+              : f.layout,
+          ],
           ...(isR()
             ? [
                 [tr("Outer diameter", "外径"), "Ø" + num(f.od)],
@@ -453,7 +467,7 @@ function readout() {
         "</dl>",
     );
   }
-  if (!physical && f)
+  if (!physical && f && !workshop)
     h.push(
       '<p class="dim">' +
         tr(
@@ -466,14 +480,11 @@ function readout() {
     ? st.zh
       ? r.note_zh
       : r.note
-    : [f?.scope, f?.fix, f?.note].filter(Boolean).join(" ");
+    : st.zh && f?.zhManual
+      ? f.zhManual.fix + "。" + f.zhManual.note
+      : [f?.scope, f?.fix, f?.note].filter(Boolean).join(" ");
   h.push('<p class="note">' + esc(note) + "</p>");
-  if (!isC() && st.zh)
-    h.push(
-      '<p class="dim">上方列出原始英文孔位说明。' +
-        (isGauge(r) ? "仅供试配，不能作为承载依据。" : "核对定位台阶、螺钉进深和装配方向。") +
-        "</p>",
-    );
+  if (!isC() && st.zh && isGauge(r)) h.push('<p class="warn">仅供尺寸比对，不能作为承载依据。</p>');
   if (isR() && f?.clock)
     h.push(
       '<p class="note">' +
@@ -522,6 +533,7 @@ function stageUI() {
     ["plate", tr("Plate", "法兰"), "plate"],
     ["device", tr("Device", "设备"), "cube"],
   ];
+  if (workshop) tabs.pop();
   $("viewBar").innerHTML =
     '<div class="seg">' +
     tabs
@@ -657,10 +669,32 @@ function textUI() {
   $("guide").href = repo + "/tree/main/" + (isC() ? "adapters" : isR() ? "direct" : "manual");
   $("gallery").textContent = tr("Browse", "目录");
   $("gallery").href = "library.html?system=" + st.system + (st.zh ? "&lang=zh" : "");
+  if (workshop) {
+    $("switch").innerHTML =
+      '<span class="offTag">R66 &nbsp; / &nbsp; ' +
+      tr(
+        "Offline · " + Object.keys(st.db.families).length + " plates",
+        "离线版 · " + Object.keys(st.db.families).length + " 种板型",
+      ) +
+      "</span>";
+    $("limit").textContent = tr(
+      "Plate data and CAD downloads work offline. Equipment previews are available online.",
+      "法兰、装配和文件下载可离线使用。整机与原厂接口请在线查看。",
+    );
+    $("credits").textContent = tr("Online models ↗", "在线模型 ↗");
+    $("credits").href = workshop.site + "models.html";
+    $("gallery").textContent = tr("Online library ↗", "在线目录 ↗");
+    $("gallery").href = workshop.site + "library.html?system=r66" + (st.zh ? "&lang=zh" : "");
+    $("movie").href = workshop.site + "film.html";
+  }
   $("embedSelect").innerHTML = sides.map((k) => btn(attr("select", k), userSide(k), k)).join("");
   $("open").textContent = tr("Open full view", "完整视图") + " ↗";
 }
 function sync() {
+  if (workshop) {
+    $("open").href = HP.url(st, publicBase, false);
+    return;
+  }
   const current = HP.url(st, location.href);
   if (current !== location.href) history.replaceState(null, "", current);
   $("open").href = HP.url(st, location.href, false);
@@ -942,15 +976,19 @@ function help() {
   );
   showInfo(
     tr("Using HandPack", "选型说明"),
-    guide.map(([t, b]) => "<h3>" + t + "</h3><p>" + b + "</p>").join("") +
-      '<a href="models.html" target="_blank" rel="noopener">' +
+    (workshop ? guide.filter((_, i) => i !== 3) : guide)
+      .map(([t, b]) => "<h3>" + t + "</h3><p>" + b + "</p>")
+      .join("") +
+      '<a href="' +
+      (workshop ? workshop.site : "") +
+      'models.html" target="_blank" rel="noopener">' +
       tr("Model sources and licenses", "模型来源与许可") +
       " ↗</a>",
   );
 }
 function share() {
-  const url = HP.url(st, location.href, false),
-    embedded = HP.url(st, location.href, true);
+  const url = HP.url(st, publicBase, false),
+    embedded = HP.url(st, publicBase, true);
   const snippet =
     '<iframe title="HandPack 3D" src="' +
     embedded.replaceAll("&", "&amp;") +
@@ -1059,6 +1097,10 @@ async function download(button) {
   button.disabled = true;
   button.textContent = tr("Fetching…", "加载中…");
   try {
+    if (workshop) {
+      saveFile(await workshop.file(file), name);
+      return;
+    }
     const abort = new AbortController();
     const timer = setTimeout(() => abort.abort(), 45000);
     const res = await fetch(url, { signal: abort.signal, credentials: "omit" });
@@ -1284,28 +1326,39 @@ document.addEventListener("visibilitychange", () => {
     sync();
   }
 });
+function initialSelection() {
+  const q = new URLSearchParams(location.search);
+  if (workshop) {
+    q.set("system", "r66");
+    q.delete("embed");
+    q.delete("mate");
+  }
+  return HP.initial(data, q);
+}
 window.addEventListener("popstate", () => {
   stop();
-  st = HP.initial(data, location.search);
+  st = initialSelection();
   update();
 });
 async function boot() {
   try {
-    await Promise.all(
-      [
-        ["c05", "c05"],
-        ["r66", "r66"],
-        ["s68", "s68"],
-        ["devices", "devices"],
-        ["fit", "mating"],
-      ].map(async ([key, file]) => {
-        const req = await fetch(file + ".json");
-        if (!req.ok) throw Error(file);
-        data[key] = await req.json();
-      }),
-    );
+    if (workshop) Object.assign(data, { r66: workshop.catalog, devices: [], fit: {} });
+    else
+      await Promise.all(
+        [
+          ["c05", "c05"],
+          ["r66", "r66"],
+          ["s68", "s68"],
+          ["devices", "devices"],
+          ["fit", "mating"],
+        ].map(async ([key, file]) => {
+          const req = await fetch(file + ".json");
+          if (!req.ok) throw Error(file);
+          data[key] = await req.json();
+        }),
+      );
     S68 = data.s68;
-    st = HP.initial(data, location.search);
+    st = initialSelection();
     try {
       viz = makeViewport($("viewport"), notify, isolate);
     } catch (err) {

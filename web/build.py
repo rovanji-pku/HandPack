@@ -3,6 +3,7 @@
 import base64, csv, gzip, json, re, shutil
 from pathlib import Path
 from packing import *
+from manual_notes import localized
 import xml.etree.ElementTree as ET
 
 C = ROOT / "adapters"
@@ -172,6 +173,7 @@ def load_manual(c):
         folder = "manual/"
         s["key"] = k
         s["summary"] = s["layout"]
+        s["zhManual"] = localized(s)
         s["files"] = {
             "plate": folder + "cad/" + s["file"] + ".step",
             "stl": folder + "print/" + s["file"] + ".stl",

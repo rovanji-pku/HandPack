@@ -29,7 +29,7 @@ Run from the repository root. Use a current browser with WebGL and streaming dec
 python -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-Open [localhost](http://127.0.0.1:8000/). The display uses local files. Original part downloads and source links point to GitHub or manufacturer sites. For a disconnected workshop, use the self-contained [C05](../adapters/index.html) or [S68](../manual/index.html) file.
+Open [localhost](http://127.0.0.1:8000/). The display uses local files. Original part downloads and source links point to GitHub or manufacturer sites. For a disconnected workshop, use the self-contained [C05](../adapters/index.html), [R66](../direct/index.html) or [S68](../manual/index.html) file. The R66 file includes the [side screw cutaway](../direct/fit/index.html), both print coupons, the optional negative control and all R66 plate exports.
 
 ## Refresh the online library
 
@@ -40,10 +40,14 @@ python -m pip install -r web/requirements.txt
 python web/build.py
 python -m direct.pack
 python web/gallery.py
+python web/portable.py
 node web/check.cjs
+python -m unittest direct.test_release
 ```
 
 The check uses Node.js 20 or newer. It verifies the index links, every display buffer, selected file paths, route pairing and URL round trips. It does not need a GitHub account, browser or network. Recreate the cards with Blender 4.5 after a geometry change.
+
+To exercise the offline pages, run `python web/test_portable.py` with Playwright. It launches a fresh browser context with network access disabled. The test compares the local CAD downloads with the published byte streams and checks the sample ZIP, full-scale drawing and public share URL.
 
 ## Recreate the licensed visual layers
 

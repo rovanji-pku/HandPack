@@ -179,9 +179,13 @@ function makeViewport(host, notify, inspect) {
       return q;
     }
     const q = (async () => {
-      const r = await fetch(url);
-      if (!r.ok) throw Error("Mesh request " + r.status + " " + url);
-      let data = await r.arrayBuffer();
+      let data;
+      if (globalThis.HPBundle) data = globalThis.HPBundle.mesh(entry[0]);
+      else {
+        const r = await fetch(url);
+        if (!r.ok) throw Error("Mesh request " + r.status + " " + url);
+        data = await r.arrayBuffer();
+      }
       if (new Uint8Array(data)[0] === 31) {
         data = await new Response(
           new Blob([data]).stream().pipeThrough(new DecompressionStream("gzip")),

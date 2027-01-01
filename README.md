@@ -44,7 +44,7 @@ Every [C05](adapters/INDEX.md), [R66](direct/INDEX.md) and [S68](manual/INDEX.md
 | --- | --- | --- |
 | Fit a hand to the automatic changer | [C05 adapter library](adapters/) · [Model index](adapters/INDEX.md) | [Offline selector](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/adapters/index.html) · [A4 fit sheets](adapters/faces.pdf) |
 | See a robot pick up and return a hand | [C04 rack and coupling](#how-the-lock-works) · [Simulation](#run-a-swap) | [Rack STEP](hardware/HandPack-C04.step) · [Film](docs/media/handpack.mp4) |
-| Assemble a round pair with a hex key | [R66 direct plates](direct/) · [Model index](direct/INDEX.md) | [CAD](direct/cad/) · [Print files](direct/print/) |
+| Assemble a round pair with a hex key | [R66 direct plates](direct/) · [Model index](direct/INDEX.md) | [Offline R66 selector](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/direct/index.html) · [Print files](direct/print/) |
 | Match existing S68 hardware | [S68 manual plates](manual/) · [Model index](manual/INDEX.md) | [Manual selector](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/manual/index.html) · [Print files](manual/print/) |
 
 ## Why change hands?
@@ -71,7 +71,7 @@ Try [RM75-B with a Revo 2 cuff](adapters/library/examples/A49-T38.step) or [PiPE
 
 Move the four fasteners to the edge and the RM75-B / Dex3-1 pair fits a **66 mm circle** at the same 21 mm face spacing. Four keyed tongues locate the halves. Recessed M3 button-head screws approach at 10° and seat against captive square nuts. Choose R66 on both sides. Keep existing S68 plates together as a separate system.
 
-[Explore the assembly in 3D](https://rovanji-pku.github.io/HandPack/?system=r66&gap=72) · [Inside one screw](https://rovanji-pku.github.io/HandPack/joint.html) · [Print one fastening point](direct/fit/) · [Round plate index](direct/INDEX.md) · [Hardware and assembly](direct/) · [Assembled STEP](direct/examples/R66_A01_T02.step) · [Exploded STEP](direct/examples/R66_A01_T02_exploded.step) · [Pair checks](direct/pairs.csv)
+[Explore the assembly in 3D](https://rovanji-pku.github.io/HandPack/?system=r66&gap=72) · [Offline selector](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/direct/index.html) · [Inside one screw](https://rovanji-pku.github.io/HandPack/joint.html) · [Print one fastening point](direct/fit/) · [Round plate index](direct/INDEX.md) · [Hardware and assembly](direct/) · [Assembled STEP](direct/examples/R66_A01_T02.step) · [Exploded STEP](direct/examples/R66_A01_T02_exploded.step) · [Pair checks](direct/pairs.csv)
 
 For an initial fit check, the [two small R66 samples](direct/fit/) use 6.96 cm³ of solid material together. The [3 kg static screen](direct/LOADS.md) shows how the 10° screw angle raises the pressure at the nut and screw seats. Keep printed tests supported.
 

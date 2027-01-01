@@ -4,11 +4,15 @@ The matching arm and tool plates meet on a flat circular face. Four keyed tongue
 
 ![Closed joint on the left, separated R66 joint in the centre, nested cuff on the right](studio.jpg)
 
-[Open the interactive pair](https://rovanji-pku.github.io/HandPack/?system=r66&gap=72) · [Find a model](INDEX.md) · [STEP plates](cad/) · [Fit meshes](print/) · [Assembly](examples/R66_A01_T02.step) · [Exploded STEP](examples/R66_A01_T02_exploded.step) · [Checks](checks.json)
+[Save offline HTML](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/direct/index.html) · [Open the interactive pair](https://rovanji-pku.github.io/HandPack/?system=r66&gap=72) · [Find a model](INDEX.md) · [STEP plates](cad/) · [Fit meshes](print/) · [Assembly](examples/R66_A01_T02.step) · [Exploded STEP](examples/R66_A01_T02_exploded.step) · [Checks](checks.json)
 
 Use **Explode** to back out the four screws and separate the plates. Select **Section** to look into the sockets. **Face view** produces a full-size comparison sheet for the selected native hole patterns.
 
 [Try RM75-B with a left WUJI Hand 2.3](https://rovanji-pku.github.io/HandPack/?system=r66&arm=realman-rm75-b&hand=wuji-hand-2-3-l&handMount=direct&view=pair&mate=1&gap=55). **Mating part** shows original interface surfaces in bronze where a matching registered visual is available. The device bodies remain independent previews. The [orientation tests](../manual/test_frames.py) preserve the original handedness.
+
+## At the workbench
+
+Save [one HTML file](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/direct/index.html) and open it in a recent WebGL browser. It includes all 40 R66 plate types, their 80 STEP and STL files, the 1:1 face sheet generator and the [five-step cutaway](fit/). Select **See inside one screw** to open the cutaway and get the sample ZIP. File extraction works offline. **Share** creates a public viewer link. Manufacturer previews and external documentation are available on the website.
 
 ## How much smaller?
 
@@ -78,6 +82,7 @@ python -m direct.coupon
 python -m direct.loads
 python -m direct.pack
 python -m direct.sequence_check
+python web/portable.py
 python -m unittest direct.test_release
 blender -b --factory-startup -P direct/render.py
 blender -b --factory-startup -P direct/render.py -- --fit

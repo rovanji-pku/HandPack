@@ -8,6 +8,8 @@
 
 The [pair sweep](../direct/pairs.csv) covers all 279 nominal combinations. [Device comparisons](../direct/references.csv) record which tests used solids, meshes or surfaces. [Single-station samples](../direct/fit/) let you check nut insertion and the 0.20 mm nominal side clearance. The [contact calculation](../direct/LOADS.md) compares six gravity directions on each pair. The 10° angle results in a high screw tension at first edge lift. Measure joint slip, head indentation and retained force on supported hardware.
 
+The [offline R66 selector](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/direct/index.html) includes all 80 plate files. Its [side screw cutaway](https://rovanji-pku.github.io/HandPack/joint.html) uses the same motion code as the [101-position STEP check](../direct/fit/sequence.json).
+
 ## Online 3D library
 
 The [selector](https://rovanji-pku.github.io/HandPack/) reads the automatic and manual catalogues separately. Each device and mount now has a direct link. The page loads its display meshes on demand. The [gallery](../GALLERY.md) shows the available body, series and plate previews.
