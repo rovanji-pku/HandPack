@@ -269,31 +269,32 @@ def wrist_photos():
                 bpy.data.objects.remove(item, do_unlink=True)
 
 
-if "--wrists" in sys.argv:
-    wrist_photos()
-elif "--fit" in sys.argv:
-    fit_photo()
-else:
-    s.view_settings.exposure = -0.67
-    for m in [tool, arm, steel, brass]:
-        nodes = m.node_tree.nodes
-        edge = nodes.new("ShaderNodeBevel")
-        edge.inputs["Radius"].default_value = 0.000075
-        edge.samples = 5
-        m.node_tree.links.new(
-            edge.outputs["Normal"], nodes.get("Principled BSDF").inputs["Normal"]
-        )
-    stack("r66", "A01", "T02", -88, -10, 9)
-    stack("r66", "A03", "T21", 0, 3, 22, 25)
-    stack("r66", "A05", "T22", 88, -7, -15)
-    render("studio.jpg", 1840, 916, 0.285, (0.032, -0.53, 0.374), (0, 0, 0.022))
-    for item in list(s.objects):
-        if (
-            item.type == "MESH"
-            and item.data.materials
-            and item.data.materials[0] != ground
-        ):
-            bpy.data.objects.remove(item, do_unlink=True)
-    stack("s68", "A01", "T02", -49, 0, 0)
-    stack("r66", "A01", "T02", 51, 0, 0)
-    render("comparison.jpg", 1640, 876, 0.217, (0, -0.05, 0.63), (-0.004, 0, 0.016))
+if __name__ == "__main__":
+    if "--wrists" in sys.argv:
+        wrist_photos()
+    elif "--fit" in sys.argv:
+        fit_photo()
+    else:
+        s.view_settings.exposure = -0.67
+        for m in [tool, arm, steel, brass]:
+            nodes = m.node_tree.nodes
+            edge = nodes.new("ShaderNodeBevel")
+            edge.inputs["Radius"].default_value = 0.000075
+            edge.samples = 5
+            m.node_tree.links.new(
+                edge.outputs["Normal"], nodes.get("Principled BSDF").inputs["Normal"]
+            )
+        stack("r66", "A01", "T02", -88, -10, 9)
+        stack("r66", "A03", "T21", 0, 3, 22, 25)
+        stack("r66", "A05", "T22", 88, -7, -15)
+        render("studio.jpg", 1840, 916, 0.285, (0.032, -0.53, 0.374), (0, 0, 0.022))
+        for item in list(s.objects):
+            if (
+                item.type == "MESH"
+                and item.data.materials
+                and item.data.materials[0] != ground
+            ):
+                bpy.data.objects.remove(item, do_unlink=True)
+        stack("s68", "A01", "T02", -49, 0, 0)
+        stack("r66", "A01", "T02", 51, 0, 0)
+        render("comparison.jpg", 1640, 876, 0.217, (0, -0.05, 0.63), (-0.004, 0, 0.016))

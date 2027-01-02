@@ -1,0 +1,322 @@
+[
+ {
+  "id": "A01",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 15.083,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 22.58,
+  "errors": {}
+ },
+ {
+  "id": "A02",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 15.083,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 22.58,
+  "errors": {}
+ },
+ {
+  "id": "A03",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 15.083,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 14.137,
+  "errors": {}
+ },
+ {
+  "id": "A04",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 15.083,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 14.137,
+  "errors": {}
+ },
+ {
+  "id": "A05",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 15.083,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 45.357,
+  "errors": {}
+ },
+ {
+  "id": "A06",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 15.083,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 45.357,
+  "errors": {}
+ },
+ {
+  "id": "A07",
+  "max_radius": 51.0,
+  "projected_seat_area_mm2": 15.083,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 75.987,
+  "errors": {}
+ },
+ {
+  "id": "A08",
+  "max_radius": 39.5,
+  "projected_seat_area_mm2": 15.083,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 45.357,
+  "errors": {}
+ },
+ {
+  "id": "A09",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 15.083,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 22.58,
+  "errors": {}
+ },
+ {
+  "id": "T01",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 16.576,
+  "errors": {}
+ },
+ {
+  "id": "T02",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 14.137,
+  "errors": {}
+ },
+ {
+  "id": "T03",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 53.419,
+  "errors": {}
+ },
+ {
+  "id": "T04",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 22.58,
+  "errors": {}
+ },
+ {
+  "id": "T05",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": "",
+  "errors": {}
+ },
+ {
+  "id": "T06",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": "",
+  "errors": {}
+ },
+ {
+  "id": "T07",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 53.419,
+  "errors": {}
+ },
+ {
+  "id": "T08",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 53.419,
+  "errors": {}
+ },
+ {
+  "id": "T09",
+  "max_radius": 39.0,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 53.419,
+  "errors": {}
+ },
+ {
+  "id": "T10",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 53.419,
+  "errors": {}
+ },
+ {
+  "id": "T11",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 16.576,
+  "errors": {}
+ },
+ {
+  "id": "T12",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": "",
+  "errors": {}
+ },
+ {
+  "id": "T13",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": "",
+  "errors": {}
+ },
+ {
+  "id": "T14",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 8.948,
+  "errors": {}
+ },
+ {
+  "id": "T15",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 14.137,
+  "errors": {}
+ },
+ {
+  "id": "T16",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": "",
+  "errors": {}
+ },
+ {
+  "id": "T17",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 53.419,
+  "errors": {}
+ },
+ {
+  "id": "T18",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 53.419,
+  "errors": {}
+ },
+ {
+  "id": "T19",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 26.531,
+  "errors": {}
+ },
+ {
+  "id": "T20",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 16.576,
+  "errors": {}
+ },
+ {
+  "id": "T21",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": "",
+  "errors": {}
+ },
+ {
+  "id": "T22",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": "",
+  "errors": {}
+ },
+ {
+  "id": "T23",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": "",
+  "errors": {}
+ },
+ {
+  "id": "T24",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 8.836,
+  "errors": {}
+ },
+ {
+  "id": "T25",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 6.432,
+  "errors": {}
+ },
+ {
+  "id": "T26",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 14.137,
+  "errors": {}
+ },
+ {
+  "id": "T27",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 14.137,
+  "errors": {}
+ },
+ {
+  "id": "T28",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": 14.137,
+  "errors": {}
+ },
+ {
+  "id": "T29",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": "",
+  "errors": {}
+ },
+ {
+  "id": "T30",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": "",
+  "errors": {}
+ },
+ {
+  "id": "T31",
+  "max_radius": 37.15,
+  "projected_seat_area_mm2": 14.137,
+  "max_driver_mm3": 0.0,
+  "native_min_seat_mm2": "",
+  "errors": {}
+ }
+]

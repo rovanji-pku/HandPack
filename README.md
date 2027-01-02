@@ -18,12 +18,12 @@
   &nbsp; · &nbsp;
   <a href="docs/progress.md"><b>Build log</b></a>
   &nbsp; · &nbsp;
-  <a href="direct/"><b>Round adapters</b></a>
+  <a href="axial/"><b>Axial adapters</b></a>
 </div>
 
 ## Explore a device
 
-[**Browse the 3D library ↗**](https://rovanji-pku.github.io/HandPack/library.html) · [Automatic pairs](https://rovanji-pku.github.io/HandPack/) · [Round direct pairs](https://rovanji-pku.github.io/HandPack/?system=r66&gap=68) · [Classic pairs](https://rovanji-pku.github.io/HandPack/?system=s68) · [中文选型](https://rovanji-pku.github.io/HandPack/?lang=zh)
+[**Browse the 3D library ↗**](https://rovanji-pku.github.io/HandPack/library.html) · [Automatic pairs](https://rovanji-pku.github.io/HandPack/) · [E66 direct plates](axial/INDEX.md) · [中文选型](https://rovanji-pku.github.io/HandPack/?lang=zh)
 
 Pick an arm and a hand. Rotate a reference model, open the wrist, or compare a direct mount with the original adapter. **Share** gives you a link to that combination and an [embed code for your own site](https://rovanji-pku.github.io/HandPack/embed.html).
 
@@ -44,7 +44,8 @@ Every [C05](adapters/INDEX.md), [R66](direct/INDEX.md) and [S68](manual/INDEX.md
 | --- | --- | --- |
 | Fit a hand to the automatic changer | [C05 adapter library](adapters/) · [Model index](adapters/INDEX.md) | [Offline selector](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/adapters/index.html) · [A4 fit sheets](adapters/faces.pdf) |
 | See a robot pick up and return a hand | [C04 rack and coupling](#how-the-lock-works) · [Simulation](#run-a-swap) | [Rack STEP](hardware/HandPack-C04.step) · [Film](docs/media/handpack.mp4) |
-| Assemble a round pair with a hex key | [R66 direct plates](direct/) · [Model index](direct/INDEX.md) | [Offline R66 selector](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/direct/index.html) · [Print files](direct/print/) |
+| Join a pair with four axial screws | [E66 plates](axial/) · [Model index](axial/INDEX.md) | [STEP](axial/cad/) · [Print files](axial/print/) |
+| Match existing R66 hardware | [R66 direct plates](direct/) · [Model index](direct/INDEX.md) | [Offline R66 selector](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/direct/index.html) · [Print files](direct/print/) |
 | Match existing S68 hardware | [S68 manual plates](manual/) · [Model index](manual/INDEX.md) | [Manual selector](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/manual/index.html) · [Print files](manual/print/) |
 
 ## Why change hands?
@@ -65,7 +66,20 @@ Try [RM75-B with a Revo 2 cuff](adapters/library/examples/A49-T38.step) or [PiPE
 
 [Find a device](adapters/INDEX.md) · [Browse shared plates](adapters/FAMILIES.md) · [Assembly guide](adapters/ASSEMBLY.md) · [Export a custom STEP](adapters/BUILD.md#export-a-custom-pair)
 
-## R66 · Round direct mount
+## E66 · Four small ears on a round wrist
+
+[![Original corner plates and the E66 axial pair at the same scale](axial/comparison.jpg)](axial/)
+
+The four screws enter from the tool face. Each head sits 0.35 mm below the surface. The usual Ø66 plate extends just 4.15 mm at each ear. The RM75-B and Dex3-1 R pair keeps its **21 mm** mounting distance. A longer hollow locator marks the correct orientation.
+
+[![An assembled E66 pair at left, an exploded pair at centre, a nested wrist at right](axial/studio.jpg)](axial/README.md#assembly-order)
+
+Pick an E66 arm plate and tool plate. All 279 pairings passed the common-face geometry check. The [index](axial/INDEX.md) covers 88 mounting choices, including measurement-only gauges. Check the [assembly order](axial/README.md#assembly-order) first. On the Dex3 palm, the screws go into the tool plate before the palm is installed.
+
+[Model index](axial/INDEX.md) · [Assembled STEP](axial/examples/E66_A01_T02.step) · [Exploded STEP](axial/examples/E66_A01_T02_exploded.step) · [3 kg load study](axial/LOADS.md) · [Original wrist checks](axial/references.csv)
+
+<details>
+<summary>Earlier R66 direct mount with inclined side screws</summary>
 
 [![The original corner fasteners on the left and the new round interface on the right](direct/comparison.jpg)](direct/)
 
@@ -75,6 +89,8 @@ Move the four fasteners to the edge and the RM75-B / Dex3-1 pair fits a **66 mm 
 
 For an initial fit check, the [two small R66 samples](direct/fit/) use 6.96 cm³ of solid material together. The [3 kg static screen](direct/LOADS.md) shows how the 10° screw angle raises the pressure at the nut and screw seats. Keep printed tests supported.
 
+</details>
+
 ## How the thin wrist fits
 
 [![Ruiyan H2 and H6 inner rails, clocking pads and outer cups](adapters/retained.svg)](adapters/RINGS.md)
@@ -83,7 +99,8 @@ The factory ring sits between the blue cup and the green supports. The fasteners
 
 [Match plate numbers across systems](adapters/RINGS.md#choose-the-wrist-before-the-plate) · [See the wrist sections and fits](adapters/RINGS.md) · [Compare PiPER options](https://rovanji-pku.github.io/HandPack/?hand=agilex-piper-stock-two-finger&handMount=keep&view=plate&mate=1&gap=45)
 
-## S68 · Original manual adapters
+<details>
+<summary>Original S68 manual adapters with corner bolts</summary>
 
 [![RM75-B and Dex3-1 joined, PiPER and Wave W01 exploded, and the nested Ruiyan wrist cuff](manual/studio.jpg)](manual/)
 
@@ -94,6 +111,8 @@ The [device index](manual/INDEX.md) lists each wrist, hand and gripper by model.
 **9 arm plates × 31 tool plates** passed the [279-pair check](manual/pairs.csv) at the shared joint. See the evidence for [arms](manual/arm-step.csv), [bare wrists](manual/bare-wrists.csv), [inner mounts](manual/palm-step.csv) and [factory interfaces](manual/references.csv). The index marks measurement-only gauges. Physical fit and load capacity remain open.
 
 [Find your arm](manual/INDEX.md#arms) · [Find your hand or gripper](manual/INDEX.md#hands-and-grippers) · [RM75-B + Dex3-1 STEP](manual/RealMan_RM75-B__Unitree_Dex3-1_Right__S68.step) · [Save the offline 3D selector](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/manual/index.html)
+
+</details>
 
 ## What changed in C04
 

@@ -2,6 +2,12 @@
 
 [Home](../README.md) · [Mechanical design](mechanics.md) · [Validation](validation.md)
 
+## E66 · Compact axial joint
+
+The [four new lugs](../axial/) put M3 × 16 screws on a Ø65 circle. A captive hex seat on the arm plate takes each thread. Nine arm plates and 31 tool plates use the same axial pattern, including the variants with different support geometry for bare and retained wrists. The [short-key example](../axial/examples/E66_A01_T02_key.step) shows how a driver reaches the first thread under the Dex3 palm.
+
+The [comparison](../axial/comparison.csv) uses the same ideal full-contact criterion as the earlier side-screw joint. For the 3 kg example at 200 mm, the largest of six signed axis cases drops from 1,051.6 to 186.5 N of equal tension per screw on A01 + T02. Actual seating and retention require a supported trial.
+
 ## R66 · Round direct joint
 
 [Inspect the pair](https://rovanji-pku.github.io/HandPack/?system=r66&gap=65) or [compare the envelopes](../direct/comparison.jpg). The new joint uses four recessed M3 screws, captured square nuts and a longer key at 30°. A01 and T02 keep a 21 mm stack. The centred diameter falls from 115.37 to 66 mm. Six of the 40 plates need a larger circular rim for the original device.

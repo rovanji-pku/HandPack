@@ -48,8 +48,8 @@ def polygonize(wire, deflection):
 
 
 @lru_cache(None)
-def datum(k, tol=TOL):
-    part = read(k)
+def datum(k, tol=TOL, loader=read):
+    part = loader(k)
     ex = TopExp_Explorer(part, TopAbs_FACE)
     exact = 0.0
     loops = []
