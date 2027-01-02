@@ -96,6 +96,12 @@ The original pilots, guide ribs and split supports follow each [native mounting 
 
 The C05 automatic wrist and rack retain their independent mechanical lock. Their electronics are still space reservations. E66 is a fixed mechanical joint. Earlier [R66](../direct/) and [S68](../manual/) pairs remain available for existing builds.
 
+## Pack the plate library
+
+The [offline selector](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/axial/index.html) contains every E66 plate and can save a full-scale SVG for the selected pair. To collect the parts, ten STEP examples, test pieces and **all 279 A4 sheets** in one ZIP, run `python -m axial.kit` from the repository root with Python and Node.js 20+. It reads the published files directly. The output is `build/HandPack-E66-CAD.zip`.
+
+Print a sheet at 100% on A4, then measure the 100 mm bar. The views face the two devices, so +X points right on the arm plate and left on the tool plate. The sheets show hole centres and selected guides. Check counterbore depth in the STEP files.
+
 ## Rebuild
 
 Use the repository root, Python 3.12 and the [CAD dependencies](../direct/requirements.txt). Use Blender 4.5 for the photographs.

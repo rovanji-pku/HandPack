@@ -16,6 +16,8 @@ The [assembly short](https://rovanji-pku.github.io/HandPack/axial.html) pairs th
 
 The [E66 seat guide](../axial/SEATS.md) shows fifteen actual STEP sections and the changes to the four loading windows. The [fastener check](../axial/fasteners.csv) positions 190 native fastener gauges with the E66 hardware. On T24 the reference hole lies at 30° in the bare wrist frame and 60° in the E66 frame.
 
+The [E66 workshop kit](../axial/README.md#pack-the-plate-library) generates a comparison sheet for every pairing. The generator checks mirrored screw centres, the A4 scale and all 80 plate downloads. The selector and its offline copy now use the same clocked descriptions as the drawings.
+
 ## R66 · Round direct joint
 
 [Inspect the pair](https://rovanji-pku.github.io/HandPack/?system=r66&gap=65) or [compare the envelopes](../direct/comparison.jpg). The new joint uses four recessed M3 screws, captured square nuts and a longer key at 30°. A01 and T02 keep a 21 mm stack. The centred diameter falls from 115.37 to 66 mm. Six of the 40 plates need a larger circular rim for the original device.

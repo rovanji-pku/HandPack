@@ -56,6 +56,7 @@ def update(f, p, stats):
         order=method(k),
         bed="device" if k[0] == "A" else "joint",
     )
+    f.pop("waist", None)  # S68 corner-plate radius, unused on E66
     f["files"] = {
         "plate": "axial/cad/" + stem(p) + ".step",
         "stl": "axial/print/" + stem(p) + ".stl",
@@ -70,6 +71,22 @@ def update(f, p, stats):
             q["pads"] = [clocked(row, angle) for row in q["pads"]]
         if key == "pads" and key in f:
             f[key] = [clocked(row, angle) for row in f[key]]
+    # Descriptions, 1:1 marks and angular ranges in this public data
+    # all use the E66 assembly frame. Native recipes stay in manual/catalog.json.
+    if "liners" in f:
+        f["liners"]["angle"] = (f["liners"]["angle"] + angle) % 360
+    if "cage" in f:
+        cage = f["cage"]
+        cage["inner_angles"] = [(a + angle) % 360 for a in cage["inner_angles"]]
+        cage["outer"] = [[(a + angle) % 360, *size] for a, *size in cage["outer"]]
+    if "arcs" in f.get("register", {}):
+        f["register"]["arcs"] = [
+            [(a + angle) % 360, span] for a, span in f["register"]["arcs"]
+        ]
+    if k in ("A01", "A09", "T01", "T07"):
+        f["register"]["axialWindows"] = dict(
+            angles=list(ANGLES), startRadius=27.96, width=7.68
+        )
     if f.get("post"):
         f["post"]["arcs"] = [[(a + angle) % 360, span] for a, span in f["post"]["arcs"]]
     if f.get("drive"):
@@ -77,6 +94,7 @@ def update(f, p, stats):
     f["pattern"][2] = round((f["pattern"][2] + angle) % 360, 6)
     if angle and "°" in f["layout"]:
         f["layout"] = f["layout"].split(" · ")[0] + f" · {f['pattern'][2]:g}°"
+    f["summary"] = f["layout"]
     if k in ("T12", "T13"):
         direction = 30 if k == "T12" else 120
         old = "+X" if k == "T12" else "+Y"

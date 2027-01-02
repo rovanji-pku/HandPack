@@ -47,6 +47,8 @@ node web/check.cjs
 python -m unittest axial.test_release direct.test_release
 ```
 
+In the E66 data, `clock` is the device rotation from S68 about +Z. Hole coordinates, the layout summary, radial axes, rail directions and support arcs already include that rotation. A reference part starts in its own frame and receives the rotation once in the viewer. The [A4 sheets](e66-sheets.cjs) use the same drawing function as the selector. Run `python -m axial.kit` to package all 279 sheets with the corresponding CAD.
+
 The check uses Node.js 20 or newer. It verifies the index links, every display buffer, selected file paths, route pairing and URL round trips. It does not need a GitHub account, browser or network. Recreate the cards with Blender 4.5 after a geometry change.
 
 Run `python web/test_axial.py` with Playwright to check the palm reference, mounting routes, movie chapters and cutaway on a local HTTP server. Set `BROWSER_CHANNEL` to select a Chromium browser with H.264 playback, such as `chrome` or `msedge`.

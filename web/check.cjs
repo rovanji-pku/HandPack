@@ -246,7 +246,26 @@ assert(h2.note.includes("60°") && h2.zhManual.note.includes("60°"));
 for (const f of Object.values(e.db.families)) {
   const native = data.s68.families[f.id];
   const t = (f.clock * Math.PI) / 180;
+  assert.equal(f.summary, f.layout);
   assert.equal(f.points.length, native.points.length);
+  if (f.liners) assert.equal(f.liners.angle, (native.liners.angle + f.clock) % 360);
+  if (f.cage) {
+    assert.deepEqual(
+      f.cage.inner_angles,
+      native.cage.inner_angles.map((a) => (a + f.clock) % 360),
+    );
+    assert.deepEqual(
+      f.cage.outer,
+      native.cage.outer.map(([a, ...dims]) => [(a + f.clock) % 360, ...dims]),
+    );
+  }
+  if (f.register?.arcs)
+    assert.deepEqual(
+      f.register.arcs,
+      native.register.arcs.map(([a, d]) => [(a + f.clock + 360) % 360, d]),
+    );
+  if (["A01", "A09", "T01", "T07"].includes(f.id))
+    assert.deepEqual(f.register.axialWindows.angles, e.db.axes);
   for (const [i, [x, y]] of native.points.entries()) {
     const [u, v] = f.points[i];
     assert(

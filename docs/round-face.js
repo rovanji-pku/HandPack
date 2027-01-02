@@ -84,7 +84,7 @@ function roundSheet(arm, tool, names, db) {
         12,
         cy + 30,
         axial
-          ? "Round end " + (p.liners.angle + p.clock) + "°"
+          ? "Round end " + p.liners.angle + "°"
           : p.liners.angle === 0
             ? "Round end +X"
             : "Round end +Y",
