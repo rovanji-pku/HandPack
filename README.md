@@ -72,7 +72,10 @@ Try [RM75-B with a Revo 2 cuff](adapters/library/examples/A49-T38.step) or [PiPE
 
 The four screws enter from the tool face. Each head sits 0.35 mm below the surface. The usual Ø66 plate extends just 4.15 mm at each ear. The RM75-B and Dex3-1 R pair keeps its **21 mm** mounting distance. A longer hollow locator marks the correct orientation.
 
-[![An assembled E66 pair at left, an exploded pair at centre, a nested wrist at right](axial/studio.jpg)](axial/README.md#assembly-order)
+<p align="center">
+  <a href="https://rovanji-pku.github.io/HandPack/axial.html"><img src="axial/assembly.gif" width="534" alt="Four screws unthread, the round E66 ear plates separate, then the hollow pilots guide the plates back together."></a><br>
+  <a href="https://rovanji-pku.github.io/HandPack/axial.html"><b>Watch the 7.6-second assembly and inspect the clearances ↗</b></a> &nbsp; · &nbsp; <a href="https://rovanji-pku.github.io/HandPack/media/e66.mp4">MP4</a>
+</p>
 
 Pick an E66 arm plate and tool plate. All 279 pairings passed the common-face geometry check. The [index](axial/INDEX.md) covers 88 mounting choices, including measurement-only gauges. Check the [assembly order](axial/README.md#assembly-order) first. On the Dex3 palm, the screws go into the tool plate before the palm is installed.
 

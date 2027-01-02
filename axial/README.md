@@ -14,6 +14,14 @@ Both pairs take the same RealMan RM75-B wrist and Unitree Dex3-1 right palm. The
 
 34 plates use the Ø66 body. Three more use a slightly larger body within the same Ø74.30 envelope. A07, A08 and T09 already have a wider perimeter around the native device. Their fasteners fit entirely within the existing Ø102, Ø79 and Ø78 mm bodies respectively. The [size table](sizes.json) separates the base diameter from the maximum envelope.
 
+## Watch a pair open and close
+
+[![Release, lift and reassemble four axial M3 screws](assembly.gif)](https://rovanji-pku.github.io/HandPack/axial.html)
+
+[Play the 7.6-second film](https://rovanji-pku.github.io/HandPack/axial.html) · [MP4](../docs/media/e66.mp4) · [Motion check](motion.json) · [Inspect the palm](https://rovanji-pku.github.io/HandPack/?system=e66&mate=1&gap=55)
+
+The film shows the **bare A01 and T02 plates**. The nut stays in its hexagonal pocket while each screw turns through 6.2 revolutions. The head then lifts straight out. In the reverse sequence the faces meet before the screws enter the nuts. The film draws an external helical profile inside the nominal shank. The STEP check uses smooth major-diameter envelopes. It checks 204 distinct poses of the ten solids across 456 frames. Thread contact and torque are outside the motion model.
+
 ## Try one fastening point
 
 [![Left to right, locating boss, receiving pocket and the closed E66 section](fit/sample.jpg)](fit/)
@@ -91,6 +99,17 @@ python -m axial.sequence_check
 python -m axial.local_response
 python web/portable.py --system e66
 blender -b --factory-startup -P axial/render.py
+blender -b --factory-startup -P axial/render.py -- --sample
+```
+
+The film uses Node.js 20+, Blender 4.5 and FFmpeg with libx264. Generate the frame table, verify the solid positions, then render and encode. Run the release audit after packaging all downloads.
+
+```bash
+node web/axial-motion.cjs
+python -m axial.film_check
+blender -b --factory-startup --python-exit-code 4 -P axial/film.py
+python -m axial.encode
+python -m unittest axial.test_release
 ```
 
 To repeat the optional original-equipment tests, keep manufacturer geometry outside the checkout. Supply the registered STEP and mesh files, full hand assemblies and visual meshes in that order using the [reference conventions](../direct/README.md#verify).

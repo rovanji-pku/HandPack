@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HandPack · E66 in motion</title>
+    <meta
+      name="description"
+      content="See the four axial screws, hollow pilots and the 21 mm direct mounting pair for RM75-B and Dex3-1."
+    />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="joint.css" />
+    <style>
+      [hidden] {
+        display: none !important;
+      }
+      video {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3/2;
+        background: #172e3c;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        margin: 0;
+        padding: 18px 10px;
+      }
+      dl div {
+        text-align: center;
+        color: var(--soft);
+        font-size: 13px;
+      }
+      dl div + div {
+        border-left: 1px solid var(--line);
+      }
+      dd {
+        margin: 3px 0 0;
+        color: var(--ink);
+        font:
+          600 clamp(17px, 1.8vw, 24px) / 1.25 ui-monospace,
+          Consolas,
+          monospace;
+      }
+      dd small {
+        font-size: 0.68em;
+      }
+      nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+      }
+      nav button {
+        text-align: left;
+        min-height: 62px;
+        padding: 10px 12px;
+      }
+      nav small {
+        display: block;
+        color: var(--teal);
+        font:
+          600 12px/1.6 ui-monospace,
+          Consolas,
+          monospace;
+      }
+      nav button[aria-pressed="true"] {
+        background: #eef8f6;
+        border-color: var(--teal);
+      }
+      #files {
+        margin-top: 20px;
+      }
+      #speed {
+        margin-left: 8px;
+        font-size: 13px;
+      }
+      @media (max-width: 520px) {
+        dl {
+          padding: 12px 3px;
+        }
+        dl div {
+          font-size: 11px;
+        }
+        nav button {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <a class="brand" href="./?system=e66"
+          ><img src="mark.svg" width="32" height="32" alt="" />HandPack</a
+        >
+        <a id="toPair" href="./?system=e66&amp;gap=64">Explore in 3D ↗</a>
+        <button id="lang" type="button">中文</button>
+      </div>
+    </header>
+    <main>
+      <section>
+        <video
+          id="movie"
+          muted
+          controls
+          playsinline
+          loop
+          preload="none"
+          width="1440"
+          height="960"
+          aria-label="Exploded animation of two plates joined by four axial screws"
+          src="media/e66.mp4"
+        >
+          E66
+        </video>
+        <dl id="readings" hidden>
+          <div>
+            <dt id="d1"></dt>
+            <dd><span id="gap">0.00</span><small> mm</small></dd>
+          </div>
+          <div>
+            <dt id="d2"></dt>
+            <dd><span id="out">0.00</span><small> mm</small></dd>
+          </div>
+          <div>
+            <dt id="d3"></dt>
+            <dd><span id="rev">0.00</span><small> rev</small></dd>
+          </div>
+        </dl>
+      </section>
+      <aside>
+        <div class="tag">E66 &nbsp; / &nbsp; A01 + T02 &nbsp; / &nbsp; 7.6 s</div>
+        <h1 id="title">Four screws on a round wrist</h1>
+        <p id="intro"></p>
+        <nav id="marks" aria-label="Pause at a stage" hidden></nav>
+        <p id="note"></p>
+        <a id="mp4" href="media/e66.mp4" download="HandPack-E66.mp4">MP4 ↓</a>
+        <button type="button" id="speed" aria-pressed="false">0.25×</button>
+        <div id="files">
+          <a class="primary" id="joint" href="joint.html?system=e66">Inside one ear ↗</a>
+          <a id="dex" href="./?system=e66&amp;mate=1&amp;gap=55">Inspect the Dex3 palm ↗</a>
+        </div>
+      </aside>
+    </main>
+    <footer>
+      <span id="foot"></span
+      ><a href="https://github.com/rovanji-pku/HandPack/tree/main/axial">GitHub · E66 ↗</a>
+    </footer>
+    <script>
+      "use strict";
+      const el = (id) => document.getElementById(id);
+      let zh = new URLSearchParams(location.search).get("lang") === "zh",
+        frames,
+        current = 0;
+      const video = el("movie"),
+        say = (en, cn) => (zh ? cn : en),
+        at = [0, 110, 164, 228];
+      function text() {
+        document.documentElement.lang = zh ? "zh-CN" : "en";
+        document.title = say("HandPack · E66 in motion", "HandPack · E66 装配演示");
+        el("lang").textContent = zh ? "EN" : "中文";
+        el("toPair").textContent = say("Explore in 3D ↗", "三维选型 ↗");
+        el("title").textContent = say("Four screws on a round wrist", "四颗螺钉，沿腕轴锁紧");
+        el("intro").textContent = say(
+          "The white tool plate lifts clear of the blue arm plate. The four hollow pilots guide it back into place. Pause at any step to read the distances.",
+          "白色手端板与蓝色臂端板分开，合拢时由四个中空定位台引导。点选下方步骤暂停，可查看对应位置的尺寸。",
+        );
+        el("note").textContent = say(
+          "The bare plates keep the mounting faces 21 mm apart. The screw heads sit 0.35 mm below the tool face. For the Dex3 hand, insert the four screws before fitting the palm.",
+          "两片合拢后，安装面间距为 21 mm，螺钉头低于手端表面 0.35 mm。这里展示的是裸法兰。装 Dex3 时，应先穿入四颗螺钉，再装掌根。",
+        );
+        el("foot").textContent = say(
+          "Rendered from the CAD assembly · 456 frames · Screw pitch 0.5 mm",
+          "CAD 装配动画 · 456 帧 · 螺距 0.5 mm",
+        );
+        ["d1", "d2", "d3"].forEach(
+          (id, i) =>
+            (el(id).textContent = say(
+              ["Face gap", "Head travel", "Turns out"],
+              ["端面间隙", "螺钉退距", "旋出圈数"],
+            )[i]),
+        );
+        el("joint").textContent = say("Inside one ear ↗", "查看圆耳剖面 ↗");
+        el("dex").textContent = say("Inspect the Dex3 palm ↗", "查看 Dex3 掌根 ↗");
+        for (const id of ["toPair", "joint", "dex"]) {
+          const url = new URL(el(id).href);
+          if (zh) url.searchParams.set("lang", "zh");
+          else url.searchParams.delete("lang");
+          el(id).href = url.href;
+        }
+        el("marks").setAttribute("aria-label", say("Pause at a stage", "跳转并暂停"));
+        video.setAttribute(
+          "aria-label",
+          say(
+            "Exploded animation of two plates joined by four axial screws",
+            "四颗轴向螺钉连接两片法兰的分解和装配动画",
+          ),
+        );
+        el("speed").textContent =
+          video.playbackRate === 1
+            ? say("Slow playback · ¼×", "慢放 · ¼×")
+            : say("Normal speed · 1×", "原速 · 1×");
+        el("speed").setAttribute("aria-pressed", String(video.playbackRate !== 1));
+        el("marks").replaceChildren(
+          ...at.map((f, i) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            const t = document.createElement("small");
+            t.textContent = (f / 60).toFixed(2) + " s";
+            b.append(
+              t,
+              say(
+                ["Seated", "Thread free", "Screws clear", "Faces apart"],
+                ["贴合", "退出螺纹", "螺钉移开", "两片分离"],
+              )[i],
+            );
+            b.onclick = () => {
+              video.pause();
+              video.currentTime = (f + 0.1) / 60;
+              readFrame(f);
+            };
+            return b;
+          }),
+        );
+        readFrame(current);
+      }
+      function readFrame(k) {
+        if (!frames) return;
+        current = Math.max(0, Math.min(frames.samples.length - 1, k));
+        const data = frames.samples[current];
+        ["out", "gap", "rev"].forEach(
+          (id, i) => (el(id).textContent = (data[i] / frames.scale).toFixed(2)),
+        );
+        for (const [i, b] of Array.from(el("marks").children).entries())
+          b.setAttribute("aria-pressed", String(at[i] === current));
+      }
+      function update(t) {
+        if (frames) readFrame(Math.floor(t * frames.fps + 0.0001));
+      }
+      el("lang").onclick = () => {
+        zh = !zh;
+        history.replaceState(null, "", location.pathname + (zh ? "?lang=zh" : ""));
+        text();
+      };
+      el("speed").onclick = () => {
+        video.playbackRate = video.playbackRate === 1 ? 0.25 : 1;
+        if (video.paused) video.play().catch(() => {});
+      };
+      video.addEventListener("ratechange", text);
+      ["seeked", "pause", "loadedmetadata"].forEach((e) =>
+        video.addEventListener(e, () => update(video.currentTime)),
+      );
+      if (video.requestVideoFrameCallback) {
+        const tick = (_, m) => {
+          update(m.mediaTime);
+          video.requestVideoFrameCallback(tick);
+        };
+        video.requestVideoFrameCallback(tick);
+      } else video.addEventListener("timeupdate", () => update(video.currentTime));
+      text();
+      // A small local HTTP server may send 200 for a byte-range request.
+      // A single in-memory copy of the short film also permits precise paused seeks there.
+      async function loadFilm() {
+        try {
+          if (location.protocol !== "file:") {
+            const response = await fetch(el("mp4").href);
+            if (!response.ok) throw Error("Video unavailable");
+            const data = await response.blob();
+            if (video.paused && video.currentTime === 0) video.src = URL.createObjectURL(data);
+          }
+        } catch {
+          // Keep the direct video URL usable if a fetch is unavailable.
+        }
+        video.preload = "auto";
+        if (video.paused && video.currentTime === 0) video.load();
+      }
+      loadFilm();
+      fetch("media/e66-motion.json")
+        .then((r) => r.json())
+        .then((db) => {
+          if (db.fps !== 60 || db.samples.length !== 456) throw Error("motion");
+          frames = db;
+          update(video.currentTime);
+          el("readings").hidden = el("marks").hidden = false;
+        })
+        .catch(() => {
+          el("marks").removeAttribute("hidden");
+          el("readings").hidden = true;
+        });
+    </script>
+  </body>
+</html>

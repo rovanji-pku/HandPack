@@ -194,6 +194,31 @@ class Release(unittest.TestCase):
         self.assertFalse(seq["failed_frames"])
         self.assertEqual(seq["body_pair_observations"], 101 * 6)
 
+    def test_film(self):
+        result = read("motion.json")
+        film = read("../docs/media/e66-motion.json")
+        frames = film["samples"]
+        self.assertEqual((film["fps"], len(frames)), (60, 456))
+        self.assertEqual(result["frames"], len(frames))
+        self.assertEqual((result["solids"], result["unique_poses"]), (10, 204))
+        self.assertEqual(result["intersection_tests"], 2415)
+        self.assertFalse(result["failed_frames"])
+        self.assertEqual(frames[0], [0, 0, 0])
+        self.assertEqual(frames[-1], frames[0])
+        self.assertEqual(frames[228], [22000, 18400, 6200])
+        for i, row in enumerate(frames):
+            self.assertEqual(row, frames[-i])
+            lift, gap, turns = [v / film["scale"] for v in row]
+            self.assertAlmostEqual(min(lift, 3.10), turns * 0.50, delta=0.0008)
+            if gap:
+                self.assertAlmostEqual(lift, 22.0)
+        for file, signature in [
+            ("assembly.gif", b"GIF8"),
+            ("../docs/media/e66.mp4", b"ftyp"),
+        ]:
+            with (ROOT / file).open("rb") as stream:
+                self.assertIn(signature, stream.read(16))
+
     def test_local_compliance(self):
         rows = read("fit/local_response.csv")
         for k in ("E66_pilot", "E66_receiver"):

@@ -1,0 +1,11 @@
+{
+  "pair": "A01 + T02",
+  "frames": 456,
+  "unique_poses": 204,
+  "solids": 10,
+  "intersection_tests": 2415,
+  "threshold_mm3": 1e-05,
+  "maximum_opening_mm": 18.4,
+  "maximum_withdrawal_mm": 22,
+  "failed_frames": []
+}

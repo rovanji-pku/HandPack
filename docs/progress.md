@@ -10,6 +10,8 @@ The [comparison](../axial/comparison.csv) uses the same ideal full-contact crite
 
 [Open the E66 pair](https://rovanji-pku.github.io/HandPack/?system=e66&mate=1&gap=55) to inspect the space under the Dex3 palm. The copper-coloured visual surface omits the mounting bores. The [installation table](../axial/access.csv) distinguishes straight access, pre-inserted screws and devices that cover the heads. The [cutaway](https://rovanji-pku.github.io/HandPack/joint.html?system=e66) follows the same five steps as the [101-position check](../axial/fit/sequence.json). The [offline selector](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/axial/index.html) includes all 80 plate files and a printable trial pair.
 
+The [assembly short](https://rovanji-pku.github.io/HandPack/axial.html) pairs the bare A01 and T02 plates. The readouts come from the [same transforms](../web/axial-motion.cjs) as the rendered frames. The [motion check](../axial/motion.json) covers the complete ten-body assembly.
+
 ## R66 · Round direct joint
 
 [Inspect the pair](https://rovanji-pku.github.io/HandPack/?system=r66&gap=65) or [compare the envelopes](../direct/comparison.jpg). The new joint uses four recessed M3 screws, captured square nuts and a longer key at 30°. A01 and T02 keep a 21 mm stack. The centred diameter falls from 115.37 to 66 mm. Six of the 40 plates need a larger circular rim for the original device.

@@ -4762,7 +4762,10 @@ function textUI() {
       ),
     )
     .join("");
-  $("movie").textContent = tr("Watch film", "看视频");
+  $("movie").textContent = isE() ? tr("E66 film", "装配视频") : tr("Watch film", "看视频");
+  $("movie").href =
+    (workshop ? workshop.site : "") +
+    (isE() ? "axial.html" + (st.zh ? "?lang=zh" : "") : "film.html");
   $("lang").textContent = tr("中文", "EN");
   $("share").innerHTML = ico("share") + "<span>" + tr("Share", "分享") + "</span>";
   $("title").textContent = tr("Select a pair", "选择组合");
@@ -4808,7 +4811,6 @@ function textUI() {
     $("gallery").textContent = tr("Online library ↗", "在线目录 ↗");
     $("gallery").href =
       workshop.site + "library.html?system=" + st.system + (st.zh ? "&lang=zh" : "");
-    $("movie").href = workshop.site + "film.html";
   }
   $("embedSelect").innerHTML = sides.map((k) => btn(attr("select", k), userSide(k), k)).join("");
   $("open").textContent = tr("Open full view", "完整视图") + " ↗";
