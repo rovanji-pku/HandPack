@@ -26,3 +26,16 @@ The calculation extracts the actual Z = 0 STEP faces, including the ears and hol
 For a fixed closing force, pressure at each convex-hull vertex is linear in the three gravity components. The length of that sensitivity vector divided by the response to unit axial closure gives the worst possible closure at that vertex. The maximum over all vertices gives the any-direction value. The calculation checks that gravity in the corresponding direction reproduces the same result. Halving the tessellation tolerance from 0.002 to 0.001 mm changed the total closure by at most 0.061 N.
 
 The 1,674 signed cases compare the shared interface. A gauge row has no assigned device retention. The model omits acceleration, off-axis centre of mass, external wiring forces, adapter weight, creep, friction, loosening, fatigue, manufacturing variation and local thread strength. Use a guarded fixture to measure preload, local yielding, slip and gap at the actual material, print orientation and hardware before powered trials.
+
+## One ear in a fixture
+
+[Per-mesh output](fit/local_response.csv) · [Reproduce](local_response.py)
+
+A local elastic test applies 100 N to the nominal nut or screw-head bearing patch on one ear. Each half is considered separately. The fixture restrains the common plane outside the circular locating pocket, leaving the boss free. The model assumes isotropic aluminium with E = 71,700 MPa and ν = 0.33. The specimen has no complete wrist or original device attached.
+
+| Part | Finest mesh | Mean axial displacement under the seat | Volume-weighted 99.5th percentile von Mises stress |
+| --- | ---: | ---: | ---: |
+| Arm ear | 181,739 linear tetrahedra | 0.208 µm | 4.14 MPa |
+| Tool ear | 150,736 linear tetrahedra | 0.263 µm | 4.49 MPa |
+
+Five mesh sizes span 1.25 to 0.42 mm. From 0.50 to 0.42 mm the mean seat displacement changed by 1.8% on the arm side and 2.4% on the tool side. Peak element stresses at sharp edges are sensitive to mesh size. The fixture prevents motion at the plane and excludes slip, local yielding, screw elasticity and interacting contact surfaces. Do not use those values as material limits or to select a torque. Run `python -m axial.local_response` with the CAD dependencies. PyPardiso is optional for the sparse solve.

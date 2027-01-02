@@ -8,6 +8,8 @@ The [four new lugs](../axial/) put M3 × 16 screws on a Ø65 circle. A captive h
 
 The [comparison](../axial/comparison.csv) uses the same ideal full-contact criterion as the earlier side-screw joint. For the 3 kg example at 200 mm, the largest of six signed axis cases drops from 1,051.6 to 186.5 N of equal tension per screw on A01 + T02. Actual seating and retention require a supported trial.
 
+[Open the E66 pair](https://rovanji-pku.github.io/HandPack/?system=e66&mate=1&gap=55) to inspect the space under the Dex3 palm. The copper-coloured visual surface omits the mounting bores. The [installation table](../axial/access.csv) distinguishes straight access, pre-inserted screws and devices that cover the heads. The [cutaway](https://rovanji-pku.github.io/HandPack/joint.html?system=e66) follows the same five steps as the [101-position check](../axial/fit/sequence.json). The [offline selector](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/axial/index.html) includes all 80 plate files and a printable trial pair.
+
 ## R66 · Round direct joint
 
 [Inspect the pair](https://rovanji-pku.github.io/HandPack/?system=r66&gap=65) or [compare the envelopes](../direct/comparison.jpg). The new joint uses four recessed M3 screws, captured square nuts and a longer key at 30°. A01 and T02 keep a 21 mm stack. The centred diameter falls from 115.37 to 66 mm. Six of the 40 plates need a larger circular rim for the original device.

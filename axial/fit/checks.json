@@ -1,0 +1,81 @@
+{
+  "parts": [
+    {
+      "name": "E66_pilot",
+      "volume_cc": 2.698,
+      "size_mm": [
+        19.08,
+        20.395,
+        13.45
+      ]
+    },
+    {
+      "name": "E66_receiver",
+      "volume_cc": 2.369,
+      "size_mm": [
+        19.08,
+        20.395,
+        10.0
+      ]
+    },
+    {
+      "name": "E66_short_control",
+      "volume_cc": 2.387,
+      "size_mm": [
+        19.078,
+        20.395,
+        10.0
+      ]
+    }
+  ],
+  "overtravel_mm3": 11.0593,
+  "wrong_pocket_mm3": 11.7538,
+  "axial_max_mm3": 0.0,
+  "offsets_mm3": [
+    {
+      "deg": 0,
+      "at_015": 0.0,
+      "at_025": 0.458
+    },
+    {
+      "deg": 45,
+      "at_015": 0.0,
+      "at_025": 0.458
+    },
+    {
+      "deg": 90,
+      "at_015": 0.0,
+      "at_025": 0.458
+    },
+    {
+      "deg": 135,
+      "at_015": 0.0,
+      "at_025": 0.458
+    },
+    {
+      "deg": 180,
+      "at_015": 0.0,
+      "at_025": 0.458
+    },
+    {
+      "deg": 225,
+      "at_015": 0.0,
+      "at_025": 0.458
+    },
+    {
+      "deg": 270,
+      "at_015": 0.0,
+      "at_025": 0.458
+    },
+    {
+      "deg": 315,
+      "at_015": 0.0,
+      "at_025": 0.458
+    }
+  ],
+  "pilot_tip_clearance_mm": 0.25,
+  "short_pocket_stand_off_mm": 0.7,
+  "nut_clearance_across_flats_mm": 0.35,
+  "tip_preload_z_mm": -2.7,
+  "thread_travel_mm": 3.1
+}

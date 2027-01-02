@@ -6,9 +6,11 @@ An inner land resists inward deflection while an outer cuff limits outward motio
 
 ## Choose the wrist before the plate
 
-Use the model and the part left on the hand together. **Read plate IDs within their system.** For example, T24 on the automatic wrist retains an H2 A1 factory ring, while T24 on the round direct joint fits the same hand after removal. R66 and S68 share native suffixes but require matching halves.
+Use the model and the part left on the hand together. **Read plate IDs within their system.** For example, T24 on the automatic wrist retains an H2 A1 factory ring, while T24 on the direct joint fits the same hand after removal. E66, R66 and S68 use the same device suffixes. Fit both halves of one system together.
 
-| Hand and revision | Original part on the hand | C05 automatic | R66 round or S68 classic |
+E66 keeps the inner supports. Small openings in the raised guards of A01, A09, T01 and T07 admit the axial nuts or screw heads. Some device features rotate about +Z to leave room at the rim. Check the [E66 angle and assembly order](../axial/INDEX.md) for each mounting state. The reference reports below cover the systems named in each report. See [E66 reference checks](../axial/references.csv) and [fastener access](../axial/access.csv) for the axial joint.
+
+| Hand and revision | Original part on the hand | C05 automatic | E66 / R66 / S68 direct |
 | --- | --- | --- | --- |
 | Ruiyan H1(16) | Ø36 ring | T26L | T20 |
 | Ruiyan H1(16) | Exposed three-lobed stem | T32R | T22 |
@@ -28,7 +30,7 @@ Use the model and the part left on the hand together. **Read plate IDs within th
 | Revo 2 Basic | Exposed Ø38 stem | T38 | T05 |
 | Revo 2 Advanced (Pro) / Touch | Exposed Ø38 stem | T38 | T06 |
 
-[Choose an automatic plate](INDEX.md) · [Choose a round plate](../direct/INDEX.md) · [Match an existing S68 plate](../manual/INDEX.md)
+[Choose an automatic plate](INDEX.md) · [Choose an E66 plate](../axial/INDEX.md) · [Match an existing R66 plate](../direct/INDEX.md) · [Match an existing S68 plate](../manual/INDEX.md)
 
 ## Circular wrists
 
@@ -50,18 +52,18 @@ T26 and T26L use the same Ø26 six-hole circle. The different pilots protect the
 
 ## Ruiyan H2 and H6 with the original ring
 
-[H2 automatic](https://rovanji-pku.github.io/HandPack/?hand=ruiyan-ry-h2-a1&handMount=keep&view=plate) · [H2 round](https://rovanji-pku.github.io/HandPack/?system=r66&hand=ruiyan-ry-h2-a1&handMount=keep&view=plate) · [Nine installation checks](results/retained_rings.json)
+[H2 automatic](https://rovanji-pku.github.io/HandPack/?hand=ruiyan-ry-h2-a1&handMount=keep&view=plate) · [H2 axial](https://rovanji-pku.github.io/HandPack/?system=e66&hand=ruiyan-ry-h2-a1&handMount=keep&view=plate) · [H2 round](https://rovanji-pku.github.io/HandPack/?system=r66&hand=ruiyan-ry-h2-a1&handMount=keep&view=plate) · [Nine installation checks](results/retained_rings.json)
 
 ![Section through the three inner supports and the outer cup at 0.60 mm depth](retained.svg)
 
 Keep the 5 mm factory ring on the palm. Keep its axial fasteners installed. The outer cup surrounds the ring while two straight rails and a short curved pad enter the irregular opening. The rails back the two flats. The curved pad stops a wrong orientation that would still align the six side holes.
 
-| Retained wrist | C05 | R66 and S68 | Inner faces | Rail depth | Clear lead gauge |
+| Retained wrist | C05 | E66 / R66 / S68 | Inner faces | Rail depth | Clear lead gauge |
 | --- | --- | --- | --- | ---: | --- |
 | H2 A1 and W0611 | [T24](library/tools/T24/plate.step) | [T12](../manual/INDEX.md#t12) | Y = ±9 | 3.60 | 6.70 × 12.70 |
 | H6 S611 | [T20](library/tools/T20/plate.step) | [T13](../manual/INDEX.md#t13) | X = ±7 | 2.35 | 10.80 × 7.80 |
 
-**Orient the opening first.** Looking along −Z, the round end points toward +X on H2 and +Y on H6. All three interfaces use this convention. The H6 terminal starts about 1.7 mm below the exposed face. The short rails pass on either side. The 1.85 mm curved pad follows the relief in the end of the opening. If a cap blocks a pad, stop and check the ring revision.
+**Orient the opening first.** Looking along −Z, the round end points toward +X on H2 and +Y on H6 in the C05, R66 and S68 frames. E66 rotates the device by 30°, placing the rounded end at 30° on T12 and 120° on T13. The rail coordinates above are local to the device. The H6 terminal starts about 1.7 mm below the exposed face. The short rails pass on either side. The 1.85 mm curved pad follows the relief in the end of the opening. If a cap blocks a pad, stop and check the ring revision.
 
 The straight rails leave 0.18 mm per side on C05 and 0.35 mm on the printed plates. The cups leave 0.175 and 0.35 mm respectively. The new Ø14 and Ø11.2 bores include a chamfered rectangular lead window. The gauges check a straight corridor to 4.25 mm into H2 and 1.50 mm into H6. Measure the plug, wire bend and strain relief separately.
 
@@ -79,12 +81,14 @@ Seat the parts without force. The six radial holes sit 2.2 mm from the face. Ver
 
 **H6 S611.** T20 retains the ring. T20D receives the exposed connector. Four short arcs fit inside the wrist at 58°, 122°, 238° and 302°. Each has a corresponding support outside. Two more outer pads limit lateral movement. The inner arcs continue through the recess to a solid root. The terminal is 3.30 mm proud of the seat. The recess is 3.65 mm deep on C05 and 3.90 mm on the printed parts.
 
-| Bare face | Automatic | R66 and S68 | Inner depth | Radial clearance at the inner arc, metal / print | Axial holes |
+| Bare face | Automatic | E66 / R66 / S68 | Inner depth | Radial clearance at the inner arc, metal / print | Axial holes |
 | --- | --- | --- | ---: | ---: | --- |
 | H2 A1 or W0611 | [T24D](library/tools/T24D/plate.step) | [T24](../manual/INDEX.md#t24) | 3.65 | 0.20 / 0.35 | 6 × M2.5 on Ø24, first at 30° |
 | H6 S611 | [T20D](library/tools/T20D/plate.step) | [T25](../manual/INDEX.md#t25) | 1.08 | 0.20 / 0.35 | 6 × M2 on Ø20, first at 0° |
 
-All nine installations use the exposed original STEP components, including the H6 terminal. The [check](source/palm_check.py) samples ten axial positions, checks the screw-core paths and tests lateral offsets in ±X and ±Y before inserting the screws. Offsets of 0.08 mm cleared the guides. A 0.95 mm offset produced an interference in every direction. These two samples describe the bare wrist at nominal dimensions. Measure clearance, thread engagement and the connector on a physical unit.
+On E66 T24 and T25 add 30° to the tabulated native angles, including the hole pattern. Keep the four common screws at their E66 positions.
+
+All nine installations in the earlier study use the exposed original STEP components, including the H6 terminal. The [check](source/palm_check.py) samples ten axial positions, checks the screw-core paths and tests lateral offsets in ±X and ±Y before inserting the screws. Offsets of 0.08 mm cleared the guides. A 0.95 mm offset produced an interference in every direction. These two samples describe the bare wrist at nominal dimensions. Measure clearance, thread engagement and the connector on a physical unit.
 
 ## PiPER two-finger gripper
 
@@ -92,24 +96,26 @@ All nine installations use the exposed original STEP components, including the H
 
 - [T27](library/tools/T27/plate.step) retains the original converter. A Ø57.40 cup surrounds the rim. Inside it, two 2.85 mm tall ribs follow the annular groove from 65° to 111° and 129° to 295°. The limit screw sits at 120° in the opening between them. Fasten the converter before the end cap.
 - [T40G](library/tools/T40G/plate.step) receives the D-shaped nose directly. A Ø23.60 core projects 5.05 mm into the Ø40.38 pocket. The cap shoulder still seats at the lip. The Ø19 opening through the core remains clear in the adapter. Check its alignment with the actual cable route. The four M3 × 14 trial tips stop at R13, 1.20 mm outside the core.
-- [R66 T01](../direct/INDEX.md#hands-and-grippers) and [S68 T01](../manual/INDEX.md#t01) use the retained converter. A Ø57.70 guide and a 226° rib follow the outer rim and inner groove. The converter datum is rotated 60° relative to T27. The native artwork and the location of the stop follow the selected plate.
+- [E66 T01](https://rovanji-pku.github.io/HandPack/?system=e66&hand=agilex-piper-two-finger-gripper&handMount=keep&view=plate&mate=1), [R66 T01](../direct/INDEX.md#hands-and-grippers) and [S68 T01](../manual/INDEX.md#t01) use the retained converter. A Ø57.70 guide and a 226° rib follow the outer rim and inner groove. The converter datum is rotated 60° relative to T27. The native artwork and the location of the stop follow the selected plate.
 
 The four paths use ten axial samples each. At ten azimuths per path, three small blocks verify that the inner guide, original part and outer guide have material in the intended order. The visual mesh checks include the six modelled countersunk screws and stop on T27. The assembly faces of T27 and T40G stay at Z = −29 and −35.5 mm.
 
 The matching arm-side [A40G](library/arms/A40G/plate.step) retains the original 10.5 mm converter. Four 64° arcs surround the outside of that converter. The D pilot enters its centre. Leave the four intervening windows clear for the original countersinks. The [trial envelope](library/access/A40G.step) has a 90° head with Ø6 maximum diameter and 14 mm overall length. The smaller cylinder inside the tap represents thread engagement. Verify the head, actual thread and seat depth before choosing a fastener.
 
-For [R66 T31](https://rovanji-pku.github.io/HandPack/?system=r66&hand=agilex-piper-two-finger-gripper&handMount=direct&view=plate&mate=1) or [S68 T31](../manual/INDEX.md#t31), remove the original converter. A Ø23.30 core enters the nose. The cup opens to Ø40.70 and has a flat at X = −18.35. Its shoulder is 6.50 mm above the plate. Check the four M3 × 14 positions with the cap fully seated.
+For [E66 T31](https://rovanji-pku.github.io/HandPack/?system=e66&hand=agilex-piper-two-finger-gripper&handMount=direct&view=plate&mate=1), [R66 T31](https://rovanji-pku.github.io/HandPack/?system=r66&hand=agilex-piper-two-finger-gripper&handMount=direct&view=plate&mate=1) or [S68 T31](../manual/INDEX.md#t31), remove the original converter. A Ø23.30 core enters the nose. The cup opens to Ø40.70 and has a flat at X = −18.35. Its shoulder is 6.50 mm above the plate. Check the four M3 × 14 positions with the cap fully seated.
 
 ## Sharpa Wave W01
 
 [Wrist A](https://rovanji-pku.github.io/HandPack/?hand=sharpa-wave-w01-right-wrist-a&handMount=direct&view=plate&mate=1&gap=45) · [Wrist B](https://rovanji-pku.github.io/HandPack/?hand=sharpa-wave-w01-right-wrist-b&handMount=direct&view=plate&mate=1&gap=45) · [Socket checks](results/socket_checks.csv)
 
-| Right wrist | Automatic | R66 and S68 | Radial axes, degrees from +X |
+| Right wrist | Automatic | E66 / R66 / S68 | Native axes, degrees from +X before E66 rotation |
 | --- | --- | --- | --- |
 | A, remove flange A | [T40A](library/tools/T40A/plate.step) | [T29](../manual/INDEX.md#t29) | 0, 60, 120, 240, 300 |
 | B, remove flange B | [T40B](library/tools/T40B/plate.step) | [T30](../manual/INDEX.md#t30) | 18, 72, 108, 252, 288, 342 |
 
-The exposed socket has a Ø26 opening inside a nominal Ø40 rim. Both pilots reach 5.40 mm. C05 uses Ø25.56 inside a Ø40.36 cup, with a Ø22 through bore in the plate. R66 and S68 use Ø25.26 inside Ø40.70 with a Ø21.60 bore. Wrist B leaves two 5.40 mm reliefs at ±Y aligned with the factory slots. Point the side opening toward −X.
+The exposed socket has a Ø26 opening inside a nominal Ø40 rim. Both pilots reach 5.40 mm. C05 uses Ø25.56 inside a Ø40.36 cup, with a Ø22 through bore in the plate. The three direct systems use Ø25.26 inside Ø40.70 with a Ø21.60 bore. Wrist B leaves two 5.40 mm reliefs at ±Y aligned with the factory slots. Point the side opening toward −X in the unrotated frame.
+
+On [E66 wrist B](https://rovanji-pku.github.io/HandPack/?system=e66&hand=sharpa-wave-w01-r&handMount=direct&view=plate&mate=1), T30 rotates by −15°. The opening points to 165°, the reliefs to 75° and 255°, and the six radial screw axes to 3°, 57°, 93°, 237°, 273° and 327°. T29 stays at 0°.
 
 The radial axes sit 3.50 mm below the seating face. The nominal M4 × 12 envelope enters the original hole by 5.30 mm and clears the C05 pilot by 1.92 mm radially. Confirm the original threads, tip clearance and cable position. The plate alone clears a 16.8 × 4.6 straight exit gauge. The solid boss on retained flange B uses a pocket instead of an internal pilot. Keep [T03](../manual/INDEX.md#t03) with that version.
 
@@ -130,7 +136,7 @@ The 6.50 mm skirt on factory flange 230100169901 measures Ø63.4 inside and Ø69
 | [T50O with integral pilot](library/tools/T50O/plate.step) | 12.40 | 54.90 |
 | [T50 with S63 spacer](library/examples/A49-S63-T50.step) | 14.50 | 57.00 |
 
-For [R66 or S68 T09](../manual/INDEX.md#t09), keep the Ø62.70 pilot and Ø69.70 outer cup together. The original flange accepts the same four axes. The 25 mm screw gauge runs through a 5 mm nut and finishes 2.60 mm short of the shared joint. R66 rotates the device features by −45° from S68. The [three insertions](results/o12_skirt.json) use ten axial samples each, plus a deliberate 0.05 mm overtravel.
+For [E66 T09](https://rovanji-pku.github.io/HandPack/?system=e66&hand=agibot-omnihand-o12-adapter-230100169901&handMount=keep&view=plate) or [R66 or S68 T09](../manual/INDEX.md#t09), keep the Ø62.70 pilot and Ø69.70 outer cup together. The original flange accepts the same four axes. The 25 mm screw gauge runs through a 5 mm nut and finishes 2.60 mm short of the shared joint. E66 keeps the S68 device orientation. R66 rotates it by −45°. The [three insertions](results/o12_skirt.json) use ten axial samples each, plus a deliberate 0.05 mm overtravel.
 
 The [T38O](library/tools/T38O/plate.step) option replaces the original adapter. Its evidence comes from the removed male part. A matching female wrist model is still needed to confirm the fit.
 

@@ -212,7 +212,12 @@ function makeViewport(host, notify, inspect) {
       const oldest = cache.keys().next().value,
         p = cache.get(oldest);
       cache.delete(oldest);
-      p.then((a) => a.meshes.forEach((m) => m.geometry.dispose())).catch(() => {});
+      p.then((a) =>
+        a.meshes.forEach((m) => {
+          m.geometry.dispose();
+          m.edge?.geometry.dispose();
+        }),
+      ).catch(() => {});
     }
   }
   function configureRig(nodes) {
@@ -264,6 +269,10 @@ function makeViewport(host, notify, inspect) {
     for (const { obj, role, p } of items) {
       let dz = 0;
       if (s.view === "pair" && !role.startsWith("mate-")) {
+        if (s.system === "e66") {
+          rigid(obj, HP.axialPose(s, role));
+          continue;
+        }
         if (s.system === "r66") {
           rigid(obj, HP.roundPose(s.db, role, f));
           continue;
@@ -279,7 +288,9 @@ function makeViewport(host, notify, inspect) {
       if (role.startsWith("mate-")) {
         const placement = HP.referencePose(s, role === "mate-arm" ? "arm" : "tool");
         dz = placement.dz;
-        obj.rotation.z = placement.radians;
+        if (role === "mate-tool" && HP.contact(s, "tool")?.surface)
+          obj.rotation.set(0, Math.PI / 2, placement.radians, "ZYX");
+        else obj.rotation.z = placement.radians;
       }
       obj.position.z = dz;
     }
@@ -394,19 +405,28 @@ function makeViewport(host, notify, inspect) {
       if (ticket !== version) return;
       for (const [i, a] of assets.entries()) {
         const role = layers[i][1];
-        if (a.rig.length) joints = configureRig(a.rig);
-        for (const p of a.meshes) {
+        if (a.rig.length && s.view === "device") joints = configureRig(a.rig);
+        const palm = role === "mate-tool" ? HP.contact(s, "tool")?.link : null;
+        for (const raw of a.meshes) {
+          if (palm && raw.n !== palm) continue;
+          const p = palm ? { ...raw, c: "mating", g: "mating", bone: -1 } : raw;
           if (s.view === "plate" && p.g !== "master" && p.g !== "mating") continue;
           const obj = new T.Mesh(p.geometry, shade(p, s));
-          if (s.view === "station") {
+          if (s.view === "station" || (s.system === "e66" && p.g === "master")) {
             if (!p.edge) {
               const g = new T.EdgesGeometry(p.geometry, 32);
-              const mat = new T.LineBasicMaterial({
-                color: 0x092839,
-                opacity: 0.31,
-                transparent: true,
-              });
-              p.edge = new T.LineSegments(g, mat);
+              const id = s.view === "station" ? "sampleEdge" : "axialEdge";
+              if (!matCache.has(id))
+                matCache.set(
+                  id,
+                  new T.LineBasicMaterial({
+                    color: 0x092839,
+                    opacity: s.view === "station" ? 0.31 : 0.21,
+                    transparent: true,
+                    depthWrite: false,
+                  }),
+                );
+              p.edge = new T.LineSegments(g, matCache.get(id));
             }
             obj.add(p.edge);
           }
@@ -427,7 +447,14 @@ function makeViewport(host, notify, inspect) {
         direction.fromArray(dev.view).normalize();
       } else {
         up.set(0, 0, 1);
-        direction.set(0.95, -1.54, s.view === "plate" ? (s.side === "tool" ? -2.04 : 2.04) : -1.17);
+        if (s.system === "e66")
+          direction.set(
+            s.view === "pair" ? 0 : 0.29,
+            -1.52,
+            s.view === "pair" ? (s.gap > 35 ? -1.52 : -3.07) : s.side === "arm" ? 3.07 : -3.07,
+          );
+        else
+          direction.set(0.95, -1.54, s.view === "plate" ? (s.side === "tool" ? -2.04 : 2.04) : -1.17);
       }
       if (reset) mode = "iso";
       placement(s);

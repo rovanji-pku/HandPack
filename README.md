@@ -23,7 +23,7 @@
 
 ## Explore a device
 
-[**Browse the 3D library ↗**](https://rovanji-pku.github.io/HandPack/library.html) · [Automatic pairs](https://rovanji-pku.github.io/HandPack/) · [E66 direct plates](axial/INDEX.md) · [中文选型](https://rovanji-pku.github.io/HandPack/?lang=zh)
+[**Browse the 3D library ↗**](https://rovanji-pku.github.io/HandPack/library.html) · [Automatic pairs](https://rovanji-pku.github.io/HandPack/) · [E66 axial](https://rovanji-pku.github.io/HandPack/?system=e66) · [中文选型](https://rovanji-pku.github.io/HandPack/?lang=zh)
 
 Pick an arm and a hand. Rotate a reference model, open the wrist, or compare a direct mount with the original adapter. **Share** gives you a link to that combination and an [embed code for your own site](https://rovanji-pku.github.io/HandPack/embed.html).
 
@@ -36,7 +36,7 @@ Pick an arm and a hand. Rotate a reference model, open the wrist, or compare a d
 </tr>
 </table>
 
-Every [C05](adapters/INDEX.md), [R66](direct/INDEX.md) and [S68](manual/INDEX.md) index entry has its own online view. **Device** shows an independent visual reference where available. **Plate** and **Assembly** use the HandPack geometry. The fit label identifies what was checked. [Model sources and licences](https://rovanji-pku.github.io/HandPack/models.html)
+Every [C05](adapters/INDEX.md), [E66](axial/INDEX.md), [R66](direct/INDEX.md) and [S68](manual/INDEX.md) index entry has its own online view. **Device** shows an independent visual reference where available. **Plate** and **Assembly** use the HandPack geometry. The fit label identifies what was checked. [Model sources and licences](https://rovanji-pku.github.io/HandPack/models.html)
 
 ## Choose a starting point
 
@@ -44,7 +44,7 @@ Every [C05](adapters/INDEX.md), [R66](direct/INDEX.md) and [S68](manual/INDEX.md
 | --- | --- | --- |
 | Fit a hand to the automatic changer | [C05 adapter library](adapters/) · [Model index](adapters/INDEX.md) | [Offline selector](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/adapters/index.html) · [A4 fit sheets](adapters/faces.pdf) |
 | See a robot pick up and return a hand | [C04 rack and coupling](#how-the-lock-works) · [Simulation](#run-a-swap) | [Rack STEP](hardware/HandPack-C04.step) · [Film](docs/media/handpack.mp4) |
-| Join a pair with four axial screws | [E66 plates](axial/) · [Model index](axial/INDEX.md) | [STEP](axial/cad/) · [Print files](axial/print/) |
+| Join a pair with four axial screws | [E66 plates](axial/) · [Model index](axial/INDEX.md) | [Offline E66 selector](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/axial/index.html) · [STEP](axial/cad/) · [Print files](axial/print/) |
 | Match existing R66 hardware | [R66 direct plates](direct/) · [Model index](direct/INDEX.md) | [Offline R66 selector](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/direct/index.html) · [Print files](direct/print/) |
 | Match existing S68 hardware | [S68 manual plates](manual/) · [Model index](manual/INDEX.md) | [Manual selector](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/manual/index.html) · [Print files](manual/print/) |
 
@@ -75,6 +75,8 @@ The four screws enter from the tool face. Each head sits 0.35 mm below the surfa
 [![An assembled E66 pair at left, an exploded pair at centre, a nested wrist at right](axial/studio.jpg)](axial/README.md#assembly-order)
 
 Pick an E66 arm plate and tool plate. All 279 pairings passed the common-face geometry check. The [index](axial/INDEX.md) covers 88 mounting choices, including measurement-only gauges. Check the [assembly order](axial/README.md#assembly-order) first. On the Dex3 palm, the screws go into the tool plate before the palm is installed.
+
+[**Open the assembly in 3D ↗**](https://rovanji-pku.github.io/HandPack/?system=e66&gap=72) · [Check the Dex3 palm](https://rovanji-pku.github.io/HandPack/?system=e66&mate=1&gap=55) · [Inside one screw](https://rovanji-pku.github.io/HandPack/joint.html?system=e66) · [Print a 5.07 cm³ test pair](axial/fit/)
 
 [Model index](axial/INDEX.md) · [Assembled STEP](axial/examples/E66_A01_T02.step) · [Exploded STEP](axial/examples/E66_A01_T02_exploded.step) · [3 kg load study](axial/LOADS.md) · [Original wrist checks](axial/references.csv)
 
@@ -177,7 +179,7 @@ The exchange uses MuJoCo contact dynamics and offline RM75-B inverse kinematics.
 
 ## Add a hand
 
-For a direct adapter, [add the device pattern](manual/#add-a-device) and verify the matching [R66 keys and side screws](direct/#key-geometry). The S68 corner pattern remains available separately.
+For a direct adapter, [add the device pattern](manual/#add-a-device), then check [E66 alignment and screw access](axial/#assembly-order) in the selected device orientation. Use the [R66 side screws](direct/#key-geometry) or [S68 corner bolts](manual/) only with the matching earlier joint.
 
 For an automatic tool, [add a C05 plate or reuse a family](adapters/BUILD.md#add-a-device).
 

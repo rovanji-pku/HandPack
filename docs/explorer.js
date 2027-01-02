@@ -41,7 +41,7 @@ const workshop = globalThis.HPBundle;
 const publicBase = workshop?.site || location.href;
 const data = {},
   sides = HP.roles,
-  kinds = workshop ? ["r66"] : HP.systems;
+  kinds = workshop ? [workshop.catalog.system || "r66"] : HP.systems;
 let S68,
   st,
   viz,
@@ -59,6 +59,30 @@ const part = (k = st.side) => HP.plate(st, k);
 const device = (k = st.side) => HP.device(st, k);
 const isC = () => st.system === "c05";
 const isR = () => st.system === "r66";
+const isE = () => st.system === "e66";
+const orderText = (k) =>
+  ({
+    "nut-first": tr(
+      "Place four M3 hex nuts in the pockets before mounting the arm plate.",
+      "先从臂侧放入四个 M3 六角螺母，再安装臂端板。",
+    ),
+    "plate-first": tr(
+      "Load the native nuts if needed. Join the two plates before attaching the hand or its original flange.",
+      "需要原厂安装螺母时先放入，锁好两片法兰后再装手或原配转接环。",
+    ),
+    "device-first": tr(
+      "Mount the hand first. Check the axial driver path before joining the plates.",
+      "先装手，再合拢两片法兰。确认内六角扳手能从端面进入。",
+    ),
+    "short-key": tr(
+      "Insert the four screws before fitting the palm. Use a 2.5 mm hex key with an outside leg up to 8.8 mm.",
+      "装上掌根前先穿入四颗螺钉。使用 2.5 mm 内六角短扳手，短边外廓不超过 8.8 mm。",
+    ),
+    gauge: tr(
+      "Check the native dimensions only. No load retention is established.",
+      "此安装面只用于尺寸比对。",
+    ),
+  })[k];
 const isGauge = (r) => r?.level === "GAUGE";
 const evidence = (r) =>
   ({
@@ -246,7 +270,7 @@ function dimensions() {
     '<div class="lengthKeys">' +
     sections.map(([n, v, c]) => "<span>" + dot(c) + n + " " + fmt(v) + "</span>").join("") +
     "</div>";
-  if (isR()) {
+  if (isR() || isE()) {
     const od = Math.max(part("arm").od, part("tool").od);
     h +=
       '<div class="between roundSize"><span>' +
@@ -254,16 +278,25 @@ function dimensions() {
       "</span><strong>Ø" +
       num(od) +
       '</strong></div><p class="dim">' +
-      tr(
-        "Four side screws · M3 × 8. Remove the screws before separating the halves.",
-        "四颗侧向 M3 × 8 螺钉。拆开两片法兰前，先退出全部螺钉。",
-      ) +
+      (isE()
+        ? tr(
+            "Four axial M3 × 16 screws on Ø65. Line up the two dimples before closing.",
+            "四颗 M3 × 16 轴向螺钉，孔距圆 Ø65。合拢前对齐两侧的小圆点。",
+          )
+        : tr(
+            "Four side screws · M3 × 8. Remove the screws before separating the halves.",
+            "四颗侧向 M3 × 8 螺钉。拆开两片法兰前，先退出全部螺钉。",
+          )) +
       "</p>" +
       '<a class="jointDemo" href="' +
-      (workshop ? workshop.cutaway(st.zh) : "joint.html?t=36" + (st.zh ? "&amp;lang=zh" : "")) +
+      (workshop
+        ? workshop.cutaway(st.zh)
+        : "joint.html?t=36" + (isE() ? "&amp;system=e66" : "") + (st.zh ? "&amp;lang=zh" : "")) +
       '" target="_blank" rel="noopener">' +
       ico("play", 15) +
-      tr("See inside one screw", "查看侧锁装配剖面") +
+      (isE()
+        ? tr("See the axial joint", "查看轴向装配剖面")
+        : tr("See inside one screw", "查看侧锁装配剖面")) +
       " ↗</a>";
   }
   if (isC() && part("arm").key === "A50")
@@ -450,9 +483,18 @@ function readout() {
                   .replace("4 on Ø50 + 2 on Ø63", "Ø50 四孔 + Ø63 两孔")
               : f.layout,
           ],
-          ...(isR()
+          ...(isR() || isE()
             ? [
-                [tr("Outer diameter", "外径"), "Ø" + num(f.od)],
+                ...(isE()
+                  ? [
+                      [tr("Main circle", "盘体直径"), "Ø" + num(f.base)],
+                      [tr("Ear extension", "圆耳外伸"), num(f.rise)],
+                    ]
+                  : []),
+                [
+                  isE() ? tr("Maximum envelope", "最大包络") : tr("Outer diameter", "外径"),
+                  "Ø" + num(f.od),
+                ],
                 [tr("Rotation vs. S68", "相对 S68 转角"), fmt(f.clock) + "°"],
               ]
             : []),
@@ -476,6 +518,14 @@ function readout() {
         ) +
         "</p>",
     );
+  if (isE() && f)
+    h.push(
+      '<div class="earOrder"><strong>' +
+        tr("Assembly order", "安装顺序") +
+        "</strong> " +
+        esc(orderText(f.order)) +
+        "</div>",
+    );
   const note = isC()
     ? st.zh
       ? r.note_zh
@@ -484,7 +534,33 @@ function readout() {
       ? f.zhManual.fix + "。" + f.zhManual.note
       : [f?.scope, f?.fix, f?.note].filter(Boolean).join(" ");
   h.push('<p class="note">' + esc(note) + "</p>");
+  if (
+    isE() &&
+    f?.key === "T02" &&
+    st.overlays &&
+    st.view !== "device" &&
+    HP.contact(st, "tool")?.surface
+  )
+    h.push(
+      '<p class="dim">' +
+        tr(
+          "The bronze palm illustrates tool clearance. Mounting bores come from the separate STEP reference.",
+          "铜色掌根显示扳手可用空间，外观模型省略了孔位。安装孔按原厂 STEP 核对。",
+        ) +
+        "</p>",
+    );
   if (!isC() && st.zh && isGauge(r)) h.push('<p class="warn">仅供尺寸比对，不能作为承载依据。</p>');
+  if (isE() && f?.clock)
+    h.push(
+      '<p class="note">' +
+        tr(
+          "Device features are rotated " +
+            fmt(f.clock) +
+            "° about +Z. Recheck the tool frame and cable exit.",
+          "设备侧绕 +Z 方向转过 " + fmt(f.clock) + "°，请复核工具坐标系和线束方向。",
+        ) +
+        "</p>",
+    );
   if (isR() && f?.clock)
     h.push(
       '<p class="note">' +
@@ -637,9 +713,11 @@ function textUI() {
       toggle(
         x === "c05"
           ? tr("Automatic", "自动换手")
-          : x === "r66"
-            ? tr("Round", "圆盘直连")
-            : tr("Classic", "四角旧版"),
+          : x === "e66"
+            ? tr("Axial", "轴向直连")
+            : x === "r66"
+              ? tr("Side", "侧锁旧版")
+              : tr("Classic", "四角旧版"),
         x === st.system,
         "system",
         x,
@@ -658,20 +736,28 @@ function textUI() {
         "Mechanical preview · Signal components reserve space only",
         "机械设计预览 · 信号模块仅用于空间占位",
       )
-    : isR()
-      ? tr("Fit study · Use a matching pair of R66 plates", "试配设计 · 两侧均使用 R66 圆盘法兰")
-      : tr(
-          "Printable fit study · S68 has a separate four-screw interface",
-          "打印试配 · S68 为独立四螺钉接口",
-        );
+    : isE()
+      ? tr(
+          "Fit study · Use E66 on both sides. Check screw access on the actual wrist.",
+          "试配设计 · 两侧均使用 E66。请实测腕部螺钉和工具空间。",
+        )
+      : isR()
+        ? tr("Fit study · Use a matching pair of R66 plates", "试配设计 · 两侧均使用 R66 圆盘法兰")
+        : tr(
+            "Printable fit study · S68 has a separate four-screw interface",
+            "打印试配 · S68 为独立四螺钉接口",
+          );
   $("credits").textContent = tr("Model credits", "模型与许可");
   $("guide").textContent = tr("Documentation", "工程文档") + " ↗";
-  $("guide").href = repo + "/tree/main/" + (isC() ? "adapters" : isR() ? "direct" : "manual");
+  $("guide").href =
+    repo + "/tree/main/" + (isC() ? "adapters" : isE() ? "axial" : isR() ? "direct" : "manual");
   $("gallery").textContent = tr("Browse", "目录");
   $("gallery").href = "library.html?system=" + st.system + (st.zh ? "&lang=zh" : "");
   if (workshop) {
     $("switch").innerHTML =
-      '<span class="offTag">R66 &nbsp; / &nbsp; ' +
+      '<span class="offTag">' +
+      st.system.toUpperCase() +
+      " &nbsp; / &nbsp; " +
       tr(
         "Offline · " + Object.keys(st.db.families).length + " plates",
         "离线版 · " + Object.keys(st.db.families).length + " 种板型",
@@ -684,7 +770,8 @@ function textUI() {
     $("credits").textContent = tr("Online models ↗", "在线模型 ↗");
     $("credits").href = workshop.site + "models.html";
     $("gallery").textContent = tr("Online library ↗", "在线目录 ↗");
-    $("gallery").href = workshop.site + "library.html?system=r66" + (st.zh ? "&lang=zh" : "");
+    $("gallery").href =
+      workshop.site + "library.html?system=" + st.system + (st.zh ? "&lang=zh" : "");
     $("movie").href = workshop.site + "film.html";
   }
   $("embedSelect").innerHTML = sides.map((k) => btn(attr("select", k), userSide(k), k)).join("");
@@ -974,6 +1061,17 @@ function help() {
       ],
     ],
   );
+  if (isE())
+    guide[2] = tr(
+      [
+        "E66 axial screws",
+        "The four M3 screws retract along the wrist axis. A marked pilot controls orientation. A flange that covers the heads comes off first. Follow the tool-specific order and support the hardware throughout.",
+      ],
+      [
+        "E66 轴向直连",
+        "四颗 M3 螺钉沿腕轴退出。长定位台旁的小圆点标记装配方向。若手端原件遮挡螺钉，应先拆除该原件。按所选板型的装配顺序操作并托住零件。",
+      ],
+    );
   showInfo(
     tr("Using HandPack", "选型说明"),
     (workshop ? guide.filter((_, i) => i !== 3) : guide)
@@ -1031,7 +1129,7 @@ async function copy(k) {
 }
 function manualSheet() {
   const names = Object.fromEntries(sides.map((k) => [k, ref(k).label || st[k].model]));
-  if (isR()) return roundSheet(part("arm"), part("tool"), names, st.db);
+  if (isR() || isE()) return roundSheet(part("arm"), part("tool"), names, st.db);
   return gaugeSVG(part("arm"), part("tool"), names);
 }
 function drawing() {
@@ -1329,7 +1427,7 @@ document.addEventListener("visibilitychange", () => {
 function initialSelection() {
   const q = new URLSearchParams(location.search);
   if (workshop) {
-    q.set("system", "r66");
+    q.set("system", workshop.catalog.system || "r66");
     q.delete("embed");
     q.delete("mate");
   }
@@ -1342,11 +1440,17 @@ window.addEventListener("popstate", () => {
 });
 async function boot() {
   try {
-    if (workshop) Object.assign(data, { r66: workshop.catalog, devices: [], fit: {} });
+    if (workshop)
+      Object.assign(data, {
+        [workshop.catalog.system || "r66"]: workshop.catalog,
+        devices: [],
+        fit: {},
+      });
     else
       await Promise.all(
         [
           ["c05", "c05"],
+          ["e66", "e66"],
           ["r66", "r66"],
           ["s68", "s68"],
           ["devices", "devices"],

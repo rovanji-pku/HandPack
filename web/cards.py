@@ -160,7 +160,7 @@ def read(key):
 jobs = []
 for r in read("devices"):
     jobs.append(("device-" + r["id"], r["asset"][0], r["up"], r["view"]))
-for mode in ["c05", "r66", "s68"]:
+for mode in ["c05", "e66", "r66", "s68"]:
     db = read(mode)
     for k, p in db["families"].items():
         jobs.append(

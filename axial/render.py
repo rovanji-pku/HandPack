@@ -24,7 +24,7 @@ dark = mat("Black oxide", (0.040, 0.052, 0.065), 0.75, 0.31)
 alloy = mat("Bright steel", (0.49, 0.53, 0.58), 0.83, 0.27)
 s.view_settings.exposure = -0.67
 s.cycles.samples = 72 if "--draft" not in sys.argv else 16
-if "--draft" not in sys.argv:
+if "--draft" not in sys.argv and "--sample" not in sys.argv:
     for m in [tool, arm, dark, alloy]:
         n = m.node_tree.nodes
         edge = n.new("ShaderNodeBevel")
@@ -46,8 +46,6 @@ def group(a, b, x, y, yaw=0, gap=0, show_arm=False, tag="e66"):
                 v[:, 2] -= gap
             if role == "bolt" and gap:
                 v[:, 2] -= gap + 22
-            if role == "nut" and gap:
-                v[:, 2] += 0
             color = (
                 arm
                 if k == a
@@ -75,15 +73,39 @@ def frame(name, w, h, scale, eye, aim):
             bpy.data.objects.remove(item, do_unlink=True)
 
 
-group("A01", "T02", -49, 0, tag="s68")
-group("A01", "T02", 48, 0)
-frame("comparison", 1780, 920, 0.211, (0, -0.05, 0.63), (-0.003, 0, 0.013))
-group("A01", "T02", 0, 0)
-frame("face", 1240, 1120, 0.091, (0, -0.036, 0.56), (0, 0, 0.014))
-group("A01", "T02", -86, -9, 0)
-group("A03", "T21", 0, 1, 13, 19)
-group("A05", "T22", 86, -7, -9)
-frame("studio", 1960, 940, 0.278, (0.011, -0.55, 0.435), (0, 0, 0.024))
-group("A01", "T02", -43, 0, 0)
-group("A01", "T02", 43, 1, 0, show_arm=True)
-frame("faces", 1760, 894, 0.18, (0, -0.122, 0.36), (0, 0, 0.012))
+def sample_photo():
+    for label, g, v, f in meshpack("e66", "station"):
+        if label not in ("key", "socket"):
+            continue
+        axis = math.pi if label == "key" else 0.0
+        angle = -0.50 if label == "key" else 0.42
+        x = -29 if label == "key" else 0
+        m = Matrix.Rotation(angle, 3, "Z") @ Matrix.Rotation(axis, 3, "X")
+        u = (v + [4.55, 0, 0]) @ np.array(m).T
+        add(
+            label, arm if label == "key" else tool, u + [x, 1, 0.005 - u[:, 2].min()], f
+        )
+    for label, g, v, f in meshpack("e66", "section"):
+        m = Matrix.Rotation(-0.12, 3, "Z")
+        u = (v + [4.55, 0, 0]) @ np.array(m).T
+        material = dict(key=arm, socket=tool, screw=dark, nut=studio.brass)[label]
+        add(label, material, u + [29, -5, 10.005], f)
+    frame("fit/sample", 1728, 770, 0.096, (0.017, -0.18, 0.134), (0, 0, 0.008))
+
+
+if __name__ == "__main__":
+    if "--sample" in sys.argv:
+        sample_photo()
+    else:
+        group("A01", "T02", -49, 0, tag="s68")
+        group("A01", "T02", 48, 0)
+        frame("comparison", 1780, 920, 0.211, (0, -0.05, 0.63), (-0.003, 0, 0.013))
+        group("A01", "T02", 0, 0)
+        frame("face", 1240, 1120, 0.091, (0, -0.036, 0.56), (0, 0, 0.014))
+        group("A01", "T02", -86, -9, 0)
+        group("A03", "T21", 0, 1, 13, 19)
+        group("A05", "T22", 86, -7, -9)
+        frame("studio", 1960, 940, 0.278, (0.011, -0.55, 0.435), (0, 0, 0.024))
+        group("A01", "T02", -43, 0, 0)
+        group("A01", "T02", 43, 1, 0, show_arm=True)
+        frame("faces", 1760, 894, 0.18, (0, -0.122, 0.36), (0, 0, 0.012))

@@ -4,7 +4,7 @@ A round wrist with four small ears. Four M3 screws enter from the tool face and 
 
 ![Two E66 pairs and the four axial fasteners lifted out of the centre pair](studio.jpg)
 
-[Select a plate](INDEX.md) · [RM75-B + Dex3-1 STEP](examples/E66_A01_T02.step) · [Exploded assembly](examples/E66_A01_T02_exploded.step) · [Short-key clearance](examples/E66_A01_T02_key.step) · [Load comparison](LOADS.md)
+[**Open E66 in 3D ↗**](https://rovanji-pku.github.io/HandPack/?system=e66) · [Offline selector](https://github.com/rovanji-pku/HandPack/raw/refs/heads/main/axial/index.html) · [Select a plate](INDEX.md) · [RM75-B + Dex3-1 STEP](examples/E66_A01_T02.step) · [Exploded assembly](examples/E66_A01_T02_exploded.step) · [Short-key clearance](examples/E66_A01_T02_key.step) · [Load comparison](LOADS.md)
 
 ## The change in outline
 
@@ -13,6 +13,12 @@ A round wrist with four small ears. Four M3 screws enter from the tool face and 
 Both pairs take the same RealMan RM75-B wrist and Unitree Dex3-1 right palm. They keep the mounting faces **21 mm apart**. The maximum centred envelope drops from Ø115.37 mm on the S68 pair to **Ø74.30 mm** on E66. The main circle is Ø66 mm. Each ear projects 4.15 mm from that circle and blends into it on two tangent arcs. Screw heads finish 0.35 mm below the local face.
 
 34 plates use the Ø66 body. Three more use a slightly larger body within the same Ø74.30 envelope. A07, A08 and T09 already have a wider perimeter around the native device. Their fasteners fit entirely within the existing Ø102, Ø79 and Ø78 mm bodies respectively. The [size table](sizes.json) separates the base diameter from the maximum envelope.
+
+## Try one fastening point
+
+[![Left to right, locating boss, receiving pocket and the closed E66 section](fit/sample.jpg)](fit/)
+
+[Play the five-step cutaway](https://rovanji-pku.github.io/HandPack/joint.html?system=e66) or [print the two small samples](fit/). They use 5.07 cm³ of solid material together. The shallow control gives a deliberate wrong orientation to check before making a complete wrist.
 
 ## Follow the four screws
 
@@ -60,6 +66,7 @@ The original pilots, guide ribs and split supports follow each [native mounting 
 
 ## Evidence
 
+- [Sample motion](fit/sequence.json) checks 101 positions of the complete, uncut sample solids against the web animation.
 - [Plate checks](checks.json) cover 40 single-solid STEP parts, closed print meshes, tool-side head travel, nut loading, both bearing planes and the device features.
 - [All 279 ordered pairs](pairs.csv) check the two halves at the common seat. [Insertion and clocking](paths.csv) test ten gaps, an intentional 0.05 mm overtravel and three incorrect rotations for each plate against its counterpart A01 or T02.
 - [Original part comparisons](references.csv) cover 82 references. A clearance-only record belongs to a neighbouring part. A surface-only record has no solid-intersection or contact result. Nominal intersection threshold is 0.0001 mm³.
@@ -78,7 +85,11 @@ python -m axial.verify
 python -m axial.driver
 python -m axial.loads
 python -m axial.build --pair A01 T02 --out build/pair.step
-python -m axial.gallery
+python -m axial.coupon
+python -m axial.pack
+python -m axial.sequence_check
+python -m axial.local_response
+python web/portable.py --system e66
 blender -b --factory-startup -P axial/render.py
 ```
 

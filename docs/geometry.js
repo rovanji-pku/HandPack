@@ -1,7 +1,7 @@
 /* HandPack · Shared URL, projection and catalogue rules. */
 "use strict";
 const HP = (() => {
-  const systems = ["c05", "r66", "s68"];
+  const systems = ["c05", "e66", "r66", "s68"];
   const roles = ["arm", "tool"];
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const percent = (s, missing = 0) =>
@@ -28,6 +28,20 @@ const HP = (() => {
     if (s.system !== "c05") {
       const f = plate(s, k),
         r = route(s, k)?.mating || f?.mating;
+      if (s.system === "e66" && f?.id === "T02") {
+        // Reuse the licensed visual palm for access only. Its exterior
+        // omits the mounting bores, which are checked against the STEP.
+        const palm = s.devices.find((d) => d.id === "unitree-277");
+        return palm
+          ? {
+              key: "dex3-palm",
+              asset: palm.asset,
+              link: "right_hand_palm_link",
+              surface: true,
+              roll: f.clock,
+            }
+          : null;
+      }
       if (!r) return null;
       const key = s.hand === "L" && r.left ? r.left : r.key;
       if (!s.fit[key]) return null;
@@ -55,6 +69,14 @@ const HP = (() => {
     const sign = k === "arm" ? 1 : -1;
     const f = s.gap / 100,
       stack = s.view === "pair";
+    if (s.system === "e66") {
+      const motion = axialMotion(s);
+      const lift = stack ? motion.lift + (k === "arm" ? motion.wrist : motion.hand) : f * 25;
+      return {
+        dz: sign * (span(s, k) + 0.005 + lift),
+        radians: ((contact(s, k)?.roll || 0) * Math.PI) / 180,
+      };
+    }
     if (s.system !== "c05") {
       const m = contact(s, k);
       const lift = !stack
@@ -194,12 +216,67 @@ const HP = (() => {
     const spin = (2 * Math.PI * Math.min(db.threadTravel, travel)) / db.pitch;
     return { xyz, axis, at, spin };
   }
+  // Reverse the actual assembly order. A retained flange may cover the
+  // heads. Under the Dex3 palm the screws stay in the plate during release.
+  function axialMotion(s) {
+    const gap = s.gap / 100,
+      db = s.db,
+      face = plate(s, "tool");
+    const mounted = s.overlays && Boolean(contact(s, "tool"));
+    const blocked = mounted && (face.order === "plate-first" || face.order === "gauge");
+    const staged = mounted && face.order === "short-key";
+    const t = blocked ? clamp((gap - 0.24) / 0.76, 0, 1) : gap;
+    const stage = (a, b) => clamp((t - a) / (b - a), 0, 1);
+    const thread = stage(0, 0.24) * db.threadTravel;
+    const withdraw = staged ? db.prestage : db.withdraw;
+    const travel =
+      thread +
+      stage(0.24, 0.55) * (withdraw - db.threadTravel) +
+      stage(0.78, 1) * (db.withdraw - withdraw);
+    const lift = stage(0.55, 1) * 18;
+    return {
+      thread,
+      travel,
+      lift,
+      nut: 10 * stage(0.78, 1),
+      wrist: 25 * stage(0.59, 0.92),
+      hand: blocked ? 35 * clamp(gap / 0.24, 0, 1) : 31 * stage(0.59, 0.92),
+    };
+  }
+  function axialPose(s, role) {
+    const { lift, travel, thread, nut } = axialMotion(s);
+    if (role === "arm" || role.startsWith("Hex_"))
+      return { xyz: [0, 0, lift + (role === "arm" ? 0 : nut)], spin: 0 };
+    if (role === "tool") return { xyz: [0, 0, -lift], spin: 0 };
+    const angle = (s.db.axes[Number(role.match(/^M3x16_(\d+)$/)?.[1]) - 1] * Math.PI) / 180;
+    if (!Number.isFinite(angle)) throw Error("Unknown axial component");
+    return {
+      xyz: [0, 0, -lift - travel],
+      axis: [0, 0, 1],
+      at: [s.db.boltR * Math.cos(angle), s.db.boltR * Math.sin(angle), 0],
+      spin: (-2 * Math.PI * thread) / s.db.pitch,
+    };
+  }
   function stationPose(db, role, t) {
     const q = db.station;
     const blend = (a, b) => {
       const x = clamp((t - a) / (b - a), 0, 1);
       return x * x * (3 - 2 * x);
     };
+    if (db.system === "e66") {
+      const split = (q.spread * (1 - blend(0.32, 0.57))) / 2;
+      const motion = (z, spin = 0) => ({ xyz: [0, 0, z], spin, at: [0, 0, 0], axis: [0, 0, 1] });
+      if (role === "key") return motion(split);
+      if (role === "socket") return motion(-split);
+      if (role === "nut") return motion(split + q.lift * (1 - blend(0, 0.16)));
+      if (role !== "screw") throw Error("Unknown E66 component");
+      const thread = db.threadTravel * (1 - blend(0.76, 1));
+      const travel =
+        thread +
+        (q.withdraw - q.stage) * (1 - blend(0.16, 0.32)) +
+        (q.stage - db.threadTravel) * (1 - blend(0.57, 0.76));
+      return motion(-split - travel, (-thread * 2 * Math.PI) / db.pitch);
+    }
     const slope = (db.slope * Math.PI) / 180;
     const axis = [Math.cos(slope), 0, -Math.sin(slope)];
     const spread = (q.spread * (1 - blend(0.32, 0.57))) / 2;
@@ -268,6 +345,8 @@ const HP = (() => {
     roles,
     systems,
     roundPose,
+    axialPose,
+    axialMotion,
     stationPose,
     clamp,
     route,

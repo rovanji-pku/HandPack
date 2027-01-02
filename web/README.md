@@ -1,6 +1,6 @@
 # HandPack online viewer
 
-[Pair devices](https://rovanji-pku.github.io/HandPack/) · [R66 example](https://rovanji-pku.github.io/HandPack/?system=r66&gap=68) · [Browse a library](https://rovanji-pku.github.io/HandPack/library.html) · [Embed examples](https://rovanji-pku.github.io/HandPack/embed.html) · [Model credits](../docs/models.html)
+[Pair devices](https://rovanji-pku.github.io/HandPack/) · [E66 axial pair](https://rovanji-pku.github.io/HandPack/?system=e66&gap=65&mate=1) · [R66 example](https://rovanji-pku.github.io/HandPack/?system=r66&gap=68) · [Browse a library](https://rovanji-pku.github.io/HandPack/library.html) · [Embed examples](https://rovanji-pku.github.io/HandPack/embed.html) · [Model credits](../docs/models.html)
 
 GitHub Pages serves [docs](../docs/) from the main branch. A link in a GitHub README opens the interactive view. Websites that allow frames can embed the same component.
 
@@ -29,25 +29,27 @@ Run from the repository root. Use a current browser with WebGL and streaming dec
 python -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-Open [localhost](http://127.0.0.1:8000/). The display uses local files. Original part downloads and source links point to GitHub or manufacturer sites. For a disconnected workshop, use the self-contained [C05](../adapters/index.html), [R66](../direct/index.html) or [S68](../manual/index.html) file. The R66 file includes the [side screw cutaway](../direct/fit/index.html), both print coupons, the optional negative control and all R66 plate exports.
+Open [localhost](http://127.0.0.1:8000/). The display uses local files. Original part downloads and source links point to GitHub or manufacturer sites. For a disconnected workshop, use the self-contained [C05](../adapters/index.html), [E66](../axial/index.html), [R66](../direct/index.html) or [S68](../manual/index.html) file. The E66 file includes the [axial screw cutaway](../axial/fit/index.html), a small test pair and all 80 CAD and print downloads. Manufacturer reference layers stay online. The R66 file includes the [side screw cutaway](../direct/fit/index.html), both print coupons, the optional negative control and all R66 plate exports.
 
 ## Refresh the online library
 
-After rebuilding the automatic, round or classic geometry, run these commands. The committed assets already contain the device and reference layers.
+After rebuilding the automatic or direct plates, run these commands. The committed assets already contain the device and reference layers.
 
 ```bash
 python -m pip install -r web/requirements.txt
 python web/build.py
 python -m direct.pack
+python -m axial.pack
 python web/gallery.py
 python web/portable.py
+python web/portable.py --system e66
 node web/check.cjs
-python -m unittest direct.test_release
+python -m unittest axial.test_release direct.test_release
 ```
 
 The check uses Node.js 20 or newer. It verifies the index links, every display buffer, selected file paths, route pairing and URL round trips. It does not need a GitHub account, browser or network. Recreate the cards with Blender 4.5 after a geometry change.
 
-To exercise the offline pages, run `python web/test_portable.py` with Playwright. It launches a fresh browser context with network access disabled. The test compares the local CAD downloads with the published byte streams and checks the sample ZIP, full-scale drawing and public share URL.
+To exercise the offline pages, run `python web/test_portable.py --e66` for E66 and `python web/test_portable.py` for R66 with Playwright. It launches a fresh browser context with network access disabled. The test compares the local CAD downloads with the published byte streams and checks the sample ZIP, full-scale drawing and public share URL.
 
 ## Recreate the licensed visual layers
 

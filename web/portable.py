@@ -1,16 +1,14 @@
-"""One local R66 selector and a separate, self-contained cutaway.
+"""Build an E66 or R66 selector and its self-contained cutaway.
 
 Embed HandPack plates and bench geometry only. Body references and the
 registered display layer remain on the website with the vendor notices.
 """
 
 from pathlib import Path
-import base64, gzip, io, json, re, zipfile
+import argparse, base64, gzip, io, json, re, zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "docs"
-TARGET = ROOT / "direct"
-FIT = TARGET / "fit"
 
 
 def read(path):
@@ -27,22 +25,25 @@ def tagged(data):
     )
 
 
-def sample_zip():
+def sample_zip(target, system):
+    folder = target / "fit"
     buf = io.BytesIO()
     with zipfile.ZipFile(
         buf, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=7
     ) as z:
-        for f in sorted(FIT.iterdir()):
+        for f in sorted(folder.iterdir()):
             if f.suffix not in [".stl", ".step", ".jpg", ".json", ".md", ".csv"]:
                 continue
-            info = zipfile.ZipInfo("HandPack-R66-fit/" + f.name)
+            info = zipfile.ZipInfo("HandPack-" + system.upper() + "-fit/" + f.name)
             contents = f.read_bytes()
             if f.name == "README.md":
                 contents = (
                     read(f)
                     .replace(
                         "](../",
-                        "](https://github.com/rovanji-pku/HandPack/blob/main/direct/",
+                        "](https://github.com/rovanji-pku/HandPack/blob/main/"
+                        + target.name
+                        + "/",
                     )
                     .encode("utf8")
                 )
@@ -52,16 +53,17 @@ def sample_zip():
     return buf.getvalue()
 
 
-def page(html, archive):
+def page(html, archive, system, target):
     icon = "data:image/svg+xml;base64," + b64((SITE / "mark.svg").read_bytes())
     text = (
         read(SITE / html)
         .replace(
-            'href="./"', 'href="https://rovanji-pku.github.io/HandPack/?system=r66"'
+            'href="./"',
+            'href="https://rovanji-pku.github.io/HandPack/?system=' + system + '"',
         )
         .replace("mark.svg", icon)
     )
-    text = text.replace("/main/adapters/INDEX.md", "/main/direct/INDEX.md")
+    text = text.replace("/main/adapters/INDEX.md", "/main/" + target.name + "/INDEX.md")
     scripts = re.findall(r'<script defer src="([^"]+)"></script>', text)
     assert len(scripts) >= 5
     text = re.sub(r'<script defer src="[^"]+"></script>\s*', "", text)
@@ -81,7 +83,9 @@ def page(html, archive):
     notice = read(SITE / "vendor/three-license.txt").replace("--", "—")
     parts = [
         "<!--\n" + notice + "\n-->",
-        '<script type="application/json" id="r66-files">'
+        '<script type="application/json" id="'
+        + system
+        + '-files">'
         + tagged(archive)
         + "</script>",
     ]
@@ -104,27 +108,39 @@ def packets(data, keys):
 
 
 def main():
-    data = json.loads(read(SITE / "r66.json"))
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--system", choices=["e66", "r66"], default="r66")
+    system = p.parse_args().system
+    target = ROOT / ("axial" if system == "e66" else "direct")
+    data = json.loads(read(SITE / (system + ".json")))
     sample = {
-        k: data[k] for k in ("station", "slope", "axisZ", "pitch", "threadTravel")
+        k: data[k]
+        for k in ("station", "slope", "axisZ", "pitch", "threadTravel", "system")
+        if k in data
     }
     names = ("station", "section")
     sample["assets"] = {k: data["assets"][k] for k in names}
     cut = page(
         "joint.html",
-        dict(catalog=sample, meshes=packets(data, names), sample=b64(sample_zip())),
+        dict(
+            catalog=sample,
+            meshes=packets(data, names),
+            sample=b64(sample_zip(target, system)),
+        ),
+        system,
+        target,
     )
-    (FIT / "index.html").write_bytes(cut)
+    (target / "fit" / "index.html").write_bytes(cut)
     files = {}
     thumbs = {}
     for k, f in data["families"].items():
         for item in f["files"].values():
-            assert item.startswith(("direct/cad/", "direct/print/"))
+            assert item.startswith((target.name + "/cad/", target.name + "/print/"))
             files[item] = b64(
                 gzip.compress((ROOT / item).read_bytes(), compresslevel=7, mtime=0)
             )
-        thumbs["r66-" + k] = b64(
-            (SITE / "thumbs" / ("r66-" + k + ".webp")).read_bytes()
+        thumbs[system + "-" + k] = b64(
+            (SITE / "thumbs" / (system + "-" + k + ".webp")).read_bytes()
         )
     assert len(files) == 2 * len(data["families"])
     index = page(
@@ -136,10 +152,12 @@ def main():
             thumbs=thumbs,
             cutaway=b64(cut),
         ),
+        system,
+        target,
     )
-    (TARGET / "index.html").write_bytes(index)
+    (target / "index.html").write_bytes(index)
     print(
-        "R66 workshop",
+        system.upper() + " workshop",
         len(files),
         "plate files,",
         len(index),

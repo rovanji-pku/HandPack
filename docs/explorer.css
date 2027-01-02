@@ -1487,7 +1487,7 @@ body.embed #mobileHelp {
   }
 }
 
-/* Keep three full family labels visible on pocket-size displays. */
+/* Keep family labels visible on pocket-size displays. */
 .roundSize {
   font-size: 13px;
   margin-top: 14px;
@@ -1541,4 +1541,58 @@ body.embed #mobileHelp {
 }
 .jointDemo:hover {
   text-decoration: underline;
+}
+.earOrder {
+  font-size: 13px;
+  line-height: 1.6;
+  background: #edf8f5;
+  color: #174d48;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 14px 0 12px;
+}
+.earOrder strong {
+  display: block;
+  font-weight: 680;
+  margin-bottom: 3px;
+}
+@media (min-width: 721px) and (max-width: 1360px) {
+  header {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .switch {
+    justify-self: center;
+  }
+  .switch button {
+    padding-inline: 10px;
+    gap: 5px;
+  }
+}
+@media (min-width: 721px) and (max-width: 1030px) {
+  .switch button {
+    padding-inline: 6px;
+  }
+  .switch b {
+    font-size: 10px;
+  }
+  .git {
+    display: none;
+  }
+}
+@media (min-width: 721px) and (max-width: 800px) {
+  .switch button {
+    flex-direction: column;
+    gap: 3px;
+    padding: 4px 8px;
+  }
+}
+@media (max-width: 505px) {
+  .switch button {
+    flex-direction: column;
+    gap: 4px;
+    padding: 4px 2px;
+  }
+  .switch b {
+    font-size: 11px;
+  }
 }

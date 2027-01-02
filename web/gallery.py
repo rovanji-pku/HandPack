@@ -34,18 +34,20 @@ def public():
         + BASE
         + "library.html) · [Pair an arm and a hand]("
         + BASE
-        + ") · [C05](adapters/INDEX.md) · [R66](direct/INDEX.md) · [S68](manual/INDEX.md)",
+        + ") · [C05](adapters/INDEX.md) · [E66](axial/INDEX.md) · [R66](direct/INDEX.md) · [S68](manual/INDEX.md)",
         "",
         "Select a thumbnail to rotate its reference model or plate. The links below each model open the corresponding mounting option. A series reference illustrates the product family. Read the fit label before using a part.",
         "",
-        "[Automatic arms](#automatic-arms) · [Automatic tools](#automatic-tools) · [Round arms](#round-arms) · [Round tools](#round-tools) · [Manual arms](#manual-arms) · [Manual tools](#manual-tools)",
+        "[Automatic arms](#automatic-arms) · [Automatic tools](#automatic-tools) · [Axial arms](#axial-arms) · [Axial tools](#axial-tools) · [Round arms](#round-arms) · [Round tools](#round-tools) · [Manual arms](#manual-arms) · [Manual tools](#manual-tools)",
         "",
     ]
-    for system in ["c05", "r66", "s68"]:
+    for system in ["c05", "e66", "r66", "s68"]:
         db = read(system)
         for role in ["arm", "tool"]:
             heading = (
-                {"c05": "Automatic", "r66": "Round", "s68": "Manual"}[system]
+                {"c05": "Automatic", "e66": "Axial", "r66": "Round", "s68": "Manual"}[
+                    system
+                ]
                 + " "
                 + ("arms" if role == "arm" else "tools")
             )

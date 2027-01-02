@@ -1,0 +1,11 @@
+{
+  "frames": 101,
+  "from_percent": 0,
+  "to_percent": 100,
+  "increment_percent": 1,
+  "assembly_solids": 4,
+  "body_pair_observations": 606,
+  "exact_brep_pairs": 290,
+  "intersection_threshold_mm3": 1e-05,
+  "failed_frames": []
+}

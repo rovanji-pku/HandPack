@@ -1,6 +1,7 @@
-/* R66 device-side comparison, in millimetres. Plate coordinates already include clocking. */
+/* E66 and R66 device-side comparison, in millimetres. Plate coordinates already include clocking. */
 "use strict";
 function roundSheet(arm, tool, names, db) {
+  const axial = db.system === "e66";
   const out = [
     '<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">',
     '<rect width="210" height="297" fill="white"/><g fill="#173949" font-family="Arial, sans-serif" font-size="3.35">',
@@ -26,7 +27,13 @@ function roundSheet(arm, tool, names, db) {
   const teal = "#007466",
     amber = "#b05c22",
     dash = 'stroke-dasharray="1.3 1"';
-  text(12, 14, "HandPack   /   R66    •    " + arm.id + "   +   " + tool.id, 5.8, 700);
+  text(
+    12,
+    14,
+    "HandPack   /   " + (axial ? "E66" : "R66") + "    •    " + arm.id + "   +   " + tool.id,
+    5.8,
+    700,
+  );
   text(
     12,
     21,
@@ -73,7 +80,17 @@ function roundSheet(arm, tool, names, db) {
       }
     }
     if (p.sections) {
-      text(12, cy + 30, p.liners.angle === 0 ? "Round end +X" : "Round end +Y", 3.3, 700);
+      text(
+        12,
+        cy + 30,
+        axial
+          ? "Round end " + (p.liners.angle + p.clock) + "°"
+          : p.liners.angle === 0
+            ? "Round end +X"
+            : "Round end +Y",
+        3.3,
+        700,
+      );
       text(12, cy + 37, p.liners.reach + " rail depth");
       for (const loop of [...p.sections.pads, p.sections.window]) {
         const pts = loop.map(([x, y]) => [n(cx + flip * x), n(cy - y)].join(",")).join(" ");
@@ -97,13 +114,18 @@ function roundSheet(arm, tool, names, db) {
           ? n(Math.abs(p.drive.z - (p.spigot?.[1] || p.sleeve || 0))) + " from seat"
           : "4.1 below lip",
       );
-    text(161, cy + 10, "Side screws", 3.3, 700);
-    text(161, cy + 17, "4 × M3 at " + db.slope + "°");
-    text(161, cy + 24, "Orange ticks");
+    text(161, cy + 10, axial ? "Axial screws" : "Side screws", 3.3, 700);
+    text(161, cy + 17, axial ? "4 × M3 on Ø" + 2 * db.boltR : "4 × M3 at " + db.slope + "°");
+    text(161, cy + 24, axial ? (flip === 1 ? "Hex pockets" : "Head seats") : "Orange ticks");
     if (p.pins?.length) text(161, cy + 33, "Pins in green");
     line(cx - R - 2, cy, cx + R + 2, cy, 0.1);
     line(cx, cy - R - 2, cx, cy + R + 2, 0.1);
-    circle(cx, cy, R);
+    if (axial && db.contours[String(p.base)]) {
+      const rim = db.contours[String(p.base)]
+        .map(([x, y]) => [n(cx + flip * x), n(cy - y)].join(","))
+        .join(" ");
+      out.push('<polygon points="' + rim + '" fill="none" stroke="#183c4b" stroke-width=".20"/>');
+    } else circle(cx, cy, R);
     circle(cx, cy, p.bore / 2);
     if (d) circle(cx, cy, d / 2, "#7b959c", dash);
     if (p.id === "A08") circle(cx, cy, 31.5, "#7b959c", dash);
@@ -123,18 +145,51 @@ function roundSheet(arm, tool, names, db) {
       const a = (ang * Math.PI) / 180,
         x = flip * Math.cos(a),
         y = -Math.sin(a);
-      line(cx + (R - 3) * x, cy + (R - 3) * y, cx + (R + 1.6) * x, cy + (R + 1.6) * y, 0.6, amber);
+      if (axial) {
+        const u = cx + db.boltR * x,
+          v = cy + db.boltR * y;
+        mark(u, v, 1.75, amber);
+        if (flip < 0) circle(u, v, 3.1, amber);
+        else {
+          const pocket = Array.from({ length: 6 }, (_, i) => {
+            const t = a + ((30 + 60 * i) * Math.PI) / 180,
+              r = 5.85 / Math.sqrt(3);
+            return [n(u + flip * r * Math.cos(t)), n(v - r * Math.sin(t))].join(",");
+          }).join(" ");
+          out.push(
+            '<polygon points="' +
+              pocket +
+              '" fill="none" stroke="' +
+              amber +
+              '" stroke-width=".19"/>',
+          );
+        }
+        if (ang === db.axes[0])
+          line(
+            cx + (R + 0.75) * x,
+            cy + (R + 0.75) * y,
+            cx + (R + 3.15) * x,
+            cy + (R + 3.15) * y,
+            0.55,
+            amber,
+          );
+      } else
+        line(cx + (R - 3) * x, cy + (R - 3) * y, cx + (R + 1.6) * x, cy + (R + 1.6) * y, 0.6, amber);
     }
   }
   text(
     12,
     260,
-    "Compare centres only. Short spokes show radial axes. Orange marks locate the joint screws at the rim.",
+    axial
+      ? "Compare centres only. Orange shows the joint. The single tick marks the long pilot at 345° from +X."
+      : "Compare centres only. Short spokes show radial axes. Orange marks locate the joint screws at the rim.",
   );
   text(
     12,
     266,
-    "Check depths, pockets and interrupted supports in the STEP. Keep R66 halves together.",
+    axial
+      ? "The outline follows the maximum plate section. Check recesses and screw access in the E66 STEP."
+      : "Check depths, pockets and interrupted supports in the STEP. Keep R66 halves together.",
   );
   text(12, 280, "100 mm", 3.8, 700);
   line(55, 279, 155, 279, 0.37, "#153545");

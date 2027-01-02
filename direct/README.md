@@ -1,5 +1,7 @@
 # R66 · Round direct adapters
 
+For a new direct assembly with four recessed axial screws, see [E66](../axial/). Use R66 on both sides of an existing side-screw build.
+
 The matching arm and tool plates meet on a flat circular face. Four keyed tongues enter the tool plate. Four recessed side screws draw the plates together. Nothing turns at the wrist during installation.
 
 ![Closed joint on the left, separated R66 joint in the centre, nested cuff on the right](studio.jpg)

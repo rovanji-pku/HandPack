@@ -14,9 +14,14 @@ def generate(online=False):
         "",
         "[Assembly order](README.md#assembly-order) · [Arms](#arms) · [Hands and grippers](#hands-and-grippers) · [CSV](models.csv)",
         "",
-        "Select the mounting state first. Each row uses the same four Ø65 bolt-circle locations. Rotation is applied to the native features about +Z from the S68 datum. Envelope is the maximum centred diameter including the ears, in mm.",
+        "Select the mounting state first. Each row uses the same four Ø65 bolt-circle locations. Rotation is applied to the native features about +Z from the S68 datum. Envelope is the maximum centred diameter including the ears, in mm. Evidence describes the device face. A drawing or hole pattern alone cannot establish fit. Check [device clearances](references.csv) and [assembly access](access.csv) separately.",
         "",
     ]
+    if online:
+        top[2] = (
+            "[Interactive E66 pair](https://rovanji-pku.github.io/HandPack/?system=e66&gap=70) · "
+            + top[2]
+        )
     for side, title, param in [
         ("arm", "Arms", "arm"),
         ("tool", "Hands and grippers", "hand"),
@@ -24,8 +29,8 @@ def generate(online=False):
         top += [
             "## " + title,
             "",
-            "| Device | E66 | Envelope | Rotation | Order | Files |",
-            "| --- | --- | ---: | ---: | --- | --- |",
+            "| Device | E66 | Envelope | Rotation | Order | Evidence | Files |",
+            "| --- | --- | ---: | ---: | --- | --- | --- |",
         ]
         for m in refs["models"]:
             if m["side"] != side:
@@ -67,7 +72,7 @@ def generate(online=False):
                         + ")"
                     )
                 top.append(
-                    f"| **{name}** | {k} | {row['envelope_mm']:g} | {p['clock']:g}° | {row['order']} | [STEP]({plate}) · [STL]({sample}) |"
+                    f"| **{name}** | {k} | {row['envelope_mm']:g} | {p['clock']:g}° | {row['order']} | {row['check']} | [STEP]({plate}) · [STL]({sample}) |"
                 )
         top.append("")
     assert set(BY_ID) == {r["plate"] for r in rows}
@@ -80,4 +85,4 @@ def generate(online=False):
 
 
 if __name__ == "__main__":
-    generate()
+    generate(True)

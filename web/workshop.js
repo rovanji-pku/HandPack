@@ -1,7 +1,7 @@
-/* File reader for the self-contained R66 pages. No network activity at startup. */
+/* File reader for the self-contained E66 and R66 pages. No network activity at startup. */
 "use strict";
 globalThis.HPBundle = (() => {
-  const pack = JSON.parse(document.getElementById("r66-files").textContent);
+  const pack = JSON.parse(document.querySelector("#e66-files,#r66-files").textContent);
   const raw = (text) => {
     if (!text) throw Error("Missing local file");
     const s = atob(text);

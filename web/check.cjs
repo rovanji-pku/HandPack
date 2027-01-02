@@ -9,6 +9,7 @@ const root = path.resolve(__dirname, ".."),
 const read = (k) => fs.readFileSync(path.join(docs, k), "utf8");
 const data = Object.fromEntries(
   [
+    ["e66", "e66"],
     ["r66", "r66"],
     ["s68", "s68"],
     ["c05", "c05"],
@@ -95,6 +96,7 @@ for (const [id, v] of Object.entries(data.fit)) {
 }
 for (const [mode, dir] of [
   ["c05", "adapters"],
+  ["e66", "axial"],
   ["r66", "direct"],
   ["s68", "manual"],
 ]) {
@@ -175,7 +177,7 @@ const r = HP.initial(data, "?system=r66");
 assert.equal(HP.span(r, "arm") + HP.span(r, "tool"), 21);
 assert.equal(HP.plate(r, "arm").id, "A01");
 assert.equal(HP.plate(r, "tool").id, "T02");
-for (const system of ["s68", "r66"]) {
+for (const system of ["s68", "r66", "e66"]) {
   let linked = 0;
   for (const m of data[system].models)
     for (const route of m.routes) {
@@ -197,6 +199,13 @@ for (const system of ["s68", "r66"]) {
       const fit = HP.contact(state, m.side);
       if (!fit) continue;
       linked++;
+      if (fit.surface) {
+        assert(system === "e66" && route.family === "T02");
+        assert.equal(fit.key, "dex3-palm");
+        const parts = asset(fit.asset);
+        assert.equal(parts.filter((p) => p.n === fit.link && p.bone === -1).length, 1);
+        continue;
+      }
       const meta = route.mating || HP.plate(state).mating;
       assert(fit.key === meta.key || fit.key === meta.left);
       assert.equal(fit.roll, (HP.plate(state).clock || 0) + (meta.roll || 0));
@@ -210,7 +219,7 @@ for (const system of ["s68", "r66"]) {
         m.slug,
       );
     }
-  assert.equal(linked, 23);
+  assert.equal(linked, system === "e66" ? 24 : 23);
   for (const [slug, side, id] of [
     ["wuji-hand-2-1", "l", "wuji_379"],
     ["wuji-hand-2-2", "r", "wuji_572"],
@@ -223,6 +232,79 @@ for (const system of ["s68", "r66"]) {
     );
     assert.equal(HP.contact(state, "tool").key, id);
   }
+}
+const e = HP.initial(data, "?system=e66");
+assert.equal(HP.span(e, "arm") + HP.span(e, "tool"), 21);
+assert.deepEqual(e.db.axes, [345, 75, 165, 255]);
+assert.equal(e.db.boltR, 32.5);
+assert.equal(e.db.models.length, 74);
+const bolts = asset(e.db.assets.bolts);
+assert.equal(bolts.length, 8);
+for (const m of e.db.models) {
+  for (const [i, route] of m.routes.entries()) {
+    const s = { ...e, [m.side]: m, side: m.side, pick: { ...e.pick, [m.side]: i } };
+    const f = HP.plate(s);
+    assert.equal(HP.equivalent(s, data.s68, m.side).id, m.id);
+    assert.equal(HP.equivalent(s, data.r66, m.side).id, m.id);
+    assert.equal(f.od, Math.max(f.base, 74.3));
+    assert(f.files.plate.startsWith("axial/cad/E66_"));
+    assert(f.files.stl.startsWith("axial/print/E66_"));
+    const old = data.s68.families[f.id],
+      a = (f.clock * Math.PI) / 180;
+    for (const key of ["points", "pins"])
+      for (const [j, [x, y]] of (old[key] || []).entries()) {
+        const [u, v] = f[key][j];
+        assert(
+          Math.hypot(u - x * Math.cos(a) + y * Math.sin(a), v - y * Math.cos(a) - x * Math.sin(a)) <
+            0.00001,
+        );
+      }
+    const svg = sheet(HP.plate(s, "arm"), HP.plate(s, "tool"), { arm: "A&B", tool: "<hand>" }, s.db);
+    assert(svg.includes("E66") && svg.includes("A&amp;B") && svg.includes("&lt;hand>"));
+    assert(!/undefined|NaN|Infinity|Corner holes|Side screws|68 × 68/.test(svg));
+    assert.equal(svg.split("4 × M3 on Ø65").length - 1, 2);
+    if (f.rise > 0) assert(svg.includes("<polygon"));
+    for (const show of [true, false])
+      for (let g = 0; g <= 100; g++) {
+        s.gap = g;
+        s.overlays = show;
+        const phase = HP.axialMotion(s);
+        assert(phase.hand >= 0 && phase.lift >= 0);
+        if (phase.lift > 0.001) assert(phase.travel >= s.db.prestage - 0.0001);
+        if (
+          show &&
+          HP.contact(s, "tool") &&
+          HP.plate(s, "tool").order === "plate-first" &&
+          phase.travel > 0
+        )
+          assert.equal(phase.hand, 35);
+        for (const h of bolts) {
+          const pose = HP.axialPose(s, h.n);
+          if (h.g === "bolt") {
+            assert(Math.abs(pose.xyz[2] + phase.lift + phase.travel) < 0.00001);
+            assert(Math.abs((pose.spin * s.db.pitch) / (2 * Math.PI) + phase.thread) < 0.00001);
+            assert(Math.abs(Math.hypot(...pose.at) - 32.5) < 1e-5);
+          } else assert(Math.abs(pose.xyz[2] - phase.lift - phase.nut) < 0.00001);
+        }
+      }
+  }
+}
+for (const name of ["station", "section"]) {
+  const parts = asset(e.db.assets[name]);
+  assert.deepEqual(
+    parts.map((t) => t.n),
+    ["key", "socket", "nut", "screw"],
+  );
+}
+for (let frame = 0; frame <= 100; frame++) {
+  const [a, b, n, bolt] = ["key", "socket", "nut", "screw"].map((name) =>
+    HP.stationPose(e.db, name, frame / 100),
+  );
+  assert(Math.abs(a.xyz[2] + b.xyz[2]) < 1e-7);
+  if (frame >= 16) assert(Math.abs(n.xyz[2] - a.xyz[2]) < 1e-7);
+  if (frame <= 57) assert(b.xyz[2] - bolt.xyz[2] > 12.04999);
+  if (frame >= 57) assert.equal(a.xyz[2], 0);
+  if (frame >= 76) assert(Math.abs(bolt.xyz[2] - (bolt.spin * e.db.pitch) / (2 * Math.PI)) < 1e-7);
 }
 const keyframes = require("./station.cjs");
 assert.equal(keyframes.length, 101);

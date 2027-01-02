@@ -33,7 +33,8 @@ function drawHeader() {
   el("libTitle").textContent = tr("Device library", "设备目录");
   el("switch").innerHTML =
     button("c05", "<b>C05</b> " + tr("Automatic", "自动换手"), system === "c05") +
-    button("r66", "<b>R66</b> " + tr("Round", "圆盘直连"), system === "r66") +
+    button("e66", "<b>E66</b> " + tr("Axial", "轴向直连"), system === "e66") +
+    button("r66", "<b>R66</b> " + tr("Side", "侧锁旧版"), system === "r66") +
     button("s68", "<b>S68</b> " + tr("Classic", "四角旧版"), system === "s68");
   el("sideBar").innerHTML =
     button("", tr("All", "全部"), !side) +
@@ -178,6 +179,7 @@ async function main() {
   await Promise.all(
     [
       ["c05", "c05"],
+      ["e66", "e66"],
       ["r66", "r66"],
       ["s68", "s68"],
       ["devices", "devices"],

@@ -55,10 +55,11 @@ def loads(pts, tris, arm):
     return fixed, f, area
 
 
-def solve(name, h):
-    arm = name.endswith("key")
-    pts, tri, tets = meshfile(FOLDER / (name + ".step"), h)
-    fixed, f, area = loads(pts, tri, arm)
+def solve(name, h, *, folder=FOLDER, fixture=loads, arm=None):
+    if arm is None:
+        arm = name.endswith("key")
+    pts, tri, tets = meshfile(folder / (name + ".step"), h)
+    fixed, f, area = fixture(pts, tri, arm)
     print(name, h, len(pts), "nodes", len(tets), "elements", flush=True)
     D = elastic(E, NU)
     K, V = stiff(pts, tets, D)
