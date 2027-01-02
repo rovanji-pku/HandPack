@@ -240,6 +240,21 @@ assert.equal(e.db.boltR, 32.5);
 assert.equal(e.db.models.length, 74);
 assert.equal(asset(e.db.assets.driver)[0].n, "Hex_key");
 assert.equal(require("./driver.cjs").length, 404);
+const h2 = e.db.families.T24;
+assert.equal(h2.pattern[2], 60);
+assert(h2.note.includes("60°") && h2.zhManual.note.includes("60°"));
+for (const f of Object.values(e.db.families)) {
+  const native = data.s68.families[f.id];
+  const t = (f.clock * Math.PI) / 180;
+  assert.equal(f.points.length, native.points.length);
+  for (const [i, [x, y]] of native.points.entries()) {
+    const [u, v] = f.points[i];
+    assert(
+      Math.hypot(x * Math.cos(t) - y * Math.sin(t) - u, x * Math.sin(t) + y * Math.cos(t) - v) < 1e-5,
+      f.id,
+    );
+  }
+}
 const bolts = asset(e.db.assets.bolts);
 assert.equal(bolts.length, 8);
 for (const m of e.db.models) {

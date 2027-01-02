@@ -102,7 +102,7 @@ For an initial fit check, the [two small R66 samples](direct/fit/) use 6.96 cm³
 
 The factory ring sits between the blue cup and the green supports. The fasteners hold it against a flat shoulder. The shape follows the original port, leaving room for the lead. Turn the H2 by one screw pitch and the side holes still align, but the inner supports prevent the joint from seating.
 
-[Match plate numbers across systems](adapters/RINGS.md#choose-the-wrist-before-the-plate) · [See the wrist sections and fits](adapters/RINGS.md) · [Compare PiPER options](https://rovanji-pku.github.io/HandPack/?hand=agilex-piper-stock-two-finger&handMount=keep&view=plate&mate=1&gap=45)
+[Compare 15 E66 wrist sections](axial/SEATS.md) · [Match plate numbers across systems](adapters/RINGS.md#choose-the-wrist-before-the-plate) · [See the wrist sections and fits](adapters/RINGS.md) · [Compare PiPER options](https://rovanji-pku.github.io/HandPack/?hand=agilex-piper-stock-two-finger&handMount=keep&view=plate&mate=1&gap=45)
 
 <details>
 <summary>Original S68 manual adapters with corner bolts</summary>

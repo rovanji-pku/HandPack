@@ -80,6 +80,8 @@ The interactive exercise shows the final quarter-turn on one screw. After the fi
 
 ## Thin wrist walls
 
+[Compare 15 wrist sections](sections.svg) · [What supports the wrist](SEATS.md) · [Check the four interrupted guards](guards.csv)
+
 The original pilots, guide ribs and split supports follow each [native mounting face](../adapters/RINGS.md). Small interruptions clear the new screw or nut paths. Keep the cable orientation indicated for the selected E66 plate. A retained ring and the bare wrist can use different hardware and hole patterns.
 
 ## Evidence
@@ -87,6 +89,7 @@ The original pilots, guide ribs and split supports follow each [native mounting 
 - [Sample motion](fit/sequence.json) checks 101 positions of the complete, uncut sample solids against the web animation.
 - [Plate checks](checks.json) cover 40 single-solid STEP parts, closed print meshes, tool-side head travel, nut loading, both bearing planes and the device features.
 - [All 279 ordered pairs](pairs.csv) check the two halves at the common seat. [Insertion and clocking](paths.csv) test ten gaps, an intentional 0.05 mm overtravel and three incorrect rotations for each plate against its counterpart A01 or T02.
+- [Hardware gauges](fasteners.csv) check 190 device fastener positions alongside the E66 screws and nuts. The [wrist trials](wrists.json) and [ring probes](rings.json) check the supports and clearance at the device end.
 - [Original part comparisons](references.csv) cover 82 references. A clearance-only record belongs to a neighbouring part. A surface-only record has no solid-intersection or contact result. Nominal intersection threshold is 0.0001 mm³.
 - [Access and installation order](access.csv) distinguish the straight path, pre-staged head and short-key approach. A negative clearance for a straight driver means the device covers that path. Follow the listed sequence.
 - [Static demand](LOADS.md) compares the same 3 kg, 200 mm load case for both direct joints. Use prints for supported, unpowered fit trials. Measure thread engagement, retained preload, deformation and slip before any loaded use.
@@ -101,6 +104,8 @@ Use the repository root, Python 3.12 and the [CAD dependencies](../direct/requir
 python -m axial.build
 python -m axial.verify
 python -m axial.alignment
+python -m axial.fasteners
+python -m axial.sections
 python -m axial.driver
 python -m axial.loads
 python -m axial.build --pair A01 T02 --out build/pair.step
@@ -129,4 +134,6 @@ To repeat the optional original-equipment tests, keep manufacturer geometry outs
 ```bash
 python -m axial.references PARTS HANDS MESHES
 python -m axial.access PARTS HANDS MESHES
+python -m axial.wrists PARTS
+python -m axial.rings PARTS HANDS MESHES
 ```

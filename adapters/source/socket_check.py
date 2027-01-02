@@ -51,7 +51,12 @@ def installation(c, native, system):
         code = TOOL[k]
         meta = BY_ID[code]
         assert meta["clock"] == 0 and meta["mating"]["key"] == c["id"]
-        model = rounded(code) if system == "R66" else classic(code)
+        if system == "E66":
+            from axial.verify import device_frame
+
+            model = device_frame(code)
+        else:
+            model = rounded(code) if system == "R66" else classic(code)
         p = move(tri(model), height(meta) + meta.get("sleeve", 0))
     hits = [overlap(p, move(native, sign * g)) for g in GAPS]
     bearing = overlap(p, move(native, -sign * 0.05))

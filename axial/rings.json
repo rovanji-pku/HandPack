@@ -1,0 +1,316 @@
+{
+  "gaps_mm": [
+    9,
+    6,
+    4,
+    2,
+    1,
+    0.4,
+    0.1,
+    0.005
+  ],
+  "box_edge_mm": 0.15,
+  "results": [
+    {
+      "plate": "T20",
+      "reference": "ry-h1-16_2.step",
+      "approach_mm3": 0.0,
+      "stop_mm3": 31.4552,
+      "depths_mm": [
+        0.8,
+        1.5
+      ],
+      "radii_mm": [
+        8.5,
+        17.0,
+        19.1
+      ],
+      "angles_deg": [
+        0,
+        45,
+        90,
+        135,
+        180,
+        225,
+        270,
+        315
+      ],
+      "count": 48,
+      "min_fraction": 1.0,
+      "axes": 6,
+      "bore_gauge_mm": 3,
+      "bore_intersection_mm3": 0.0
+    },
+    {
+      "plate": "T11",
+      "reference": "ry-h1-16-a2_2.step",
+      "approach_mm3": 0.0,
+      "stop_mm3": 27.53999,
+      "depths_mm": [
+        0.8,
+        1.5
+      ],
+      "radii_mm": [
+        8.0,
+        16.1,
+        18.1
+      ],
+      "angles_deg": [
+        0,
+        45,
+        90,
+        135,
+        180,
+        225,
+        270,
+        315
+      ],
+      "count": 48,
+      "min_fraction": 1.0,
+      "axes": 6,
+      "bore_gauge_mm": 3,
+      "bore_intersection_mm3": 0.0
+    },
+    {
+      "plate": "T11",
+      "reference": "ry-h2_2.step",
+      "approach_mm3": 0.0,
+      "stop_mm3": 27.53999,
+      "depths_mm": [
+        0.8,
+        1.5
+      ],
+      "radii_mm": [
+        8.0,
+        16.1,
+        18.1
+      ],
+      "angles_deg": [
+        0,
+        45,
+        90,
+        135,
+        180,
+        225,
+        270,
+        315
+      ],
+      "count": 48,
+      "min_fraction": 1.0,
+      "axes": 6,
+      "bore_gauge_mm": 3,
+      "bore_intersection_mm3": 0.0
+    },
+    {
+      "plate": "T11",
+      "reference": "ry-h5_2.step",
+      "approach_mm3": 0.0,
+      "stop_mm3": 27.53999,
+      "depths_mm": [
+        0.8,
+        1.5
+      ],
+      "radii_mm": [
+        8.0,
+        16.1,
+        18.1
+      ],
+      "angles_deg": [
+        0,
+        45,
+        90,
+        135,
+        180,
+        225,
+        270,
+        315
+      ],
+      "count": 48,
+      "min_fraction": 1.0,
+      "axes": 6,
+      "bore_gauge_mm": 3,
+      "bore_intersection_mm3": 0.0
+    },
+    {
+      "plate": "T14",
+      "reference": "ry-h7_1.step",
+      "approach_mm3": 0.0,
+      "stop_mm3": 69.85112,
+      "depths_mm": [
+        0.8,
+        2.35
+      ],
+      "radii_mm": [
+        8.0,
+        22.9,
+        25.1
+      ],
+      "angles_deg": [
+        0,
+        45,
+        90,
+        135,
+        180,
+        225,
+        270,
+        315
+      ],
+      "count": 48,
+      "min_fraction": 1.0,
+      "axes": 8,
+      "bore_gauge_mm": 2,
+      "bore_intersection_mm3": 0.0
+    },
+    {
+      "plate": "T22",
+      "reference": "ry-h1-16",
+      "approach_mm3": 0.0,
+      "stop_mm3": 7.75189,
+      "depths_mm": [
+        0.8,
+        4.6
+      ],
+      "radii_mm": [
+        10.5,
+        14.9,
+        17.1
+      ],
+      "angles_deg": [
+        0,
+        25,
+        95,
+        120,
+        145,
+        215,
+        240,
+        265,
+        335
+      ],
+      "count": 54,
+      "min_fraction": 1.0,
+      "axes": 6,
+      "bore_gauge_mm": 2.34,
+      "bore_intersection_mm3": 0.0
+    },
+    {
+      "plate": "T21",
+      "reference": "ry-h1-16-a2",
+      "approach_mm3": 0.0,
+      "stop_mm3": 8.61502,
+      "depths_mm": [
+        0.8,
+        3.0
+      ],
+      "radii_mm": [
+        13.6,
+        16.0,
+        18.1
+      ],
+      "angles_deg": [
+        0,
+        45,
+        135,
+        180,
+        225,
+        240,
+        300,
+        315
+      ],
+      "count": 48,
+      "min_fraction": 1.0,
+      "axes": 5,
+      "bore_gauge_mm": 3.0,
+      "bore_intersection_mm3": 0.0
+    },
+    {
+      "plate": "T21",
+      "reference": "ry-h2",
+      "approach_mm3": 0.0,
+      "stop_mm3": 8.97447,
+      "depths_mm": [
+        0.8,
+        3.0
+      ],
+      "radii_mm": [
+        13.6,
+        16.0,
+        18.1
+      ],
+      "angles_deg": [
+        0,
+        45,
+        135,
+        180,
+        225,
+        240,
+        300,
+        315
+      ],
+      "count": 48,
+      "min_fraction": 1.0,
+      "axes": 5,
+      "bore_gauge_mm": 3.0,
+      "bore_intersection_mm3": 0.0
+    },
+    {
+      "plate": "T21",
+      "reference": "ry-h5",
+      "approach_mm3": 0.0,
+      "stop_mm3": 8.95218,
+      "depths_mm": [
+        0.8,
+        3.0
+      ],
+      "radii_mm": [
+        13.6,
+        16.0,
+        18.1
+      ],
+      "angles_deg": [
+        0,
+        45,
+        135,
+        180,
+        225,
+        240,
+        300,
+        315
+      ],
+      "count": 48,
+      "min_fraction": 1.0,
+      "axes": 5,
+      "bore_gauge_mm": 3.0,
+      "bore_intersection_mm3": 0.0
+    },
+    {
+      "plate": "T21",
+      "reference": "ry-h7",
+      "approach_mm3": 0.0,
+      "stop_mm3": 9.70361,
+      "depths_mm": [
+        0.8,
+        3.0
+      ],
+      "radii_mm": [
+        13.6,
+        16.0,
+        18.1
+      ],
+      "angles_deg": [
+        0,
+        45,
+        135,
+        180,
+        225,
+        240,
+        300,
+        315
+      ],
+      "count": 48,
+      "min_fraction": 1.0,
+      "axes": 5,
+      "bore_gauge_mm": 3.0,
+      "bore_intersection_mm3": 0.0
+    }
+  ]
+}

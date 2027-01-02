@@ -22,7 +22,13 @@ def check_system(tag, stock):
     if printed:
         depth = parts.height(m) + extra
         yaw = m["clock"] if tag == "R66" else 0
-        p = rot(offset((rounded if tag == "R66" else classic)("T09"), z=depth), -yaw)
+        if tag == "E66":
+            from axial.verify import device_frame
+
+            plate = device_frame("T09")
+        else:
+            plate = (rounded if tag == "R66" else classic)("T09")
+        p = rot(offset(plate, z=depth), -yaw)
     else:
         depth = family("T50O")["plate"] + family("T50O")["skirt"]
         p = offset(plate_for("T50O"), z=-plane_z(family("T50O")))

@@ -256,6 +256,92 @@ class Release(unittest.TestCase):
             with (ROOT / file).open("rb") as stream:
                 self.assertIn(signature, stream.read(16))
 
+    def test_hardware_and_guards(self):
+        rows = read("fasteners.csv")
+        self.assertEqual({r["plate"] for r in rows}, set(self.parts))
+        self.assertEqual(sum(int(r["axes"]) for r in rows), 190)
+        self.assertEqual([r["plate"] for r in rows if r["axes"] == "0"], ["T16"])
+        for r in rows:
+            if r["plate"] == "T16":
+                continue
+            self.assertLess(float(r["native_to_plate_mm3"]), 0.0001)
+            self.assertLess(float(r["native_to_common_mm3"]), 0.0001)
+            self.assertGreater(float(r["minimum_hardware_gap_mm"]), 2.78)
+        guards = {r["plate"]: r for r in read("guards.csv")}
+        self.assertEqual(set(guards), {"A01", "A09", "T01", "T07"})
+        for k, r in guards.items():
+            self.assertEqual(int(r["outer_segments"]), 4)
+            self.assertGreaterEqual(
+                float(r["outer_sampled_deg"]), 75 if k == "T07" else 300
+            )
+            if k != "T07":
+                self.assertEqual(
+                    float(r["inner_verified_deg"]), 226 if k == "T01" else 360
+                )
+
+    def test_wrist_supports(self):
+        rings = read("rings.json")
+        self.assertEqual(len(rings["gaps_mm"]), 8)
+        self.assertEqual(len(rings["results"]), 10)
+        self.assertEqual(sum(r["count"] for r in rings["results"]), 486)
+        for r in rings["results"]:
+            self.assertEqual(r["count"], 3 * len(r["depths_mm"]) * len(r["angles_deg"]))
+            self.assertGreater(r["min_fraction"], 0.98)
+            self.assertGreater(r["stop_mm3"], 0.02)
+            self.assertLess(max(r["approach_mm3"], r["bore_intersection_mm3"]), 1.0e-4)
+        visits = read("wrists.json")
+        self.assertEqual(
+            Counter(r["trial"] for r in visits),
+            {
+                "pro": 2,
+                "skirt": 1,
+                "retained": 3,
+                "bare": 3,
+                "converter": 1,
+                "socket": 3,
+            },
+        )
+        self.assertEqual(sum(len(r["gaps_mm"]) for r in visits), 127)
+        for r in visits:
+            self.assertEqual(r["system"], "E66")
+            self.assertEqual(r["clock_deg"], self.parts[r["plate"]]["clock_deg"])
+            self.assertGreater(r.get("material_fraction_min", 1), 0.97)
+            self.assertGreater(r.get("stop_mm3", r.get("overtravel_mm3")), 0.02)
+            for name in (
+                "worst_approach_mm3",
+                "screw_path_mm3",
+                "lead_intersection_mm3",
+                "axial_worst_mm3",
+                "lead_interference_mm3",
+                "screw_interference_mm3",
+                "lateral_small_worst_mm3",
+                "approach_max_mm3",
+                "tool_path_mm3",
+                "insertion_max_mm3",
+                "max_blocked_mm3",
+                "max_mm3",
+                "driver_mm3",
+                "plate_exit_mm3",
+                "approach_mm3",
+            ):
+                self.assertLess(r.get(name, 0) or 0, 1.0e-4)
+            if r["trial"] == "retained":
+                self.assertEqual(len(r["wrong_clock_mm3"]), 5)
+                self.assertGreater(min(r["wrong_clock_mm3"]), 0.5)
+            if r["trial"] == "bare":
+                self.assertGreater(r["lateral_block_min_mm3"], 0.005)
+            if r["trial"] == "pro":
+                self.assertGreater(
+                    min(r["lip_control_mm3"], r["shell_control_sum_mm3"]), 1
+                )
+        from xml.etree import ElementTree as ET
+
+        content = ET.parse(ROOT / "sections.svg")
+        labels = {t.text for t in content.iter("{http://www.w3.org/2000/svg}text")}
+        self.assertEqual(
+            labels & self.parts.keys(), {r["plate"] for r in visits + rings["results"]}
+        )
+
     def test_local_compliance(self):
         rows = read("fit/local_response.csv")
         for k in ("E66_pilot", "E66_receiver"):

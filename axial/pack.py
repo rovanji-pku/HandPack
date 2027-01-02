@@ -84,6 +84,17 @@ def update(f, p, stats):
         f["zhManual"]["note"] = f["zhManual"]["note"].replace(
             "朝 " + old, f"朝 {direction}°"
         )
+    if k == "T24":
+        # The bare wrist datum starts at 30 degrees. The E66 feature
+        # rotation is additional. Label both angles to match the 1:1 sheet.
+        f["note"] = f["note"].replace(
+            "Use the newly exposed 30° phase on Ø24.",
+            "The first Ø24 bolt-circle hole moves from 30° on the bare wrist to 60° in the E66 frame.",
+        )
+        f["zhManual"]["note"] = f["zhManual"]["note"].replace(
+            "孔距圆 Ø24，起始角 30°。",
+            "孔距圆 Ø24。裸腕基准孔为 30°，在 E66 装配坐标中转至 60°。",
+        )
     if k == "T30":
         f["note"] = (
             f["note"]

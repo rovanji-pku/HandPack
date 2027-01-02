@@ -18,6 +18,11 @@ def load(k):
     return read(k)
 
 
+def device_frame(k):
+    """Undo only the E66 clock for tests in original device coordinates."""
+    return rot(load(k), -BY_ID[k]["clock"])
+
+
 def plate_test(k):
     p = BY_ID[k]
     a = load(k)

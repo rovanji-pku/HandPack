@@ -29,7 +29,12 @@ def native_plate(system, key):
     k = MAP[key]
     p = BY_ID[k]
     assert p["clock"] == 0
-    a = rounded(k) if system == "R66" else classic(k)
+    if system == "E66":
+        from axial.verify import device_frame
+
+        a = device_frame(k)
+    else:
+        a = rounded(k) if system == "R66" else classic(k)
     return k, offset(a, z=height(p) + p["spigot"][1]), p["liners"], p["drive"]["angles"]
 
 
@@ -65,14 +70,14 @@ def checked(folder, c):
     return orient(selected(s, c["solids"]), c)
 
 
-def run_case(job):
+def run_case(job, systems=("C05", "R66", "S68")):
     folder, c, isolated = job
     body = checked(folder, c)
     ring = checked(folder, isolated)
     key = c["plate"]
     large = key == "T24"
     result = []
-    for system in ("C05", "R66", "S68"):
+    for system in systems:
         k, p, liners, angles = native_plate(system, key)
         mm = [intersect(p, offset(body, z=-d)) for d in GAPS]
         single = intersect(p, offset(ring, z=-0.005))

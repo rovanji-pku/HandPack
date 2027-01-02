@@ -1,0 +1,5 @@
+plate,section_z_mm,outer_radius_mm,outer_sampled_deg,outer_segments,inner_radius_mm,inner_verified_deg,step_deg
+A01,11.7,30,301.2,4,7.9,360.0,0.05
+A09,11.7,32.5,305.6,4,7.9,360.0,0.05
+T01,-11.6,29.8,300.8,4,26,226.0,0.05
+T07,-10.8,31.5,76.0,4,,,0.05

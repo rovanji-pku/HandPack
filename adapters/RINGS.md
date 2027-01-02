@@ -8,7 +8,7 @@ An inner land resists inward deflection while an outer cuff limits outward motio
 
 Use the model and the part left on the hand together. **Read plate IDs within their system.** For example, T24 on the automatic wrist retains an H2 A1 factory ring, while T24 on the direct joint fits the same hand after removal. E66, R66 and S68 use the same device suffixes. Fit both halves of one system together.
 
-E66 keeps the inner supports. Small openings in the raised guards of A01, A09, T01 and T07 admit the axial nuts or screw heads. Some device features rotate about +Z to leave room at the rim. Check the [E66 angle and assembly order](../axial/INDEX.md) for each mounting state. The reference reports below cover the systems named in each report. See [E66 reference checks](../axial/references.csv) and [fastener access](../axial/access.csv) for the axial joint.
+E66 keeps the inner supports. Small openings in the raised guards of A01, A09, T01 and T07 admit the axial nuts or screw heads. Some device features rotate about +Z to leave room at the rim. Check the [E66 angle and assembly order](../axial/INDEX.md) for each mounting state. The reference reports below cover the systems named in each report. See [15 E66 sections and support checks](../axial/SEATS.md), [E66 reference checks](../axial/references.csv) and [fastener access](../axial/access.csv) for the axial joint.
 
 | Hand and revision | Original part on the hand | C05 automatic | E66 / R66 / S68 direct |
 | --- | --- | --- | --- |

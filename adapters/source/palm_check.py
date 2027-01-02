@@ -26,7 +26,12 @@ def at_face(tag, k):
     key = "T24" if k == "T24D" else "T25"
     t = BY_ID[key]
     assert not t["clock"]
-    q = classic(key) if tag == "S68" else rounded(key)
+    if tag == "E66":
+        from axial.verify import device_frame
+
+        q = device_frame(key)
+    else:
+        q = classic(key) if tag == "S68" else rounded(key)
     return offset(q, z=height(t) + t["spigot"][1]), t["cage"], t["bore"]
 
 
@@ -44,7 +49,7 @@ def material(part, native, g, large):
     return min(values)
 
 
-def trial(folder, c):
+def trial(folder, c, systems=("C05", "R66", "S68")):
     large = c["plate"] == "T24D"
     digest, data = getbody(folder, c["file"])
     assert digest == c["sha256"]
@@ -56,7 +61,7 @@ def trial(folder, c):
     )
     thumb = orient(selected(data, [12]), c) if c["id"] == "full_ry-h2-w0611" else None
     rows = []
-    for tag in ["C05", "R66", "S68"]:
+    for tag in systems:
         k = c["plate"]
         part, g, bore = at_face(tag, k)
         key = k if tag == "C05" else ("T24" if large else "T25")

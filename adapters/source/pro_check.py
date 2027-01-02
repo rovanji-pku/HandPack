@@ -19,7 +19,7 @@ EPS = 1e-4
 GAPS = [10, 7, 4, 2, 1, 0.20, 0.005]
 
 
-def sample(job):
+def sample(job, systems=("C05", "R66", "S68")):
     folder, c = job
     name = c["id"]
     digest, s = getbody(folder, c["file"])
@@ -48,13 +48,19 @@ def sample(job):
     )
     assert obstruction > 1 and lip > 1, (name, obstruction, lip)
     rows = []
-    for tag in ("C05", "R66", "S68"):
+    for tag in systems:
         if tag == "C05":
             a = offset(plate_for("T38P"), z=-plane_z(family("T38P")))
             screw = compound([rot(xcyl(1.60, 14.05, 19.2, 0, -5), t) for t in angles])
             paths = [heads, screw]
         else:
-            a = offset((classic if tag == "S68" else rounded)("T23"), z=height(p))
+            if tag == "E66":
+                from axial.verify import device_frame
+
+                plate = device_frame("T23")
+            else:
+                plate = (classic if tag == "S68" else rounded)("T23")
+            a = offset(plate, z=height(p))
             nm = cut(hexagon(7.0, 14.2, 17.4), cyl(2.0, 14, 18))
             nuts = compound(
                 [rot(offset(turn(nm, (0, 1, 0), 90), z=-5), t) for t in angles]
