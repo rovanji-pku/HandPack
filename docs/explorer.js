@@ -524,6 +524,13 @@ function readout() {
         tr("Assembly order", "安装顺序") +
         "</strong> " +
         esc(orderText(f.order)) +
+        (f.order === "short-key" && !workshop
+          ? '<br><a class="jointDemo" href="joint.html?system=e66&amp;demo=key' +
+            (st.zh ? "&amp;lang=zh" : "") +
+            '" target="_blank" rel="noopener">' +
+            tr("Try the short hex key", "演示短扳手换位") +
+            " ↗</a>"
+          : "") +
         "</div>",
     );
   const note = isC()

@@ -420,3 +420,18 @@ footer a {
     font-size: 10px;
   }
 }
+#earPicker {
+  display: flex;
+  gap: 6px;
+  margin: 14px 0;
+}
+#earPicker button {
+  flex: 1;
+  padding: 6px 4px;
+  font-size: 13px;
+}
+#earPicker [aria-pressed="true"] {
+  color: white;
+  background: var(--teal);
+  border-color: var(--teal);
+}

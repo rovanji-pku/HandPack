@@ -238,6 +238,8 @@ assert.equal(HP.span(e, "arm") + HP.span(e, "tool"), 21);
 assert.deepEqual(e.db.axes, [345, 75, 165, 255]);
 assert.equal(e.db.boltR, 32.5);
 assert.equal(e.db.models.length, 74);
+assert.equal(asset(e.db.assets.driver)[0].n, "Hex_key");
+assert.equal(require("./driver.cjs").length, 404);
 const bolts = asset(e.db.assets.bolts);
 assert.equal(bolts.length, 8);
 for (const m of e.db.models) {

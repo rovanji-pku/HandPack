@@ -243,7 +243,39 @@ const HP = (() => {
       hand: blocked ? 35 * clamp(gap / 0.24, 0, 1) : 31 * stage(0.59, 0.92),
     };
   }
+  // The last quarter-turn, with the short key lifted fully out of the
+  // socket before a 60° return stroke. The other three screws remain fixed.
+  function keyMotion(db, t, index) {
+    const ease = (a, b) => {
+      const u = clamp((t - a) / (b - a), 0, 1);
+      return u * u * (3 - 2 * u);
+    };
+    const driven = 60 * ease(0.16, 0.32) + 30 * ease(0.76, 1);
+    const reset = 60 * ease(0.57, 0.67);
+    const rise = db.driver.retract * (1 - ease(0, 0.16) + ease(0.32, 0.57) - ease(0.67, 0.76));
+    const rad = Math.PI / 180,
+      angle = db.axes[index - 1] * rad;
+    const at = [db.boltR * Math.cos(angle), db.boltR * Math.sin(angle), 0];
+    const travel = ((90 - driven) * db.pitch) / 360;
+    const axis = [0, 0, 1];
+    return {
+      screw: { xyz: [0, 0, -travel], spin: (driven - 90) * rad, axis, at },
+      driver: {
+        xyz: [at[0], at[1], db.driver.headTop + db.driver.engagement - travel - rise],
+        spin: angle + (-30 + driven - reset) * rad,
+        axis,
+        at: [0, 0, 0],
+      },
+      travel,
+      rise,
+      reset,
+    };
+  }
   function axialPose(s, role) {
+    if (s.driver && (role === "driver" || role === "M3x16_" + s.driver)) {
+      const p = keyMotion(s.db, s.amount, s.driver);
+      return role === "driver" ? p.driver : p.screw;
+    }
     const { lift, travel, thread, nut } = axialMotion(s);
     if (role === "arm" || role.startsWith("Hex_"))
       return { xyz: [0, 0, lift + (role === "arm" ? 0 : nut)], spin: 0 };
@@ -346,6 +378,7 @@ const HP = (() => {
     systems,
     roundPose,
     axialPose,
+    keyMotion,
     axialMotion,
     stationPose,
     clamp,

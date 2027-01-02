@@ -1,0 +1,15 @@
+{
+  "pair": "A01 + T02",
+  "ears": 4,
+  "positions_per_ear": 101,
+  "solids": 11,
+  "moving_bodies_per_pose": 2,
+  "exact_brep_pairs": 1804,
+  "access_envelope_checks": 404,
+  "interference_threshold_mm3": 1e-05,
+  "screw_turn_deg": 90,
+  "screw_advance_mm": 0.125,
+  "free_return_deg": 60,
+  "min_tip_clearance_during_return_mm": 0.65,
+  "failed_poses": []
+}

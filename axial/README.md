@@ -43,6 +43,12 @@ The plate interface is Z = 0. The arm is on +Z. Viewed from +Z, the bolt axes li
 
 **Match the two dimples.** The ear at 345° carries a 2.45 mm long hollow register. The other three are 1.50 mm long. All four are Ø6, with a 0.38 mm lead. The long register enters a round pocket. The other three sockets include an extra 0.20 mm relief in both radial directions to accommodate pitch error. Nominal flank clearance is 0.18 mm per side. Axial clearance is 0.25 mm. The longer register stops a quarter-turned pair 0.70 mm before it can seat.
 
+### Alignment with all four pilots
+
+The [120-pose check](alignment.csv) uses fully seated, rigid STEP plates. The tool plate rotates about the joint centre, then shifts laterally. The screws stay on the arm axes. On A01 + T02, a 0.15 mm offset cleared and a 0.25 mm offset fouled in eight directions. A 0.10 mm shift with ±0.10° of yaw cleared in all eight directions. A 0.15 mm shift with 0.20° of yaw blocked in every direction tested. The remaining 38 plates each have a mixed-offset check and a deliberate yaw rejection against a matching half.
+
+At zero offset, the centre of the long pilot moves by `65 × sin(|yaw| / 2)` mm relative to the hole. That consumes the full nominal 0.18 mm allowance at about 0.317°. The STEP pair cleared at ±0.30° and blocked at ±0.35°. A conservative geometric condition for the four pilots is `offset + 65 × sin(|yaw| / 2) < 0.18 mm`. Subtract errors in diameter, position and form before estimating as-built freedom. This describes the seated fit without clamp load. Entry capture, slip under load and robot positioning accuracy are separate measurements.
+
 ## Assembly order
 
 1. Choose **E66 on both halves**. Check the actual original wrist, cable exit and revision. The [index](INDEX.md) gives the native rotation from the S68 datum. Recheck the tool frame if the angle changes.
@@ -61,12 +67,16 @@ The plate interface is Z = 0. The arm is on +Z. Viewed from +Z, the bolt axes li
 
 ### Dex3-1 R · T02
 
+[Try all four screw positions in 3D](https://rovanji-pku.github.io/HandPack/joint.html?system=e66&demo=key) · [Wrench motion check](key_motion.json)
+
 The narrow mounting STEP leaves room behind the screws. The larger visual palm obstructs the straight insertion path. Use [the key assembly](examples/E66_A01_T02_key.step) to inspect access. Its tool is a clearance gauge for a short 2.5 mm AF hex key with an outside leg of at most 8.8 mm and a 45 mm handle.
 
 1. Put all four M3 × 16 screws through the bare T02 plate before mounting the palm. Support the heads. Attach the palm with the native screws.
 2. Retract the four tips to 2.70 mm below the joint plane so that the longest register has 0.25 mm to enter. At this position the head ends are 11.70 mm beyond the flat tool face.
 3. Mate the plates, advance each screw to its nut, then bring the short key in from the rim. The handle can be re-indexed after each 60° stroke. The nominal screw travel from first contact with the nut to the head seat is 3.10 mm.
 4. Confirm the actual key bend and palm clearance on the bench. A long straight driver needs more space.
+
+The interactive exercise shows the final quarter-turn on one screw. After the first 60°, the key lifts by 1.85 mm, leaving the tip 0.65 mm clear of the socket. The handle swings back one hex face before re-engaging for the last 30°. The other screws stay still. The [check](key_check.py) uses the web transforms at 101 positions on each of the four ears. It tests the moving parts against the assembly and confines the complete key to the volumes checked against the mounting STEP and the palm surface.
 
 ## Thin wrist walls
 
@@ -90,12 +100,14 @@ Use the repository root, Python 3.12 and the [CAD dependencies](../direct/requir
 ```bash
 python -m axial.build
 python -m axial.verify
+python -m axial.alignment
 python -m axial.driver
 python -m axial.loads
 python -m axial.build --pair A01 T02 --out build/pair.step
 python -m axial.coupon
 python -m axial.pack
 python -m axial.sequence_check
+python -m axial.key_check
 python -m axial.local_response
 python web/portable.py --system e66
 blender -b --factory-startup -P axial/render.py

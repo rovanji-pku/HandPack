@@ -79,7 +79,7 @@ The four screws enter from the tool face. Each head sits 0.35 mm below the surfa
 
 Pick an E66 arm plate and tool plate. All 279 pairings passed the common-face geometry check. The [index](axial/INDEX.md) covers 88 mounting choices, including measurement-only gauges. Check the [assembly order](axial/README.md#assembly-order) first. On the Dex3 palm, the screws go into the tool plate before the palm is installed.
 
-[**Open the assembly in 3D ↗**](https://rovanji-pku.github.io/HandPack/?system=e66&gap=72) · [Check the Dex3 palm](https://rovanji-pku.github.io/HandPack/?system=e66&mate=1&gap=55) · [Inside one screw](https://rovanji-pku.github.io/HandPack/joint.html?system=e66) · [Print a 5.07 cm³ test pair](axial/fit/)
+[**Open the assembly in 3D ↗**](https://rovanji-pku.github.io/HandPack/?system=e66&gap=72) · [Try the short key under a Dex3 palm](https://rovanji-pku.github.io/HandPack/joint.html?system=e66&demo=key) · [Inside one screw](https://rovanji-pku.github.io/HandPack/joint.html?system=e66) · [Print a 5.07 cm³ test pair](axial/fit/)
 
 [Model index](axial/INDEX.md) · [Assembled STEP](axial/examples/E66_A01_T02.step) · [Exploded STEP](axial/examples/E66_A01_T02_exploded.step) · [3 kg load study](axial/LOADS.md) · [Original wrist checks](axial/references.csv)
 

@@ -194,6 +194,43 @@ class Release(unittest.TestCase):
         self.assertFalse(seq["failed_frames"])
         self.assertEqual(seq["body_pair_observations"], 101 * 6)
 
+    def test_alignment(self):
+        rows = read("alignment.csv")
+        self.assertEqual(len(rows), 120)
+        self.assertEqual(
+            Counter(r["result"] for r in rows), {"clear": 64, "blocked": 56}
+        )
+        for label in ("clear", "blocked"):
+            group = [r for r in rows if r["result"] == label]
+            self.assertEqual(
+                {r[k] for r in group for k in ("arm", "tool")}, set(self.parts)
+            )
+            for r in group:
+                ok = label == "clear"
+                self.assertEqual(float(r["min_pilot_margin_mm"]) > 0, ok)
+                self.assertEqual(float(r["overlap_mm3"]) < 0.0001, ok)
+                if ok:
+                    self.assertLess(float(r["seated_screw_interference_mm3"]), 0.0001)
+                else:
+                    self.assertFalse(r["seated_screw_interference_mm3"])
+
+    def test_short_key(self):
+        trial = read("key_motion.json")
+        self.assertEqual(
+            (trial["solids"], trial["ears"], trial["positions_per_ear"]), (11, 4, 101)
+        )
+        self.assertEqual(trial["access_envelope_checks"], 404)
+        self.assertGreater(trial["exact_brep_pairs"], 1500)
+        self.assertFalse(trial["failed_poses"])
+        db = read("../docs/e66.json")
+        self.assertAlmostEqual(
+            trial["screw_advance_mm"], db["pitch"] * trial["screw_turn_deg"] / 360
+        )
+        self.assertAlmostEqual(
+            trial["min_tip_clearance_during_return_mm"],
+            db["driver"]["retract"] - db["driver"]["engagement"],
+        )
+
     def test_film(self):
         result = read("motion.json")
         film = read("../docs/media/e66-motion.json")

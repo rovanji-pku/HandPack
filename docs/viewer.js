@@ -81,6 +81,7 @@ function makeViewport(host, notify, inspect) {
     graph: "2b4051",
     gold: "e8aa4e",
     amber: "e88c31",
+    handle: "00aaa0",
     mating: "ba8859",
   };
   let version = 0,
@@ -340,6 +341,20 @@ function makeViewport(host, notify, inspect) {
       }
     }
     if (s.view === "device") placement(s);
+    if (s.driver) {
+      // Frame the full swept handle so the camera stays still during playback.
+      const a = (s.db.axes[s.driver - 1] * Math.PI) / 180;
+      for (const side of [-1, 1])
+        bb.expandByPoint(
+          pt
+            .set(
+              71.5 * Math.cos(a) - side * 23 * Math.sin(a),
+              71.5 * Math.sin(a) + side * 23 * Math.cos(a),
+              -18,
+            )
+            .applyMatrix4(m),
+        );
+    }
     const c = bb.getCenter(new T.Vector3()).applyMatrix4(m.transpose()),
       dim = bb.getSize(new T.Vector3());
     const w = host.clientWidth || 400,
@@ -373,6 +388,7 @@ function makeViewport(host, notify, inspect) {
     if (!roles.every((k) => HP.plate(s, k))) return [];
     const out = roles.map((k) => [s.db.assets[HP.plate(s, k).key], k]);
     if (stack) {
+      if (s.driver) out.push([s.db.assets.driver, "driver"]);
       out.push(s.system !== "c05" ? [s.db.assets.bolts, "hardware"] : [s.db.assets.core, "core"]);
       for (const k of roles)
         if (HP.option(s, k)) out.push([s.db.assets[HP.option(s, k)], HP.option(s, k)]);
@@ -447,7 +463,14 @@ function makeViewport(host, notify, inspect) {
         direction.fromArray(dev.view).normalize();
       } else {
         up.set(0, 0, 1);
-        if (s.system === "e66")
+        if (s.driver) {
+          const angle = (s.db.axes[s.driver - 1] * Math.PI) / 180;
+          direction.set(
+            Math.sin(angle) + 0.42 * Math.cos(angle),
+            -Math.cos(angle) + 0.42 * Math.sin(angle),
+            -0.34,
+          );
+        } else if (s.system === "e66")
           direction.set(
             s.view === "pair" ? 0 : 0.29,
             -1.52,

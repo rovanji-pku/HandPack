@@ -5,7 +5,7 @@ from .parts import *
 from .build import readstep
 from .gallery import plates, shape
 from .catalogue import generate
-from .driver import STAGE, THREAD
+from .driver import STAGE, THREAD, ENGAGE, short_key
 from .access import method
 from web.packing import SITE, asset
 from direct.loads import polygonize
@@ -116,6 +116,12 @@ def main():
         assets=plates(),
     )
     specimen(data)
+    data["assets"]["driver"] = asset(
+        "e66-driver", [shape(short_key(), "Hex_key", "driver", "handle")], 500
+    )
+    data["driver"] = dict(
+        headTop=round(HEAD_PLANE - HEAD_H, 4), engagement=ENGAGE, retract=1.85
+    )
     data["contours"] = {}
     for d in sorted({p["diameter"] for p in PROFILES}):
         if d / 2 < R + EAR:

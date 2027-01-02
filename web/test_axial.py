@@ -81,6 +81,32 @@ def run(page, home):
     assert page.locator("#time").input_value() == "1000"
     page.locator("#cut").click()
     ready("e66-station.hpm")
+    page.set_viewport_size({"width": 1370, "height": 860})
+    page.goto(home + "joint.html?system=e66&demo=key&lang=zh")
+    assert "e66-driver.hpm" in ready("device-unitree-277.hpm")
+    for i in range(1, 5):
+        page.locator(f'[data-ear="{i}"]').click()
+        ready("device-unitree-277.hpm")
+        assert "ear=" + str(i) in page.url
+        for step in [0, 1, 2, 3, 4]:
+            page.locator(f'[data-step="{step}"]').click()
+        shot(f"key-{i}")
+    page.locator("#cut").click()
+    assert "unitree" not in ready("e66-driver.hpm")
+    page.locator("#cut").click()
+    ready("device-unitree-277.hpm")
+    page.locator("#lang").click()
+    page.locator("#play").click()
+    page.wait_for_function(
+        'document.querySelector("#time").value>10 && document.querySelector("#time").value<900'
+    )
+    page.locator("#play").click()
+    page.set_viewport_size({"width": 375, "height": 840})
+    assert page.locator("body").evaluate("e=>e.scrollWidth") <= 375
+    shot("key-mobile")
+    page.reload()
+    ready("device-unitree-277.hpm")
+    assert page.locator('[data-ear="4"]').get_attribute("aria-pressed") == "true"
 
 
 def main():

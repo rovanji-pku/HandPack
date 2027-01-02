@@ -147,7 +147,7 @@ def main():
         "index.html",
         dict(
             catalog=data,
-            meshes=packets(data, [*data["families"], "bolts"]),
+            meshes=packets(data, [k for k in data["assets"] if k not in names]),
             files=files,
             thumbs=thumbs,
             cutaway=b64(cut),

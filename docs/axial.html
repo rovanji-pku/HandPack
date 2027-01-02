@@ -139,6 +139,7 @@
         <button type="button" id="speed" aria-pressed="false">0.25×</button>
         <div id="files">
           <a class="primary" id="joint" href="joint.html?system=e66">Inside one ear ↗</a>
+          <a id="key" href="joint.html?system=e66&amp;demo=key">Try the short key ↗</a>
           <a id="dex" href="./?system=e66&amp;mate=1&amp;gap=55">Inspect the Dex3 palm ↗</a>
         </div>
       </aside>
@@ -183,7 +184,8 @@
         );
         el("joint").textContent = say("Inside one ear ↗", "查看圆耳剖面 ↗");
         el("dex").textContent = say("Inspect the Dex3 palm ↗", "查看 Dex3 掌根 ↗");
-        for (const id of ["toPair", "joint", "dex"]) {
+        el("key").textContent = say("Try the short key ↗", "短扳手换位 ↗");
+        for (const id of ["toPair", "joint", "dex", "key"]) {
           const url = new URL(el(id).href);
           if (zh) url.searchParams.set("lang", "zh");
           else url.searchParams.delete("lang");
